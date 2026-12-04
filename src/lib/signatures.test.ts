@@ -11,6 +11,7 @@ import {
 import {
   listUnsignedSignatureFields,
   readP12Identity,
+  signaturesBrokenByRewrite,
   signPdf,
   verifySignatures,
 } from "./signatures";
@@ -175,5 +176,33 @@ describe("existing signature fields", () => {
     await expect(
       signPdf(signed, { p12, password: "secret", fieldName: "Once" }),
     ).rejects.toThrow(/already signed/i);
+  }, 30_000);
+});
+
+describe("signaturesBrokenByRewrite", () => {
+  it("reports nothing for an unsigned document", async () => {
+    const pdf = await makePdf();
+    const rewritten = await (await PDFDocument.load(pdf)).save();
+    expect(await signaturesBrokenByRewrite([pdf], rewritten)).toBe(0);
+  });
+
+  it("reports nothing when the signed bytes are written back untouched", async () => {
+    const signed = await signPdf(await makePdf(), { p12, password: "secret" });
+    expect(await signaturesBrokenByRewrite([signed, signed], signed)).toBe(0);
+  }, 30_000);
+
+  it("counts a signature that a rewrite invalidates", async () => {
+    const signed = await signPdf(await makePdf(), { p12, password: "secret" });
+    const doc = await PDFDocument.load(signed);
+    doc.addPage([400, 300]);
+    const rewritten = await doc.save();
+    expect(await signaturesBrokenByRewrite([signed, signed], rewritten)).toBe(1);
+  }, 30_000);
+
+  it("does not warn when saving a document signed in this session", async () => {
+    const unsigned = await makePdf();
+    const signed = await signPdf(unsigned, { p12, password: "secret" });
+    // saved-on-disk bytes are unsigned; working bytes are the fresh signature.
+    expect(await signaturesBrokenByRewrite([unsigned, signed], signed)).toBe(0);
   }, 30_000);
 });

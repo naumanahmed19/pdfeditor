@@ -18,13 +18,21 @@ import {
   typefaceRoot,
   faceStyleDistance,
   collectLine,
+  columnAwareTextWidth,
   mapLineEditToRuns,
   detectFontFromName,
   resolveTextFont,
   trustedStandardFont,
 } from "./textedit";
 import { collectParagraph } from "./paragraph";
-import { makeParagraphMeasure, planReflow } from "./reflow";
+import { sampleTextBackdrop } from "./textBackdrop";
+import {
+  makeParagraphMeasure,
+  planReflow,
+  hardBreaksAfter,
+  reflowWouldOverlap,
+  type Measure,
+} from "./reflow";
 import { missingGlyphs, newCharacters } from "../../lib/fontcoverage";
 import { canMoveNativeContent } from "../../lib/selectionPolicy";
 import { InlineTextEditor } from "./InlineTextEditor";
@@ -58,6 +66,7 @@ export function PageView({
   const [inlineEdit, setInlineEdit] = useState<InlineEdit | null>(null);
   const [savingEdit, setSavingEdit] = useState(false);
   const inlineEditSeq = useRef(0);
+  const inlineWrapWidths = useRef(new Map<string, number>());
   const committedPreviewSeq = useRef(0);
   const [committedPreview, setCommittedPreview] = useState<{
     id: number;
@@ -350,6 +359,8 @@ export function PageView({
           originX: o.originX,
           originY: o.originY,
           fontName: o.fontName,
+          fontSize: o.fontSize,
+          color: o.color,
         });
         joined += o.text + sep;
       }
@@ -393,38 +404,54 @@ export function PageView({
       }
     }
 
-    // Reflow eligibility: paragraph/block scope with ONE face and size across
-    // every run. Mixed-style paragraphs (a bold word, a footnote mark) keep
-    // fixed breaks — words crossing lines can't carry per-run styles yet.
+    // Line scope may grow to the page edge and uses the clicked run as its
+    // style template. Paragraph/block reflow still requires one face and size;
+    // moving words between mixed-style paragraph lines cannot preserve styles.
     let reflow: ReflowMeta | undefined;
+    const lineMeta = paraLines.map((lineRuns) => ({
+      objectIndexes: lineRuns.map((o) => o.index),
+      originX: lineRuns[0].originX,
+      originY: lineRuns[0].originY,
+    }));
+    const wrapKey = `${app.editTextScope}:${lineMeta[0].objectIndexes[0]}`;
+    const steps = lineMeta
+      .slice(1)
+      .map((l, i) => lineMeta[i].originY - l.originY)
+      .filter((d) => d > 0)
+      .sort((a, b) => a - b);
+    let leading = steps.length
+      ? steps[Math.floor(steps.length / 2)]
+      : hit.fontSize * 1.2;
+    if (!steps.length && app.editTextScope === "line") {
+      // A single line has no spacing of its own. A line added to it with
+      // Enter should sit at the surrounding paragraph's line spacing, not at
+      // a generic 1.2 that looks cramped next to the document's own lines.
+      const paragraph = collectParagraph(objs, hit, "paragraph");
+      const paragraphSteps = paragraph
+        .slice(1)
+        .map((line, i) => paragraph[i][0].originY - line[0].originY)
+        .filter((d) => d > 0)
+        .sort((a, b) => a - b);
+      if (paragraphSteps.length) {
+        leading = paragraphSteps[Math.floor(paragraphSteps.length / 2)];
+      }
+    }
     if (
-      app.editTextScope !== "line" &&
+      app.editTextScope === "line" ||
       allRuns.every(
         (o) =>
           o.fontName === hit.fontName &&
           Math.abs(o.fontSize - hit.fontSize) < 0.2,
       )
     ) {
-      const lineMeta = paraLines.map((lineRuns) => ({
-        objectIndexes: lineRuns.map((o) => o.index),
-        originX: lineRuns[0].originX,
-        originY: lineRuns[0].originY,
-      }));
-      // Leading from the baseline steps; a single-line paragraph gets the
-      // typographic default so it can still grow a second line.
-      const steps = lineMeta
-        .slice(1)
-        .map((l, i) => lineMeta[i].originY - l.originY)
-        .filter((d) => d > 0)
-        .sort((a, b) => a - b);
       reflow = {
         lines: lineMeta,
         width:
-          Math.max(...allRuns.map((o) => o.right)) -
-          Math.min(...allRuns.map((o) => o.left)),
-        leading: steps.length
-          ? steps[Math.floor(steps.length / 2)]
-          : hit.fontSize * 1.2,
+          app.editTextScope === "line"
+            ? 0
+            : Math.max(...allRuns.map((o) => o.right)) -
+              Math.min(...allRuns.map((o) => o.left)),
+        leading,
       };
     }
 
@@ -432,6 +459,50 @@ export function PageView({
     const left = Math.min(vx1, vx2);
     const top = Math.min(vy1, vy2);
     const width = Math.max(Math.abs(vx2 - vx1), 24);
+    const selectedObjectIndexes = new Set(allRuns.map((object) => object.index));
+    const collisionRects = objs
+      .filter(
+        (object) =>
+          object.text.trim() && !selectedObjectIndexes.has(object.index),
+      )
+      .map((object) => {
+        const [x1, y1, x2, y2] = viewport.convertToViewportRectangle([
+          object.left,
+          object.bottom,
+          object.right,
+          object.top,
+        ]);
+        return {
+          left: Math.min(x1, x2),
+          top: Math.min(y1, y2),
+          right: Math.max(x1, x2),
+          bottom: Math.max(y1, y2),
+        };
+      });
+    const selectedRect = {
+      left,
+      top,
+      right: left + width,
+      bottom: top + Math.max(Math.abs(vy2 - vy1), hit.fontSize * scale),
+    };
+    const availableWidth = columnAwareTextWidth(
+      selectedRect,
+      w,
+      collisionRects,
+    );
+    const autoWrapLine = app.editTextScope === "line" && !!reflow;
+    const rememberedWidth = reflow
+      ? inlineWrapWidths.current.get(wrapKey)
+      : undefined;
+    if (reflow) {
+      if (rememberedWidth !== undefined) {
+        reflow.width = Math.min(rememberedWidth, availableWidth / scale);
+      } else if (app.editTextScope === "line") {
+        // Stay inside the current column/cell rather than treating the page's
+        // right edge as the line boundary.
+        reflow.width = availableWidth / scale;
+      }
+    }
     const hitRun = runs.find((run) => run.objectIndex === hit.index) ?? runs[0];
     const hitFraction = Math.max(
       0,
@@ -441,6 +512,20 @@ export function PageView({
       joined.length,
       hitRun.start + Math.round(hit.text.length * hitFraction),
     );
+    const backdrop = sampleTextBackdrop(
+      canvasRef.current,
+      {
+        left,
+        top,
+        width: availableWidth,
+        height: Math.min(
+          Math.max(Math.abs(vy2 - vy1), hit.fontSize * scale) * 8,
+          Math.max(hit.fontSize * scale, h - top - 4),
+        ),
+      },
+      { width: w, height: h },
+      hex,
+    );
     const openedEdit: InlineEdit = {
       id: editId,
       runs,
@@ -449,12 +534,23 @@ export function PageView({
       top,
       width,
       height: Math.max(Math.abs(vy2 - vy1), hit.fontSize * scale),
-      maxWidth: Math.max(width, w - left - 4),
+      maxWidth: Math.max(width, availableWidth),
       maxHeight: Math.max(hit.fontSize * scale, h - top - 4),
+      preferredWidth:
+        rememberedWidth === undefined
+          ? undefined
+          : Math.min(rememberedWidth * scale, availableWidth),
+      wrapKey,
+      collisionRects,
+      autoWrapLine,
       caretOffset,
       fontPx: hit.fontSize * scale,
       color: `rgb(${r}, ${g}, ${b})`,
       colorHex: hex,
+      backdropColor: backdrop.color,
+      backdropImage: backdrop.image,
+      backdropWidth: backdrop.width,
+      backdropHeight: backdrop.height,
       fontSize: hit.fontSize,
       fontName: (hit.fontName || "").replace(/^[A-Z]{6}\+/, ""),
       fallbackFamily: f.family,
@@ -469,6 +565,10 @@ export function PageView({
     };
     // Put the caret on screen immediately. Embedded-font extraction and
     // validation are preview enhancements and must never delay typing.
+    // Only one thing is ever being worked on: opening PDF text drops any
+    // annotation/field selection (and its toolbar controls).
+    app.setSelected(null);
+    app.setSelectedField(null);
     setInlineEdit(openedEdit);
 
     void (async () => {
@@ -521,9 +621,10 @@ export function PageView({
     clientX: number,
     clientY: number,
   ) => {
-    // Reflect the active interaction in the toolbar. `force` opens the editor
-    // immediately, without waiting for the tool-state update to render first.
-    app.setTool("edittext");
+    // Double-click-to-edit is part of Move/select, exactly like a custom text
+    // box: the tool stays armed, so once the edit is saved the next click
+    // selects again instead of opening another editor. The toolbar shows the
+    // inline style controls for as long as the edit is open, whatever the tool.
     void openTextAtPoint(clientX, clientY, { force: true, objectIndex });
   };
 
@@ -743,6 +844,7 @@ export function PageView({
     family: string,
     bold: boolean,
     italic: boolean,
+    layout?: { width: number },
   ): Promise<boolean> => {
     const edit = inlineEdit;
     if (!edit) return true;
@@ -756,15 +858,26 @@ export function PageView({
     const boldOff = !bold && edit.bold;
     const italicOn = italic && !edit.italic;
     const italicOff = !italic && edit.italic;
+    const requestedReflowWidth =
+      edit.reflow && layout
+        ? Math.max(1, layout.width / scale)
+        : edit.reflow?.width;
+    const layoutChanged =
+      !!edit.reflow &&
+      requestedReflowWidth !== undefined &&
+      Math.abs(requestedReflowWidth - edit.reflow.width) > 0.5;
+    if (layout && edit.wrapKey && requestedReflowWidth !== undefined) {
+      inlineWrapWidths.current.set(edit.wrapKey, requestedReflowWidth);
+    }
 
-    // Reflow: in paragraph/block scope over a uniform face, an edit that
-    // adds/removes line breaks or overflows its line re-wraps the paragraph
-    // to the column width. Only when text (± color) is what changed — size
-    // and face changes keep today's fixed-break per-run path.
+    // Reflow: a page-bounded line, or a paragraph/block over a uniform face,
+    // re-wraps when text overflows or adds/removes soft breaks. Size and face
+    // changes keep the fixed-break per-run path.
     let plan: string[] | null = null;
+    let wrapMeasure: Measure | null = null;
     if (
       edit.reflow &&
-      textChanged &&
+      (textChanged || layoutChanged) &&
       !sizeChanged &&
       !familyReplaced &&
       !boldOn &&
@@ -772,12 +885,20 @@ export function PageView({
       !italicOn &&
       !italicOff
     ) {
-      const measure = await makeParagraphMeasure(
+      wrapMeasure = await makeParagraphMeasure(
         edit.embeddedFont,
         FONT_CSS[edit.fallbackFamily] ?? "Helvetica, Arial, sans-serif",
         edit.fontSize,
       );
-      plan = planReflow(oldLines, committed.split("\n"), edit.reflow.width, measure);
+      plan = planReflow(
+        oldLines,
+        committed.split("\n"),
+        requestedReflowWidth ?? edit.reflow.width,
+        wrapMeasure,
+        layoutChanged,
+        // Enter in the editor is a real line break: reflow keeps it.
+        hardBreaksAfter(edit.original, committed),
+      );
       if (!plan && committed.split("\n").length !== oldLines.length) {
         // The wrap settled back into the document's own breaks (a Shift+Enter
         // that changed nothing) — commit as if the text were untouched.
@@ -785,15 +906,16 @@ export function PageView({
         textChanged = false;
       }
     }
-    // Structural change that can't reflow: line scope, mixed faces/sizes, or
-    // combined with a size/face change. The editor stays open.
+    // Structural change that can't reflow: mixed paragraph faces/sizes, or a
+    // line-break edit combined with a size/face change. The editor stays open.
     if (!plan && committed.split("\n").length !== oldLines.length) {
       toast.info(
-        "Line breaks here are fixed — reflow needs Paragraph or Block scope with a single font, and no size or font change in the same edit.",
+        "These line breaks can't reflow across mixed paragraph styles or while changing the font or size in the same edit.",
       );
       return false;
     }
     if (
+      !plan &&
       !textChanged &&
       !colorChanged &&
       !sizeChanged &&
@@ -842,6 +964,46 @@ export function PageView({
         if (extras.some((e) => e.originY < 0)) {
           toast.info("This edit would push the paragraph past the bottom of the page.");
           return false;
+        }
+        if (plan.length && wrapMeasure) {
+          try {
+            const selectedIndexes = new Set(
+              meta.lines.flatMap((line) => line.objectIndexes),
+            );
+            const obstacles = (await app.getPageObjects(pageIndex))
+              .filter(
+                (object) =>
+                  object.kind === "text" && !selectedIndexes.has(object.index),
+              )
+              .map((object) => ({
+                left: object.left,
+                right: object.right,
+                bottom: object.bottom,
+                top: object.top,
+              }));
+            const plannedBoxes = plan.map((text, index) =>
+              index < meta.lines.length
+                ? {
+                    text,
+                    originX: meta.lines[index].originX,
+                    originY: meta.lines[index].originY,
+                  }
+                : extras[index - meta.lines.length],
+            );
+            if (reflowWouldOverlap(plannedBoxes, edit.fontSize, wrapMeasure, obstacles)) {
+              const proceed = await app.requestConfirm({
+                title: "Wrapped text overlaps page content",
+                message:
+                  "The wrapped text would overlap existing page content. Keep the overlap, or cancel and shorten the text or resize it?",
+                confirmLabel: "Keep overlap",
+                cancelLabel: "Keep editing",
+              });
+              if (!proceed) return false;
+            }
+          } catch {
+            // Collision checking is advisory; never discard an otherwise valid
+            // edit because page-object bounds could not be inspected.
+          }
         }
         const lastKept = [...lines].reverse().find((l) => l.text !== "");
         const templateIndex = (lastKept ?? lines[0]).objectIndexes[0];
@@ -1109,13 +1271,65 @@ export function PageView({
       )}
       style={{ width: w, height: h, scrollMarginTop: 16 }}
       onPointerDown={() => {
-        if (app.tool === "select") {
+        // Edit text can now open custom text boxes too, so a press elsewhere
+        // on the page releases that selection just as it does in Move/select.
+        if (app.tool === "select" || app.tool === "edittext") {
           window.dispatchEvent(
             new CustomEvent("pdfwb:object-selection", { detail: null }),
           );
           app.setSelected(null);
           app.setSelectedField(null);
+        } else if (app.tool === "read" && app.selected) {
+          // A text box opened by double-click while reading (below) is
+          // released by a press elsewhere, like in the editing tools.
+          const selected = (app.annotations[app.selected.page] ?? []).find(
+            (a) => a.id === app.selected!.id,
+          );
+          if (selected?.kind === "text") app.setSelected(null);
         }
+      }}
+      onDoubleClick={(e) => {
+        // Double-click edits text even with no tool armed (Read is the default
+        // state, and the first thing people try). Annotations are click-through
+        // while reading, so custom text boxes are hit-tested by geometry here;
+        // anything else falls through to the PDF text under the pointer.
+        if (
+          app.tool !== "read" ||
+          app.pendingStamp ||
+          (app.docPermissions.restricted && !app.docPermissions.modify)
+        )
+          return;
+        const box = Array.from(
+          wrapRef.current?.querySelectorAll<HTMLElement>(
+            "[data-text-annotation]:not([data-annotation-locked])",
+          ) ?? [],
+        ).find((el) => {
+          const r = el.getBoundingClientRect();
+          return (
+            e.clientX >= r.left &&
+            e.clientX <= r.right &&
+            e.clientY >= r.top &&
+            e.clientY <= r.bottom
+          );
+        });
+        if (box?.dataset.textAnnotation) {
+          const id = box.dataset.textAnnotation;
+          // Already being edited: the double-click is a word selection in it.
+          if (box.querySelector("[contenteditable]")) return;
+          window.getSelection()?.removeAllRanges();
+          app.setSelected({ page: pageIndex, id });
+          app.setEditRequestId(id);
+          return;
+        }
+        // Form widgets, links, buttons and open editors keep their own
+        // double-click (select a word in a field, etc.).
+        if (
+          (e.target as HTMLElement).closest?.(
+            "input, textarea, select, button, a, [contenteditable], [role='dialog']",
+          )
+        )
+          return;
+        void openTextAtPoint(e.clientX, e.clientY, { force: true });
       }}
       onDragOver={(e) => {
         // Only intercept palette-field drags (dataTransfer data is
@@ -1184,6 +1398,16 @@ export function PageView({
           saving={savingEdit}
           onCommit={commitInlineEdit}
           onCancel={() => setInlineEdit(null)}
+          confirmDiscard={() =>
+            app.requestConfirm({
+              title: "Discard text changes?",
+              message: "Your changes to this text haven't been saved.",
+              confirmLabel: "Discard",
+              cancelLabel: "Keep editing",
+              tone: "danger",
+              initialFocus: "cancel",
+            })
+          }
         />
       )}
     </div>

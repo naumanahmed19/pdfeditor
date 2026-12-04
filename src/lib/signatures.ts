@@ -720,3 +720,49 @@ function rsaVerify(
     return false;
   }
 }
+
+// ---------------------------------------------------------------------------
+// Save-time guard
+// ---------------------------------------------------------------------------
+
+/** Signatures in `bytes` that a viewer would still accept. `countUnknown`
+ *  includes ones we cannot verify (e.g. ECDSA): they may well be intact. */
+async function countSignatures(
+  bytes: Uint8Array,
+  countUnknown: boolean,
+): Promise<number> {
+  // A signature dictionary always carries a plaintext /ByteRange key, so this
+  // scan keeps unsigned documents off the pdf-lib parse entirely.
+  if (indexOfBytes(bytes, "/ByteRange") === -1) return 0;
+  const sigs = await verifySignatures(bytes);
+  return sigs.filter(
+    (s) => s.status === "valid" || (countUnknown && s.status === "unknown"),
+  ).length;
+}
+
+/**
+ * How many digital signatures writing `out` would break. `sources` are the
+ * byte buffers the document currently stands on (last-saved and working
+ * bytes). Every save is a full rewrite, so any signature that is intact in a
+ * source and no longer verifies in `out` shows as invalid in other viewers.
+ * Writing a source buffer back untouched breaks nothing.
+ */
+export async function signaturesBrokenByRewrite(
+  sources: Uint8Array[],
+  out: Uint8Array,
+): Promise<number> {
+  let before = 0;
+  for (const src of sources) {
+    if (src === out) continue;
+    before = Math.max(before, await countSignatures(src, true));
+  }
+  if (before === 0) return 0;
+  // A rewritten signature never stays intact, so an unverifiable one in the
+  // output cannot be given the benefit of the doubt.
+  return Math.max(0, before - (await countSignatures(out, false)));
+}
+
+/** Signatures in `bytes` that are, or may be, intact right now. */
+export function countIntactSignatures(bytes: Uint8Array): Promise<number> {
+  return countSignatures(bytes, true);
+}

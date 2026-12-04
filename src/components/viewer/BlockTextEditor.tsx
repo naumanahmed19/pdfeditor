@@ -13,6 +13,8 @@ import { activeBlockEditor } from "../../lib/activeBlockEditor";
 
 export interface BlockEditorHandle {
   focus: () => void;
+  commit: (focusTo?: HTMLElement | null) => void;
+  cancel: () => void;
 }
 
 /**
@@ -30,12 +32,28 @@ export const BlockTextEditor = forwardRef<
     onChange: (blocks: TextBlock[]) => void;
     onSize: (heightPts: number) => void;
     onCommit: (blocks: TextBlock[], focusTo: HTMLElement | null) => void;
+    onCancel: () => void;
+    /** Asked before Escape throws away unsaved typing; resolves true to
+     * discard. Omitted → Escape cancels immediately. */
+    confirmDiscard?: () => Promise<boolean>;
+    onBoxPatch: (patch: Partial<TextAnnotation>) => void;
     style?: React.CSSProperties;
   }
->(({ ann, scale, onChange, onSize, onCommit, style }, ref) => {
+>(({ ann, scale, onChange, onSize, onCommit, onCancel, confirmDiscard, onBoxPatch, style }, ref) => {
   const elRef = useRef<HTMLDivElement>(null);
   const annRef = useRef(ann);
+  const onCommitRef = useRef(onCommit);
+  const onCancelRef = useRef(onCancel);
+  const onBoxPatchRef = useRef(onBoxPatch);
   annRef.current = ann;
+  onCommitRef.current = onCommit;
+  onCancelRef.current = onCancel;
+  onBoxPatchRef.current = onBoxPatch;
+  // Content as first rendered, to tell whether Escape would lose typing.
+  const initialContent = useRef<string | null>(null);
+  // True while the discard question is up: focus has left the editor, and the
+  // blur / outside-press commit paths must stand down until it is answered.
+  const confirming = useRef(false);
   // Last selection made inside the editor, so block ops can restore it after a
   // toolbar control (that isn't preventing blur) steals focus.
   const savedRange = useRef<Range | null>(null);
@@ -60,11 +78,38 @@ export const BlockTextEditor = forwardRef<
     if (el) onSize(el.scrollHeight / scale + 3);
   };
 
+  // Clicking a non-focusable part of the page does not reliably blur a
+  // contentEditable element. Commit explicitly on an outside pointer press so
+  // placing a text block never leaves it stuck in edit mode. The annotation
+  // wrapper (including its move/resize handles) and its toolbar controls stay
+  // inside the edit session.
+  useEffect(() => {
+    const onOutsidePointerDown = (event: PointerEvent) => {
+      const el = elRef.current;
+      const target = event.target;
+      if (!el || !(target instanceof Element)) return;
+      if (confirming.current) return;
+      const annotation = el.closest("[data-text-annotation]");
+      if (annotation?.contains(target) || el.contains(target)) return;
+      if (target.closest("[data-ann-controls]")) return;
+      onCommitRef.current(
+        read(),
+        target instanceof HTMLElement ? target : target.parentElement,
+      );
+    };
+    document.addEventListener("pointerdown", onOutsidePointerDown, true);
+    return () =>
+      document.removeEventListener("pointerdown", onOutsidePointerDown, true);
+    // `read` always uses refs, and onCommitRef tracks the latest callback.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   // Populate once on mount and place the caret at the end.
   useEffect(() => {
     const el = elRef.current;
     if (!el) return;
     el.innerHTML = blocksToSemanticHtml(getBlocks(ann), ann, scale);
+    initialContent.current = JSON.stringify(read());
     const raf = requestAnimationFrame(() => {
       el.focus();
       const sel = window.getSelection();
@@ -257,7 +302,34 @@ export const BlockTextEditor = forwardRef<
   const indent = () => runOp({ type: "indent", delta: 1 });
   const outdent = () => runOp({ type: "indent", delta: -1 });
 
-  useImperativeHandle(ref, () => ({ focus: () => elRef.current?.focus() }));
+  // Escape: cancel straight away when nothing was typed, otherwise ask first.
+  const requestCancel = () => {
+    if (confirming.current) return;
+    const dirty =
+      initialContent.current !== null &&
+      JSON.stringify(read()) !== initialContent.current;
+    if (!dirty || !confirmDiscard) {
+      onCancelRef.current();
+      return;
+    }
+    confirming.current = true;
+    void confirmDiscard().then(
+      (discard) => {
+        confirming.current = false;
+        if (discard) onCancelRef.current();
+        else requestAnimationFrame(focusEl);
+      },
+      () => {
+        confirming.current = false;
+      },
+    );
+  };
+
+  useImperativeHandle(ref, () => ({
+    focus: () => elRef.current?.focus(),
+    commit: (focusTo = null) => onCommitRef.current(read(), focusTo),
+    cancel: () => onCancelRef.current(),
+  }));
 
   // Register as the active editor(s) so the toolbar targets this box.
   useEffect(() => {
@@ -267,7 +339,16 @@ export const BlockTextEditor = forwardRef<
       selection: () => ({ start: 0, end: 1 }),
       styleValue: styleValue as never,
     };
-    activeBlockEditor.current = { annId: ann.id, state: blockState, setKind, toggleList, indent, outdent };
+    activeBlockEditor.current = {
+      annId: ann.id,
+      state: blockState,
+      setKind,
+      toggleList,
+      indent,
+      outdent,
+      boxValue: (key) => annRef.current[key],
+      patchBox: (patch) => onBoxPatchRef.current(patch),
+    };
     return () => {
       if (activeTextEditor.current?.annId === ann.id) activeTextEditor.current = null;
       if (activeBlockEditor.current?.annId === ann.id) activeBlockEditor.current = null;
@@ -306,7 +387,15 @@ export const BlockTextEditor = forwardRef<
         reportSize();
       }}
       onKeyDown={(e) => {
-        if (e.key === "Tab") {
+        if (e.key === "Escape") {
+          e.preventDefault();
+          e.stopPropagation();
+          requestCancel();
+        } else if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+          e.preventDefault();
+          e.stopPropagation();
+          onCommitRef.current(read(), null);
+        } else if (e.key === "Tab") {
           e.preventDefault();
           if (blockState().kind === "li") (e.shiftKey ? outdent : indent)();
         }
@@ -317,7 +406,10 @@ export const BlockTextEditor = forwardRef<
         const text = e.clipboardData.getData("text/plain");
         document.execCommand("insertText", false, text);
       }}
-      onBlur={(e) => onCommit(read(), e.relatedTarget as HTMLElement | null)}
+      onBlur={(e) => {
+        if (confirming.current) return;
+        onCommit(read(), e.relatedTarget as HTMLElement | null);
+      }}
       onPointerDown={(e) => e.stopPropagation()}
     />
   );

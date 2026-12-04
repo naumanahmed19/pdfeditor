@@ -1,0 +1,373 @@
+// @vitest-environment jsdom
+import { act, cleanup, render, waitFor } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { AppProvider, useApp } from "./store";
+
+const persistence = vi.hoisted(() => ({
+  docs: new Map<string, any>(),
+  handles: new Map<string, any>(),
+}));
+
+vi.mock("./lib/fileHandles", () => ({
+  rememberFileHandle: vi.fn(async (id: string, handle: unknown) => {
+    persistence.handles.set(id, handle);
+  }),
+  recallFileHandle: vi.fn(async (id: string) => persistence.handles.get(id) ?? null),
+  pruneFileHandles: vi.fn(async () => {}),
+}));
+
+vi.mock("./lib/persist", () => ({
+  MAX_PERSIST_BYTES: 80 * 1024 * 1024,
+  getStoredDoc: vi.fn(async (id: string) => persistence.docs.get(id)),
+  listStoredDocs: vi.fn(async () =>
+    [...persistence.docs.values()]
+      .sort((a, b) => b.lastOpened - a.lastOpened)
+      .map((doc) => ({
+        id: doc.id,
+        name: doc.name,
+        sourceKey: doc.sourceKey,
+        lastOpened: doc.lastOpened,
+        open: doc.open,
+        byteLength: doc.bytes.length,
+        dirty: !!doc.dirty,
+      })),
+  ),
+  markDocClosed: vi.fn(async (id: string) => {
+    const doc = persistence.docs.get(id);
+    if (doc) persistence.docs.set(id, { ...doc, open: false });
+  }),
+  persistAnnotations: vi.fn(
+    async (id: string, annotations: unknown, _at?: number, dirty?: boolean) => {
+      const doc = persistence.docs.get(id);
+      if (doc) {
+        persistence.docs.set(id, {
+          ...doc,
+          annotations,
+          ...(dirty === undefined ? {} : { dirty }),
+        });
+      }
+      return "stored";
+    },
+  ),
+  persistDoc: vi.fn(async (doc: any) => {
+    persistence.docs.set(doc.id, doc);
+    return "stored";
+  }),
+  removeStoredDocs: vi.fn(async (ids: readonly string[]) => {
+    for (const id of ids) persistence.docs.delete(id);
+    return true;
+  }),
+  touchStoredDoc: vi.fn(async (id: string, lastOpened: number) => {
+    const doc = persistence.docs.get(id);
+    if (doc) persistence.docs.set(id, { ...doc, lastOpened, open: true });
+  }),
+}));
+
+// Session restore peeks at the stored bytes for a password; keep that off the
+// real PDFium engine so these tests stay about the store.
+vi.mock("./lib/engine", () => ({
+  PasswordError: class PasswordError extends Error {},
+  PdfDoc: {
+    load: vi.fn(async () => ({
+      getAttachment: () => null,
+      destroy: async () => {},
+    })),
+  },
+}));
+
+vi.mock("./lib/folder", () => ({
+  pickFolder: vi.fn(async () => null),
+  readNode: vi.fn(async () => null),
+}));
+
+vi.mock("./lib/pdftools", () => ({
+  addOcrTextLayer: vi.fn(),
+  bakeAnnotations: vi.fn(async () => new Uint8Array([9, 9, 9])),
+}));
+
+vi.mock("./lib/annotimport", () => ({
+  importAnnotations: vi.fn(async () => null),
+}));
+
+vi.mock("./lib/pdf", () => ({
+  loadPdf: vi.fn(async () => ({
+    numPages: 1,
+    getAttachment: vi.fn(() => null),
+    isEncrypted: vi.fn(() => false),
+    destroy: vi.fn(async () => {}),
+  })),
+  searchDocumentAdvanced: vi.fn(async () => []),
+  extractAllText: vi.fn(async () => [{ pageIndex: 0, items: ["text"], full: "text" }]),
+  setPasswordPrompter: vi.fn(),
+  hasRasterImages: vi.fn(() => false),
+}));
+
+let store: ReturnType<typeof useApp>;
+
+function Capture() {
+  store = useApp();
+  return null;
+}
+
+function pdfFile(index: number): File {
+  const file = new File([new Uint8Array([index])], `document-${index}.pdf`, {
+    type: "application/pdf",
+    lastModified: index,
+  });
+  Object.defineProperty(file, "arrayBuffer", {
+    value: vi.fn(async () => new Uint8Array([index]).buffer),
+  });
+  return file;
+}
+
+beforeEach(() => {
+  persistence.docs.clear();
+  persistence.handles.clear();
+  delete (window as any).showSaveFilePicker;
+});
+
+/** A stand-in for a FileSystemFileHandle that records what was written. */
+function fakeHandle(name: string, permission = "granted") {
+  const written: Uint8Array[] = [];
+  return {
+    written,
+    handle: {
+      kind: "file",
+      name,
+      requestPermission: vi.fn(async () => permission),
+      createWritable: vi.fn(async () => ({
+        write: async (bytes: Uint8Array) => void written.push(bytes),
+        close: async () => {},
+      })),
+      getFile: vi.fn(async () => ({ name, size: 3, lastModified: 777 })),
+    },
+  };
+}
+
+afterEach(() => cleanup());
+
+function mount() {
+  render(
+    <AppProvider>
+      <Capture />
+    </AppProvider>,
+  );
+}
+
+const highlight = {
+  id: "h1",
+  kind: "highlight" as const,
+  x: 10,
+  y: 10,
+  w: 50,
+  h: 12,
+  color: "#ffe066",
+};
+
+function seed(record: Record<string, unknown>) {
+  persistence.docs.set("stored-1", {
+    id: "stored-1",
+    name: "document-1.pdf",
+    sourceKey: "file:document-1.pdf\u00001\u00001",
+    bytes: new Uint8Array([1]),
+    annotations: {},
+    lastOpened: 5,
+    open: true,
+    ...record,
+  });
+}
+
+describe("recovery snapshots", () => {
+  it("restores a snapshot with unsaved changes as an unsaved document", async () => {
+    seed({ dirty: true, annotations: { 0: [highlight] } });
+    mount();
+    await waitFor(() => expect(store.tabs).toHaveLength(1));
+    expect(store.tabs[0].hasEdits).toBe(true);
+    // The re-persist on open must not launder it into a clean record.
+    await waitFor(() => expect(persistence.docs.get("stored-1").dirty).toBe(true));
+  });
+
+  it("restores a saved snapshot as a clean document", async () => {
+    seed({});
+    mount();
+    await waitFor(() => expect(store.tabs).toHaveLength(1));
+    expect(store.tabs[0].hasEdits).toBe(false);
+  });
+
+  it("flags the stored record once an edit is autosaved", async () => {
+    mount();
+    await act(async () => {
+      await store.openFile(pdfFile(1));
+    });
+    const id = store.activeTabId!;
+    expect(persistence.docs.get(id).dirty).toBeFalsy();
+    act(() => store.addAnnotation(0, highlight));
+    await waitFor(() => expect(persistence.docs.get(id).dirty).toBe(true), {
+      timeout: 4000,
+    });
+  });
+
+  it("puts the record back to the saved state when closing without saving", async () => {
+    mount();
+    await act(async () => {
+      await store.openFile(pdfFile(1));
+    });
+    const id = store.activeTabId!;
+    act(() => store.addAnnotation(0, highlight));
+    await waitFor(() => expect(persistence.docs.get(id).dirty).toBe(true), {
+      timeout: 4000,
+    });
+
+    act(() => void store.closeTab(id));
+    await waitFor(() => expect(store.confirmPrompt).not.toBeNull());
+    act(() => store.answerConfirm(true));
+
+    await waitFor(() => expect(persistence.docs.get(id).open).toBe(false));
+    expect(persistence.docs.get(id).dirty).toBe(false);
+    expect(persistence.docs.get(id).annotations).toEqual({});
+  });
+});
+
+describe("reopening a closed file", () => {
+  it("reuses the existing record instead of adding a second entry", async () => {
+    mount();
+    await act(async () => {
+      await store.openFile(pdfFile(1));
+    });
+    const id = store.activeTabId!;
+    await act(async () => {
+      await store.closeTab(id);
+    });
+    await waitFor(() => expect(persistence.docs.get(id).open).toBe(false));
+
+    await act(async () => {
+      await store.openFile(pdfFile(1));
+    });
+    expect(store.activeTabId).toBe(id);
+    expect(persistence.docs.size).toBe(1);
+    expect(store.recentFiles).toHaveLength(1);
+  });
+
+  it("offers kept unsaved changes and restores them on request", async () => {
+    seed({ open: false, dirty: true, annotations: { 0: [highlight] } });
+    mount();
+    await waitFor(() => expect(store.recentFiles).toHaveLength(1));
+
+    let opened: Promise<string | null>;
+    act(() => {
+      opened = store.openFile(pdfFile(1));
+    });
+    await waitFor(() => expect(store.confirmPrompt?.title).toBe("Restore unsaved changes?"));
+    act(() => store.answerConfirm(true));
+    await act(async () => {
+      await opened;
+    });
+
+    expect(store.activeTabId).toBe("stored-1");
+    expect(store.tabs[0].hasEdits).toBe(true);
+    expect(persistence.docs.size).toBe(1);
+  });
+
+  it("opens the file from disk as clean when the kept changes are declined", async () => {
+    seed({ open: false, dirty: true, annotations: { 0: [highlight] } });
+    mount();
+    await waitFor(() => expect(store.recentFiles).toHaveLength(1));
+
+    let opened: Promise<string | null>;
+    act(() => {
+      opened = store.openFile(pdfFile(1));
+    });
+    await waitFor(() => expect(store.confirmPrompt).not.toBeNull());
+    act(() => store.answerConfirm(false));
+    await act(async () => {
+      await opened;
+    });
+
+    expect(store.activeTabId).toBe("stored-1");
+    expect(store.tabs[0].hasEdits).toBe(false);
+    await waitFor(() => expect(persistence.docs.get("stored-1").dirty).toBe(false));
+    expect(persistence.docs.get("stored-1").annotations).toEqual({});
+  });
+});
+
+describe("saving", () => {
+  it("keeps annotations editable and undo available after a save", async () => {
+    mount();
+    const file = fakeHandle("document-1.pdf");
+    await act(async () => {
+      await store.openFile(pdfFile(1), file.handle);
+    });
+    const id = store.activeTabId!;
+    act(() => store.addAnnotation(0, highlight));
+
+    await act(async () => {
+      await store.saveCurrent();
+    });
+
+    expect(file.written).toHaveLength(1);
+    expect(store.tabs[0].hasEdits).toBe(false);
+    expect(store.annotations[0]).toEqual([highlight]);
+    expect(store.canUndo).toBe(true);
+    // The recovery record matches the open copy and is marked saved.
+    await waitFor(() => expect(persistence.docs.get(id).dirty).toBe(false));
+    expect(persistence.docs.get(id).annotations).toEqual({ 0: [highlight] });
+    // ...and is re-keyed to the file as written.
+    expect(persistence.docs.get(id).sourceKey).toContain("777");
+  });
+
+  it("bakes form values into the open copy on save", async () => {
+    mount();
+    const file = fakeHandle("document-1.pdf");
+    await act(async () => {
+      await store.openFile(pdfFile(1), file.handle);
+    });
+    const id = store.activeTabId!;
+    act(() => store.setFormValue("name", "Ada"));
+
+    await act(async () => {
+      await store.saveCurrent();
+    });
+
+    expect(store.tabs[0].hasEdits).toBe(false);
+    await waitFor(() =>
+      expect(Array.from(persistence.docs.get(id).bytes)).toEqual([9, 9, 9]),
+    );
+  });
+
+  it("writes to the remembered file after a restart", async () => {
+    const file = fakeHandle("document-1.pdf");
+    persistence.handles.set("stored-1", file.handle);
+    const picker = vi.fn();
+    (window as any).showSaveFilePicker = picker;
+    seed({ dirty: true, annotations: { 0: [highlight] } });
+    mount();
+    await waitFor(() => expect(store.tabs).toHaveLength(1));
+
+    await act(async () => {
+      await store.saveCurrent();
+    });
+
+    expect(file.handle.requestPermission).toHaveBeenCalled();
+    expect(file.written).toHaveLength(1);
+    expect(picker).not.toHaveBeenCalled();
+    expect(store.tabs[0].hasEdits).toBe(false);
+  });
+
+  it("asks where to save when the remembered file refuses write access", async () => {
+    const refused = fakeHandle("document-1.pdf", "denied");
+    const chosen = fakeHandle("elsewhere.pdf");
+    persistence.handles.set("stored-1", refused.handle);
+    (window as any).showSaveFilePicker = vi.fn(async () => chosen.handle);
+    seed({ dirty: true, annotations: { 0: [highlight] } });
+    mount();
+    await waitFor(() => expect(store.tabs).toHaveLength(1));
+
+    await act(async () => {
+      await store.saveCurrent();
+    });
+
+    expect(refused.written).toHaveLength(0);
+    expect(chosen.written).toHaveLength(1);
+    expect(persistence.handles.get("stored-1")).toBe(chosen.handle);
+  });
+});
