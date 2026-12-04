@@ -3718,7 +3718,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         const writable = await handle.createWritable();
         await writable.write(out as unknown as BufferSource);
         await writable.close();
-        toast.success(`Saved to ${current.name}${locked}`);
+        toast.success(isTauriMobile ? `PDF saved${locked}` : `Saved to ${current.name}${locked}`);
       } else {
         // No handle yet — prefer acquiring one via the save-file picker so the
         // write can be AWAITED before the doc is marked saved (and so future
@@ -3760,7 +3760,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
           await writable.close();
           linkFile(active.id, newHandle);
           writtenHandle = newHandle;
-          toast.success(`Saved to ${newHandle.name || current.name}${locked}`);
+          toast.success(isTauriMobile ? `PDF saved${locked}` : `Saved to ${newHandle.name || current.name}${locked}`);
         } else {
           // Anchor-download fallback (no File System Access API): the browser
           // gives NO completion signal for an <a download> click, so there is
