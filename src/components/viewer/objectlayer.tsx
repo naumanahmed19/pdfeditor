@@ -384,6 +384,8 @@ export function ObjectLayer({
         e.preventDefault();
         e.stopImmediatePropagation();
         const lr = layerRef.current.getBoundingClientRect();
+        // The editor replaces the selection chrome (outline + properties).
+        clearSelection();
         onEditText(
           selObj.index,
           lr.left + selObj.rect.left + selObj.rect.width / 2,
@@ -601,6 +603,8 @@ export function ObjectLayer({
     dragRef.current = null;
     setPressing(false);
     setDrag(null);
+    setHovered(null);
+    clearSelection();
     onEditText(hit.index, e.clientX, e.clientY);
   };
 
@@ -881,7 +885,20 @@ export function ObjectLayer({
 
       {/* Contextual properties popover for the selected object. */}
       {selObj && selectedIndexes.length === 1 && !drag && !pressing && (
-        <Popover open onOpenChange={(o: boolean) => !o && clearSelection()}>
+        <Popover
+          open
+          onOpenChange={(o: boolean, details?: { event?: Event }) => {
+            if (o) return;
+            // Presses on this layer are handled by onPointerDown, which
+            // selects what was hit or clears on a miss. Treating them as an
+            // "outside press" here as well dropped the selection that the very
+            // same click had just made, whenever that click also saved an open
+            // text edit. Escape and presses elsewhere still dismiss.
+            const target = details?.event?.target;
+            if (target instanceof Node && layerRef.current?.contains(target)) return;
+            clearSelection();
+          }}
+        >
           <PopoverContent
             anchor={{
               getBoundingClientRect: () => {

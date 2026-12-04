@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  hardBreaksAfter,
   joinSoftBreaks,
   planReflow,
   reflowWouldOverlap,
@@ -158,6 +159,21 @@ describe("planReflow", () => {
     expect(planReflow(oldLines, edited, width, measure)).toBeNull();
   });
 
+  it("keeps a break the user typed instead of re-joining it", () => {
+    const original = oldLines.join("\n");
+    const committed = original.replace("the quick brown", "the quick\nbrown");
+    expect(
+      planReflow(
+        oldLines,
+        committed.split("\n"),
+        width,
+        measure,
+        false,
+        hardBreaksAfter(original, committed),
+      ),
+    ).toEqual(["the quick", "brown fox jumps", "over the lazy", "dog"]);
+  });
+
   it("pulls text up when a deletion leaves room for the next word", () => {
     const edited = ["the quick brown", "fox jumps over", "the dog"];
     // "the dog" is the LAST line — short final lines are normal, no reflow.
@@ -182,5 +198,28 @@ describe("planReflow", () => {
       measure,
     );
     expect(plan?.join(" ")).toContain("under-stand");
+  });
+});
+
+describe("hardBreaksAfter", () => {
+  it("flags only the break typed inside the edited span", () => {
+    expect(hardBreaksAfter("one two\nthree", "one\ntwo\nthree")).toEqual([
+      true,
+      false,
+      false,
+    ]);
+  });
+
+  it("treats the document's own breaks as soft when none was added", () => {
+    expect(hardBreaksAfter("one two\nthree", "one 2\nthree")).toEqual([false, false]);
+    expect(hardBreaksAfter("one\ntwo\nthree", "one\nXXX\nthree")).toEqual([
+      false,
+      false,
+      false,
+    ]);
+  });
+
+  it("flags a break appended at the very end of a line", () => {
+    expect(hardBreaksAfter("one two", "one two\nmore")).toEqual([true, false]);
   });
 });

@@ -28,6 +28,7 @@ export function InlineTextEditor({
   saving,
   onCommit,
   onCancel,
+  confirmDiscard,
   passive = false,
   initialFamily = "original",
 }: {
@@ -44,6 +45,9 @@ export function InlineTextEditor({
     layout?: { width: number },
   ) => Promise<boolean>;
   onCancel: () => void;
+  /** Asked before Escape throws away unsaved changes; resolves true to
+   * discard. Omitted → Escape discards immediately. */
+  confirmDiscard?: () => Promise<boolean>;
   /** Non-interactive committed preview shown until the PDF worker catches up. */
   passive?: boolean;
   initialFamily?: string;
@@ -160,11 +164,12 @@ export function InlineTextEditor({
       bold,
       italic,
       saving,
-      commitHint: edit.autoWrapLine
-        ? "Enter saves · Shift+Enter adds a line"
-        : edit.reflow
-          ? "Ctrl+Enter saves · Enter adds a line"
-          : "Enter saves",
+      // One contract with custom text boxes: Enter adds a line, Ctrl+Enter
+      // (or clicking away) saves. Only a scope that cannot take a line break
+      // at all lets plain Enter save.
+      commitHint: edit.reflow
+        ? "Enter adds a line · Ctrl+Enter saves · Esc cancels"
+        : "Enter saves · Esc cancels",
       setColorHex,
       setSizePt,
       setFamily,
@@ -178,7 +183,6 @@ export function InlineTextEditor({
     bold,
     italic,
     saving,
-    edit.autoWrapLine,
     edit.fontName,
     edit.reflow,
     passive,
@@ -217,6 +221,34 @@ export function InlineTextEditor({
     done.current = true;
     onCancel();
   };
+  // Escape with unsaved work asks first. While the question is up, focus has
+  // left the editor — the blur / outside-press commit paths must stand down.
+  const confirming = useRef(false);
+  const dirty =
+    value !== edit.original ||
+    colorHex.toLowerCase() !== edit.colorHex.toLowerCase() ||
+    sizePt !== Math.round(edit.fontSize) ||
+    family !== initialFamily ||
+    bold !== edit.bold ||
+    italic !== edit.italic;
+  const requestCancel = () => {
+    if (done.current || confirming.current) return;
+    if (!dirty || !confirmDiscard) {
+      cancel();
+      return;
+    }
+    confirming.current = true;
+    void confirmDiscard().then(
+      (discard) => {
+        confirming.current = false;
+        if (discard) cancel();
+        else requestAnimationFrame(() => ref.current?.focus({ preventScroll: true }));
+      },
+      () => {
+        confirming.current = false;
+      },
+    );
+  };
 
   // Page canvas and toolbar surfaces are often non-focusable, so relying on
   // textarea blur alone leaves an edit open after a visible outside click.
@@ -225,6 +257,7 @@ export function InlineTextEditor({
     const onOutsidePointerDown = (event: PointerEvent) => {
       const target = event.target;
       if (!(target instanceof Element)) return;
+      if (confirming.current) return;
       if (wrapRef.current?.contains(target)) return;
       if (target.closest("[data-inline-edit-controls]")) return;
       finishRef.current();
@@ -355,7 +388,7 @@ export function InlineTextEditor({
       // so those never act on a stale text-object index. `document.activeElement`
       // is a fallback for native controls whose blur reports no relatedTarget.
       onBlur={(e) => {
-        if (passive) return;
+        if (passive || confirming.current) return;
         const to = e.relatedTarget as HTMLElement | null;
         if (e.currentTarget.contains(to)) return;
         if (to?.closest?.("[data-inline-edit-controls]")) return;
@@ -375,21 +408,21 @@ export function InlineTextEditor({
         onChange={(e) => setValue(e.target.value)}
         onKeyDown={(e) => {
           if (saving) return;
-          if (
-            e.key === "Enter" &&
-            !e.shiftKey &&
-            (edit.autoWrapLine || !edit.reflow || e.ctrlKey || e.metaKey)
-          ) {
+          if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+            // Same save key as a custom text box, in every scope.
             e.preventDefault();
             finish();
           } else if (e.key === "Enter" && !edit.reflow) {
-            // A non-reflowable mixed-style scope cannot accept a hard break.
-            // Paragraph mode uses ordinary Enter; auto-wrapping line mode
-            // keeps Enter-to-commit and offers Shift+Enter for a soft break.
+            // A non-reflowable mixed-style scope cannot accept a hard break,
+            // so plain Enter has nothing to add there and saves instead.
             e.preventDefault();
+            if (!e.shiftKey) finish();
           } else if (e.key === "Escape") {
+            // Reflowable scopes fall through above: Enter / Shift+Enter add a
+            // line, exactly like a custom text box.
             e.preventDefault();
-            cancel();
+            e.stopPropagation();
+            requestCancel();
           }
         }}
         className={`block resize-none rounded-[2px] outline outline-2 ${

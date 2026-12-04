@@ -33,10 +33,13 @@ export const BlockTextEditor = forwardRef<
     onSize: (heightPts: number) => void;
     onCommit: (blocks: TextBlock[], focusTo: HTMLElement | null) => void;
     onCancel: () => void;
+    /** Asked before Escape throws away unsaved typing; resolves true to
+     * discard. Omitted → Escape cancels immediately. */
+    confirmDiscard?: () => Promise<boolean>;
     onBoxPatch: (patch: Partial<TextAnnotation>) => void;
     style?: React.CSSProperties;
   }
->(({ ann, scale, onChange, onSize, onCommit, onCancel, onBoxPatch, style }, ref) => {
+>(({ ann, scale, onChange, onSize, onCommit, onCancel, confirmDiscard, onBoxPatch, style }, ref) => {
   const elRef = useRef<HTMLDivElement>(null);
   const annRef = useRef(ann);
   const onCommitRef = useRef(onCommit);
@@ -46,6 +49,11 @@ export const BlockTextEditor = forwardRef<
   onCommitRef.current = onCommit;
   onCancelRef.current = onCancel;
   onBoxPatchRef.current = onBoxPatch;
+  // Content as first rendered, to tell whether Escape would lose typing.
+  const initialContent = useRef<string | null>(null);
+  // True while the discard question is up: focus has left the editor, and the
+  // blur / outside-press commit paths must stand down until it is answered.
+  const confirming = useRef(false);
   // Last selection made inside the editor, so block ops can restore it after a
   // toolbar control (that isn't preventing blur) steals focus.
   const savedRange = useRef<Range | null>(null);
@@ -80,6 +88,7 @@ export const BlockTextEditor = forwardRef<
       const el = elRef.current;
       const target = event.target;
       if (!el || !(target instanceof Element)) return;
+      if (confirming.current) return;
       const annotation = el.closest("[data-text-annotation]");
       if (annotation?.contains(target) || el.contains(target)) return;
       if (target.closest("[data-ann-controls]")) return;
@@ -100,6 +109,7 @@ export const BlockTextEditor = forwardRef<
     const el = elRef.current;
     if (!el) return;
     el.innerHTML = blocksToSemanticHtml(getBlocks(ann), ann, scale);
+    initialContent.current = JSON.stringify(read());
     const raf = requestAnimationFrame(() => {
       el.focus();
       const sel = window.getSelection();
@@ -292,6 +302,29 @@ export const BlockTextEditor = forwardRef<
   const indent = () => runOp({ type: "indent", delta: 1 });
   const outdent = () => runOp({ type: "indent", delta: -1 });
 
+  // Escape: cancel straight away when nothing was typed, otherwise ask first.
+  const requestCancel = () => {
+    if (confirming.current) return;
+    const dirty =
+      initialContent.current !== null &&
+      JSON.stringify(read()) !== initialContent.current;
+    if (!dirty || !confirmDiscard) {
+      onCancelRef.current();
+      return;
+    }
+    confirming.current = true;
+    void confirmDiscard().then(
+      (discard) => {
+        confirming.current = false;
+        if (discard) onCancelRef.current();
+        else requestAnimationFrame(focusEl);
+      },
+      () => {
+        confirming.current = false;
+      },
+    );
+  };
+
   useImperativeHandle(ref, () => ({
     focus: () => elRef.current?.focus(),
     commit: (focusTo = null) => onCommitRef.current(read(), focusTo),
@@ -357,7 +390,7 @@ export const BlockTextEditor = forwardRef<
         if (e.key === "Escape") {
           e.preventDefault();
           e.stopPropagation();
-          onCancelRef.current();
+          requestCancel();
         } else if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
           e.preventDefault();
           e.stopPropagation();
@@ -373,7 +406,10 @@ export const BlockTextEditor = forwardRef<
         const text = e.clipboardData.getData("text/plain");
         document.execCommand("insertText", false, text);
       }}
-      onBlur={(e) => onCommit(read(), e.relatedTarget as HTMLElement | null)}
+      onBlur={(e) => {
+        if (confirming.current) return;
+        onCommit(read(), e.relatedTarget as HTMLElement | null);
+      }}
       onPointerDown={(e) => e.stopPropagation()}
     />
   );

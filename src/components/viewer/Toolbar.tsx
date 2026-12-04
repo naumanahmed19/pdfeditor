@@ -534,6 +534,7 @@ export function EditorToolbar() {
   const hasContextual =
     showColor ||
     showFill ||
+    !!inlineEdit ||
     app.tool === "edittext" ||
     app.tool === "mark" ||
     app.tool === "link" ||
@@ -747,7 +748,10 @@ export function EditorToolbar() {
             <Lock className="h-3.5 w-3.5 text-amber-600" />
             Locked · unlock to edit this object
           </span>
-        ) : app.tool === "edittext" ? (
+        ) : inlineEdit || (app.tool === "edittext" && !selectedText) ? (
+          // An open PDF-text edit owns this row under ANY tool (it is also
+          // started by double-click in Move/select). A custom text box opened
+          // from the Edit text tool falls through to its own text controls.
           inlineEdit ? (
             // Editing a real text run: same look as TextStyleControls (family ·
             // size | B I | color), but on NATIVE controls (see NativeSelect) so

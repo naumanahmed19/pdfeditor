@@ -125,6 +125,47 @@ export function reflowWouldOverlap(
 }
 
 /**
+ * Which line breaks of an edited text did the USER type? The editor shows the
+ * document's own (soft, column-edge) breaks and typed ones as the same "\n",
+ * so they are told apart by position: everything outside the edited span — the
+ * common prefix and suffix of the two strings — is the document's. A break
+ * inside the edited span is typed, unless the edit did not add any break there
+ * (retyping across lines keeps the document's breaks soft).
+ *
+ * Returns one flag per committed line: true when the break AFTER that line is
+ * a hard one that reflow must keep instead of re-joining.
+ */
+export function hardBreaksAfter(original: string, committed: string): boolean[] {
+  const flags = committed.split("\n").map(() => false);
+  const max = Math.min(original.length, committed.length);
+  let prefix = 0;
+  while (prefix < max && original[prefix] === committed[prefix]) prefix++;
+  let suffix = 0;
+  while (
+    suffix < max - prefix &&
+    original[original.length - 1 - suffix] ===
+      committed[committed.length - 1 - suffix]
+  ) {
+    suffix++;
+  }
+  const end = committed.length - suffix;
+  const breaks = (text: string) => text.split("\n").length - 1;
+  if (
+    breaks(committed.slice(prefix, end)) <=
+    breaks(original.slice(prefix, original.length - suffix))
+  ) {
+    return flags;
+  }
+  let line = 0;
+  for (let i = 0; i < end; i++) {
+    if (committed[i] !== "\n") continue;
+    if (i >= prefix) flags[line] = true;
+    line++;
+  }
+  return flags;
+}
+
+/**
  * Decide whether a committed paragraph edit needs reflow, and compute the
  * final line layout when it does. Returns null when the committed lines
  * already match the original structure — same line count and no CHANGED line
@@ -135,7 +176,8 @@ export function reflowWouldOverlap(
  *
  * When reflow is needed, lines above the first change are kept verbatim and
  * everything from the first changed line onward is rejoined and rewrapped to
- * the paragraph width.
+ * the paragraph width — except across a break the user typed (`hardAfter`,
+ * see hardBreaksAfter): text never flows back over one of those.
  */
 export function planReflow(
   oldLines: string[],
@@ -143,6 +185,7 @@ export function planReflow(
   maxWidth: number,
   measure: Measure,
   force = false,
+  hardAfter: boolean[] = [],
 ): string[] | null {
   const structural = committedLines.length !== oldLines.length;
   const overflow = committedLines.some(
@@ -154,6 +197,7 @@ export function planReflow(
   // definition of a stale break.
   const pullUp = committedLines.some((l, i) => {
     if (i >= committedLines.length - 1 || l === oldLines[i]) return false;
+    if (hardAfter[i]) return false; // a typed break is never stale
     const next = committedLines[i + 1].trimStart().split(/[ \t]+/)[0];
     if (!next) return false;
     const line = l.replace(/[ \t]+$/, "");
@@ -173,8 +217,19 @@ export function planReflow(
   }
 
   const prefix = committedLines.slice(0, firstChanged);
-  const tail = joinSoftBreaks(committedLines.slice(firstChanged));
-  const final = tail ? [...prefix, ...wrapText(tail, maxWidth, measure)] : prefix;
+  // Rewrap each run of lines between typed breaks on its own.
+  const final = [...prefix];
+  let group: string[] = [];
+  const flush = () => {
+    const tail = joinSoftBreaks(group);
+    if (tail) final.push(...wrapText(tail, maxWidth, measure));
+    group = [];
+  };
+  for (let i = firstChanged; i < committedLines.length; i++) {
+    group.push(committedLines[i]);
+    if (hardAfter[i]) flush();
+  }
+  flush();
 
   if (
     final.length === oldLines.length &&
