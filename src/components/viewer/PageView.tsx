@@ -23,6 +23,7 @@ import {
   detectFontFromName,
   resolveTextFont,
   trustedStandardFont,
+  toPortableText,
 } from "./textedit";
 import { collectParagraph } from "./paragraph";
 import { sampleTextBackdrop } from "./textBackdrop";
@@ -40,6 +41,14 @@ import { ObjectLayer } from "./objectlayer";
 import { LinkLayer } from "./LinkLayer";
 import { FormLayer } from "./form";
 import { AnnotationLayer } from "./annotations";
+
+/** Missing characters for a notice: quoted glyphs, with a space named. */
+function describeChars(chars: string[]): string {
+  const unique = [...new Set(chars)];
+  const named = unique.filter((c) => c !== " ").map((c) => `"${c}"`);
+  if (unique.includes(" ")) named.push("word spaces");
+  return named.join(" ");
+}
 
 export function PageView({
   pdf,
@@ -662,6 +671,19 @@ export function PageView({
   };
 
   /**
+   * True when a face provably has no space glyph. Many generated PDFs (TeX in
+   * particular) never draw a space: words are separated by positioning, and
+   * PDFium only synthesizes the spaces in the extracted text. Rewriting such a
+   * run with real space characters draws them with no width, so the words run
+   * together. Text extraction can't reveal this, so it is checked on the font
+   * program itself; unverifiable faces keep today's behavior.
+   */
+  const faceLacksSpace = async (objectIndex: number, fontName: string) => {
+    const missing = await missingInFace(objectIndex, fontName, [" "]);
+    return missing !== null && missing.includes(" ");
+  };
+
+  /**
    * Program bytes of one page face (by a sample object index) that cover
    * `chars`: the raw PDFium program first, then its pdf.js-rebuilt version
    * when the raw one can't be parsed. Null when the face provably lacks a
@@ -740,6 +762,27 @@ export function PageView({
     return null;
   };
 
+  /**
+   * Whether a replacement face can draw every character it would write. The
+   * standard-14 fallbacks only encode WinAnsi, so recreating e.g. an Arabic or
+   * CJK run in Helvetica would silently replace the original text with junk.
+   */
+  const fontDraws = async (
+    font: { standardName?: string; bytes?: Uint8Array },
+    chars: string[],
+  ): Promise<boolean> => {
+    if (!chars.length) return true;
+    if (font.bytes) {
+      const missing = await missingGlyphs(font.bytes, chars);
+      return missing === null || missing.length === 0;
+    }
+    return font.standardName ? trustedStandardFont(font.standardName, chars) : false;
+  };
+  const refuseUndrawable = () =>
+    toast.error(
+      "This text can't be saved: the PDF's font is missing the new characters and no replacement font can draw the rest of the line. Use a text box instead.",
+    );
+
   /** Leave committed text visually in place while a structural/font worker
    * edit catches up, without keeping the editor or toolbar locked. */
   const holdCommittedPreview = (
@@ -799,7 +842,8 @@ export function PageView({
     const withText = edit.runs
       .map((r, i) => ({
         objectIndex: r.objectIndex,
-        text: runEdits[i].text ?? r.text,
+        // Recreating always switches face: unmapped glyphs need real text.
+        text: toPortableText(runEdits[i].text ?? r.text),
         changed: runEdits[i].text != null,
       }))
       .filter((r) => !changedOnly || r.changed)
@@ -833,6 +877,16 @@ export function PageView({
     } else if (!font) {
       font = await resolveTextFont(family, bold, italic);
     }
+    const drawn = [
+      ...new Set(
+        withText
+          .map((r) => r.text)
+          .join("")
+          .replace(/[\s\u0000-\u001f\u007f-\u009f]/g, ""),
+      ),
+    ];
+    // Never trade the line's existing text for blanks/junk glyphs.
+    if (!(await fontDraws(font, drawn))) return null;
     return app.applyTextRuns(pageIndex, withText, { font, fontSize, fill });
   };
 
@@ -1017,6 +1071,11 @@ export function PageView({
           edit.fontChars[face] ?? "",
         );
         let font: { standardName?: string; bytes?: Uint8Array } | undefined;
+        const reflowNeedsSpace =
+          plan.some((line, i) => line !== oldLines[i] && line.includes(" ")) &&
+          !fresh.includes(" ") &&
+          (await faceLacksSpace(edit.runs[0].objectIndex, face));
+        if (reflowNeedsSpace) fresh.push(" ");
         if (fresh.length) {
           const missing = await missingInFace(edit.runs[0].objectIndex, face, fresh);
           const bad =
@@ -1045,7 +1104,11 @@ export function PageView({
               font = borrowed
                 ? { bytes: borrowed }
                 : await resolveTextFont(edit.fallbackFamily, bold, italic);
-              const chars = [...new Set(bad)].map((c) => `"${c}"`).join(" ");
+              if (!(await fontDraws(font, allChars))) {
+                refuseUndrawable();
+                return false;
+              }
+              const chars = describeChars(bad);
               toast.info(
                 `Used a close matching font because "${face.replace(/^[A-Z]{6}\+/, "")}" doesn't contain ${chars}.`,
               );
@@ -1057,6 +1120,13 @@ export function PageView({
           }
         }
 
+        if (font) {
+          // A replacement face can't draw the original's unmapped glyphs.
+          for (const line of lines) {
+            if (line.text != null) line.text = toPortableText(line.text);
+          }
+          for (const extra of extras) extra.text = toPortableText(extra.text);
+        }
         const result = await app.applyTextReflow(pageIndex, {
           lines,
           extras,
@@ -1093,6 +1163,10 @@ export function PageView({
           bold,
           italic,
         );
+        if (!result) {
+          refuseUndrawable();
+          return false;
+        }
         if (!result.previewed) {
           holdCommittedPreview(
             edit,
@@ -1131,6 +1205,15 @@ export function PageView({
             run.text,
             edit.fontChars[run.fontName] ?? "",
           );
+          // A rewritten run re-encodes every space as a real glyph — even the
+          // spaces it already "had", which were only positioning.
+          if (
+            newText.includes(" ") &&
+            !fresh.includes(" ") &&
+            (await faceLacksSpace(run.objectIndex, run.fontName))
+          ) {
+            fresh.push(" ");
+          }
           if (!fresh.length) continue;
           const missing = await missingInFace(run.objectIndex, run.fontName, fresh);
           // Unverifiable coverage (no parseable program) usually means a
@@ -1176,6 +1259,10 @@ export function PageView({
             true,
             { bytes: sys },
           );
+          if (!result) {
+            refuseUndrawable();
+            return false;
+          }
           if (!result.previewed) {
             holdCommittedPreview(
               edit,
@@ -1193,7 +1280,7 @@ export function PageView({
         }
         // A visible substitution is automatic and non-blocking; Undo/Discard
         // remain available like they are for every other edit.
-        const chars = [...new Set(badChars)].map((c) => `"${c}"`).join(" ");
+        const chars = describeChars(badChars);
         // Recreate only the edited runs — same-typeface faces from the page
         // first, then the closest bundled/standard family; the untouched
         // neighbors keep their original embedded fonts.
@@ -1207,6 +1294,10 @@ export function PageView({
           italic,
           true,
         );
+        if (!result) {
+          refuseUndrawable();
+          return false;
+        }
         toast.info(
           `Used a close matching font because "${badFace}" doesn't contain ${chars}.`,
         );

@@ -47,7 +47,9 @@ export function joinSoftBreaks(lines: string[]): string {
     const line = raw.replace(/^[ \t]+|[ \t]+$/g, "");
     if (!line) continue;
     if (!out) out = line;
-    else if (out.endsWith("-")) out += line;
+    // A line-final hyphen joins without a space — including the unmapped
+    // hyphen glyph PDFium reports as a control character (TeX subsets).
+    else if (/(-|\p{L}[\u0000-\u0008\u000b-\u001f])$/u.test(out)) out += line;
     else out += " " + line;
   }
   return out;

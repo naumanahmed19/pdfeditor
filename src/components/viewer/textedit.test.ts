@@ -5,6 +5,7 @@ import {
   typefaceRoot,
   faceStyleDistance,
   detectFontFromName,
+  toPortableText,
   collectLine,
   columnAwareTextWidth,
   mapLineEditToRuns,
@@ -120,6 +121,19 @@ describe("faceStyleDistance", () => {
 
 // --- detectFontFromName -----------------------------------------------------
 
+describe("toPortableText", () => {
+  it("turns an unmapped line-end glyph after a letter into a hyphen", () => {
+    expect(toPortableText("Zimbra Col\u0002")).toBe("Zimbra Col-");
+    expect(toPortableText("com\u0002\nnext")).toBe("com-\nnext");
+  });
+  it("drops other unmapped glyphs instead of writing garbage", () => {
+    expect(toPortableText("a\u0003b c")).toBe("ab c");
+  });
+  it("leaves ordinary text alone", () => {
+    expect(toPortableText("plain text\nline two")).toBe("plain text\nline two");
+  });
+});
+
 describe("detectFontFromName", () => {
   it("maps Calibri/Cambria to their bundled metric-compatible families", () => {
     expect(detectFontFromName("ABCDEF+Calibri-Bold")).toEqual({
@@ -134,6 +148,30 @@ describe("detectFontFromName", () => {
     expect(detectFontFromName("Times-Italic")).toEqual({
       family: "times",
       bold: false,
+      italic: true,
+    });
+  });
+  it("recognizes URW, TeX and Adobe names that abbreviate their family", () => {
+    expect(detectFontFromName("ABCDEF+NimbusRomNo9L-Regu")).toEqual({
+      family: "times",
+      bold: false,
+      italic: false,
+    });
+    expect(detectFontFromName("NimbusRomNo9L-MediItal")).toEqual({
+      family: "times",
+      bold: true,
+      italic: true,
+    });
+    expect(detectFontFromName("NimbusRomNo9L-ReguItal").italic).toBe(true);
+    expect(detectFontFromName("NimbusSanL-Bold")).toMatchObject({ family: "helvetica", bold: true });
+    expect(detectFontFromName("NimbusMonL-Regu").family).toBe("courier");
+    expect(detectFontFromName("CMR10").family).toBe("times");
+    expect(detectFontFromName("CMBX12")).toMatchObject({ family: "times", bold: true });
+    expect(detectFontFromName("CMTI10")).toMatchObject({ family: "times", italic: true });
+    expect(detectFontFromName("CMTT10").family).toBe("courier");
+    expect(detectFontFromName("MinionPro-BoldIt")).toEqual({
+      family: "times",
+      bold: true,
       italic: true,
     });
   });

@@ -20,6 +20,10 @@ describe("joinSoftBreaks", () => {
     expect(joinSoftBreaks(["under-", "stand me"])).toBe("under-stand me");
   });
 
+  it("joins an unmapped line-end hyphen glyph like a real hyphen", () => {
+    expect(joinSoftBreaks(["com\u0002", "pile it"])).toBe("com\u0002pile it");
+  });
+
   it("trims edge whitespace and drops blank lines", () => {
     expect(joinSoftBreaks(["  one ", "", "  two"])).toBe("one two");
   });
