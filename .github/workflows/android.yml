@@ -66,7 +66,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: pickpdf-android-x86_64-debug
-          path: src-tauri/gen/android/app/build/outputs/apk/x86_64/debug/*.apk
+          path: src-tauri/gen/android/app/build/outputs/apk/*/debug/*.apk
           if-no-files-found: error
 
   release:
@@ -139,5 +139,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: pickpdf-android-release
-          path: src-tauri/gen/android/app/build/outputs/bundle/universalRelease/*.aab
+          path: src-tauri/gen/android/app/build/outputs/bundle/*Release/*.aab
           if-no-files-found: error
