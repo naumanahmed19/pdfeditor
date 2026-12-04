@@ -405,6 +405,21 @@ export async function rotatePage(
   return doc.save();
 }
 
+/** Rotate several pages in one load/save pass. */
+export async function rotatePages(
+  bytes: Uint8Array,
+  pageIndices: readonly number[],
+  deltaDegrees: number,
+): Promise<Uint8Array> {
+  const doc = await load(bytes);
+  for (const pageIndex of new Set(pageIndices)) {
+    const page = doc.getPage(pageIndex);
+    const current = page.getRotation().angle;
+    page.setRotation(degrees(((current + deltaDegrees) % 360 + 360) % 360));
+  }
+  return doc.save();
+}
+
 /**
  * Reorder in place: detach the page from the page tree and re-insert the
  * same PDFPage at the target index (pdf-lib's insertPage accepts an existing

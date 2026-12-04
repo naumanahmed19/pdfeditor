@@ -18,10 +18,13 @@ import {
   FileText,
   FolderOpen,
   GitCompare,
+  Hash,
   Heading,
   LayoutGrid,
+  LockOpen,
   type LucideIcon,
   Minimize2,
+  RotateCw,
   Scissors,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -609,7 +612,10 @@ const QUICK_TOOLS: Array<{
   { screen: "watermark", label: "Watermark", desc: "Add text or image watermarks", icon: Droplets, color: "text-amber-500" },
   { screen: "headerfooter", label: "Headers & footers", desc: "Add page numbers, headers & footers", icon: Heading, color: "text-sky-500" },
   { screen: "crop", label: "Crop", desc: "Crop pages and adjust page size", icon: Crop, color: "text-purple-500" },
-  { screen: "export", label: "Export", desc: "Convert to text, HTML or images", icon: FileOutput, color: "text-indigo-500" },
+  { screen: "export", label: "Export", desc: "Convert to Word, JPG, PNG, HTML or text", icon: FileOutput, color: "text-indigo-500" },
+  { screen: "rotate", label: "Rotate pages", desc: "Turn some or all pages", icon: RotateCw, color: "text-cyan-500" },
+  { screen: "pagenumbers", label: "Page numbers", desc: "Number every page", icon: Hash, color: "text-fuchsia-500" },
+  { screen: "unlock", label: "Unlock PDF", desc: "Remove a password or restrictions", icon: LockOpen, color: "text-green-600" },
   { screen: "compare", label: "Compare", desc: "Compare two PDFs side by side", icon: GitCompare, color: "text-teal-500" },
   { screen: "pdfa", label: "PDF/A check", desc: "Preflight for archival readiness", icon: FileCheck2, color: "text-lime-600" },
 ];

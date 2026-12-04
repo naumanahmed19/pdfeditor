@@ -15,6 +15,7 @@ import {
   mergeMixed,
   mergePdfs,
   movePage,
+  rotatePages,
   setOutline,
   splitPdfPages,
 } from "./pdftools";
@@ -411,5 +412,20 @@ describe("mergeMixed rotation", () => {
     const merged = await PDFDocument.load(out);
 
     expect(merged.getPages().map((page) => page.getRotation().angle)).toEqual([180, 90, 270]);
+  });
+});
+
+describe("rotatePages", () => {
+  it("turns only the requested pages, relative to their current rotation", async () => {
+    const source = await PDFDocument.create();
+    source.addPage([200, 300]);
+    source.addPage([200, 300]).setRotation(degrees(270));
+    source.addPage([200, 300]);
+
+    const rotated = await PDFDocument.load(
+      await rotatePages(await source.save(), [0, 1, 1], 90),
+    );
+
+    expect(rotated.getPages().map((page) => page.getRotation().angle)).toEqual([90, 0, 0]);
   });
 });
