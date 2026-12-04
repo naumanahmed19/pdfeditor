@@ -66,3 +66,74 @@ jobs:
           name: pickpdf-android-x86_64-debug
           path: src-tauri/gen/android/app/build/outputs/apk/x86_64/debug/*.apk
           if-no-files-found: error
+
+  release:
+    name: Build signed release bundle
+    # Manual only: produces the App Bundle that is uploaded to Google Play.
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android build tools
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0" "ndk;27.1.12297006"
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.14
+
+      - name: Install Rust Android targets
+        run: rustup target add aarch64-linux-android armv7-linux-androideabi
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Configure upload key
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -z "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "::error::Add the ANDROID_KEYSTORE_BASE64, ANDROID_KEY_ALIAS and ANDROID_KEY_PASSWORD secrets first."
+            exit 1
+          fi
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/upload.jks"
+          {
+            echo "keyAlias=$ANDROID_KEY_ALIAS"
+            echo "password=$ANDROID_KEY_PASSWORD"
+            echo "storeFile=$RUNNER_TEMP/upload.jks"
+          } > src-tauri/gen/android/keystore.properties
+
+      - name: Build Android App Bundle
+        run: |
+          export NDK_HOME="$ANDROID_HOME/ndk/27.1.12297006"
+          bun tauri android build --aab --target aarch64 armv7
+
+      - name: Check 16 KB page alignment
+        run: |
+          readelf="$ANDROID_HOME/ndk/27.1.12297006/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-readelf"
+          lib=src-tauri/target/aarch64-linux-android/release/libapp_lib.so
+          if "$readelf" -lW "$lib" | awk '$1 == "LOAD" && $NF != "0x4000" { bad = 1 } END { exit !bad }'; then
+            echo "::error::$lib is not aligned to 16 KB pages."
+            exit 1
+          fi
+
+      - name: Keep Android App Bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: pickpdf-android-release
+          path: src-tauri/gen/android/app/build/outputs/bundle/universalRelease/*.aab
+          if-no-files-found: error
