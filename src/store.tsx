@@ -3442,11 +3442,43 @@ export function AppProvider({ children }: { children: ReactNode }) {
     [requestConfirm],
   );
 
+  /**
+   * Every save is a full rewrite, which invalidates digital signatures the
+   * file already carries. Ask before writing bytes that would break one;
+   * resolves false when the user backs out.
+   */
+  const confirmSignedRewrite = useCallback(
+    async (doc: OpenDoc, out: Uint8Array): Promise<boolean> => {
+      const { signaturesBrokenByRewrite } = await import("./lib/signatures");
+      const broken = await signaturesBrokenByRewrite(
+        [doc.savedState.bytes, doc.bytes],
+        out,
+      );
+      if (broken === 0) return true;
+      return requestConfirm({
+        title: broken > 1 ? "Saving breaks the signatures" : "Saving breaks the signature",
+        message: `“${doc.name}” carries ${broken} digital signature${
+          broken > 1 ? "s" : ""
+        } that your changes will invalidate. Other PDF viewers will show ${
+          broken > 1 ? "them" : "it"
+        } as invalid in the saved file. Continue?`,
+        confirmLabel: "Save anyway",
+        tone: "danger",
+        initialFocus: "cancel",
+      });
+    },
+    [requestConfirm],
+  );
+
   const downloadCurrent = useCallback(async () => {
     const bytes = await bakeToBytes();
     if (!bytes || !active) return;
     const current = docsRef.current.find((doc) => doc.id === active.id);
     if (!current) return;
+    if (!(await confirmSignedRewrite(current, bytes))) {
+      toast.info("Download cancelled — no file was written.");
+      return;
+    }
     const base = current.name.replace(/\.pdf$/i, "");
     // Unedited bytes of a still-encrypted document ARE the protected original
     // — write them as-is (re-encrypting already-encrypted bytes would fail).
@@ -3469,7 +3501,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         ? "Protected PDF downloaded"
         : "PDF downloaded",
     );
-  }, [bakeToBytes, active, protectForDisk]);
+  }, [bakeToBytes, active, protectForDisk, confirmSignedRewrite]);
 
   /**
    * Save: write in place via the file handle when available, otherwise
@@ -3530,6 +3562,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
       if (!baked) return;
       const current = docsRef.current.find((doc) => doc.id === active.id);
       if (!current) return;
+      if (!(await confirmSignedRewrite(current, baked))) {
+        toast.info("Save cancelled — no file was written.");
+        return;
+      }
       // Protected docs go to disk re-protected; the in-app copy commits to the
       // plain baked bytes below (it stays editable, exactly like the protect
       // flow). This is why saving never strips a document's protection.
@@ -3644,7 +3680,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       );
       await downloadCurrent();
     }
-  }, [active, bakeToBytes, downloadCurrent, updateDoc, protectForDisk, noteAutosaveSkipped]);
+  }, [active, bakeToBytes, downloadCurrent, updateDoc, protectForDisk, noteAutosaveSkipped, confirmSignedRewrite]);
 
   const activeEncrypted = useMemo(
     () => !!active?.pdf.isEncrypted(),
@@ -3693,6 +3729,21 @@ export function AppProvider({ children }: { children: ReactNode }) {
         if (!baked) return;
         const current = docsRef.current.find((doc) => doc.id === id);
         if (!current) return;
+        // Encrypting rewrites the file, so a signed document loses its
+        // signature even when nothing else changed.
+        const { countIntactSignatures } = await import("./lib/signatures");
+        if ((await countIntactSignatures(baked)) > 0) {
+          const ok = await requestConfirm({
+            title: "Protecting breaks the signature",
+            message: `“${current.name}” is digitally signed. Adding protection rewrites the file, so other PDF viewers will show the signature as invalid. Continue?`,
+            confirmLabel: "Protect anyway",
+            tone: "danger",
+            initialFocus: "cancel",
+          });
+          if (!ok) return;
+        } else if (!(await confirmSignedRewrite(current, baked))) {
+          return;
+        }
         // Build the recipe + protected bytes. PickPDF-lock is its OWN
         // protection: the wrapper already makes the content unreadable outside
         // PickPDF, so we don't ALSO permission-encrypt the inner document —
@@ -3783,7 +3834,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         );
       }
     },
-    [active, bakeToBytes, updateDoc, setEditModeState, markProtected, noteAutosaveSkipped],
+    [active, bakeToBytes, updateDoc, setEditModeState, markProtected, noteAutosaveSkipped, requestConfirm, confirmSignedRewrite],
   );
 
   /**
