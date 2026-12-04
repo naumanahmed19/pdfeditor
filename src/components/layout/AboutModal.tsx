@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { ExternalLink, RefreshCw, X } from "lucide-react";
 import packageInfo from "../../../package.json";
-import { isTauri, openExternal } from "../../lib/tauri";
+import { isTauri, isTauriMobile, openExternal } from "../../lib/tauri";
 import { isAppUpdaterEnabled, requestAppUpdateCheck } from "../../lib/updater";
 import { Button } from "../ui/button";
 import { BrandLogo } from "./BrandLogo";
@@ -59,7 +59,7 @@ export function AboutModal({ open, onClose }: Props) {
 
         <p className="text-xs text-muted-foreground">
           Version {version}
-          {isTauri ? " - Desktop" : " - Web"}
+          {isTauriMobile ? " - Mobile" : isTauri ? " - Desktop" : " - Web"}
         </p>
 
         <div className="mt-4 flex flex-wrap items-center justify-center gap-2">

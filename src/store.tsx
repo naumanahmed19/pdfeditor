@@ -62,6 +62,7 @@ import {
   type EncryptRecipe,
 } from "./lib/reprotect";
 import { isHandheldDevice } from "./lib/device";
+import { isTauriMobile } from "./lib/tauri";
 import { downloadBytes, uid } from "./lib/utils";
 import {
   getStoredDoc,
@@ -3725,7 +3726,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
           }
         ).showSaveFilePicker;
         let newHandle: FileSystemFileHandle | null = null;
-        if (picker) {
+        if (isTauriMobile) {
+          // Android WebView has no save-file picker: ask through the system
+          // document picker and keep the result like any other file handle.
+          const { pickMobileSaveFile } = await import("./lib/mobileFile");
+          const picked = await pickMobileSaveFile(current.name);
+          if (!picked) return;
+          newHandle = picked as unknown as FileSystemFileHandle;
+        } else if (picker) {
           try {
             newHandle = await picker.call(window, {
               suggestedName: current.name,

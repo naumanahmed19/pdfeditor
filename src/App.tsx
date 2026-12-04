@@ -61,6 +61,7 @@ import {
   TOOL_DEFINITIONS,
 } from "./components/tools/toolRegistry";
 import { ChromeExtensionBridge } from "./components/ChromeExtensionBridge";
+import { AndroidFileOpenBridge } from "./components/AndroidFileOpenBridge";
 
 const SCREEN_TITLES: Record<string, string> = {
   viewer: "Viewer & Editor",
@@ -567,6 +568,7 @@ function Shell() {
       <DropZone />
       <UpdateNotifier />
       <ChromeExtensionBridge />
+      <AndroidFileOpenBridge />
       <Toaster />
     </div>
   );
