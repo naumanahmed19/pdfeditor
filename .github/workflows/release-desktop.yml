@@ -247,7 +247,7 @@ jobs:
     name: Build universal macOS package
     needs: [prepare, test]
     if: github.event_name == 'push' || inputs.publish_release
-    runs-on: macos-14
+    runs-on: macos-15
 
     steps:
       - name: Check out source
@@ -315,7 +315,7 @@ jobs:
     name: Sign and upload Mac App Store package
     needs: [prepare, test]
     if: github.event_name == 'push' || inputs.publish_release
-    runs-on: macos-14
+    runs-on: macos-15
 
     steps:
       - name: Check out source
