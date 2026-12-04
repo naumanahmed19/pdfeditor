@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.8.0](https://github.com/naumanahmed19/pdfeditor/compare/v0.7.0...v0.8.0) (2026-12-04)
+
+
+### Features
+
+* **editor:** unify text editing across tools ([8fd864c](https://github.com/naumanahmed19/pdfeditor/commit/8fd864c82dc7f1422f15c46c75974b35306c5d43))
+* **editor:** unify text editing across tools ([790e1f6](https://github.com/naumanahmed19/pdfeditor/commit/790e1f6affcbc79d167343786b4cd45c5ace70cf))
+
+
+### Bug Fixes
+
+* **ai:** run editor commands on the built-in Gemma 3 1B model ([b38b41c](https://github.com/naumanahmed19/pdfeditor/commit/b38b41c32b115b5b6d40d2b45003ddbc1f058eb9))
+* **ai:** run editor commands on the built-in Gemma 3 1B model ([11ca6c8](https://github.com/naumanahmed19/pdfeditor/commit/11ca6c8931298e648f20f8152ade716bfa94c563))
+* keep the file link, annotations and undo across save and restart ([b03599d](https://github.com/naumanahmed19/pdfeditor/commit/b03599df319254afc247c72e0c6b7b44373cbe76))
+* make save and reopen behave consistently ([6067c8a](https://github.com/naumanahmed19/pdfeditor/commit/6067c8ae9a61f283fa789afa42bdb464e78b8ce5))
+* reopen recovered edits as unsaved and keep one entry per file ([e745df8](https://github.com/naumanahmed19/pdfeditor/commit/e745df8eb35da0d1e4edaee6b3bab4fd8263a345))
+* warn before saving breaks a digital signature ([fb55a60](https://github.com/naumanahmed19/pdfeditor/commit/fb55a60297d76d701032f737633fecc2c51df162))
+* warn before saving breaks a digital signature ([f5a26cb](https://github.com/naumanahmed19/pdfeditor/commit/f5a26cba63fa09d5b70a08cf3245c8dd83dac3ad))
+
 ## [0.7.0](https://github.com/naumanahmed19/pdfeditor/compare/v0.6.0...v0.7.0) (2026-08-15)
 
 
