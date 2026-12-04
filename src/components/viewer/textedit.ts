@@ -446,17 +446,39 @@ export const FONT_CSS: Record<string, string> = {
 };
 
 /** Best-effort family/weight/slant from a PDF base font name. */
+/**
+ * Text as it must be written in a REPLACEMENT face. PDFium reports glyphs that
+ * have no Unicode mapping as control characters; the original face draws them
+ * by code, a substitute cannot. The common case — TeX's line-end hyphen, which
+ * many subsets encode this way — becomes a real hyphen. Other unmapped glyphs
+ * have no knowable meaning and are dropped rather than drawn as garbage.
+ */
+export function toPortableText(text: string): string {
+  return text
+    .replace(/(\p{L})[\u0000-\u0008\u000b-\u001f]+(?=\n|$)/gu, "$1-")
+    .replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, "");
+}
+
 export function detectFontFromName(name: string): { family: string; bold: boolean; italic: boolean } {
   const n = name.replace(/^[A-Z]{6}\+/, "");
   let family = "helvetica";
   if (/calibri|carlito/i.test(n)) family = "carlito";
   else if (/cambria|caladea/i.test(n)) family = "caladea";
-  else if (/courier|mono/i.test(n)) family = "courier";
-  else if (/times|georgia|garamond|roman|serif/i.test(n) && !/sans/i.test(n)) family = "times";
+  // URW (NimbusMonL, NimbusRomNo9L) and TeX (CMTT, CMR, LMRoman) names are
+  // what LaTeX and Ghostscript output embed; they abbreviate their families.
+  else if (/courier|mono|nimbusmon|cmtt|consolas|menlo/i.test(n)) family = "courier";
+  else if (
+    /times|georgia|garamond|roman|serif|nimbusrom|^cm(r|ti|bx|sl)\d|minion|palatino|palladio|baskerville|bookman|century|charter|utopia|tinos|caslon|sabon/i.test(n) &&
+    !/sans/i.test(n)
+  ) {
+    family = "times";
+  }
   return {
     family,
-    bold: /bold|black|heavy|semib|demib/i.test(n),
-    italic: /italic|oblique/i.test(n),
+    // URW names bold "Medi" (NimbusRomNo9L-Medi); TeX uses CMBX.
+    bold: /bold|black|heavy|semib|demib|-medi(ital)?$|^cmbx/i.test(n),
+    // "Ital" (URW), "-It" / "-BoldIt" (Adobe), CMTI / CMSL (TeX).
+    italic: /ital|oblique|obli\b|-(bold|semibold|medium)?it$|^cm(ti|sl)\d/i.test(n),
   };
 }
 
