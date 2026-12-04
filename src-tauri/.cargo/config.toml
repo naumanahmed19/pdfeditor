@@ -1,8 +1,0 @@
-# Google Play requires 64-bit native libraries to support 16 KB memory pages
-# for apps targeting Android 15 and later. NDK 27 still links with 4 KB
-# alignment by default, so ask the linker for 16 KB segments explicitly.
-[target.aarch64-linux-android]
-rustflags = ["-C", "link-arg=-Wl,-z,max-page-size=16384"]
-
-[target.x86_64-linux-android]
-rustflags = ["-C", "link-arg=-Wl,-z,max-page-size=16384"]

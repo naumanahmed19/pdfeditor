@@ -2,9 +2,20 @@ name: Verify Android application
 
 on:
   workflow_dispatch:
+    inputs:
+      play_track:
+        description: Google Play release track (none builds the signed bundle only)
+        type: choice
+        default: none
+        options:
+          - none
+          - internal
+          - production
   pull_request:
     paths:
       - ".github/workflows/android.yml"
+      - ".github/workflows/release-please.yml"
+      - "scripts/publish-google-play.py"
       - "package.json"
       - "bun.lock"
       - "src/**"
@@ -14,12 +25,13 @@ permissions:
   contents: read
 
 concurrency:
-  group: android-${{ github.ref }}
-  cancel-in-progress: true
+  group: android-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   android:
     name: Build debug APK
+    if: github.event_name == 'pull_request' || (inputs.play_track == 'none' && github.ref_type == 'branch')
     runs-on: ubuntu-22.04
 
     steps:
@@ -71,13 +83,25 @@ jobs:
 
   release:
     name: Build signed release bundle
-    # Manual only: produces the App Bundle that is uploaded to Google Play.
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-22.04
 
     steps:
       - name: Check out source
         uses: actions/checkout@v4
+
+      - name: Verify release ref
+        env:
+          PLAY_TRACK: ${{ inputs.play_track }}
+        run: |
+          if [[ "$PLAY_TRACK" == production && "$GITHUB_REF" != refs/tags/v* ]]; then
+            echo '::error::Select a version tag for a production Play release.'
+            exit 1
+          fi
+          if [[ "$PLAY_TRACK" == internal && "$GITHUB_REF" != refs/heads/main && "$GITHUB_REF" != refs/tags/v* ]]; then
+            echo '::error::Select main or a version tag for internal testing.'
+            exit 1
+          fi
 
       - name: Set up Java
         uses: actions/setup-java@v4
@@ -110,7 +134,7 @@ jobs:
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
-          if [ -z "$ANDROID_KEYSTORE_BASE64" ]; then
+          if [[ -z "$ANDROID_KEYSTORE_BASE64" || -z "$ANDROID_KEY_ALIAS" || -z "$ANDROID_KEY_PASSWORD" ]]; then
             echo "::error::Add the ANDROID_KEYSTORE_BASE64, ANDROID_KEY_ALIAS and ANDROID_KEY_PASSWORD secrets first."
             exit 1
           fi
@@ -126,18 +150,69 @@ jobs:
           export NDK_HOME="$ANDROID_HOME/ndk/27.1.12297006"
           bun tauri android build --aab --target aarch64 armv7
 
-      - name: Check 16 KB page alignment
+      - name: Verify signed bundle and 16 KB native alignment
+        shell: bash
         run: |
+          bundle=src-tauri/gen/android/app/build/outputs/bundle/universalRelease/app-universal-release.aab
+          jarsigner -J-Duser.language=en -verify "$bundle" | grep -Fx 'jar verified.'
+
           readelf="$ANDROID_HOME/ndk/27.1.12297006/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-readelf"
-          lib=src-tauri/target/aarch64-linux-android/release/libapp_lib.so
-          if "$readelf" -lW "$lib" | awk '$1 == "LOAD" && $NF != "0x4000" { bad = 1 } END { exit !bad }'; then
-            echo "::error::$lib is not aligned to 16 KB pages."
-            exit 1
-          fi
+          native_dir="$(mktemp -d)"
+          unzip -q "$bundle" 'base/lib/arm64-v8a/*.so' -d "$native_dir"
+          for lib in "$native_dir"/base/lib/arm64-v8a/*.so; do
+            alignments="$("$readelf" -lW "$lib" | awk '$1 == "LOAD" { print $NF }')"
+            test -n "$alignments"
+            while read -r alignment; do
+              if (( alignment < 0x4000 )); then
+                echo "::error::$(basename "$lib") is not aligned to 16 KB pages."
+                exit 1
+              fi
+            done <<< "$alignments"
+          done
 
       - name: Keep Android App Bundle
         uses: actions/upload-artifact@v4
         with:
           name: pickpdf-android-release
-          path: src-tauri/gen/android/app/build/outputs/bundle/*Release/*.aab
+          path: src-tauri/gen/android/app/build/outputs/bundle/universalRelease/app-universal-release.aab
           if-no-files-found: error
+
+  publish:
+    name: Publish to Google Play
+    needs: release
+    if: github.event_name == 'workflow_dispatch' && inputs.play_track != 'none'
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: read
+      id-token: write
+    concurrency:
+      group: google-play-pickpdf
+      cancel-in-progress: false
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Download signed Android App Bundle
+        uses: actions/download-artifact@v4
+        with:
+          name: pickpdf-android-release
+          path: play-release
+
+      - name: Authenticate to Google Play
+        id: google
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
+        with:
+          workload_identity_provider: ${{ vars.GOOGLE_PLAY_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GOOGLE_PLAY_SERVICE_ACCOUNT }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/androidpublisher
+          create_credentials_file: false
+
+      - name: Upload bundle and commit release
+        env:
+          PLAY_ACCESS_TOKEN: ${{ steps.google.outputs.access_token }}
+          PLAY_TRACK: ${{ inputs.play_track }}
+        run: python3 scripts/publish-google-play.py "$PLAY_TRACK" play-release/app-universal-release.aab

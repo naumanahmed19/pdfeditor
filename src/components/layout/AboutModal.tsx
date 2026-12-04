@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { ExternalLink, RefreshCw, X } from "lucide-react";
 import packageInfo from "../../../package.json";
-import { isTauri, isTauriMobile, openExternal } from "../../lib/tauri";
+import { isTauri, isTauriAndroid, isTauriMobile, openExternal } from "../../lib/tauri";
 import { isAppUpdaterEnabled, requestAppUpdateCheck } from "../../lib/updater";
 import { Button } from "../ui/button";
 import { BrandLogo } from "./BrandLogo";
@@ -17,6 +17,7 @@ const APP_TAGLINE =
 /** Public listing for the macOS build. */
 export const MAC_APP_STORE_URL =
   "https://apps.apple.com/us/app/pickpdf/id6792760089?mt=12";
+const PRIVACY_POLICY_URL = "https://pickpdf.app/privacy";
 
 export function AboutModal({ open, onClose }: Props) {
   const [version, setVersion] = useState(packageInfo.version);
@@ -80,10 +81,10 @@ export function AboutModal({ open, onClose }: Props) {
           <Button
             variant="outline"
             size="sm"
-            onClick={() => void openExternal(MAC_APP_STORE_URL)}
+            onClick={() => void openExternal(isTauriAndroid ? PRIVACY_POLICY_URL : MAC_APP_STORE_URL)}
           >
             <ExternalLink className="h-3.5 w-3.5" />
-            Mac App Store
+            {isTauriAndroid ? "Privacy policy" : "Mac App Store"}
           </Button>
         </div>
 

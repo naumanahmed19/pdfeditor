@@ -1865,7 +1865,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   /** Tie a document to its file on disk, for this session and later ones. */
   const linkFile = useCallback((id: string, handle: unknown) => {
     docHandles.current.set(id, handle);
-    void rememberFileHandle(id, handle);
+    if (!isTauriMobile) void rememberFileHandle(id, handle);
   }, []);
   const openingSources = useRef(new Map<string, Promise<string | null>>());
   const runOcrRef = useRef<(() => Promise<void>) | null>(null);
@@ -2128,7 +2128,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         // A document reopened from its stored record (session restore, the
         // Recent list) has lost its in-memory link to the file. Pick up the
         // remembered one so Save goes back to the same file.
-        if (id && !docHandles.current.has(id)) {
+        if (id && !isTauriMobile && !docHandles.current.has(id)) {
           const remembered = await recallFileHandle(id);
           if (remembered && !docHandles.current.has(id)) {
             docHandles.current.set(id, remembered);
@@ -2568,7 +2568,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const requestOpen = useCallback(async () => {
     const picker = (window as any).showOpenFilePicker;
-    if (!picker) {
+    if (isTauriMobile || !picker) {
       document.getElementById("global-open-input")?.click();
       return;
     }
@@ -3674,6 +3674,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const saveCurrent = useCallback(async () => {
     if (!active) return;
     let handle = docHandles.current.get(active.id);
+    // Mobile can read PDFs through a WebView handle, but writes use the
+    // native document picker. Keep only the session's native save handle.
+    if (isTauriMobile && typeof handle?.getFile === "function") handle = null;
     // Snapshot the revision the baked bytes will represent BEFORE any async
     // work: edits landing while the write is in flight must keep the doc dirty.
     const savedAt = {
@@ -3715,7 +3718,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         const writable = await handle.createWritable();
         await writable.write(out as unknown as BufferSource);
         await writable.close();
-        toast.success(`Saved to ${current.name}${locked}`);
+        toast.success(isTauriMobile ? `PDF saved${locked}` : `Saved to ${current.name}${locked}`);
       } else {
         // No handle yet — prefer acquiring one via the save-file picker so the
         // write can be AWAITED before the doc is marked saved (and so future
@@ -3757,7 +3760,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
           await writable.close();
           linkFile(active.id, newHandle);
           writtenHandle = newHandle;
-          toast.success(`Saved to ${newHandle.name || current.name}${locked}`);
+          toast.success(isTauriMobile ? `PDF saved${locked}` : `Saved to ${newHandle.name || current.name}${locked}`);
         } else {
           // Anchor-download fallback (no File System Access API): the browser
           // gives NO completion signal for an <a download> click, so there is
