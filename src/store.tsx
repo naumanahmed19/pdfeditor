@@ -74,6 +74,11 @@ import {
   MAX_PERSIST_BYTES,
   type PersistResult,
 } from "./lib/persist";
+import {
+  pruneFileHandles,
+  recallFileHandle,
+  rememberFileHandle,
+} from "./lib/fileHandles";
 import { applyAccent, type AccentId } from "./lib/accents";
 import { editPdfsInBackground } from "./lib/pdfEditWorker";
 import { appendPdfEdit } from "./lib/pdfEditJournal";
@@ -1856,6 +1861,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [folderRoot, setFolderRoot] = useState<FolderNode | null>(null);
   const [folderBusy, setFolderBusy] = useState(false);
   const docHandles = useRef(new Map<string, any>());
+  /** Tie a document to its file on disk, for this session and later ones. */
+  const linkFile = useCallback((id: string, handle: unknown) => {
+    docHandles.current.set(id, handle);
+    void rememberFileHandle(id, handle);
+  }, []);
   const openingSources = useRef(new Map<string, Promise<string | null>>());
   const runOcrRef = useRef<(() => Promise<void>) | null>(null);
   /** Docs opened from (or saved as) a PickPDF-locked wrapper: how to re-wrap
@@ -2114,6 +2124,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
         }
       }
       try {
+        // A document reopened from its stored record (session restore, the
+        // Recent list) has lost its in-memory link to the file. Pick up the
+        // remembered one so Save goes back to the same file.
+        if (id && !docHandles.current.has(id)) {
+          const remembered = await recallFileHandle(id);
+          if (remembered && !docHandles.current.has(id)) {
+            docHandles.current.set(id, remembered);
+          }
+        }
         let pdfDoc = await loadPdf(bytes);
         let realBytes = bytes;
         let wrapperPw: string | null = null;
@@ -2427,7 +2446,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       const sourceKey = fileSourceKey(file);
       const existing = docsRef.current.find((doc) => doc.sourceKey === sourceKey);
       if (existing) {
-        if (handle) docHandles.current.set(existing.id, handle);
+        if (handle) linkFile(existing.id, handle);
         activateLoadedDoc(existing.id);
         return existing.id;
       }
@@ -2442,7 +2461,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       if (storedMatch) {
         const stored = await getStoredDoc(storedMatch.id);
         if (stored) {
-          if (handle) docHandles.current.set(stored.id, handle);
+          if (handle) linkFile(stored.id, handle);
           return openBytesInternal(
             stored.bytes,
             stored.name,
@@ -2470,7 +2489,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
             cancelLabel: "Open from disk",
           });
           if (restore) {
-            if (handle) docHandles.current.set(stored.id, handle);
+            if (handle) linkFile(stored.id, handle);
             return openBytesInternal(
               stored.bytes,
               stored.name,
@@ -2488,7 +2507,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       const pending = openingSources.current.get(sourceKey);
       if (pending) {
         const id = await pending;
-        if (id && handle) docHandles.current.set(id, handle);
+        if (id && handle) linkFile(id, handle);
         if (id) activateLoadedDoc(id);
         return id;
       }
@@ -2500,7 +2519,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       openingSources.current.set(sourceKey, opening);
       try {
         const id = await opening;
-        if (id && handle) docHandles.current.set(id, handle);
+        if (id && handle) linkFile(id, handle);
         return id;
       } finally {
         if (openingSources.current.get(sourceKey) === opening) {
@@ -2528,7 +2547,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const closeFolder = useCallback(() => setFolderRoot(null), []);
 
   const registerFileHandle = useCallback((id: string, handle: unknown) => {
-    docHandles.current.set(id, handle);
+    linkFile(id, handle);
   }, []);
 
   const openTreeFile = useCallback(
@@ -2612,6 +2631,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         // it for this startup only, without overwriting the user's saved
         // preference; the activity rail stays available to reopen it.
         if (stored.length === 0) setSidebarOpenState(false);
+        void pruneFileHandles(stored.map((doc) => doc.id));
       // Metadata is cheap: render the complete session immediately. Reading
       // and parsing the active PDF happens afterward and must not hold the
       // sidebar in its loading state.
@@ -3652,7 +3672,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const saveCurrent = useCallback(async () => {
     if (!active) return;
-    const handle = docHandles.current.get(active.id);
+    let handle = docHandles.current.get(active.id);
     // Snapshot the revision the baked bytes will represent BEFORE any async
     // work: edits landing while the write is in flight must keep the doc dirty.
     const savedAt = {
@@ -3678,12 +3698,19 @@ export function AppProvider({ children }: { children: ReactNode }) {
         ? baked
         : await protectForDisk(current.id, baked, current.name);
       const locked = out !== baked || stillEncrypted ? " (protected)" : "";
+      // A handle remembered from an earlier session needs its write
+      // permission confirmed again. If that is refused or the file is gone,
+      // fall through and ask where to save instead of failing the save.
+      if (handle?.requestPermission) {
+        try {
+          const perm = await handle.requestPermission({ mode: "readwrite" });
+          if (perm !== "granted") handle = null;
+        } catch {
+          handle = null;
+        }
+      }
       let writtenHandle: any = handle ?? null;
       if (handle) {
-        if (handle.requestPermission) {
-          const perm = await handle.requestPermission({ mode: "readwrite" });
-          if (perm !== "granted") throw new Error("write permission denied");
-        }
         const writable = await handle.createWritable();
         await writable.write(out as unknown as BufferSource);
         await writable.close();
@@ -3720,7 +3747,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
           const writable = await newHandle.createWritable();
           await writable.write(out as unknown as BufferSource);
           await writable.close();
-          docHandles.current.set(active.id, newHandle);
+          linkFile(active.id, newHandle);
           writtenHandle = newHandle;
           toast.success(`Saved to ${newHandle.name || current.name}${locked}`);
         } else {
@@ -3751,39 +3778,92 @@ export function AppProvider({ children }: { children: ReactNode }) {
       if (savedSourceKey !== current.sourceKey) {
         updateDoc(current.id, { sourceKey: savedSourceKey });
       }
-      // Commit in-app state to the saved bytes.
+      // Commit the save in the open document. What the user sees must match
+      // what reopening the file would give them, without throwing away the
+      // session: annotations stay editable and undo history survives.
+      const isProtected =
+        out !== baked ||
+        stillEncrypted ||
+        protectionInfo.current.has(current.id) ||
+        encryptedAtOpen.current.has(current.id);
+      let inApp = { bytes: current.bytes, annotations: current.annotations };
       if (docHasEdits(current)) {
-        const nextPdf = await loadPdf(baked);
-        destroyDocProxies(current, nextPdf);
-        updateDoc(current.id, (d) => ({
-          bytes: baked,
-          pdf: nextPdf,
-          annotations: {},
-          history: [{}],
-          bytesHistory: [{ bytes: baked, pdf: nextPdf }],
-          historyIndex: 0,
-          formValues: {},
-          fieldOps: {},
-          savedState: {
-            bytes: baked,
-            annotations: {},
+        // Form values, form-builder changes and redaction boxes only exist
+        // properly once baked: the first two are not part of the recovery
+        // record, and redacted content must really leave the open copy.
+        const mustBake =
+          Object.keys(current.formValues).length > 0 ||
+          Object.keys(current.fieldOps).length > 0 ||
+          Object.values(current.annotations).some((list) =>
+            list.some((a) => a.kind === "redact"),
+          );
+        if (!mustBake) {
+          // The saved file is exactly base bytes + this overlay. Keep both as
+          // they are and just move the saved marker.
+          updateDoc(current.id, (d) => ({
+            savedState: {
+              bytes: current.bytes,
+              annotations: current.annotations,
+              formValues: {},
+              fieldOps: {},
+            },
+            rev: markSaved(d.rev, savedAt),
+          }));
+        } else {
+          // Adopt the baked bytes, then lift the standard annotations back
+          // into the editable overlay exactly as opening the file would.
+          let nextBytes = baked;
+          let overlay: AnnotationMap = {};
+          try {
+            const { importAnnotations } = await import("./lib/annotimport");
+            const imported = await importAnnotations(baked);
+            if (imported) {
+              nextBytes = imported.cleanedBytes;
+              for (const [p, list] of Object.entries(imported.annotations)) {
+                if (list.length) overlay[Number(p)] = [...list];
+              }
+            }
+          } catch {
+            /* best effort — the annotations stay baked, as before */
+          }
+          const nextPdf = await loadPdf(nextBytes);
+          destroyDocProxies(current, nextPdf);
+          updateDoc(current.id, (d) => ({
+            bytes: nextBytes,
+            pdf: nextPdf,
+            annotations: overlay,
+            history: [overlay],
+            bytesHistory: [{ bytes: nextBytes, pdf: nextPdf }],
+            historyIndex: 0,
             formValues: {},
             fieldOps: {},
-          },
-          rev: markSaved(d.rev, savedAt),
-        }));
-        setDocVersion((v) => v + 1);
-        setSelected(null);
+            savedState: {
+              bytes: nextBytes,
+              annotations: overlay,
+              formValues: {},
+              fieldOps: {},
+            },
+            rev: markSaved(d.rev, savedAt),
+          }));
+          inApp = { bytes: nextBytes, annotations: overlay };
+          setDocVersion((v) => v + 1);
+          setSelected(null);
+        }
       }
       void persistDoc({
         id: current.id,
         name: current.name,
         sourceKey: savedSourceKey,
-        // Persist what's on disk — wrapped for locked docs, so a session
-        // restore prompts for the password again instead of bypassing it.
-        bytes: out,
+        // Protected docs persist what's on disk — wrapped or encrypted — so a
+        // session restore prompts for the password again instead of bypassing
+        // it. Plain docs persist the open copy (base bytes + overlay), the
+        // same shape as at open, so a restore brings back editable objects.
+        ...(isProtected
+          ? { bytes: out }
+          : { bytes: inApp.bytes, annotations: inApp.annotations }),
         lastOpened: Date.now(),
         open: true,
+        dirty: false,
       }).then((result) => {
         noteAutosaveSkipped(current.id, result);
         return refreshRecent();
