@@ -598,7 +598,7 @@ export function routeBrowserEditorTool(
           armTimeout();
           break;
         case "tool_result":
-          finish(parseEditorToolCall(String(data.text ?? "")));
+          finish(parseEditorToolCall(String(data.text ?? ""), input, state));
           break;
         case "stopped":
           finish(null);
