@@ -37,3 +37,21 @@ PickPDF is now available for Android. Open PDFs, mark up documents, add signatur
 - `phone/` contains Android emulator screenshots using a synthetic sample document.
 
 The icon treatment and feature graphic were created with the built-in ImageGen tool using the PickPDF website logo as a reference. The screenshots show the running Android app.
+
+## Privacy policy update before Play submission
+
+The app links to [the PickPDF privacy policy](https://pickpdf.app/privacy) from About PickPDF. The published policy's overview currently covers the website and desktop app. The following edits are ready for XVELOPERS to review and publish before submitting the listing and Data safety form.
+
+**Overview**
+
+PickPDF is a PDF editor provided by XVELOPERS. This policy explains how PickPDF handles information when you use its website, desktop app, or Android app.
+
+**Local document processing**
+
+On Android, PickPDF reads documents you select in Android's document picker or share into the app. You choose where to save exported documents. The Android app can keep recent document information and recovery data on the device. Core PDF editing does not require an account.
+
+**Updates and network requests**
+
+The Microsoft Store version of PickPDF receives updates through Microsoft. If you install PickPDF from Google Play, Google Play delivers app updates. Desktop versions that use PickPDF's update service may contact [releases.pickpdf.app](https://releases.pickpdf.app) to check for and download updates.
+
+Keep the existing optional AI and model-download disclosures. Review them against the Android build when completing [Google Play's Data safety form](https://support.google.com/googleplay/android-developer/answer/10787469).
