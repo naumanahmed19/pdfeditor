@@ -1706,7 +1706,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
         historyIndex: 0,
         formValues: saved.formValues,
         fieldOps: saved.fieldOps,
-        rev: markSaved(d.rev),
+        // A recovered snapshot has no on-disk version to return to: Discard
+        // drops what was done since recovery, and it stays unsaved.
+        rev: recoveredIds.current.has(id) ? d.rev : markSaved(d.rev),
       }));
       setSelected(null);
       setContentRev((v) => v + 1);
@@ -1722,6 +1724,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
           annotations: saved.annotations,
           lastOpened: Date.now(),
           open: true,
+          dirty: recoveredIds.current.has(id),
         });
       }
     } catch (error) {
@@ -1862,6 +1865,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
   // a decrypted copy or silently drop protection. Set only after a protect (or
   // an unwrap) actually succeeds; cleared on remove-protection and close.
   const protectionInfo = useRef(new Map<string, ProtectionRecipe>());
+  /** Docs reopened from a recovery snapshot with unsaved changes. Their
+   *  `savedState` is the snapshot itself, not the file on disk. Cleared by a
+   *  successful save. */
+  const recoveredIds = useRef(new Set<string>());
   /** Docs that were STANDARD-ENCRYPTED when opened. Should one of these ever
    *  reach a write path with no recipe in protectionInfo (e.g. a
    *  restrictions-only file whose owner password was never entered, so there
@@ -1923,6 +1930,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
         ...(current?.annotations ? { annotations: current.annotations } : {}),
         lastOpened: Date.now(),
         open: true,
+        // Working bytes are never what the user's file holds.
+        dirty: true,
       }).then((result) => noteAutosaveSkipped(id, result));
     },
     [noteAutosaveSkipped],
@@ -1941,7 +1950,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
       return;
     const { id, annotations } = active;
     const t = setTimeout(() => {
-      void persistAnnotations(id, annotations);
+      // Read the flag at write time: a save may have landed during the wait.
+      const latest = docsRef.current.find((doc) => doc.id === id);
+      void persistAnnotations(
+        id,
+        annotations,
+        undefined,
+        latest ? docHasEdits(latest) : undefined,
+      );
     }, 1200);
     return () => clearTimeout(t);
     // Keyed on the map identity — every overlay edit replaces it.
@@ -2086,6 +2102,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
       persist = true,
       storedAnnotations?: AnnotationMap,
       sourceKey?: string,
+      /** The bytes are a recovery snapshot holding changes that never
+       *  reached the user's file: reopen as unsaved. */
+      recovered = false,
     ): Promise<string | null> => {
       if (sourceKey) {
         const existing = docsRef.current.find((doc) => doc.sourceKey === sourceKey);
@@ -2230,8 +2249,20 @@ export function AppProvider({ children }: { children: ReactNode }) {
             formValues: {},
             fieldOps: {},
           },
-          rev: freshRevision(),
+          // A recovered snapshot is not what the file on disk holds, and the
+          // on-disk version is not available to return to — so it is dirty at
+          // the byte level, exactly like a committed page operation.
+          rev: recovered ? bumpBytesRevision(freshRevision()) : freshRevision(),
         };
+        if (recovered) {
+          recoveredIds.current.add(doc.id);
+          toast.info(`Recovered unsaved changes in ${name}`, {
+            description: "They are not in the file on disk yet — save to keep them.",
+            duration: 8000,
+          });
+        } else {
+          recoveredIds.current.delete(doc.id);
+        }
         if (wrapperPw) {
           protectionInfo.current.set(doc.id, {
             kind: "wrapper",
@@ -2326,6 +2357,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
             ...(isProtected ? {} : { annotations: overlaySeed }),
             lastOpened: openedAt,
             open: true,
+            dirty: recovered,
           }).then((result) => {
             noteAutosaveSkipped(doc.id, result);
             // A file that is too large for persistence (or hit a transient
@@ -2403,9 +2435,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
       // A clean inactive document may have had its PDF engine unloaded. Its
       // session record still owns the source identity, so restore that record
       // instead of creating a duplicate document ID.
-      const storedMatch = (await listStoredDocs()).find(
-        (doc) => doc.open && doc.sourceKey === sourceKey,
+      const sameSource = (await listStoredDocs()).filter(
+        (doc) => doc.sourceKey === sourceKey,
       );
+      const storedMatch = sameSource.find((doc) => doc.open);
       if (storedMatch) {
         const stored = await getStoredDoc(storedMatch.id);
         if (stored) {
@@ -2417,9 +2450,40 @@ export function AppProvider({ children }: { children: ReactNode }) {
             true,
             stored.annotations,
             stored.sourceKey ?? sourceKey,
+            !!stored.dirty,
           );
         }
       }
+
+      // The same file was open before and is now in "recently closed". Reuse
+      // that record so one file stays one entry. If it still holds changes
+      // that never reached the file, let the user choose which version opens.
+      const closedMatch =
+        sameSource.find((doc) => doc.dirty) ?? sameSource[0] ?? null;
+      if (closedMatch?.dirty) {
+        const stored = await getStoredDoc(closedMatch.id);
+        if (stored) {
+          const restore = await requestConfirm({
+            title: "Restore unsaved changes?",
+            message: `PickPDF kept changes to “${file.name}” that were never saved to the file. Restore them, or open the file as it is on disk? Opening from disk drops the kept changes.`,
+            confirmLabel: "Restore changes",
+            cancelLabel: "Open from disk",
+          });
+          if (restore) {
+            if (handle) docHandles.current.set(stored.id, handle);
+            return openBytesInternal(
+              stored.bytes,
+              stored.name,
+              stored.id,
+              true,
+              stored.annotations,
+              stored.sourceKey ?? sourceKey,
+              true,
+            );
+          }
+        }
+      }
+      const reuseId = closedMatch?.id;
 
       const pending = openingSources.current.get(sourceKey);
       if (pending) {
@@ -2431,7 +2495,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
       const opening = (async () => {
         const buf = new Uint8Array(await file.arrayBuffer());
-        return openBytesInternal(buf, file.name, undefined, true, undefined, sourceKey);
+        return openBytesInternal(buf, file.name, reuseId, true, undefined, sourceKey);
       })();
       openingSources.current.set(sourceKey, opening);
       try {
@@ -2444,7 +2508,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         }
       }
     },
-    [activateLoadedDoc, docIdForHandle, openBytesInternal],
+    [activateLoadedDoc, docIdForHandle, openBytesInternal, requestConfirm],
   );
 
   const openFolder = useCallback(async () => {
@@ -2568,6 +2632,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
             true,
             activeDoc.annotations,
             activeDoc.sourceKey ?? legacyBytesSourceKey(activeDoc.name, activeDoc.bytes),
+            !!activeDoc.dirty,
           );
         }
       } catch (error) {
@@ -2605,6 +2670,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         true,
         stored.annotations,
         stored.sourceKey ?? legacyBytesSourceKey(stored.name, stored.bytes),
+        !!stored.dirty,
       );
     },
     [docs, activateLoadedDoc, openBytesInternal, refreshRecent],
@@ -2654,6 +2720,33 @@ export function AppProvider({ children }: { children: ReactNode }) {
     [activateLoadedDoc],
   );
 
+  /**
+   * The user chose to close without saving: put the stored record back to the
+   * last-saved state so "recently closed" reopens what is on disk instead of
+   * resurrecting the edits they just gave up. Skipped for protected documents
+   * (their record already holds the protected on-disk form) and for recovered
+   * snapshots, whose saved state IS the recovered edits — those stay flagged
+   * unsaved so reopening still offers them.
+   */
+  const revertStoredToSaved = useCallback(async (doc: OpenDoc) => {
+    if (
+      protectionInfo.current.has(doc.id) ||
+      encryptedAtOpen.current.has(doc.id) ||
+      recoveredIds.current.has(doc.id)
+    )
+      return;
+    await persistDoc({
+      id: doc.id,
+      name: doc.name,
+      sourceKey: doc.sourceKey,
+      bytes: doc.savedState.bytes,
+      annotations: doc.savedState.annotations,
+      lastOpened: Date.now(),
+      open: false,
+      dirty: false,
+    });
+  }, []);
+
   const closeTab = useCallback(
     async (id: string) => {
       const doc = docs.find((d) => d.id === id);
@@ -2677,6 +2770,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         });
         if (!ok) return;
       }
+      const abandoned = docHasEdits(doc) ? revertStoredToSaved(doc) : null;
       const pending = pendingPdfEdits.current.get(id);
       if (pending && !pending.running) {
         if (pending.timer) clearTimeout(pending.timer);
@@ -2710,9 +2804,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
       protectionInfo.current.delete(id);
       encryptedAtOpen.current.delete(id);
       markProtected(id, false);
-      void markDocClosed(id).then(refreshRecent);
+      recoveredIds.current.delete(id);
+      void Promise.resolve(abandoned)
+        .then(() => markDocClosed(id))
+        .then(refreshRecent);
     },
-    [docs, activeTabId, resetTransient, refreshRecent, markProtected, requestConfirm],
+    [docs, activeTabId, resetTransient, refreshRecent, markProtected, requestConfirm, revertStoredToSaved],
   );
 
   const closeAllTabs = useCallback(async () => {
@@ -2734,7 +2831,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
       if (!ok) return;
     }
 
+    const abandoned = editedDocs.map((doc) => revertStoredToSaved(doc));
     for (const id of openIds) {
+      recoveredIds.current.delete(id);
       const pending = pendingPdfEdits.current.get(id);
       if (pending && !pending.running) {
         if (pending.timer) clearTimeout(pending.timer);
@@ -2760,9 +2859,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setDocVersion((version) => version + 1);
     resetTransient();
 
+    await Promise.all(abandoned);
     await Promise.all([...openIds].map((id) => markDocClosed(id)));
     await refreshRecent();
-  }, [docs, recentFiles, markProtected, requestConfirm, resetTransient, refreshRecent]);
+  }, [docs, recentFiles, markProtected, requestConfirm, resetTransient, refreshRecent, revertStoredToSaved]);
 
   const closeDocument = useCallback(() => {
     if (activeTabId) closeTab(activeTabId);
@@ -3530,8 +3630,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
           name: next,
           sourceKey: active.sourceKey,
           bytes: active.bytes,
+          ...(active.annotations ? { annotations: active.annotations } : {}),
           lastOpened: Date.now(),
           open: true,
+          dirty: docHasEdits(active),
         }).then((result) => {
           noteAutosaveSkipped(active.id, result);
           return refreshRecent();
@@ -3576,6 +3678,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         ? baked
         : await protectForDisk(current.id, baked, current.name);
       const locked = out !== baked || stillEncrypted ? " (protected)" : "";
+      let writtenHandle: any = handle ?? null;
       if (handle) {
         if (handle.requestPermission) {
           const perm = await handle.requestPermission({ mode: "readwrite" });
@@ -3618,6 +3721,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
           await writable.write(out as unknown as BufferSource);
           await writable.close();
           docHandles.current.set(active.id, newHandle);
+          writtenHandle = newHandle;
           toast.success(`Saved to ${newHandle.name || current.name}${locked}`);
         } else {
           // Anchor-download fallback (no File System Access API): the browser
@@ -3631,6 +3735,21 @@ export function AppProvider({ children }: { children: ReactNode }) {
           });
           return;
         }
+      }
+      // The write changed the file's size and timestamp, which is what the
+      // source identity is built from. Re-key the document to the file as it
+      // is now, so opening it again matches this record instead of creating
+      // a second entry for the same file.
+      let savedSourceKey = current.sourceKey;
+      try {
+        const written = await writtenHandle?.getFile?.();
+        if (written) savedSourceKey = fileSourceKey(written);
+      } catch {
+        /* identity stays as it was; the save itself succeeded */
+      }
+      recoveredIds.current.delete(current.id);
+      if (savedSourceKey !== current.sourceKey) {
+        updateDoc(current.id, { sourceKey: savedSourceKey });
       }
       // Commit in-app state to the saved bytes.
       if (docHasEdits(current)) {
@@ -3659,13 +3778,16 @@ export function AppProvider({ children }: { children: ReactNode }) {
       void persistDoc({
         id: current.id,
         name: current.name,
-        sourceKey: current.sourceKey,
+        sourceKey: savedSourceKey,
         // Persist what's on disk — wrapped for locked docs, so a session
         // restore prompts for the password again instead of bypassing it.
         bytes: out,
         lastOpened: Date.now(),
         open: true,
-      }).then((result) => noteAutosaveSkipped(current.id, result));
+      }).then((result) => {
+        noteAutosaveSkipped(current.id, result);
+        return refreshRecent();
+      });
       // Saving ends the editing session — no separate "Done" needed.
       setEditModeState(false);
     } catch (err) {
@@ -3680,7 +3802,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       );
       await downloadCurrent();
     }
-  }, [active, bakeToBytes, downloadCurrent, updateDoc, protectForDisk, noteAutosaveSkipped, confirmSignedRewrite]);
+  }, [active, bakeToBytes, downloadCurrent, updateDoc, protectForDisk, noteAutosaveSkipped, confirmSignedRewrite, refreshRecent]);
 
   const activeEncrypted = useMemo(
     () => !!active?.pdf.isEncrypted(),

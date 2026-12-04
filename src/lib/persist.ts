@@ -20,6 +20,9 @@ export interface StoredDoc {
   annotations?: AnnotationMap;
   lastOpened: number;
   open: boolean;
+  /** The snapshot holds changes that were never written to the user's file.
+   *  A restore must reopen it as unsaved, not as a clean document. */
+  dirty?: boolean;
 }
 
 /** Metadata-only list result. Listing a session must never read every PDF. */
@@ -30,6 +33,7 @@ export interface StoredDocSummary {
   lastOpened: number;
   open: boolean;
   byteLength: number;
+  dirty?: boolean;
 }
 
 /** Documents above this size are not written to IndexedDB. Desktop snapshots
@@ -56,6 +60,7 @@ interface DocumentRepository {
     id: string,
     annotations: AnnotationMap,
     lastOpened: number,
+    dirty?: boolean,
   ): Promise<PersistResult>;
   touch(id: string, lastOpened: number): Promise<void>;
   markClosed(id: string): Promise<void>;
@@ -127,14 +132,20 @@ const browserRepository: DocumentRepository = {
     }
   },
 
-  async persistAnnotations(id, annotations, lastOpened) {
+  async persistAnnotations(id, annotations, lastOpened, dirty) {
     try {
       const previous = await browserTx<StoredDoc | undefined>("readonly", (store) =>
         store.get(id),
       );
       if (!previous) return "error";
       await browserTx("readwrite", (store) =>
-        store.put({ ...previous, annotations, lastOpened, open: true }),
+        store.put({
+          ...previous,
+          annotations,
+          lastOpened,
+          open: true,
+          ...(dirty === undefined ? {} : { dirty }),
+        }),
       );
       return "stored";
     } catch {
@@ -211,6 +222,7 @@ const browserRepository: DocumentRepository = {
         lastOpened: doc.lastOpened,
         open: doc.open,
         byteLength: doc.bytes.length,
+        dirty: !!doc.dirty,
       }));
     } catch {
       return [];
@@ -231,6 +243,7 @@ interface DesktopRow {
   byte_length: number;
   last_opened: number;
   is_open: number;
+  is_dirty: number | null;
 }
 
 type SqlDatabase = import("@tauri-apps/plugin-sql").default;
@@ -260,6 +273,15 @@ async function desktopDb(): Promise<SqlDatabase> {
           is_open INTEGER NOT NULL DEFAULT 0
         )
       `);
+      // Added after the first release: older databases lack the column, and
+      // SQLite has no ADD COLUMN IF NOT EXISTS, so a repeat run just fails.
+      try {
+        await db.execute(
+          "ALTER TABLE documents ADD COLUMN is_dirty INTEGER NOT NULL DEFAULT 0",
+        );
+      } catch {
+        /* column already present */
+      }
       await db.execute(
         "CREATE INDEX IF NOT EXISTS documents_recent ON documents(last_opened DESC)",
       );
@@ -336,7 +358,7 @@ async function selectDesktopRows(where = "", params: unknown[] = []): Promise<De
   const db = await desktopDb();
   return db.select<DesktopRow[]>(
     `SELECT id, name, source_key, pdf_path, annotations_path, byte_length,
-            last_opened, is_open
+            last_opened, is_open, is_dirty
        FROM documents ${where}`,
     params,
   );
@@ -401,8 +423,8 @@ const desktopRepository: DocumentRepository = {
         await db.execute(
           `INSERT INTO documents (
              id, name, source_key, pdf_path, annotations_path,
-             byte_length, last_opened, is_open
-           ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+             byte_length, last_opened, is_open, is_dirty
+           ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
            ON CONFLICT(id) DO UPDATE SET
              name = excluded.name,
              source_key = excluded.source_key,
@@ -410,7 +432,8 @@ const desktopRepository: DocumentRepository = {
              annotations_path = excluded.annotations_path,
              byte_length = excluded.byte_length,
              last_opened = excluded.last_opened,
-             is_open = excluded.is_open`,
+             is_open = excluded.is_open,
+             is_dirty = excluded.is_dirty`,
           [
             doc.id,
             doc.name,
@@ -420,6 +443,7 @@ const desktopRepository: DocumentRepository = {
             doc.bytes.length,
             doc.lastOpened,
             doc.open ? 1 : 0,
+            doc.dirty ? 1 : 0,
           ],
         );
 
@@ -439,7 +463,7 @@ const desktopRepository: DocumentRepository = {
     });
   },
 
-  persistAnnotations(id, annotations, lastOpened) {
+  persistAnnotations(id, annotations, lastOpened, dirty) {
     return queueDesktopWrite(async () => {
       let newAnnotationsPath: string | null = null;
       try {
@@ -458,9 +482,10 @@ const desktopRepository: DocumentRepository = {
         );
         await db.execute(
           `UPDATE documents
-             SET annotations_path = $1, last_opened = $2, is_open = 1
+             SET annotations_path = $1, last_opened = $2, is_open = 1,
+                 is_dirty = COALESCE($4, is_dirty)
            WHERE id = $3`,
-          [newAnnotationsPath, lastOpened, id],
+          [newAnnotationsPath, lastOpened, id, dirty === undefined ? null : dirty ? 1 : 0],
         );
         await removeDesktopFile(previous.annotations_path);
         return "stored" as const;
@@ -537,6 +562,7 @@ const desktopRepository: DocumentRepository = {
         annotations,
         lastOpened: Number(row.last_opened),
         open: !!row.is_open,
+        dirty: !!row.is_dirty,
       };
     } catch {
       return undefined;
@@ -569,6 +595,7 @@ const desktopRepository: DocumentRepository = {
         lastOpened: Number(row.last_opened),
         open: !!row.is_open,
         byteLength: Number(row.byte_length),
+        dirty: !!row.is_dirty,
       }));
     } catch {
       return [];
@@ -589,8 +616,9 @@ export function persistAnnotations(
   id: string,
   annotations: AnnotationMap,
   lastOpened = Date.now(),
+  dirty?: boolean,
 ): Promise<PersistResult> {
-  return repository().persistAnnotations(id, annotations, lastOpened);
+  return repository().persistAnnotations(id, annotations, lastOpened, dirty);
 }
 
 export function markDocClosed(id: string): Promise<void> {
