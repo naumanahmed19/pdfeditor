@@ -200,7 +200,7 @@ describe("InlineTextEditor", () => {
       expect(textarea.style.overflowX).toBe("hidden");
       expect(textarea.wrap).toBe("soft");
       expect(activeInlineEdit.current?.commitHint).toBe(
-        "Enter saves · Shift+Enter adds a line",
+        "Enter adds a line · Ctrl+Enter saves · Esc cancels",
       );
     } finally {
       if (width) {
@@ -218,7 +218,7 @@ describe("InlineTextEditor", () => {
     }
   });
 
-  it("keeps Enter-to-commit for auto-wrapping line edits", async () => {
+  it("uses the same keys for auto-wrapping line edits: Enter adds a line, Ctrl+Enter commits", async () => {
     const onCommit = vi.fn().mockResolvedValue(true);
     render(
       <InlineTextEditor
@@ -231,8 +231,65 @@ describe("InlineTextEditor", () => {
     const textarea = screen.getByLabelText("Edit PDF text");
     fireEvent.change(textarea, { target: { value: "a long wrapping line" } });
     fireEvent.keyDown(textarea, { key: "Enter" });
+    expect(onCommit).not.toHaveBeenCalled();
+    fireEvent.keyDown(textarea, { key: "Enter", ctrlKey: true });
     await waitFor(() => expect(onCommit).toHaveBeenCalledTimes(1));
     expect(onCommit.mock.calls[0][0]).toBe("a long wrapping line");
+  });
+
+  it("asks before Escape discards unsaved changes, and keeps editing on refusal", async () => {
+    const onCancel = vi.fn();
+    const onCommit = vi.fn().mockResolvedValue(true);
+    let answer: (discard: boolean) => void = () => {};
+    const confirmDiscard = vi.fn(
+      () => new Promise<boolean>((resolve) => (answer = resolve)),
+    );
+    render(
+      <InlineTextEditor
+        edit={inlineEdit(true)}
+        saving={false}
+        onCommit={onCommit}
+        onCancel={onCancel}
+        confirmDiscard={confirmDiscard}
+      />,
+    );
+    const textarea = screen.getByLabelText("Edit PDF text");
+
+    fireEvent.change(textarea, { target: { value: "changed" } });
+    fireEvent.keyDown(textarea, { key: "Escape" });
+    expect(confirmDiscard).toHaveBeenCalledTimes(1);
+    expect(onCancel).not.toHaveBeenCalled();
+
+    // While the question is up, losing focus must not save the edit.
+    fireEvent.blur(textarea);
+    fireEvent.pointerDown(document.body);
+    expect(onCommit).not.toHaveBeenCalled();
+
+    answer(false);
+    await Promise.resolve();
+    expect(onCancel).not.toHaveBeenCalled();
+
+    fireEvent.keyDown(textarea, { key: "Escape" });
+    expect(confirmDiscard).toHaveBeenCalledTimes(2);
+    answer(true);
+    await waitFor(() => expect(onCancel).toHaveBeenCalledTimes(1));
+  });
+
+  it("closes on Escape without asking when nothing was changed", () => {
+    const onCancel = vi.fn();
+    const confirmDiscard = vi.fn().mockResolvedValue(true);
+    render(
+      <InlineTextEditor
+        edit={inlineEdit(true)}
+        saving={false}
+        onCommit={vi.fn().mockResolvedValue(true)}
+        onCancel={onCancel}
+        confirmDiscard={confirmDiscard}
+      />,
+    );
+    fireEvent.keyDown(screen.getByLabelText("Edit PDF text"), { key: "Escape" });
+    expect(confirmDiscard).not.toHaveBeenCalled();
+    expect(onCancel).toHaveBeenCalledTimes(1);
   });
 
   it("commits when a pointer press lands outside a non-focusable editor surface", async () => {

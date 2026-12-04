@@ -1157,6 +1157,26 @@ function AnnotationItem({
     }
     // Live preview: fields act as real inputs, not draggable designer boxes.
     if (previewing) return;
+    // Both text tools work on a custom text box: "Edit text" edits whatever
+    // text is clicked (PDF text or one of these boxes), and "Add text" on an
+    // existing box edits it rather than stacking a second box on top.
+    if (textEditArmed) {
+      e.stopPropagation();
+      e.preventDefault();
+      if (editing) return;
+      window.dispatchEvent(
+        new CustomEvent("pdfwb:object-selection", { detail: null }),
+      );
+      app.setSelectedField(null);
+      app.setMultiSelected(null);
+      app.setSelected({ page: pageIndex, id: ann.id });
+      textEditSnapshotRef.current = ann;
+      setEditing(true);
+      // Add text hands back to Move/select after placing a box; do the same
+      // when it lands on an existing one.
+      if (app.tool === "text") app.setTool("select");
+      return;
+    }
     if (app.tool !== "select") return;
     window.dispatchEvent(
       new CustomEvent("pdfwb:object-selection", { detail: null }),
@@ -1420,6 +1440,11 @@ function AnnotationItem({
   const selectable = app.tool === "select" && !ann.locked;
   const lockedSelectable = app.tool === "select" && !!ann.locked && !previewing;
   const noteInRead = ann.kind === "note" && app.tool === "read" && !ann.locked;
+  // A custom text box answers a click from either text tool (see beginDrag).
+  const textEditArmed =
+    ann.kind === "text" &&
+    !ann.locked &&
+    (app.tool === "edittext" || app.tool === "text");
   // The link target of this annotation, if any — an area-link, or a text box
   // that's been turned into a link. Followed on click while reading (baked
   // links additionally surface via LinkLayer once saved).
@@ -1457,12 +1482,23 @@ function AnnotationItem({
     transform: rotationDeg ? `rotate(${rotationDeg}deg)` : undefined,
     transformOrigin: "center",
     pointerEvents:
-      selectable || lockedSelectable || noteInRead || linkInRead || editMarkArmed || erasable
+      selectable ||
+      lockedSelectable ||
+      noteInRead ||
+      linkInRead ||
+      editMarkArmed ||
+      erasable ||
+      textEditArmed ||
+      // An open text editor always takes input, whatever tool is armed (it
+      // can be opened by double-click while reading).
+      (editing && ann.kind === "text")
         ? "auto"
         : "none",
     cursor: selectable
       ? "move"
-      : noteInRead || linkInRead || editMarkArmed || erasable
+      : textEditArmed
+        ? "text"
+        : noteInRead || linkInRead || editMarkArmed || erasable
         ? "pointer"
         : "default",
     touchAction: selectable || erasable ? "none" : "auto",
@@ -1930,6 +1966,16 @@ function AnnotationItem({
             }
           }}
           onCancel={cancelTextEditing}
+          confirmDiscard={() =>
+            app.requestConfirm({
+              title: "Discard text changes?",
+              message: "Your changes to this text box haven't been saved.",
+              confirmLabel: "Discard",
+              cancelLabel: "Keep editing",
+              tone: "danger",
+              initialFocus: "cancel",
+            })
+          }
           onBoxPatch={(patch) => {
             const next = {
               ...(textDraftRef.current ?? textAnn),
@@ -1998,7 +2044,8 @@ function AnnotationItem({
         !isSelected &&
           !erasable &&
           (ann.kind === "text"
-            ? selectable && "hover:rounded-sm hover:ring-1 hover:ring-blue-400/60"
+            ? (selectable || textEditArmed) &&
+              "hover:rounded-sm hover:ring-1 hover:ring-blue-400/60"
             : (selectable || noteInRead) && "hover:ring-1 hover:ring-blue-400/60"),
         // A linked text box in read mode gets a link-like hover hotspot.
         linkInRead && ann.kind === "text" && "rounded-sm hover:ring-1 hover:ring-blue-400/50",

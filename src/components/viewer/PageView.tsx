@@ -29,6 +29,7 @@ import { sampleTextBackdrop } from "./textBackdrop";
 import {
   makeParagraphMeasure,
   planReflow,
+  hardBreaksAfter,
   reflowWouldOverlap,
   type Measure,
 } from "./reflow";
@@ -418,9 +419,23 @@ export function PageView({
       .map((l, i) => lineMeta[i].originY - l.originY)
       .filter((d) => d > 0)
       .sort((a, b) => a - b);
-    const leading = steps.length
+    let leading = steps.length
       ? steps[Math.floor(steps.length / 2)]
       : hit.fontSize * 1.2;
+    if (!steps.length && app.editTextScope === "line") {
+      // A single line has no spacing of its own. A line added to it with
+      // Enter should sit at the surrounding paragraph's line spacing, not at
+      // a generic 1.2 that looks cramped next to the document's own lines.
+      const paragraph = collectParagraph(objs, hit, "paragraph");
+      const paragraphSteps = paragraph
+        .slice(1)
+        .map((line, i) => paragraph[i][0].originY - line[0].originY)
+        .filter((d) => d > 0)
+        .sort((a, b) => a - b);
+      if (paragraphSteps.length) {
+        leading = paragraphSteps[Math.floor(paragraphSteps.length / 2)];
+      }
+    }
     if (
       app.editTextScope === "line" ||
       allRuns.every(
@@ -550,6 +565,10 @@ export function PageView({
     };
     // Put the caret on screen immediately. Embedded-font extraction and
     // validation are preview enhancements and must never delay typing.
+    // Only one thing is ever being worked on: opening PDF text drops any
+    // annotation/field selection (and its toolbar controls).
+    app.setSelected(null);
+    app.setSelectedField(null);
     setInlineEdit(openedEdit);
 
     void (async () => {
@@ -602,9 +621,10 @@ export function PageView({
     clientX: number,
     clientY: number,
   ) => {
-    // Reflect the active interaction in the toolbar. `force` opens the editor
-    // immediately, without waiting for the tool-state update to render first.
-    app.setTool("edittext");
+    // Double-click-to-edit is part of Move/select, exactly like a custom text
+    // box: the tool stays armed, so once the edit is saved the next click
+    // selects again instead of opening another editor. The toolbar shows the
+    // inline style controls for as long as the edit is open, whatever the tool.
     void openTextAtPoint(clientX, clientY, { force: true, objectIndex });
   };
 
@@ -876,6 +896,8 @@ export function PageView({
         requestedReflowWidth ?? edit.reflow.width,
         wrapMeasure,
         layoutChanged,
+        // Enter in the editor is a real line break: reflow keeps it.
+        hardBreaksAfter(edit.original, committed),
       );
       if (!plan && committed.split("\n").length !== oldLines.length) {
         // The wrap settled back into the document's own breaks (a Shift+Enter
@@ -1249,13 +1271,65 @@ export function PageView({
       )}
       style={{ width: w, height: h, scrollMarginTop: 16 }}
       onPointerDown={() => {
-        if (app.tool === "select") {
+        // Edit text can now open custom text boxes too, so a press elsewhere
+        // on the page releases that selection just as it does in Move/select.
+        if (app.tool === "select" || app.tool === "edittext") {
           window.dispatchEvent(
             new CustomEvent("pdfwb:object-selection", { detail: null }),
           );
           app.setSelected(null);
           app.setSelectedField(null);
+        } else if (app.tool === "read" && app.selected) {
+          // A text box opened by double-click while reading (below) is
+          // released by a press elsewhere, like in the editing tools.
+          const selected = (app.annotations[app.selected.page] ?? []).find(
+            (a) => a.id === app.selected!.id,
+          );
+          if (selected?.kind === "text") app.setSelected(null);
         }
+      }}
+      onDoubleClick={(e) => {
+        // Double-click edits text even with no tool armed (Read is the default
+        // state, and the first thing people try). Annotations are click-through
+        // while reading, so custom text boxes are hit-tested by geometry here;
+        // anything else falls through to the PDF text under the pointer.
+        if (
+          app.tool !== "read" ||
+          app.pendingStamp ||
+          (app.docPermissions.restricted && !app.docPermissions.modify)
+        )
+          return;
+        const box = Array.from(
+          wrapRef.current?.querySelectorAll<HTMLElement>(
+            "[data-text-annotation]:not([data-annotation-locked])",
+          ) ?? [],
+        ).find((el) => {
+          const r = el.getBoundingClientRect();
+          return (
+            e.clientX >= r.left &&
+            e.clientX <= r.right &&
+            e.clientY >= r.top &&
+            e.clientY <= r.bottom
+          );
+        });
+        if (box?.dataset.textAnnotation) {
+          const id = box.dataset.textAnnotation;
+          // Already being edited: the double-click is a word selection in it.
+          if (box.querySelector("[contenteditable]")) return;
+          window.getSelection()?.removeAllRanges();
+          app.setSelected({ page: pageIndex, id });
+          app.setEditRequestId(id);
+          return;
+        }
+        // Form widgets, links, buttons and open editors keep their own
+        // double-click (select a word in a field, etc.).
+        if (
+          (e.target as HTMLElement).closest?.(
+            "input, textarea, select, button, a, [contenteditable], [role='dialog']",
+          )
+        )
+          return;
+        void openTextAtPoint(e.clientX, e.clientY, { force: true });
       }}
       onDragOver={(e) => {
         // Only intercept palette-field drags (dataTransfer data is
@@ -1324,6 +1398,16 @@ export function PageView({
           saving={savingEdit}
           onCommit={commitInlineEdit}
           onCancel={() => setInlineEdit(null)}
+          confirmDiscard={() =>
+            app.requestConfirm({
+              title: "Discard text changes?",
+              message: "Your changes to this text haven't been saved.",
+              confirmLabel: "Discard",
+              cancelLabel: "Keep editing",
+              tone: "danger",
+              initialFocus: "cancel",
+            })
+          }
         />
       )}
     </div>

@@ -141,6 +141,9 @@ export interface ConfirmRequest {
   cancelLabel?: string;
   /** "danger" renders the confirm button in destructive style. */
   tone?: "default" | "danger";
+  /** Which button takes focus (and so Enter). Defaults to "confirm"; use
+   *  "cancel" when a reflexive Enter must not throw work away. */
+  initialFocus?: "confirm" | "cancel";
   /** Optional dropdown between message and buttons (e.g. OCR language).
    *  Changes report immediately via onChange — the request object stays
    *  inert, so cancelling never rolls a selection back. */

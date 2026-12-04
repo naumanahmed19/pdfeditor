@@ -15,6 +15,7 @@ export function ConfirmModal() {
   const app = useApp();
   const req = app.confirmPrompt;
   const confirmRef = useRef<HTMLButtonElement>(null);
+  const cancelRef = useRef<HTMLButtonElement>(null);
 
   // The request object is inert, so the optional dropdown needs local state;
   // changes are pushed out through req.select.onChange as they happen.
@@ -25,8 +26,13 @@ export function ConfirmModal() {
 
   useEffect(() => {
     if (!req) return;
-    // Focus the confirm button so Enter/Space settle the dialog.
-    const t = setTimeout(() => confirmRef.current?.focus(), 30);
+    // Focus the confirm button so Enter/Space settle the dialog — or the
+    // cancel button when the request marks that as the safe default.
+    const t = setTimeout(
+      () =>
+        (req.initialFocus === "cancel" ? cancelRef : confirmRef).current?.focus(),
+      30,
+    );
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         e.preventDefault();
@@ -104,6 +110,7 @@ export function ConfirmModal() {
 
         <div className="flex justify-end gap-2 pt-4">
           <Button
+            ref={cancelRef}
             variant="outline"
             size="sm"
             onClick={() => app.answerConfirm(false)}

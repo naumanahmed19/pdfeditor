@@ -91,6 +91,44 @@ describe("BlockTextEditor", () => {
     expect(onCancel).toHaveBeenCalledTimes(1);
   });
 
+  it("asks before Escape discards typed text", async () => {
+    const onCancel = vi.fn();
+    const onCommit = vi.fn();
+    let answer: (discard: boolean) => void = () => {};
+    const confirmDiscard = vi.fn(
+      () => new Promise<boolean>((resolve) => (answer = resolve)),
+    );
+    const { container } = render(
+      <div data-text-annotation={ann.id}>
+        <BlockTextEditor
+          ann={ann}
+          scale={1}
+          onChange={vi.fn()}
+          onSize={vi.fn()}
+          onCommit={onCommit}
+          onCancel={onCancel}
+          confirmDiscard={confirmDiscard}
+          onBoxPatch={vi.fn()}
+        />
+      </div>,
+    );
+    const editor = container.querySelector('[contenteditable="true"]')!;
+    await waitFor(() => expect(editor.textContent).toBe("hello"));
+
+    editor.querySelector("p,span,div")!.textContent = "hello world";
+    fireEvent.keyDown(editor, { key: "Escape" });
+    expect(confirmDiscard).toHaveBeenCalledTimes(1);
+    expect(onCancel).not.toHaveBeenCalled();
+
+    // The question took focus: that must not save the half-finished text.
+    fireEvent.blur(editor);
+    fireEvent.pointerDown(document.body);
+    expect(onCommit).not.toHaveBeenCalled();
+
+    answer(true);
+    await waitFor(() => expect(onCancel).toHaveBeenCalledTimes(1));
+  });
+
   it("keeps whole-box toolbar patches in the active edit draft", async () => {
     const onBoxPatch = vi.fn();
     render(
