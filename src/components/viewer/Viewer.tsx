@@ -27,6 +27,7 @@ import {
 import { toast } from "sonner";
 import { useAppSelector, shallowEqual } from "../../store";
 import { cn, uid } from "../../lib/utils";
+import { isTauriMobile } from "../../lib/tauri";
 import { attachTextSelection } from "../../lib/textselect";
 import { MARKUP_LABEL } from "../../lib/markup";
 import type { Annotation, MarkupStyle, Screen } from "../../types";
@@ -714,7 +715,9 @@ export function WelcomeScreen() {
           Read, annotate, sign &amp; edit PDFs.
         </p>
         <p className="pt-0.5 text-xs text-muted-foreground/70">
-          Tip: drag a PDF anywhere onto this page to open it.
+          {isTauriMobile
+            ? "Open a PDF from Files or share one into PickPDF."
+            : "Tip: drag a PDF anywhere onto this page to open it."}
         </p>
 
         <div className="grid gap-10 pt-10 md:grid-cols-2">

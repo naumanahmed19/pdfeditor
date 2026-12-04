@@ -2,8 +2,8 @@
 
 PickPDF's Android application uses the same Tauri and React codebase as the
 desktop application. Its package ID is `com.xvelopers.pickpdf`, its minimum
-Android version is API 24, and it targets the current SDK installed by the
-Android toolchain. PDF files can be opened or shared into PickPDF, and exported
+Android version is API 24 and the target SDK is API 36. PDF files can be opened
+or shared into PickPDF, and exported
 files use Android's system document picker.
 
 ## Local prerequisites
@@ -74,15 +74,40 @@ storeFile=C:\Users\<you>\pickpdf-upload.jks
 Never commit the keystore or its password. Losing the upload key means asking
 Google to reset it, so keep a backup.
 
-The **Verify Android application** workflow has a manual **Build signed
-release bundle** job (Actions > Verify Android application > Run workflow). It
-needs three repository secrets: `ANDROID_KEYSTORE_BASE64` (the keystore file,
-base64-encoded), `ANDROID_KEY_ALIAS` and `ANDROID_KEY_PASSWORD`. The job fails
-if the native library is not aligned for 16 KB memory pages, which Google Play
-requires; the linker setting for that lives in `src-tauri/.cargo/config.toml`.
+## First Google Play release
 
-For the first release, create the app in Google Play Console, enable Play App
-Signing, upload the signed AAB to an internal testing track, complete the store
-listing and policy forms, and test it before promoting the release. Automated
-Play uploads can be added after the first application and service-account
-permissions are established.
+Run **Verify Android application** from `main` with `play_track=none`. The signed
+`pickpdf-android-release` artifact contains the AAB to upload in Play Console.
+The workflow reads `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEY_ALIAS` and
+`ANDROID_KEY_PASSWORD` from repository secrets and verifies the bundle signature
+and packaged ARM64 libraries' 16 KB ELF page alignment. The Android linker flags
+are set in `src-tauri/build.rs`.
+
+Register `com.xvelopers.pickpdf`, enroll it in Play App Signing, and upload the
+first signed AAB to the internal track in Play Console. Complete the app-content
+declarations and use the [English store listing kit](google-play/en-US/listing.md).
+Review the Data safety form against the shipped app, including the optional AI
+providers and any model downloads, before certifying those answers.
+
+## Automated Google Play releases
+
+Release Please dispatches an Android build at each new version tag. Set the GitHub
+repository variable `GOOGLE_PLAY_AUTO_TRACK` to `internal` or `production` after
+onboarding and verification. The default `none` builds and retains the signed
+bundle. The same workflow can be run manually with `play_track=internal` from
+`main` or a version tag, and with `play_track=production` from the exact version tag.
+
+Enable the Google Play Android Developer API in Google Cloud and give a dedicated
+service account release permissions for PickPDF in Play Console. Configure GitHub
+OIDC in a Google Cloud Workload Identity Provider restricted to this repository
+and the Android workflow on `main` or release tags. Grant the federated identity
+`roles/iam.workloadIdentityUser` on the publishing service account. Set these GitHub
+repository variables to enable authentication:
+
+- `GOOGLE_PLAY_WORKLOAD_IDENTITY_PROVIDER` is the provider's full resource name.
+- `GOOGLE_PLAY_SERVICE_ACCOUNT` is the publishing service account's email.
+
+Google Play's review and rollout status is visible in Play Console after the
+workflow commits its release edit. An existing version code is reusable only with
+the original signed AAB. Re-run a failed publish job with that artifact, or use a
+new version for changed bundle bytes.

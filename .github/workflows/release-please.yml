@@ -40,3 +40,13 @@ jobs:
           gh workflow run release-desktop.yml
           --repo "$GITHUB_REPOSITORY"
           --ref "$RELEASE_TAG"
+
+      - name: Start Android release build
+        if: ${{ steps.release.outputs.release_created == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ steps.release.outputs.tag_name }}
+          PLAY_TRACK: ${{ vars.GOOGLE_PLAY_AUTO_TRACK }}
+        run: |
+          gh workflow run android.yml --repo "$GITHUB_REPOSITORY" --ref "$RELEASE_TAG" \
+            -f play_track="${PLAY_TRACK:-none}"
