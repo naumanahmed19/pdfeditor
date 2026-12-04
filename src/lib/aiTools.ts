@@ -93,7 +93,16 @@ export function editorToolMessages(
     `Current editor state: ${stateJson}.`;
   const prompted =
     model.toolCalling === "prompted"
-      ? ` Return only {"name":"tool_name","arguments":{...}} or {"name":"none","arguments":{}}. Available tools: ${JSON.stringify(EDITOR_TOOL_DEFINITIONS)}.`
+      ? // Small prompted models copy the example literally, so every example
+        // carries real, filled-in arguments (a placeholder such as
+        // `"arguments":{...}` came back as an empty object).
+        " Reply with one JSON object and nothing else. Always fill in the arguments from the user's words. Examples:\n" +
+        '"zoom to 150%" -> {"name":"set_zoom","arguments":{"percent":150}}\n' +
+        '"find revenue" -> {"name":"search_document","arguments":{"query":"revenue"}}\n' +
+        '"go to page 2" -> {"name":"navigate_to_page","arguments":{"page":2}}\n' +
+        '"fit to width" -> {"name":"fit_view","arguments":{"mode":"width"}}\n' +
+        '"what is the revenue growth?" -> {"name":"none","arguments":{}}\n' +
+        `Available tools: ${JSON.stringify(EDITOR_TOOL_DEFINITIONS)}.`
       : " If no tool applies, reply with NONE.";
   return [
     { role: "system", content: base + prompted },
@@ -101,9 +110,30 @@ export function editorToolMessages(
   ];
 }
 
+/** The first brace-balanced `{…}` in the text, ignoring braces inside strings. */
+function firstJsonObject(text: string): string | undefined {
+  const start = text.indexOf("{");
+  if (start === -1) return undefined;
+  let depth = 0;
+  let inString = false;
+  for (let i = start; i < text.length; i++) {
+    const ch = text[i];
+    if (inString) {
+      if (ch === "\\") i++;
+      else if (ch === '"') inString = false;
+    } else if (ch === '"') inString = true;
+    else if (ch === "{") depth++;
+    else if (ch === "}" && --depth === 0) return text.slice(start, i + 1);
+  }
+  return undefined;
+}
+
 function parseJsonCall(text: string): { name?: unknown; arguments?: unknown } | null {
   const candidates = [
     text.match(/<tool_call>\s*([\s\S]*?)\s*<\/tool_call>/i)?.[1],
+    // The first complete object: small models often append a stray ";" or echo
+    // further examples after their answer, which breaks a greedy match.
+    firstJsonObject(text),
     text.match(/\{[\s\S]*\}/)?.[0],
   ].filter((value): value is string => Boolean(value));
   for (const candidate of candidates) {
@@ -129,14 +159,98 @@ function parseGemmaCall(text: string): { name: string; arguments: Record<string,
   return { name: match[1], arguments: args };
 }
 
-/** Parse and schema-check model output before it reaches editor state. */
-export function parseEditorToolCall(raw: string): EditorToolCall | null {
-  const parsed = parseJsonCall(raw) ?? parseGemmaCall(raw);
+const TOOL_NAMES = ["navigate_to_page", "set_zoom", "fit_view", "search_document"] as const;
+
+/** Last resort for malformed JSON such as `{"name":"set_zoom","arguments":}`. */
+function parseNameOnly(text: string): { name: string; arguments: Record<string, unknown> } | null {
+  const name = text.match(/"name"\s*:\s*"([a-z_]+)"/i)?.[1];
+  return name ? { name, arguments: {} } : null;
+}
+
+/**
+ * Small models often choose the right tool but leave its arguments empty. The
+ * tool choice is the hard part; the argument is usually stated plainly in the
+ * command, so read it from there instead of dropping the call.
+ */
+function inferArguments(
+  name: string,
+  input: string,
+  state?: { currentPage: number; totalPages: number },
+): Record<string, unknown> {
+  const text = normalizeEditorCommand(input).trim();
+  if (name === "set_zoom") {
+    const percent = text.match(/(\d+(?:\.\d+)?)\s*(?:%|percent)?/i)?.[1];
+    if (percent) return { percent: Number(percent) };
+    if (/\bactual size\b/i.test(text)) return { percent: 100 };
+    return {};
+  }
+  if (name === "fit_view") {
+    if (/\bwidth\b/i.test(text)) return { mode: "width" };
+    if (/\b(?:page|whole|full|entire|height)\b/i.test(text)) return { mode: "page" };
+    return {};
+  }
+  if (name === "navigate_to_page") {
+    const page = text.match(/\b(\d{1,5})\b/)?.[1];
+    if (page) return { page: Number(page) };
+    if (!state) return {};
+    if (/\bnext\b/i.test(text)) return { page: Math.min(state.totalPages, state.currentPage + 1) };
+    if (/\b(?:previous|prev|back)\b/i.test(text)) return { page: Math.max(1, state.currentPage - 1) };
+    if (/\bfirst\b/i.test(text)) return { page: 1 };
+    if (/\blast\b/i.test(text)) return { page: state.totalPages };
+    return {};
+  }
+  if (name === "search_document") {
+    const quoted = text.match(/["“'‘]([^"”'’]+)["”'’]/)?.[1];
+    if (quoted) return { query: quoted };
+    const rest = text.match(
+      /\b(?:search(?:\s+the\s+(?:document|pdf))?|find|locate|highlight|look\s+up)\b\s*(?:for\s+)?(?:all\s+|every\s+)?(?:(?:occurrences?|instances?|mentions?)\s+of\s+)?(?:the\s+(?:word|phrase|text)\s+)?(.+)$/i,
+    )?.[1];
+    const query = rest
+      ?.replace(/\s+(?:in|within|inside)\s+(?:the|this)\s+(?:document|pdf|file|page)\b.*$/i, "")
+      .replace(/[.?!]+$/, "")
+      .trim();
+    return query ? { query } : {};
+  }
+  return {};
+}
+
+/**
+ * Parse and schema-check model output before it reaches editor state. When the
+ * original command is supplied, a recognised tool with missing or invalid
+ * arguments is completed from the command text.
+ */
+export function parseEditorToolCall(
+  raw: string,
+  input?: string,
+  state?: { currentPage: number; totalPages: number },
+): EditorToolCall | null {
+  const parsed = parseJsonCall(raw) ?? parseGemmaCall(raw) ?? parseNameOnly(raw);
   if (!parsed || typeof parsed.name !== "string") return null;
   const args =
     parsed.arguments && typeof parsed.arguments === "object"
       ? (parsed.arguments as Record<string, unknown>)
       : {};
+  const strict = validateEditorToolCall(parsed.name, args);
+  if (input === undefined) return strict;
+  // "next page" / "previous page" carry no number, and small models get the
+  // arithmetic wrong, so the editor state decides relative moves.
+  if (strict?.name === "navigate_to_page" && !/\d/.test(input)) {
+    const relative = validateEditorToolCall(
+      "navigate_to_page",
+      inferArguments("navigate_to_page", input, state),
+    );
+    if (relative) return relative;
+  }
+  if (strict) return strict;
+  if (!(TOOL_NAMES as readonly string[]).includes(parsed.name)) return null;
+  return validateEditorToolCall(parsed.name, inferArguments(parsed.name, input, state));
+}
+
+function validateEditorToolCall(
+  name: string,
+  args: Record<string, unknown>,
+): EditorToolCall | null {
+  const parsed = { name };
 
   if (parsed.name === "navigate_to_page") {
     const page = Number(args.page);
