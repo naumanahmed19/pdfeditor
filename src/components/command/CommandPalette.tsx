@@ -296,7 +296,7 @@ const EDITOR_TOOLS: Array<{
 const DOCUMENT_SCREENS = TOOL_DEFINITIONS.map((tool) => ({
   screen: tool.screen as Screen,
   label: tool.commandLabel ?? tool.title,
-  description: tool.description,
+  description: tool.tier === "pro" ? `Pro · ${tool.description}` : tool.description,
   icon: tool.icon,
   needsPdf: tool.category === "current",
   aliases: tool.aliases,

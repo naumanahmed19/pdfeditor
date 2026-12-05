@@ -1,4 +1,5 @@
 import {
+  Building2,
   Combine,
   Crop,
   Droplets,
@@ -33,6 +34,8 @@ export interface ToolDefinition {
   category: ToolCategory;
   aliases?: string[];
   menuOrder: number;
+  /** Paid tier this tool belongs to; omitted for free tools. */
+  tier?: "pro";
 }
 
 export const TOOL_DEFINITIONS: ToolDefinition[] = [
@@ -84,6 +87,30 @@ export const TOOL_DEFINITIONS: ToolDefinition[] = [
     category: "current",
     aliases: ["bates"],
     menuOrder: 30,
+  },
+  {
+    screen: "branding",
+    title: "Branding",
+    menuLabel: "Branding…",
+    description: "Letterhead, cover pages, stamps, signature blocks, and templates in your firm's brand.",
+    icon: Building2,
+    category: "current",
+    aliases: [
+      "letterhead",
+      "brand kit",
+      "logo",
+      "firm",
+      "company",
+      "cover page",
+      "stamp",
+      "watermark",
+      "signature block",
+      "invoice",
+      "letter template",
+      "white label",
+    ],
+    menuOrder: 32,
+    tier: "pro",
   },
   {
     screen: "crop",
