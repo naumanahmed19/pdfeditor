@@ -48,7 +48,10 @@ import {
   HeaderFooterScreen,
   MergeScreen,
   OrganizeScreen,
+  PageNumbersScreen,
+  RotateScreen,
   SplitScreen,
+  UnlockScreen,
   WatermarkScreen,
 } from "./components/tools/ToolsScreens";
 import { CompareScreen } from "./components/tools/CompareScreen";
@@ -532,6 +535,9 @@ function Shell() {
             {app.screen === "welcome" && <WelcomeScreen />}
             {app.screen === "templates" && <TemplatesScreen />}
             {app.screen === "organize" && <OrganizeScreen />}
+            {app.screen === "rotate" && <RotateScreen />}
+            {app.screen === "pagenumbers" && <PageNumbersScreen />}
+            {app.screen === "unlock" && <UnlockScreen />}
             {app.screen === "createimages" && <ImagesToPdfScreen />}
             {app.screen === "createdoc" && <DocToPdfScreen />}
             {app.screen === "merge" && <MergeScreen />}

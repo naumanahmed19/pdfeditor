@@ -11,9 +11,12 @@ import {
   FileText,
   FileType2,
   Import,
+  Lock,
+  LockOpen,
   Minimize2,
   RotateCcw,
   RotateCw,
+  ShieldCheck,
   Trash2,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -48,11 +51,13 @@ import {
   mergeMixed,
   movePage,
   rotatePage,
+  rotatePages,
   splitPdfPages,
   type MergeInput,
 } from "../../lib/pdftools";
 import { loadPdf, renderPageToCanvas, type PdfDoc } from "../../lib/pdf";
 import {
+  downloadBlob,
   downloadBytes,
   downloadGeneratedZip,
   downloadZip,
@@ -1027,10 +1032,12 @@ export function SplitScreen() {
 
 /* ---------------- Export (text / HTML / images) ---------------- */
 
+const JPEG_EXPORT_QUALITY = 0.92;
+
 export function ExportScreen() {
   const app = useApp();
   const [previewPage, setPreviewPage] = useState(0);
-  const [busy, setBusy] = useState<null | "text" | "html" | "docx" | "png">(null);
+  const [busy, setBusy] = useState<null | "text" | "html" | "docx" | "png" | "jpg">(null);
 
   const pdf = app.pdf;
   const numPages = app.numPages;
@@ -1096,19 +1103,26 @@ export function ExportScreen() {
     }
   };
 
-  const exportImages = async () => {
-    setBusy("png");
+  const exportImages = async (format: "png" | "jpg") => {
+    setBusy(format);
     try {
-      const zipFiles: Array<{ name: string; data: Blob }> = [];
+      const mime = format === "png" ? "image/png" : "image/jpeg";
+      const images: Array<{ name: string; data: Blob }> = [];
       for (let i = 0; i < numPages; i++) {
         const canvas = document.createElement("canvas");
         await renderPageToCanvas(app.pdf!, i, canvas, 2);
         const blob = await new Promise<Blob>((resolve, reject) =>
-          canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("render failed"))), "image/png"),
+          canvas.toBlob(
+            (b) => (b ? resolve(b) : reject(new Error("render failed"))),
+            mime,
+            JPEG_EXPORT_QUALITY,
+          ),
         );
-        zipFiles.push({ name: `${name}-p${i + 1}.png`, data: blob });
+        images.push({ name: `${name}-p${i + 1}.${format}`, data: blob });
       }
-      await downloadZip(zipFiles, `${name}-images.zip`);
+      // A one-page document downloads as the image itself, not a one-file zip.
+      if (images.length === 1) downloadBlob(images[0].data, `${name}.${format}`);
+      else await downloadZip(images, `${name}-${format === "png" ? "images" : "jpg"}.zip`);
       toast.success(`Exported ${numPages} page image(s)`);
     } catch (err) {
       toast.error(`Export failed: ${err instanceof Error ? err.message : "error"}`);
@@ -1142,7 +1156,7 @@ export function ExportScreen() {
   return (
     <ToolShell
       title="Export"
-      description="Convert the document to plain text, HTML, a Word document, or page images."
+      description="Convert the document to plain text, HTML, a Word document, or PNG / JPG page images."
     >
       <div className="flex flex-wrap gap-6" data-testid="export-workspace">
         <PdfPagePreviewCard
@@ -1186,8 +1200,16 @@ export function ExportScreen() {
             "Renders every page as a high-resolution PNG and downloads them together as a zip.",
             <FileImage className="h-4 w-4" />,
             "Export PNGs (zip)",
-            () => void exportImages(),
+            () => void exportImages("png"),
             busy === "png",
+          )}
+          {card(
+            "JPG images (.jpg, zip)",
+            "Renders every page as a high-resolution JPG — smaller files, best for sharing and photos.",
+            <FileImage className="h-4 w-4" />,
+            "Export JPGs (zip)",
+            () => void exportImages("jpg"),
+            busy === "jpg",
           )}
         </div>
       </div>
@@ -1206,7 +1228,7 @@ export function WatermarkScreen() {
   const [color, setColor] = useState("#dc2626");
   const [diagonal, setDiagonal] = useState(true);
   const [numSize, setNumSize] = useState(10);
-  const [numPos, setNumPos] = useState<"bottom-center" | "bottom-right">("bottom-center");
+  const [numPos, setNumPos] = useState<PageNumberPosition>("bottom-center");
 
   const pdf = app.pdf;
   const pageCount = app.numPages;
@@ -1252,20 +1274,13 @@ export function WatermarkScreen() {
               {text.trim()}
             </span>
           )}
-          <span
-            data-testid="page-number-preview-text"
-            aria-hidden="true"
-            className="pointer-events-none absolute whitespace-nowrap leading-none text-neutral-500"
-            style={{
-              bottom: 24 * previewScale,
-              fontSize: numSize * previewScale,
-              ...(numPos === "bottom-center"
-                ? { left: "50%", transform: "translateX(-50%)" }
-                : { right: 36 * previewScale }),
-            }}
-          >
-            {previewPage + 1} / {pageCount}
-          </span>
+          <PageNumberPreview
+            pageIndex={previewPage}
+            pageCount={pageCount}
+            scale={previewScale}
+            fontSize={numSize}
+            position={numPos}
+          />
         </PdfPagePreviewCard>
 
         <div className="flex min-w-56 flex-1 flex-col gap-3" data-testid="watermark-controls">
@@ -1337,51 +1352,18 @@ export function WatermarkScreen() {
             </div>
           </div>
 
-          <div className="rounded-xl border bg-card p-4 text-sm shadow-shell">
-            <p className="font-medium">Page numbers</p>
-            <div className="mt-3 flex flex-col gap-3">
-              <label className="flex flex-col gap-1.5 text-xs text-muted-foreground">
-                Size
-                <Select
-                  value={numSize}
-                  onChange={(e) => setNumSize(Number(e.target.value))}
-                  aria-label="Page number size"
-                  className="w-full text-xs text-foreground"
-                >
-                  {[8, 9, 10, 11, 12, 14].map((s) => (
-                    <option key={s} value={s}>
-                      {s} pt
-                    </option>
-                  ))}
-                </Select>
-              </label>
-              <label className="flex flex-col gap-1.5 text-xs text-muted-foreground">
-                Position
-                <Select
-                  value={numPos}
-                  onChange={(e) =>
-                    setNumPos(e.target.value as "bottom-center" | "bottom-right")
-                  }
-                  aria-label="Page number position"
-                  className="w-full text-xs text-foreground"
-                >
-                  <option value="bottom-center">Bottom center</option>
-                  <option value="bottom-right">Bottom right</option>
-                </Select>
-              </label>
-              <Button
-                variant="outline"
-                onClick={() =>
-                  void app.applyBytesOp(
-                    (b) => addPageNumbers(b, { fontSize: numSize, position: numPos }),
-                    "Page numbers added",
-                  )
-                }
-              >
-                Add page numbers
-              </Button>
-            </div>
-          </div>
+          <PageNumbersCard
+            fontSize={numSize}
+            position={numPos}
+            onFontSizeChange={setNumSize}
+            onPositionChange={setNumPos}
+            onApply={() =>
+              void app.applyBytesOp(
+                (b) => addPageNumbers(b, { fontSize: numSize, position: numPos }),
+                "Page numbers added",
+              )
+            }
+          />
 
           <Button variant="outline" className="gap-2" onClick={() => void app.downloadCurrent()}>
             <Download className="h-4 w-4" /> Save PDF
@@ -1389,6 +1371,380 @@ export function WatermarkScreen() {
         </div>
       </div>
     </ToolShell>
+  );
+}
+
+/* ---------------- Page numbers ---------------- */
+
+type PageNumberPosition = "bottom-center" | "bottom-right";
+
+/** Live "n / total" overlay matching where addPageNumbers will draw. */
+function PageNumberPreview({
+  pageIndex,
+  pageCount,
+  scale,
+  fontSize,
+  position,
+}: {
+  pageIndex: number;
+  pageCount: number;
+  scale: number;
+  fontSize: number;
+  position: PageNumberPosition;
+}) {
+  return (
+    <span
+      data-testid="page-number-preview-text"
+      aria-hidden="true"
+      className="pointer-events-none absolute whitespace-nowrap leading-none text-neutral-500"
+      style={{
+        bottom: 24 * scale,
+        fontSize: fontSize * scale,
+        ...(position === "bottom-center"
+          ? { left: "50%", transform: "translateX(-50%)" }
+          : { right: 36 * scale }),
+      }}
+    >
+      {pageIndex + 1} / {pageCount}
+    </span>
+  );
+}
+
+function PageNumbersCard({
+  fontSize,
+  position,
+  onFontSizeChange,
+  onPositionChange,
+  onApply,
+  primary = false,
+}: {
+  fontSize: number;
+  position: PageNumberPosition;
+  onFontSizeChange: (size: number) => void;
+  onPositionChange: (position: PageNumberPosition) => void;
+  onApply: () => void;
+  primary?: boolean;
+}) {
+  return (
+    <div className="rounded-xl border bg-card p-4 text-sm shadow-shell">
+      <p className="font-medium">Page numbers</p>
+      <div className="mt-3 flex flex-col gap-3">
+        <label className="flex flex-col gap-1.5 text-xs text-muted-foreground">
+          Size
+          <Select
+            value={fontSize}
+            onChange={(e) => onFontSizeChange(Number(e.target.value))}
+            aria-label="Page number size"
+            className="w-full text-xs text-foreground"
+          >
+            {[8, 9, 10, 11, 12, 14].map((s) => (
+              <option key={s} value={s}>
+                {s} pt
+              </option>
+            ))}
+          </Select>
+        </label>
+        <label className="flex flex-col gap-1.5 text-xs text-muted-foreground">
+          Position
+          <Select
+            value={position}
+            onChange={(e) => onPositionChange(e.target.value as PageNumberPosition)}
+            aria-label="Page number position"
+            className="w-full text-xs text-foreground"
+          >
+            <option value="bottom-center">Bottom center</option>
+            <option value="bottom-right">Bottom right</option>
+          </Select>
+        </label>
+        <Button variant={primary ? "default" : "outline"} onClick={onApply}>
+          Add page numbers
+        </Button>
+      </div>
+    </div>
+  );
+}
+
+export function PageNumbersScreen() {
+  const app = useApp();
+  const [previewPage, setPreviewPage] = useState(0);
+  const [fontSize, setFontSize] = useState(10);
+  const [position, setPosition] = useState<PageNumberPosition>("bottom-center");
+
+  const pdf = app.pdf;
+  const pageCount = app.numPages;
+  const page = pdf && previewPage < pageCount ? pdf.page(previewPage) : null;
+  const previewScale = page ? Math.min(480 / page.width, 560 / page.height) : 1;
+
+  if (!pdf || !page) {
+    return (
+      <ToolShell title="Page numbers" description="Number every page of the document.">
+        <NeedsDocument />
+      </ToolShell>
+    );
+  }
+
+  return (
+    <ToolShell
+      title="Page numbers"
+      description="Preview the numbering, then add it to every page of the open document."
+    >
+      <div className="flex flex-wrap gap-6" data-testid="pagenumbers-workspace">
+        <PdfPagePreviewCard
+          pdf={pdf}
+          page={page}
+          pageIndex={previewPage}
+          pageCount={pageCount}
+          scale={previewScale}
+          docVersion={app.docVersion}
+          onPageChange={setPreviewPage}
+          testId="pagenumbers-page-preview"
+        >
+          <PageNumberPreview
+            pageIndex={previewPage}
+            pageCount={pageCount}
+            scale={previewScale}
+            fontSize={fontSize}
+            position={position}
+          />
+        </PdfPagePreviewCard>
+
+        <div className="flex min-w-56 flex-1 flex-col gap-3" data-testid="pagenumbers-controls">
+          <PageNumbersCard
+            primary
+            fontSize={fontSize}
+            position={position}
+            onFontSizeChange={setFontSize}
+            onPositionChange={setPosition}
+            onApply={() =>
+              void app.applyBytesOp(
+                (b) => addPageNumbers(b, { fontSize, position }),
+                "Page numbers added",
+              )
+            }
+          />
+          <p className="px-1 text-xs leading-relaxed text-muted-foreground">
+            Need a custom format, a date, or Bates numbers?{" "}
+            <button
+              type="button"
+              className="font-medium text-foreground underline-offset-2 hover:underline"
+              onClick={() => app.setScreen("headerfooter")}
+            >
+              Use Headers &amp; footers
+            </button>
+            .
+          </p>
+          <Button variant="outline" className="gap-2" onClick={() => void app.downloadCurrent()}>
+            <Download className="h-4 w-4" /> Save PDF
+          </Button>
+        </div>
+      </div>
+    </ToolShell>
+  );
+}
+
+/* ---------------- Rotate pages ---------------- */
+
+export function RotateScreen() {
+  const app = useApp();
+  const pageCount = app.pdf ? app.numPages : 0;
+  const pageKeys = Array.from({ length: pageCount }, (_, i) => i);
+  const selection = useMultiSelection(pageKeys);
+
+  if (!app.pdf || !app.docBytes) {
+    return (
+      <ToolShell title="Rotate pages" description="Turn pages left, right, or upside down.">
+        <NeedsDocument />
+      </ToolShell>
+    );
+  }
+
+  // Pages can disappear under the selection (undo, another tool), so only
+  // ever act on indices that still exist.
+  const selected = [...selection.selectedKeys].filter((i) => i < pageCount);
+  const targets = selected.length ? selected : pageKeys;
+  const scope = selected.length
+    ? `${selected.length} selected page${selected.length === 1 ? "" : "s"}`
+    : `all ${pageCount} page${pageCount === 1 ? "" : "s"}`;
+
+  const rotate = (delta: number) =>
+    void app.applyBytesOp((b) => rotatePages(b, targets, delta), `Rotated ${scope}`);
+
+  return (
+    <ToolShell
+      title="Rotate pages"
+      description="Click pages to pick which ones to turn — with nothing selected, the whole document rotates."
+      width="full"
+    >
+      <div className="mb-4 flex flex-wrap items-center gap-2 rounded-xl border bg-card p-3 shadow-shell">
+        <Button variant="outline" className="h-8 gap-2" onClick={() => rotate(-90)}>
+          <RotateCcw className="h-4 w-4" /> Rotate left
+        </Button>
+        <Button variant="outline" className="h-8 gap-2" onClick={() => rotate(90)}>
+          <RotateCw className="h-4 w-4" /> Rotate right
+        </Button>
+        <Button variant="outline" className="h-8" onClick={() => rotate(180)}>
+          Flip 180°
+        </Button>
+        <span className="px-1 text-xs text-muted-foreground" data-testid="rotate-scope">
+          Applies to {scope}
+        </span>
+        <span className="flex-1" />
+        <Button variant="ghost" className="h-8" onClick={selection.toggleAll}>
+          {selection.allSelected ? "Clear selection" : "Select all"}
+        </Button>
+        <Button className="h-8 gap-2" onClick={() => void app.downloadCurrent()}>
+          <Download className="h-4 w-4" /> Save PDF
+        </Button>
+      </div>
+      <PdfPageSelectionGrid
+        key={app.docVersion}
+        pdf={app.pdf}
+        pageCount={pageCount}
+        selectedPages={selection.selectedKeys}
+        onSelect={(pageIndex, modifiers) =>
+          // Plain clicks toggle here: picking several pages to turn is the
+          // whole point, so it shouldn't need a modifier key.
+          modifiers.range
+            ? selection.selectWithModifiers(pageIndex, pageIndex, modifiers)
+            : selection.toggle(pageIndex)
+        }
+        onToggle={(pageIndex, isSelected) => selection.toggle(pageIndex, isSelected)}
+      />
+    </ToolShell>
+  );
+}
+
+/* ---------------- Unlock ---------------- */
+
+export function UnlockScreen() {
+  const app = useApp();
+  const [ownerPassword, setOwnerPassword] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [removed, setRemoved] = useState(false);
+
+  if (!app.pdf) {
+    return (
+      <ToolShell
+        title="Unlock PDF"
+        description="Remove a password or editing restrictions from a PDF."
+      >
+        <div className="rounded-xl border border-dashed bg-card px-6 py-10 text-center text-sm text-muted-foreground">
+          Open the protected PDF first (title bar → Open PDF, or drop it here). You'll be asked
+          for its password, then you can remove the protection.
+        </div>
+      </ToolShell>
+    );
+  }
+
+  const perms = app.docPermissions;
+  const unlockRestrictions = async () => {
+    if (!ownerPassword) return;
+    if (await app.unlockPermissions(ownerPassword)) setOwnerPassword("");
+    else toast.error("That permissions password wasn't accepted");
+  };
+  const removeProtection = async () => {
+    setBusy(true);
+    try {
+      await app.removePassword();
+      setRemoved(true);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <ToolShell
+      title="Unlock PDF"
+      description="Remove the password and restrictions from the open document. Nothing is uploaded — it all happens on this device."
+    >
+      <div className="max-w-xl rounded-xl border bg-card p-5 text-sm shadow-shell" data-testid="unlock-panel">
+        {app.activeProtected ? (
+          <div className="flex flex-col gap-4">
+            <p className="flex items-start gap-2 font-medium">
+              <Lock className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
+              {app.activeWrapped
+                ? "This document is locked to PickPDF."
+                : perms.restricted
+                  ? "This document is encrypted and restricts what you may do."
+                  : "This document is password-protected."}
+            </p>
+            {perms.restricted && (
+              <>
+                <ul className="flex flex-col gap-1 text-xs">
+                  <UnlockPermRow ok={perms.print} label="Printing" />
+                  <UnlockPermRow ok={perms.copy} label="Copying text & images" />
+                  <UnlockPermRow ok={perms.modify || perms.annotate} label="Editing & annotating" />
+                  <UnlockPermRow ok={perms.fillForms} label="Filling form fields" />
+                </ul>
+                <label className="flex flex-col gap-1.5 text-xs text-muted-foreground">
+                  Lift the restrictions with the permissions password
+                  <span className="flex gap-2">
+                    <Input
+                      type="password"
+                      value={ownerPassword}
+                      onChange={(e) => setOwnerPassword(e.target.value)}
+                      placeholder="Permissions password"
+                      className="text-foreground"
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter") void unlockRestrictions();
+                      }}
+                    />
+                    <Button
+                      variant="outline"
+                      disabled={!ownerPassword}
+                      onClick={() => void unlockRestrictions()}
+                    >
+                      Unlock
+                    </Button>
+                  </span>
+                </label>
+              </>
+            )}
+            <p className="text-xs leading-relaxed text-muted-foreground">
+              Removing protection needs owner rights — you'll be asked for the permissions
+              password if the one you opened the file with isn't enough. The file on disk stays
+              protected until you save.
+            </p>
+            <Button className="gap-2 self-start" disabled={busy} onClick={() => void removeProtection()}>
+              <LockOpen className="h-4 w-4" /> {busy ? "Working…" : "Remove protection"}
+            </Button>
+          </div>
+        ) : (
+          <div className="flex flex-col gap-4">
+            <p className="flex items-start gap-2 font-medium">
+              <LockOpen className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
+              {removed
+                ? "Protection removed. Save to write the unlocked file."
+                : "This document has no password or restrictions."}
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {removed && (
+                <Button className="gap-2" onClick={() => void app.downloadCurrent()}>
+                  <Download className="h-4 w-4" /> Save PDF
+                </Button>
+              )}
+              <Button
+                variant="outline"
+                className="gap-2"
+                onClick={() => app.setSecurityModalOpen(true)}
+              >
+                <ShieldCheck className="h-4 w-4" /> Protect this PDF…
+              </Button>
+            </div>
+          </div>
+        )}
+      </div>
+    </ToolShell>
+  );
+}
+
+function UnlockPermRow({ ok, label }: { ok: boolean; label: string }) {
+  return (
+    <li className="flex items-center gap-2">
+      <span className={ok ? "text-green-600" : "text-destructive"}>{ok ? "✓" : "✕"}</span>
+      {label}
+      {!ok && <span className="text-muted-foreground">(not allowed)</span>}
+    </li>
   );
 }
 

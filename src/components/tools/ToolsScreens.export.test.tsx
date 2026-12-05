@@ -57,6 +57,7 @@ describe("Export workspace", () => {
     expect(screen.getByRole("button", { name: "Export HTML" })).toBeTruthy();
     expect(screen.getByRole("button", { name: "Export Word" })).toBeTruthy();
     expect(screen.getByRole("button", { name: "Export PNGs (zip)" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Export JPGs (zip)" })).toBeTruthy();
 
     fireEvent.click(screen.getByRole("button", { name: "Next page" }));
     expect(screen.getByText("Page 2 / 4")).toBeTruthy();
