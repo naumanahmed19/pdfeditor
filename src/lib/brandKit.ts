@@ -7,6 +7,12 @@ import { useSyncExternalStore } from "react";
  */
 export type BrandFont = "sans" | "serif";
 
+/** A registration line such as "VAT no." / "GB 123 4567 89". */
+export interface BrandDetail {
+  label: string;
+  value: string;
+}
+
 export interface BrandKit {
   firmName: string;
   /** Short line under or beside the name, e.g. "Solicitors & Notaries". */
@@ -25,6 +31,13 @@ export interface BrandKit {
   stampProperties: boolean;
   /** Show the firm's logo and name in the app's title bar. */
   whiteLabel: boolean;
+  /** Company number, VAT number, regulator: a small line at the foot of the letterhead. */
+  details: BrandDetail[];
+  /** The firm's existing letterhead (PDF, PNG or JPEG) as a data URL, or null. */
+  ownLetterheadDataUrl: string | null;
+  /** Points the uploaded letterhead's own header and footer occupy. */
+  ownLetterheadTop: number;
+  ownLetterheadBottom: number;
 }
 
 export const EMPTY_BRAND_KIT: BrandKit = {
@@ -38,18 +51,38 @@ export const EMPTY_BRAND_KIT: BrandKit = {
   signerTitle: "",
   stampProperties: true,
   whiteLabel: false,
+  details: [],
+  ownLetterheadDataUrl: null,
+  ownLetterheadTop: 110,
+  ownLetterheadBottom: 60,
 };
 
 export const BRAND_KIT_STORAGE_KEY = "pickpdf.brandKit.v1";
 /** Keeps the saved kit well inside the browser's storage quota. */
 export const MAX_LOGO_BYTES = 1_000_000;
+/** The uploaded letterhead file; larger than a logo, still inside the quota. */
+export const MAX_LETTERHEAD_BYTES = 1_500_000;
+export const MAX_DETAILS = 6;
 const MAX_TEXT_LENGTH = 200;
+const LETTERHEAD_DATA_URL = /^data:(application\/pdf|image\/png|image\/jpeg);base64,[A-Za-z0-9+/]+=*$/;
 const LOGO_DATA_URL = /^data:image\/(png|jpeg);base64,[A-Za-z0-9+/]+=*$/;
 const HEX_COLOR = /^#[0-9a-fA-F]{6}$/;
 const FILE_MARKER = "pickpdf-brand-kit";
 
 export function isSupportedLogo(dataUrl: string): boolean {
   return LOGO_DATA_URL.test(dataUrl);
+}
+
+export function isSupportedLetterhead(dataUrl: string): boolean {
+  return LETTERHEAD_DATA_URL.test(dataUrl);
+}
+
+/** The registration details as one footer line, e.g. "VAT no. GB 123 · Company no. 0456". */
+export function detailsLine(kit: BrandKit): string {
+  return kit.details
+    .filter((detail) => detail.value.trim())
+    .map((detail) => [detail.label.trim(), detail.value.trim()].filter(Boolean).join(" "))
+    .join("  \u00b7  ");
 }
 
 /** True when the kit has nothing a branding tool could draw. */
@@ -62,6 +95,12 @@ export function sanitizeBrandKit(value: unknown): BrandKit {
   const raw = (value && typeof value === "object" ? value : {}) as Record<string, unknown>;
   const text = (v: unknown) => (typeof v === "string" ? v.slice(0, MAX_TEXT_LENGTH) : "");
   const flag = (v: unknown, fallback: boolean) => (typeof v === "boolean" ? v : fallback);
+  const points = (v: unknown, fallback: number) =>
+    typeof v === "number" && Number.isFinite(v) ? Math.min(400, Math.max(0, Math.round(v))) : fallback;
+  const details = (Array.isArray(raw.details) ? raw.details : [])
+    .filter((d): d is Record<string, unknown> => Boolean(d) && typeof d === "object")
+    .slice(0, MAX_DETAILS)
+    .map((d) => ({ label: text(d.label).slice(0, 40), value: text(d.value).slice(0, 80) }));
   return {
     firmName: text(raw.firmName),
     tagline: text(raw.tagline),
@@ -79,6 +118,13 @@ export function sanitizeBrandKit(value: unknown): BrandKit {
     signerTitle: text(raw.signerTitle),
     stampProperties: flag(raw.stampProperties, EMPTY_BRAND_KIT.stampProperties),
     whiteLabel: flag(raw.whiteLabel, EMPTY_BRAND_KIT.whiteLabel),
+    details,
+    ownLetterheadDataUrl:
+      typeof raw.ownLetterheadDataUrl === "string" && isSupportedLetterhead(raw.ownLetterheadDataUrl)
+        ? raw.ownLetterheadDataUrl
+        : null,
+    ownLetterheadTop: points(raw.ownLetterheadTop, EMPTY_BRAND_KIT.ownLetterheadTop),
+    ownLetterheadBottom: points(raw.ownLetterheadBottom, EMPTY_BRAND_KIT.ownLetterheadBottom),
   };
 }
 

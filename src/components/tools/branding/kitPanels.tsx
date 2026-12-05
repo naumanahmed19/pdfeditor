@@ -4,13 +4,19 @@ import { PDFDocument } from "pdf-lib";
 import { toast } from "sonner";
 import { useApp } from "../../../store";
 import {
+  MAX_DETAILS,
+  MAX_LETTERHEAD_BYTES,
   MAX_LOGO_BYTES,
+  dataUrlToBytes,
+  isBrandKitEmpty,
+  isSupportedLetterhead,
   isSupportedLogo,
   parseBrandKitFile,
   serializeBrandKit,
   setBrandKit,
   updateBrandKit,
   useBrandKit,
+  type BrandDetail,
   type BrandFont,
   type BrandKit,
 } from "../../../lib/brandKit";
@@ -80,6 +86,9 @@ export function BrandKitPanel({ active, pro }: PanelProps) {
   const kit = useBrandKit();
   const logoInput = useRef<HTMLInputElement>(null);
   const importInput = useRef<HTMLInputElement>(null);
+  const letterheadInput = useRef<HTMLInputElement>(null);
+  // A firm that only uploaded its own letterhead should see that, not an error.
+  const previewLayout = kit.ownLetterheadDataUrl && isBrandKitEmpty(kit) ? "own" : "classic";
 
   const chooseLogo = async (file: File | undefined) => {
     if (!file) return;
@@ -94,6 +103,31 @@ export function BrandKitPanel({ active, pro }: PanelProps) {
     }
     save({ logoDataUrl: dataUrl });
   };
+
+  const chooseLetterhead = async (file: File | undefined) => {
+    if (!file) return;
+    if (file.size > MAX_LETTERHEAD_BYTES) {
+      toast.error(`Use a letterhead file under ${formatBytes(MAX_LETTERHEAD_BYTES)}`);
+      return;
+    }
+    const dataUrl = await readFile(file, "dataUrl");
+    if (!isSupportedLetterhead(dataUrl)) {
+      toast.error("Use a PDF, PNG or JPEG letterhead");
+      return;
+    }
+    if (dataUrl.startsWith("data:application/pdf")) {
+      try {
+        await PDFDocument.load(dataUrlToBytes(dataUrl));
+      } catch {
+        toast.error("This PDF could not be read. If it has a password, remove it first.");
+        return;
+      }
+    }
+    save({ ownLetterheadDataUrl: dataUrl });
+  };
+
+  const setDetail = (index: number, patch: Partial<BrandDetail>) =>
+    save({ details: kit.details.map((d, i) => (i === index ? { ...d, ...patch } : d)) });
 
   const importKit = async (file: File | undefined) => {
     if (!file) return;
@@ -121,7 +155,7 @@ export function BrandKitPanel({ active, pro }: PanelProps) {
           testId="brand-kit-preview"
           active={active}
           deps={[kit]}
-          build={async () => applyLetterhead(await blankPage(), { kit, layout: "classic" })}
+          build={async () => applyLetterhead(await blankPage(), { kit, layout: previewLayout })}
         />
       }
     >
@@ -195,6 +229,119 @@ export function BrandKitPanel({ active, pro }: PanelProps) {
           )}
           <span className="text-[11px] text-muted-foreground">PNG or JPEG</span>
         </div>
+      </Card>
+
+      <Card
+        title="Registration details"
+        hint="Company number, VAT number, regulator. Printed as a small line at the foot of your letterhead."
+      >
+        {kit.details.map((detail, index) => (
+          <div key={index} className="flex items-center gap-2">
+            <Input
+              value={detail.label}
+              onChange={(e) => setDetail(index, { label: e.target.value })}
+              placeholder="VAT no."
+              aria-label={`Detail ${index + 1} label`}
+              className={`${inputClass} w-28 shrink-0`}
+            />
+            <Input
+              value={detail.value}
+              onChange={(e) => setDetail(index, { value: e.target.value })}
+              placeholder="GB 123 4567 89"
+              aria-label={`Detail ${index + 1} value`}
+              className={inputClass}
+            />
+            <Button
+              size="icon"
+              variant="ghost"
+              className="h-7 w-7 shrink-0"
+              aria-label={`Remove detail ${index + 1}`}
+              onClick={() => save({ details: kit.details.filter((_, i) => i !== index) })}
+            >
+              <Trash2 className="h-4 w-4" />
+            </Button>
+          </div>
+        ))}
+        <Button
+          size="sm"
+          variant="outline"
+          className="gap-2 self-start"
+          disabled={kit.details.length >= MAX_DETAILS}
+          onClick={() => save({ details: [...kit.details, { label: "", value: "" }] })}
+        >
+          <Plus className="h-4 w-4" /> Add detail
+        </Button>
+      </Card>
+
+      <Card
+        title="Your own letterhead"
+        hint={
+          'Already have a letterhead from your designer? Upload it and pick "Your own" as the layout in Letterhead and Templates. It is placed behind the page, exactly as designed.'
+        }
+      >
+        <div className="flex flex-wrap items-center gap-2">
+          <input
+            ref={letterheadInput}
+            type="file"
+            accept="application/pdf,image/png,image/jpeg"
+            aria-label="Letterhead file"
+            className="hidden"
+            onChange={(e) => {
+              void chooseLetterhead(e.target.files?.[0]);
+              e.target.value = "";
+            }}
+          />
+          <Button
+            size="sm"
+            variant="outline"
+            className="gap-2"
+            onClick={() => letterheadInput.current?.click()}
+          >
+            <Upload className="h-4 w-4" />
+            {kit.ownLetterheadDataUrl ? "Replace letterhead" : "Upload letterhead"}
+          </Button>
+          {kit.ownLetterheadDataUrl && (
+            <Button
+              size="sm"
+              variant="outline"
+              className="gap-2"
+              onClick={() => save({ ownLetterheadDataUrl: null })}
+            >
+              <Trash2 className="h-4 w-4" /> Remove
+            </Button>
+          )}
+          <span className="text-[11px] text-muted-foreground">
+            {kit.ownLetterheadDataUrl ? "Letterhead added" : "PDF (first page), PNG or JPEG"}
+          </span>
+        </div>
+        {kit.ownLetterheadDataUrl && (
+          <div className="grid grid-cols-2 gap-3">
+            <Field label="Header height (pt)">
+              <Input
+                type="number"
+                min={0}
+                max={400}
+                value={kit.ownLetterheadTop}
+                onChange={(e) => save({ ownLetterheadTop: Number(e.target.value) || 0 })}
+                className={inputClass}
+              />
+            </Field>
+            <Field label="Footer height (pt)">
+              <Input
+                type="number"
+                min={0}
+                max={400}
+                value={kit.ownLetterheadBottom}
+                onChange={(e) => save({ ownLetterheadBottom: Number(e.target.value) || 0 })}
+                className={inputClass}
+              />
+            </Field>
+            <p className="col-span-2 text-xs text-muted-foreground">
+              How much of the page your design uses at the top and bottom. Templates and "Make room
+              for it" keep text out of these areas. 72 pt is one inch.
+            </p>
+          </div>
+        )}
       </Card>
 
       <Card title="Default signatory" hint="Used for signature blocks and letters.">

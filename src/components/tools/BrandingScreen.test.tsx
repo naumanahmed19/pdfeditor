@@ -116,6 +116,20 @@ describe("BrandingScreen", () => {
     expect(panel().getByTestId("invoice-total").textContent).toContain("$300.00");
   });
 
+  it("saves registration details and offers the firm's own letterhead as a layout", () => {
+    render(<BrandingScreen />);
+    fireEvent.click(panel().getByRole("button", { name: "Add detail" }));
+    fireEvent.change(panel().getByLabelText("Detail 1 label"), { target: { value: "VAT no." } });
+    fireEvent.change(panel().getByLabelText("Detail 1 value"), { target: { value: "GB 123" } });
+    expect(JSON.parse(localStorage.getItem(BRAND_KIT_STORAGE_KEY)!).details).toEqual([
+      { label: "VAT no.", value: "GB 123" },
+    ]);
+    expect(panel().getByRole("button", { name: "Upload letterhead" })).toBeTruthy();
+
+    openTab("Letterhead");
+    expect(panel().getByRole("radio", { name: "Your own" })).toBeTruthy();
+  });
+
   it("remembers the brand kit on this device", () => {
     render(<BrandingScreen />);
     fireEvent.change(firmName(), { target: { value: "Acme Legal" } });

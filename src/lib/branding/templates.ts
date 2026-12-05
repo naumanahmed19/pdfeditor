@@ -41,12 +41,13 @@ interface TemplateBase {
 
 /** A new document whose every page carries the letterhead. */
 async function startDocument(base: TemplateBase) {
-  if (isBrandKitEmpty(base.kit)) {
+  const own = base.layout === "own";
+  if (!own && isBrandKitEmpty(base.kit)) {
     throw new BrandingError("Add a firm name or a logo to your brand kit first.");
   }
   const doc = await PDFDocument.create();
-  const assets = await loadBrandAssets(doc, base.kit);
-  assertLetterheadText(assets);
+  const assets = await loadBrandAssets(doc, base.kit, { ownLetterhead: own });
+  if (!own) assertLetterheadText(assets);
   const state = { page: null as unknown as PDFPage, bounds: null as unknown as LetterheadBounds, y: 0 };
   const newPage = () => {
     state.page = doc.addPage(PAPER[base.paper]);

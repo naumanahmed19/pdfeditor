@@ -1,11 +1,12 @@
 import type { PDFPage } from "pdf-lib";
-import { isBrandKitEmpty, type BrandKit } from "../brandKit";
+import { detailsLine, isBrandKitEmpty, type BrandKit } from "../brandKit";
 import {
   BrandingError,
   MUTED,
   WHITE,
   assertDrawable,
   drawAligned,
+  drawBehind,
   drawUpright,
   fitInside,
   fitText,
@@ -19,12 +20,13 @@ import {
   type PageFrame,
 } from "./draw";
 
-export type LetterheadLayout = "classic" | "centered" | "band";
+export type LetterheadLayout = "classic" | "centered" | "band" | "own";
 
 export const LETTERHEAD_LAYOUTS: Array<{ id: LetterheadLayout; label: string; hint: string }> = [
   { id: "classic", label: "Classic", hint: "Logo and name on the left, tagline on the right" },
   { id: "centered", label: "Centered", hint: "Logo and name centred above a rule" },
   { id: "band", label: "Color band", hint: "A band of your accent colour across the top" },
+  { id: "own", label: "Your own", hint: "The letterhead file you uploaded in Brand kit" },
 ];
 
 export interface LetterheadOptions {
@@ -43,6 +45,8 @@ const LOGO_MAX_W = 120;
 const NAME_SIZE = 13;
 const TAGLINE_SIZE = 8.5;
 const CONTACT_SIZE = 8.5;
+const DETAILS_SIZE = 7;
+const DETAILS_GAP = 10;
 const BAND_H = 38;
 
 /** Where body content may start and end once the letterhead is on the page. */
@@ -54,7 +58,11 @@ export interface LetterheadBounds {
 export function assertLetterheadText(assets: BrandAssets): void {
   const { kit } = assets;
   assertDrawable(assets.bold, { "firm name": kit.firmName });
-  assertDrawable(assets.regular, { tagline: kit.tagline, "contact line": kit.contactLine });
+  assertDrawable(assets.regular, {
+    tagline: kit.tagline,
+    "contact line": kit.contactLine,
+    "registration details": detailsLine(kit),
+  });
 }
 
 /** Where the letterhead leaves room for content on a page of this size. */
@@ -63,6 +71,11 @@ export function letterheadBounds(
   layout: LetterheadLayout,
   frame: PageFrame,
 ): LetterheadBounds {
+  const { kit } = assets;
+  if (layout === "own") {
+    return { top: frame.height - kit.ownLetterheadTop, bottom: kit.ownLetterheadBottom };
+  }
+  const footerLines = [kit.contactLine.trim(), detailsLine(kit)].filter(Boolean).length;
   const hasHeader = Boolean(assets.logo || assets.kit.firmName.trim());
   const top =
     layout === "band"
@@ -70,7 +83,7 @@ export function letterheadBounds(
       : hasHeader
         ? frame.height - TOP - LOGO_H - 6 - 14
         : frame.height - TOP;
-  return { top, bottom: assets.kit.contactLine.trim() ? 46 : 36 };
+  return { top, bottom: footerLines ? 46 + (footerLines - 1) * DETAILS_GAP : 36 };
 }
 
 /** Draw the letterhead on one page. Shared with the document templates. */
@@ -81,6 +94,13 @@ export function drawLetterhead(
   frame: PageFrame = page.getSize(),
 ): LetterheadBounds {
   const { kit, logo } = assets;
+  if (layout === "own") {
+    if (!assets.own) {
+      throw new BrandingError("Upload your letterhead file in Brand kit to use the \"Your own\" layout.");
+    }
+    drawBehind(page, assets.own);
+    return letterheadBounds(assets, layout, frame);
+  }
   const { width, height } = frame;
   const firmName = kit.firmName.trim();
   const tagline = kit.tagline.trim();
@@ -172,14 +192,25 @@ export function drawLetterhead(
     });
   }
 
-  if (contact) {
+  const details = detailsLine(kit);
+  if (contact || details) {
     if (layout === "band") {
       page.drawRectangle({ x: 0, y: 0, width, height: 4, color: assets.accent });
     }
+    const base = layout === "band" ? 14 : 24;
     drawAligned(page, fitText(assets.regular, contact, CONTACT_SIZE, width - SIDE * 2), {
       x: width / 2,
-      y: layout === "band" ? 14 : 24,
+      y: details ? base + DETAILS_GAP : base,
       size: CONTACT_SIZE,
+      font: assets.regular,
+      color: MUTED,
+      align: "center",
+    });
+    // Registration details sit under the contact line, a little smaller.
+    drawAligned(page, fitText(assets.regular, details, DETAILS_SIZE, width - SIDE * 2), {
+      x: width / 2,
+      y: base,
+      size: DETAILS_SIZE,
       font: assets.regular,
       color: MUTED,
       align: "center",
@@ -193,12 +224,13 @@ export async function applyLetterhead(
   bytes: Uint8Array,
   { kit, layout, pages, makeRoom }: LetterheadOptions,
 ): Promise<Uint8Array> {
-  if (isBrandKitEmpty(kit)) {
+  const own = layout === "own";
+  if (!own && isBrandKitEmpty(kit)) {
     throw new BrandingError("Add a firm name, a logo or a contact line to your brand kit first.");
   }
   const doc = await loadDocument(bytes);
-  const assets = await loadBrandAssets(doc, kit);
-  assertLetterheadText(assets);
+  const assets = await loadBrandAssets(doc, kit, { ownLetterhead: own });
+  if (!own) assertLetterheadText(assets);
   for (const page of targetPages(doc, pages)) {
     if (makeRoom) {
       const room = letterheadBounds(assets, layout, visibleSize(page));

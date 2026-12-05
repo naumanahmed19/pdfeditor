@@ -18,6 +18,7 @@ import {
 } from "../brandKit";
 import { applyCoverPage, COVER_LAYOUTS } from "./cover";
 import { BrandingError, INK, WHITE, readableOn, wrapText } from "./draw";
+import { detailsLine } from "../brandKit";
 import { applyLetterhead, LETTERHEAD_LAYOUTS } from "./letterhead";
 import { applyDocumentProperties, extractSinglePage } from "./properties";
 import { applySignatureBlock } from "./signature";
@@ -75,7 +76,8 @@ const drawn = (text: string) =>
   Array.from(text, (char) => char.charCodeAt(0).toString(16).padStart(2, "0").toUpperCase()).join("");
 
 describe("letterhead", () => {
-  it.each(LETTERHEAD_LAYOUTS.map((l) => l.id))("draws the %s layout on every page", async (layout) => {
+  const drawnLayouts = LETTERHEAD_LAYOUTS.map((l) => l.id).filter((id) => id !== "own");
+  it.each(drawnLayouts)("draws the %s layout on every page", async (layout) => {
     const pages = await pageContents(await applyLetterhead(await blankPdf(3), { kit, layout }));
     expect(pages).toHaveLength(3);
     for (const content of pages) {
@@ -594,5 +596,123 @@ describe("making room for the letterhead", () => {
     const [content] = await pageContents(out);
     // Seen as 600 wide by 400 tall: room is 46..348, so the scale is 302/400.
     expect(content).toMatch(/q 0\.755 0 0 0\.755 [\d.]+ [\d.]+ cm/);
+  });
+});
+
+describe("the firm's own letterhead", () => {
+  const toDataUrl = (bytes: Uint8Array, type: string) =>
+    `data:${type};base64,${btoa(Array.from(bytes, (b) => String.fromCharCode(b)).join(""))}`;
+
+  async function designedLetterhead(size: [number, number] = [400, 600]): Promise<string> {
+    const doc = await PDFDocument.create();
+    const page = doc.addPage(size);
+    page.drawText("DESIGNED HEADER", { x: 20, y: size[1] - 30, size: 12, font: await doc.embedFont(StandardFonts.Helvetica) });
+    return toDataUrl(await doc.save(), "application/pdf");
+  }
+  async function written(): Promise<Uint8Array> {
+    const doc = await PDFDocument.create();
+    const page = doc.addPage([400, 600]);
+    page.drawText("Body", { x: 20, y: 300, size: 12, font: await doc.embedFont(StandardFonts.Helvetica) });
+    return doc.save();
+  }
+  const ownKit = async (): Promise<BrandKit> => ({
+    ...EMPTY_BRAND_KIT,
+    ownLetterheadDataUrl: await designedLetterhead(),
+  });
+
+  it("places the uploaded PDF behind the page's own content, with no other kit details", async () => {
+    const out = await applyLetterhead(await written(), { kit: await ownKit(), layout: "own" });
+    const [content] = await pageContents(out);
+    const background = content.search(/\/Page-\d+ Do/);
+    expect(background).toBeGreaterThanOrEqual(0);
+    expect(background).toBeLessThan(content.indexOf(drawn("Body")));
+    // Same shape as the page: one placement, no clipping.
+    expect(content).not.toContain("re W n");
+  });
+
+  it("keeps header at the top and footer at the bottom on a page of another shape", async () => {
+    const tall = await PDFDocument.create();
+    tall.addPage([400, 700]);
+    const [content] = await pageContents(
+      await applyLetterhead(await tall.save(), { kit: await ownKit(), layout: "own" }),
+    );
+    expect(content.match(/re W n/g)).toHaveLength(2);
+    expect(content).toContain("0 350 400 350 re W n q 1 0 0 1 0 100 cm");
+    expect(content).toContain("0 0 400 350 re W n q 1 0 0 1 0 0 cm");
+  });
+
+  it("accepts an image letterhead", async () => {
+    const [content] = await pageContents(
+      await applyLetterhead(await written(), {
+        kit: { ...EMPTY_BRAND_KIT, ownLetterheadDataUrl: PNG },
+        layout: "own",
+      }),
+    );
+    expect(content).toMatch(/\/Image-\d+ Do/);
+  });
+
+  it("makes room using the header and footer heights from the kit", async () => {
+    const kit = { ...(await ownKit()), ownLetterheadTop: 120, ownLetterheadBottom: 60 };
+    const [content] = await pageContents(
+      await applyLetterhead(await written(), { kit, layout: "own", makeRoom: true }),
+    );
+    // 600pt page, room 60..480: scale 0.7.
+    expect(content).toContain("q 0.7 0 0 0.7 60 60 cm");
+  });
+
+  it("asks for the file when none was uploaded", async () => {
+    await expect(applyLetterhead(await written(), { kit, layout: "own" })).rejects.toThrow(/Upload/);
+  });
+
+  it("builds templates on the uploaded letterhead", async () => {
+    const out = await buildLetter({
+      kit: { ...(await ownKit()), signerName: "Jordan Avery" },
+      layout: "own",
+      paper: "a4",
+      date: "5 December 2026",
+      recipient: "Ms A. Client",
+      subject: "Your matter",
+      body: "Thank you for your instructions.",
+      closing: "Yours sincerely,",
+    });
+    const [content] = await pageContents(out);
+    expect(content).toMatch(/\/Page-\d+ Do/);
+    expect(content).toContain(drawn("Thank you for your instructions."));
+  });
+});
+
+describe("registration details", () => {
+  const withDetails: BrandKit = {
+    ...kit,
+    details: [
+      { label: "VAT no.", value: "GB 123 4567 89" },
+      { label: "", value: "Regulated by the SRA" },
+      { label: "Unused", value: " " },
+    ],
+  };
+
+  it("joins the filled-in details into one line", () => {
+    expect(detailsLine(withDetails)).toBe("VAT no. GB 123 4567 89  ·  Regulated by the SRA");
+    expect(detailsLine(kit)).toBe("");
+  });
+
+  it("prints them at the foot of the letterhead", async () => {
+    const [content] = await pageContents(
+      await applyLetterhead(await blankPdf(1), { kit: withDetails, layout: "classic" }),
+    );
+    expect(content).toContain(drawn("VAT no. GB 123 4567 89"));
+    expect(content).toContain(drawn("12 King Street, Leeds"));
+  });
+
+  it("keeps a saved kit to valid details and a supported letterhead file", () => {
+    const cleaned = sanitizeBrandKit({
+      details: [...Array(9).fill({ label: "A", value: "B" }), "junk"],
+      ownLetterheadDataUrl: "data:text/html;base64,AAAA",
+      ownLetterheadTop: 9999,
+    });
+    expect(cleaned.details).toHaveLength(6);
+    expect(cleaned.ownLetterheadDataUrl).toBeNull();
+    expect(cleaned.ownLetterheadTop).toBe(400);
+    expect(sanitizeBrandKit({}).details).toEqual([]);
   });
 });

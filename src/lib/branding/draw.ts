@@ -13,6 +13,7 @@ import {
   type PDFFont,
   type PDFImage,
   type PDFPage,
+  type PDFRef,
   type RGB,
 } from "pdf-lib";
 import { dataUrlToBytes, type BrandKit } from "../brandKit";
@@ -20,6 +21,14 @@ import { hexToRgb01 } from "../utils";
 
 /** A problem the user can fix (missing field, undrawable character). */
 export class BrandingError extends Error {}
+
+/** The firm's uploaded letterhead, embedded and ready to place on a page. */
+export interface OwnLetterhead {
+  ref: PDFRef;
+  kind: "image" | "page";
+  width: number;
+  height: number;
+}
 
 export interface BrandAssets {
   kit: BrandKit;
@@ -29,6 +38,8 @@ export interface BrandAssets {
   accent: RGB;
   /** Text colour that stays legible on top of the accent colour. */
   onAccent: RGB;
+  /** Only loaded when a tool asks for it, so other tools don't carry its weight. */
+  own: OwnLetterhead | null;
 }
 
 export const INK = rgb(0.09, 0.09, 0.11);
@@ -56,7 +67,29 @@ export function loadDocument(bytes: Uint8Array): Promise<PDFDocument> {
   return PDFDocument.load(bytes);
 }
 
-export async function loadBrandAssets(doc: PDFDocument, kit: BrandKit): Promise<BrandAssets> {
+async function loadOwnLetterhead(doc: PDFDocument, dataUrl: string): Promise<OwnLetterhead> {
+  const data = dataUrlToBytes(dataUrl);
+  try {
+    if (dataUrl.startsWith("data:application/pdf")) {
+      const [page] = await doc.embedPdf(data, [0]);
+      return { ref: page.ref, kind: "page", width: page.width, height: page.height };
+    }
+    const image = dataUrl.startsWith("data:image/png")
+      ? await doc.embedPng(data)
+      : await doc.embedJpg(data);
+    return { ref: image.ref, kind: "image", width: image.width, height: image.height };
+  } catch {
+    throw new BrandingError(
+      "Your letterhead file could not be read. Upload it again in Brand kit as a PDF, PNG or JPEG.",
+    );
+  }
+}
+
+export async function loadBrandAssets(
+  doc: PDFDocument,
+  kit: BrandKit,
+  opts: { ownLetterhead?: boolean } = {},
+): Promise<BrandAssets> {
   const serif = kit.font === "serif";
   const regular = await doc.embedFont(serif ? StandardFonts.TimesRoman : StandardFonts.Helvetica);
   const bold = await doc.embedFont(
@@ -76,6 +109,10 @@ export async function loadBrandAssets(doc: PDFDocument, kit: BrandKit): Promise<
     logo,
     accent: ink(kit.accentColor),
     onAccent: readableOn(kit.accentColor),
+    own:
+      opts.ownLetterhead && kit.ownLetterheadDataUrl
+        ? await loadOwnLetterhead(doc, kit.ownLetterheadDataUrl)
+        : null,
   };
 }
 
@@ -222,6 +259,41 @@ function compose(outer: Matrix, inner: Matrix): Matrix {
 function invert([a, b, c, d, e, f]: Matrix): Matrix {
   const det = a * d - b * c;
   return [d / det, -b / det, -c / det, a / det, (c * f - d * e) / det, (b * e - a * f) / det];
+}
+
+/**
+ * Place the firm's own letterhead behind everything else on the page. It is
+ * scaled to the page width; on a page of a different shape the top half stays
+ * at the top and the bottom half at the bottom, so header and footer both sit
+ * where they belong without being stretched.
+ */
+export function drawBehind(page: PDFPage, own: OwnLetterhead): void {
+  const { width, height } = visibleSize(page);
+  const n = (value: number) => +value.toFixed(4);
+  page.node.normalize();
+  const name = String(page.node.newXObject(own.kind === "image" ? "Image" : "Page", own.ref));
+  const scale = width / own.width;
+  const scaledHeight = own.height * scale;
+  // An image fills a unit square; an embedded page keeps its own point size.
+  const place = (y: number) =>
+    own.kind === "image"
+      ? `q ${n(width)} 0 0 ${n(scaledHeight)} 0 ${n(y)} cm ${name} Do Q`
+      : `q ${n(scale)} 0 0 ${n(scale)} 0 ${n(y)} cm ${name} Do Q`;
+  const half = n(height / 2);
+  const body =
+    Math.abs(scaledHeight - height) < 0.5
+      ? place(0)
+      : [
+          `q 0 ${half} ${n(width)} ${half} re W n ${place(height - scaledHeight)} Q`,
+          `q 0 0 ${n(width)} ${half} re W n ${place(0)} Q`,
+        ].join("\n");
+  const context = page.doc.context;
+  const ref = context.register(
+    context.stream(`q ${uprightMatrix(page).map(n).join(" ")} cm\n${body}\nQ\n`),
+  );
+  const contents = page.node.Contents();
+  if (contents instanceof PDFArray) contents.insert(0, ref);
+  else page.node.addContentStream(ref);
 }
 
 const COORDINATE_KEYS = ["Rect", "QuadPoints", "Vertices", "L", "InkList", "CL"];
