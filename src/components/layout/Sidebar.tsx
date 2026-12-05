@@ -63,6 +63,7 @@ import {
   matchesToolSearch,
   type ToolScreen,
 } from "../tools/toolRegistry";
+import { ProBadge } from "../ui/pro-badge";
 import { ActivityBar, type ActivityBarItem } from "./ActivityBar";
 import { EditorToolsPanel } from "../viewer/EditorToolsPanel";
 
@@ -598,6 +599,7 @@ function ToolsPanel({
                     icon={tool.icon}
                     title={tool.title}
                     description={tool.description}
+                    pro={tool.tier === "pro"}
                     onClick={() => selectScreen(tool.screen)}
                   />
                 ))}
@@ -650,6 +652,7 @@ function ToolsPanel({
                     icon={tool.icon}
                     title={tool.title}
                     description={tool.description}
+                    pro={tool.tier === "pro"}
                     onClick={() => selectScreen(tool.screen)}
                   />
                 ))}
@@ -684,12 +687,14 @@ function ToolTile({
   disabled = false,
   icon: Icon,
   onClick,
+  pro = false,
   title,
 }: {
   description: string;
   disabled?: boolean;
   icon: LucideIcon;
   onClick: () => void;
+  pro?: boolean;
   title: string;
 }) {
   return (
@@ -703,8 +708,9 @@ function ToolTile({
         <Icon className="h-4 w-4" />
       </span>
       <span className="min-w-0">
-        <span className="block text-xs font-medium leading-tight text-foreground">
+        <span className="flex items-center gap-1.5 text-xs font-medium leading-tight text-foreground">
           {title}
+          {pro && <ProBadge />}
         </span>
         <span className="mt-0.5 block text-[10px] leading-snug text-muted-foreground">
           {description}
