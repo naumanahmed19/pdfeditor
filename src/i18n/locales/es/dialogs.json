@@ -1,0 +1,51 @@
+{
+  "cancel": "Cancelar",
+  "continue": "Continuar",
+  "searchPlaceholder": "Buscar…",
+  "password": "Contraseña",
+  "unlock": "Desbloquear",
+  "about": {
+    "label": "Acerca de PickPDF",
+    "close": "Cerrar el cuadro Acerca de",
+    "versionMobile": "Versión {{version}} - Móvil",
+    "versionDesktop": "Versión {{version}} - Escritorio",
+    "versionWeb": "Versión {{version}} - Web",
+    "checkForUpdates": "Buscar actualizaciones",
+    "privacyPolicy": "Política de privacidad",
+    "tagline": "Lector, editor, diseñador de formularios y organizador de PDF que da prioridad a lo local, con un asistente de IA local integrado.",
+    "copyright": "Copyright {{year}} PickPDF."
+  },
+  "update": {
+    "upToDate": "PickPDF está actualizado",
+    "checkFailed": "No se pudo buscar actualizaciones",
+    "checkFailedDescription": "Comprueba tu conexión e inténtalo de nuevo.",
+    "downloading": "Descargando actualización…",
+    "downloadingPercent": "Descargando actualización… {{percent}} %",
+    "installing": "Instalando actualización…",
+    "failed": "No se pudo instalar la actualización. Inténtalo de nuevo.",
+    "dialogLabel": "Actualización de PickPDF {{version}} disponible",
+    "available": "Actualización disponible",
+    "currentVersion": "Estás usando la versión {{version}}.",
+    "installLater": "Instalar esta actualización más tarde",
+    "later": "Más tarde",
+    "tryAgain": "Reintentar",
+    "updateAndRestart": "Actualizar y reiniciar"
+  },
+  "drop": {
+    "onlyPdf": "Aquí solo se pueden abrir archivos PDF",
+    "skipped_one": "Se omitió {{count}} archivo que no es PDF",
+    "skipped_other": "Se omitieron {{count}} archivos que no son PDF"
+  },
+  "sidebarViews": "Vistas de la barra lateral",
+  "viewer": {
+    "selectionHighlighted": "Selección resaltada",
+    "selectionMarked": {
+      "underline": "Selección marcada (subrayado)",
+      "strikeout": "Selección marcada (tachado)",
+      "squiggly": "Selección marcada (ondulado)"
+    },
+    "annotationCopied": "Anotación copiada — Ctrl+V para pegar"
+  },
+  "notifications": "Notificaciones",
+  "closeNotification": "Cerrar notificación"
+}

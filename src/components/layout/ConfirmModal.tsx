@@ -3,6 +3,7 @@ import { AlertTriangle, HelpCircle, X } from "lucide-react";
 import { useApp } from "../../store";
 import { Button } from "../ui/button";
 import { Combobox } from "../ui/combobox";
+import { useTranslation } from "../../i18n";
 
 /**
  * In-app confirmation dialog — replaces window.confirm for every destructive
@@ -12,6 +13,7 @@ import { Combobox } from "../ui/combobox";
  * `answerConfirm`. Mirrors PasswordModal's structure and styling.
  */
 export function ConfirmModal() {
+  const { t } = useTranslation();
   const app = useApp();
   const req = app.confirmPrompt;
   const confirmRef = useRef<HTMLButtonElement>(null);
@@ -101,7 +103,7 @@ export function ConfirmModal() {
                 req.select?.onChange(v);
               }}
               showLabel
-              searchPlaceholder="Search…"
+              searchPlaceholder={t("dialogs.searchPlaceholder")}
               aria-label={req.select.label}
               className="h-8 w-52 text-xs"
             />
@@ -115,7 +117,7 @@ export function ConfirmModal() {
             size="sm"
             onClick={() => app.answerConfirm(false)}
           >
-            {req.cancelLabel ?? "Cancel"}
+            {req.cancelLabel ?? t("dialogs.cancel")}
           </Button>
           <Button
             ref={confirmRef}
@@ -123,7 +125,7 @@ export function ConfirmModal() {
             size="sm"
             onClick={() => app.answerConfirm(true)}
           >
-            {req.confirmLabel ?? "Continue"}
+            {req.confirmLabel ?? t("dialogs.continue")}
           </Button>
         </div>
       </div>

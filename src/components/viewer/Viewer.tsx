@@ -39,6 +39,8 @@ import { PageView } from "./PageView";
 import type { PageDims } from "./types";
 import { Select } from "../ui/select";
 import { Tip } from "../ui/tooltip";
+import i18n, { useTranslation } from "../../i18n";
+import type { TFunction } from "i18next";
 import { BrandLogo } from "../layout/BrandLogo";
 
 
@@ -290,8 +292,10 @@ function ViewerImpl() {
         sel.removeAllRanges();
         toast.success(
           style === "highlight"
-            ? "Selection highlighted"
-            : `Selection marked (${MARKUP_LABEL[style].toLowerCase()})`,
+            ? i18n.t("dialogs.viewer.selectionHighlighted")
+            : i18n.t(`dialogs.viewer.selectionMarked.${style}`, {
+                defaultValue: `Selection marked (${MARKUP_LABEL[style].toLowerCase()})`,
+              }),
         );
       }
     };
@@ -489,7 +493,7 @@ function ViewerImpl() {
         if (app.editMode && app.selected && (!textSel || textSel.isCollapsed)) {
           if (app.copySelectedAnnotation()) {
             e.preventDefault();
-            toast.success("Annotation copied — Ctrl+V to paste");
+            toast.success(i18n.t("dialogs.viewer.annotationCopied"));
           }
         }
       }
@@ -625,12 +629,12 @@ const QUICK_TOOLS: Array<{
 const PRIMARY_TOOL_COUNT = 4;
 
 /** Relative "opened N ago" label for the Recent list. */
-function relTime(ts: number): string {
+function relTime(ts: number, t: TFunction): string {
   const s = Math.max(0, (Date.now() - ts) / 1000);
-  if (s < 60) return "just now";
-  if (s < 3600) return `${Math.floor(s / 60)}m ago`;
-  if (s < 86400) return `${Math.floor(s / 3600)}h ago`;
-  if (s < 604800) return `${Math.floor(s / 86400)}d ago`;
+  if (s < 60) return t("welcome.justNow");
+  if (s < 3600) return t("welcome.minutesAgo", { count: Math.floor(s / 60) });
+  if (s < 86400) return t("welcome.hoursAgo", { count: Math.floor(s / 3600) });
+  if (s < 604800) return t("welcome.daysAgo", { count: Math.floor(s / 86400) });
   return new Date(ts).toLocaleDateString();
 }
 
@@ -658,6 +662,7 @@ function StartAction({
 // "Start" column (open / create), a "Recent" list, and the tools as a
 // walkthrough-like column. A PDF can still be dropped anywhere on the page.
 export function WelcomeScreen() {
+  const { t } = useTranslation();
   const app = useAppSelector(
     (s) => ({
       openFile: s.openFile,
@@ -718,29 +723,29 @@ export function WelcomeScreen() {
           wordmarkClassName="text-4xl font-semibold sm:text-5xl"
         />
         <p className="pt-1 text-sm text-muted-foreground">
-          Read, annotate, sign &amp; edit PDFs.
+          {t("welcome.tagline")}
         </p>
         <p className="pt-0.5 text-xs text-muted-foreground/70">
           {isTauriMobile
-            ? "Open a PDF from Files or share one into PickPDF."
-            : "Tip: drag a PDF anywhere onto this page to open it."}
+            ? t("welcome.mobileHint")
+            : t("welcome.dropHint")}
         </p>
 
         <div className="grid gap-10 pt-10 md:grid-cols-2">
           {/* Left: Start actions + Recent files */}
           <div>
-            <h2 className="text-sm font-medium text-muted-foreground">Start</h2>
+            <h2 className="text-sm font-medium text-muted-foreground">{t("welcome.start")}</h2>
             <div className="flex flex-col items-start gap-2.5 pt-3">
-              <StartAction icon={FileText} label="Open a PDF…" onClick={() => void app.requestOpen()} />
-              <StartAction icon={FolderOpen} label="Open a folder of PDFs…" onClick={() => void app.openFolder()} />
-              <StartAction icon={FilePlus2} label="Create a blank PDF" onClick={() => app.setScreen("templates")} />
+              <StartAction icon={FileText} label={t("welcome.openPdf")} onClick={() => void app.requestOpen()} />
+              <StartAction icon={FolderOpen} label={t("welcome.openFolder")} onClick={() => void app.openFolder()} />
+              <StartAction icon={FilePlus2} label={t("welcome.createBlank")} onClick={() => app.setScreen("templates")} />
             </div>
 
-            <h2 className="pt-8 text-sm font-medium text-muted-foreground">Recent</h2>
+            <h2 className="pt-8 text-sm font-medium text-muted-foreground">{t("welcome.recent")}</h2>
             <div className="flex flex-col items-start gap-2 pt-3">
               {recent.length === 0 ? (
                 <p className="text-sm text-muted-foreground/70">
-                  No recent files yet — open a PDF to get started.
+                  {t("welcome.noRecent")}
                 </p>
               ) : (
                 recent.map((r) => (
@@ -755,7 +760,7 @@ export function WelcomeScreen() {
                         {r.name}
                       </span>
                       <span className="shrink-0 text-xs text-muted-foreground/60">
-                        {relTime(r.lastOpened)}
+                        {relTime(r.lastOpened, t)}
                       </span>
                     </button>
                   </Tip>
@@ -766,19 +771,23 @@ export function WelcomeScreen() {
 
           {/* Right: tools, presented like VS Code's walkthroughs column */}
           <div>
-            <h2 className="text-sm font-medium text-muted-foreground">Tools</h2>
+            <h2 className="text-sm font-medium text-muted-foreground">{t("welcome.tools")}</h2>
             <div className="flex flex-col gap-2 pt-3">
-              {shownTools.map((t) => (
+              {shownTools.map((tool) => (
                 <button
-                  key={t.screen}
+                  key={tool.screen}
                   type="button"
-                  onClick={() => app.setScreen(t.screen)}
+                  onClick={() => app.setScreen(tool.screen)}
                   className="flex items-center gap-3 rounded-lg border border-border bg-card p-3 text-left shadow-sm transition-colors hover:border-foreground/30 hover:bg-accent"
                 >
-                  <t.icon className={cn("h-5 w-5 shrink-0", t.color)} />
+                  <tool.icon className={cn("h-5 w-5 shrink-0", tool.color)} />
                   <div className="min-w-0">
-                    <p className="text-sm font-medium leading-tight">{t.label}</p>
-                    <p className="pt-0.5 text-xs text-muted-foreground">{t.desc}</p>
+                    <p className="text-sm font-medium leading-tight">
+                      {t(`welcome.quickTools.${tool.screen}.label`, { defaultValue: tool.label })}
+                    </p>
+                    <p className="pt-0.5 text-xs text-muted-foreground">
+                      {t(`welcome.quickTools.${tool.screen}.desc`, { defaultValue: tool.desc })}
+                    </p>
                   </div>
                 </button>
               ))}
@@ -793,7 +802,9 @@ export function WelcomeScreen() {
                 <ChevronDown
                   className={cn("h-3.5 w-3.5 transition-transform", showAllTools && "rotate-180")}
                 />
-                {showAllTools ? "Show fewer tools" : `Show ${hiddenToolCount} more tools`}
+                {showAllTools
+                  ? t("welcome.showFewerTools")
+                  : t("welcome.showMoreTools", { count: hiddenToolCount })}
               </button>
             )}
           </div>

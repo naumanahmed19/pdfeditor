@@ -1,0 +1,20 @@
+{
+  "unsavedEdits": "Unsaved edits",
+  "paneMenu": "Pane menu",
+  "editPane": "Edit this pane",
+  "print": "Print",
+  "splitDocument": "Split this document",
+  "closePane": "Close pane",
+  "exitSplit": "Exit split view",
+  "doubleClickToRename": "Double-click to rename",
+  "documentName": "Document name",
+  "save": "Save",
+  "discardTitle": "Discard all unsaved edits?",
+  "discardDescription": "The document will return to its last saved state.",
+  "discard": "Discard",
+  "editsDiscarded": "Edits discarded",
+  "pageCount_one": "{{count}} page",
+  "pageCount_other": "{{count}} pages",
+  "splitEditor": "Split editor",
+  "openPdf": "Open a PDF"
+}

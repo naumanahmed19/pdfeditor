@@ -5,14 +5,12 @@ import { isTauri, isTauriAndroid, isTauriMobile, openExternal } from "../../lib/
 import { isAppUpdaterEnabled, requestAppUpdateCheck } from "../../lib/updater";
 import { Button } from "../ui/button";
 import { BrandLogo } from "./BrandLogo";
+import { useTranslation } from "../../i18n";
 
 interface Props {
   open: boolean;
   onClose: () => void;
 }
-
-const APP_TAGLINE =
-  "A local-first PDF reader, editor, form designer and organizer with a built-in local-AI assistant.";
 
 /** Public listing for the macOS build. */
 export const MAC_APP_STORE_URL =
@@ -20,6 +18,7 @@ export const MAC_APP_STORE_URL =
 const PRIVACY_POLICY_URL = "https://pickpdf.app/privacy";
 
 export function AboutModal({ open, onClose }: Props) {
+  const { t } = useTranslation();
   const [version, setVersion] = useState(packageInfo.version);
 
   useEffect(() => {
@@ -41,7 +40,7 @@ export function AboutModal({ open, onClose }: Props) {
         className="w-full max-w-sm rounded-2xl border bg-card p-6 text-center shadow-shell"
         role="dialog"
         aria-modal="true"
-        aria-label="About PickPDF"
+        aria-label={t("dialogs.about.label")}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex justify-end">
@@ -49,7 +48,7 @@ export function AboutModal({ open, onClose }: Props) {
             variant="ghost"
             size="icon"
             className="-mr-2 -mt-2 h-7 w-7"
-            aria-label="Close about dialog"
+            aria-label={t("dialogs.about.close")}
             onClick={onClose}
           >
             <X className="h-4 w-4" />
@@ -59,8 +58,14 @@ export function AboutModal({ open, onClose }: Props) {
         <BrandLogo variant="asset" className="mx-auto mt-1 h-32 w-48" />
 
         <p className="text-xs text-muted-foreground">
-          Version {version}
-          {isTauriMobile ? " - Mobile" : isTauri ? " - Desktop" : " - Web"}
+          {t(
+            isTauriMobile
+              ? "dialogs.about.versionMobile"
+              : isTauri
+                ? "dialogs.about.versionDesktop"
+                : "dialogs.about.versionWeb",
+            { version },
+          )}
         </p>
 
         <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
@@ -74,7 +79,7 @@ export function AboutModal({ open, onClose }: Props) {
               }}
             >
               <RefreshCw className="h-3.5 w-3.5" />
-              Check for updates
+              {t("dialogs.about.checkForUpdates")}
             </Button>
           )}
 
@@ -84,14 +89,14 @@ export function AboutModal({ open, onClose }: Props) {
             onClick={() => void openExternal(isTauriAndroid ? PRIVACY_POLICY_URL : MAC_APP_STORE_URL)}
           >
             <ExternalLink className="h-3.5 w-3.5" />
-            {isTauriAndroid ? "Privacy policy" : "Mac App Store"}
+            {isTauriAndroid ? t("dialogs.about.privacyPolicy") : "Mac App Store"}
           </Button>
         </div>
 
-        <p className="px-2 pt-3 text-sm text-muted-foreground">{APP_TAGLINE}</p>
+        <p className="px-2 pt-3 text-sm text-muted-foreground">{t("dialogs.about.tagline")}</p>
 
         <p className="pt-6 text-[11px] leading-relaxed text-muted-foreground">
-          Copyright {new Date().getFullYear()} PickPDF.
+          {t("dialogs.about.copyright", { year: new Date().getFullYear() })}
         </p>
       </div>
     </div>

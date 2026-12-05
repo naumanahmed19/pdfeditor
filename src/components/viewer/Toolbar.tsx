@@ -70,6 +70,7 @@ import { Separator } from "../ui/separator";
 import { Tip, TooltipProvider } from "../ui/tooltip";
 import { ToggleGroup, ToggleGroupItem } from "../ui/toggle-group";
 import { cn, ROTATABLE_KINDS } from "../../lib/utils";
+import { useTranslation } from "../../i18n";
 import { formatScale } from "../../lib/measure";
 import {
   BASIC_EDITOR_TOOLS,
@@ -77,6 +78,7 @@ import {
   findEditorTool,
   selectEditorTool,
 } from "./editorToolRegistry";
+import type { EditorToolDefinition } from "./editorToolRegistry";
 import type {
   Annotation,
   FontFamilyKind,
@@ -202,11 +204,12 @@ function TextLinkControl({
   ann: TextAnnotation;
   onPatch: (p: Partial<TextAnnotation>) => void;
 }) {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const linked = hasLinkTarget(ann.link);
   return (
     <Popover open={open} onOpenChange={setOpen}>
-      <Tip label="Link" desc="Make this text box a clickable link">
+      <Tip label={t("toolbar.link")} desc={t("toolbar.linkDescription")}>
         <PopoverTrigger
           className={cn(
             "flex h-8 shrink-0 items-center gap-1.5 rounded-md px-2 text-xs font-medium transition-colors",
@@ -216,7 +219,7 @@ function TextLinkControl({
           )}
         >
           <Link2 className="h-4 w-4" />
-          {linked ? "Linked" : "Link"}
+          {linked ? t("toolbar.linked") : t("toolbar.link")}
         </PopoverTrigger>
       </Tip>
       <PopoverContent
@@ -238,7 +241,7 @@ function TextLinkControl({
                 }
               : undefined
           }
-          deleteLabel="Remove link"
+          deleteLabel={t("toolbar.removeLink")}
           onClose={() => setOpen(false)}
         />
       </PopoverContent>
@@ -248,6 +251,12 @@ function TextLinkControl({
 
 export function EditorToolbar() {
   const app = useApp();
+  const { t } = useTranslation();
+  // Tool names/descriptions live in the registry in English; translate at render.
+  const toolName = (tool: EditorToolDefinition) =>
+    t(`toolbar.tools.${tool.key}.name`, { defaultValue: tool.name });
+  const toolDesc = (tool: EditorToolDefinition) =>
+    t(`toolbar.tools.${tool.key}.description`, { defaultValue: tool.description });
 
   // Leaving the distance tool aborts a pending calibration — otherwise the
   // NEXT distance drawn (much later) would silently become the reference line.
@@ -318,7 +327,7 @@ export function EditorToolbar() {
   // The visible basics stay a single-select toggle group. Creation/edit tools
   // live in flyouts below, but still route through the same selection logic.
   const basicToolValue =
-    !app.pendingStamp && BASIC_EDITOR_TOOLS.some((t) => t.key === app.tool)
+    !app.pendingStamp && BASIC_EDITOR_TOOLS.some((tool) => tool.key === app.tool)
       ? [app.tool]
       : [];
 
@@ -382,24 +391,24 @@ export function EditorToolbar() {
     : null;
 
   const KIND_CHIP: Partial<Record<string, { icon: typeof Type; label: string }>> = {
-    text: { icon: Type, label: "Text" },
-    rect: { icon: Square, label: "Rectangle" },
-    ellipse: { icon: Circle, label: "Ellipse" },
-    line: { icon: Minus, label: "Line" },
-    arrow: { icon: MoveUpRight, label: "Arrow" },
-    polygon: { icon: Pentagon, label: "Polygon" },
-    polyline: { icon: Spline, label: "Polyline" },
-    measure: { icon: Ruler, label: "Measurement" },
-    ink: { icon: Pencil, label: "Drawing" },
-    mark: { icon: Check, label: "Check / cross" },
-    link: { icon: Link2, label: "Link" },
-    highlight: { icon: Highlighter, label: "Highlight" },
-    markup: { icon: Underline, label: "Text markup" },
-    note: { icon: MessageSquare, label: "Comment" },
-    image: { icon: ImageIcon, label: "Image" },
-    whiteout: { icon: Eraser, label: "Whiteout" },
-    redact: { icon: SquareSlash, label: "Redaction" },
-    formfield: { icon: FormInput, label: "Field" },
+    text: { icon: Type, label: t("toolbar.kinds.text") },
+    rect: { icon: Square, label: t("toolbar.kinds.rect") },
+    ellipse: { icon: Circle, label: t("toolbar.kinds.ellipse") },
+    line: { icon: Minus, label: t("toolbar.kinds.line") },
+    arrow: { icon: MoveUpRight, label: t("toolbar.kinds.arrow") },
+    polygon: { icon: Pentagon, label: t("toolbar.kinds.polygon") },
+    polyline: { icon: Spline, label: t("toolbar.kinds.polyline") },
+    measure: { icon: Ruler, label: t("toolbar.kinds.measure") },
+    ink: { icon: Pencil, label: t("toolbar.kinds.ink") },
+    mark: { icon: Check, label: t("toolbar.kinds.mark") },
+    link: { icon: Link2, label: t("toolbar.kinds.link") },
+    highlight: { icon: Highlighter, label: t("toolbar.kinds.highlight") },
+    markup: { icon: Underline, label: t("toolbar.kinds.markup") },
+    note: { icon: MessageSquare, label: t("toolbar.kinds.note") },
+    image: { icon: ImageIcon, label: t("toolbar.kinds.image") },
+    whiteout: { icon: Eraser, label: t("toolbar.kinds.whiteout") },
+    redact: { icon: SquareSlash, label: t("toolbar.kinds.redact") },
+    formfield: { icon: FormInput, label: t("toolbar.kinds.formfield") },
   };
   const selectedKind = selectedAnn ? KIND_CHIP[selectedAnn.kind] : undefined;
 
@@ -490,7 +499,11 @@ export function EditorToolbar() {
     styleAnn?.kind === "ellipse" ||
     styleAnn?.kind === "polygon";
   const styleColorLabel =
-    styleAnn?.kind === "whiteout" ? "Patch" : styleHasStroke ? "Stroke" : "Color";
+    styleAnn?.kind === "whiteout"
+      ? t("toolbar.patch")
+      : styleHasStroke
+        ? t("toolbar.stroke")
+        : t("toolbar.color");
   const patchStyleAnn = (p: Partial<ShapeAnnotation>) => {
     if (styleAnn && app.selected && !styleAnn.locked) {
       app.updateAnnotation(app.selected.page, { ...styleAnn, ...p } as Annotation);
@@ -548,7 +561,9 @@ export function EditorToolbar() {
   const ActiveToolIcon =
     activeToolIsBasic || !activeEditorTool ? PencilRuler : activeEditorTool.icon;
   const activeToolLabel =
-    activeToolIsBasic || !activeEditorTool ? "Editor tools" : activeEditorTool.name;
+    activeToolIsBasic || !activeEditorTool
+      ? t("toolbar.editorTools")
+      : toolName(activeEditorTool);
   const openEditorTools = () => {
     window.dispatchEvent(
       new CustomEvent("pdfwb:open-sidebar-panel", {
@@ -567,7 +582,7 @@ export function EditorToolbar() {
     <div data-ann-controls className="relative z-40 border-b bg-background/95 backdrop-blur">
     <div
       role="toolbar"
-      aria-label="PDF editing tools"
+      aria-label={t("toolbar.ariaLabel")}
       className="flex items-center gap-1 px-3 py-1.5"
     >
       {/* tools (scroll/slide horizontally instead of wrapping) */}
@@ -576,22 +591,22 @@ export function EditorToolbar() {
           value={basicToolValue}
           onValueChange={handleToolChange}
           className="flex items-center gap-1 bg-transparent p-0"
-          aria-label="Basic tools"
+          aria-label={t("toolbar.basicTools")}
         >
-          {BASIC_EDITOR_TOOLS.map((t) => {
-            const Icon = t.icon;
+          {BASIC_EDITOR_TOOLS.map((tool) => {
+            const Icon = tool.icon;
             return (
               <div
-                key={t.key}
+                key={tool.key}
                 className={cn(
                   "flex shrink-0 items-center gap-1",
-                  t.key === "pan" && "hidden sm:flex",
+                  tool.key === "pan" && "hidden sm:flex",
                 )}
               >
-                <Tip label={t.name} desc={t.description} shortcut={t.shortcut}>
+                <Tip label={toolName(tool)} desc={toolDesc(tool)} shortcut={tool.shortcut}>
                   <ToggleGroupItem
-                    value={t.key}
-                    aria-label={t.name}
+                    value={tool.key}
+                    aria-label={toolName(tool)}
                     className="h-8 w-8 rounded-md data-[pressed]:!bg-primary data-[pressed]:!text-primary-foreground"
                   >
                     <Icon className="h-4 w-4" />
@@ -606,8 +621,8 @@ export function EditorToolbar() {
           label={activeToolLabel}
           desc={
             activeToolIsBasic
-              ? "Browse editing, markup, shape, measure, cleanup, and insert tools"
-              : activeEditorTool?.description
+              ? t("toolbar.editorToolsDescription")
+              : activeEditorTool && toolDesc(activeEditorTool)
           }
           shortcut={activeToolIsBasic ? undefined : activeEditorTool?.shortcut}
         >
@@ -633,7 +648,7 @@ export function EditorToolbar() {
       {/* pinned right — always reachable, never scrolls off */}
       <Separator orientation="vertical" className="mx-1 h-6 shrink-0" />
 
-      <Tip label="Undo" shortcut="Ctrl+Z">
+      <Tip label={t("toolbar.undo")} shortcut="Ctrl+Z">
         <Button
           variant="ghost"
           size="icon"
@@ -644,7 +659,7 @@ export function EditorToolbar() {
           <Undo2 className="h-4 w-4" />
         </Button>
       </Tip>
-      <Tip label="Redo" shortcut="Ctrl+Shift+Z">
+      <Tip label={t("toolbar.redo")} shortcut="Ctrl+Shift+Z">
         <Button
           variant="ghost"
           size="icon"
@@ -661,17 +676,17 @@ export function EditorToolbar() {
           <Tip
             label={
               app.docPermissions.restricted
-                ? "Restricted document"
+                ? t("toolbar.restrictedDocument")
                 : app.activeWrapped
-                  ? "PickPDF-locked document"
-                  : "Encrypted document"
+                  ? t("toolbar.lockedDocument")
+                  : t("toolbar.encryptedDocument")
             }
             desc={
               app.docPermissions.restricted
-                ? "View permissions or unlock"
+                ? t("toolbar.restrictedDescription")
                 : app.activeWrapped
-                  ? "Other viewers see a notice page. Open security options."
-                  : "Open security options"
+                  ? t("toolbar.lockedDescription")
+                  : t("toolbar.encryptedDescription")
             }
           >
             <button
@@ -685,22 +700,22 @@ export function EditorToolbar() {
             >
               <Lock className="h-3.5 w-3.5" />
               {app.docPermissions.restricted
-                ? "Restricted"
+                ? t("toolbar.restricted")
                 : app.activeWrapped
-                  ? "PickPDF-locked"
-                  : "Protected"}
+                  ? t("toolbar.locked")
+                  : t("toolbar.protected")}
             </button>
           </Tip>
         )}
         {app.tool === "redact" && app.redactCount === 0 && (
           <span className="rounded-md bg-red-500/10 px-2 py-1 text-xs font-medium text-red-600 dark:text-red-400">
-            Draw boxes over content to remove
+            {t("toolbar.redactHint")}
           </span>
         )}
         {app.redactCount > 0 && (
           <Tip
-            label="Apply redactions"
-            desc="Permanently deletes text and images under every redaction box; annotations and metadata are not removed."
+            label={t("toolbar.applyRedactionsTitle")}
+            desc={t("toolbar.applyRedactionsDescription")}
           >
             <Button
               size="sm"
@@ -708,13 +723,13 @@ export function EditorToolbar() {
               onClick={app.applyRedactions}
             >
               <SquareSlash className="h-3.5 w-3.5" />
-              Apply {app.redactCount} redaction{app.redactCount === 1 ? "" : "s"}
+              {t("toolbar.applyRedactions", { count: app.redactCount })}
             </Button>
           </Tip>
         )}
         {app.pendingStamp && (
           <span className="rounded-md bg-blue-500/10 px-2 py-1 text-xs font-medium text-blue-600 dark:text-blue-400">
-            Click on the page to place — Esc to cancel
+            {t("toolbar.placeStampHint")}
           </span>
         )}
       </div>
@@ -746,7 +761,7 @@ export function EditorToolbar() {
         {selectedAnn?.locked ? (
           <span className="flex shrink-0 items-center gap-1.5 text-xs text-muted-foreground">
             <Lock className="h-3.5 w-3.5 text-amber-600" />
-            Locked · unlock to edit this object
+            {t("toolbar.objectLocked")}
           </span>
         ) : inlineEdit || (app.tool === "edittext" && !selectedText) ? (
           // An open PDF-text edit owns this row under ANY tool (it is also
@@ -766,22 +781,22 @@ export function EditorToolbar() {
                 value={inlineEdit.family}
                 disabled={inlineEdit.saving}
                 onChange={(e) => inlineEdit.setFamily(e.target.value)}
-                aria-label="Font family"
+                aria-label={t("toolbar.fontFamily")}
                 title={
                   inlineEdit.fontName
-                    ? `Document font: ${inlineEdit.fontName}`
+                    ? t("toolbar.documentFont", { font: inlineEdit.fontName })
                     : undefined
                 }
                 className="w-44"
               >
                 <option value="original">
                   {inlineEdit.fontName
-                    ? `Original (${inlineEdit.fontName})`
-                    : "Original font"}
+                    ? t("toolbar.originalFontNamed", { font: inlineEdit.fontName })
+                    : t("toolbar.originalFont")}
                 </option>
                 {FONT_OPTIONS.map((f) => (
                   <option key={f.v} value={f.v}>
-                    Replace: {f.label}
+                    {t("toolbar.replaceFont", { font: f.label })}
                   </option>
                 ))}
               </NativeSelect>
@@ -792,7 +807,7 @@ export function EditorToolbar() {
                   const n = Number(e.target.value);
                   inlineEdit.setSizePt(() => n);
                 }}
-                aria-label="Font size"
+                aria-label={t("toolbar.fontSize")}
                 className="w-[4.75rem]"
               >
                 {[...new Set([...FONT_SIZES, inlineEdit.sizePt])]
@@ -805,14 +820,14 @@ export function EditorToolbar() {
               </NativeSelect>
               <Separator orientation="vertical" className="mx-0.5 h-6" />
               <StyleToggle
-                label="Bold"
+                label={t("toolbar.bold")}
                 icon={Bold}
                 pressed={inlineEdit.bold}
                 disabled={inlineEdit.saving}
                 onPressedChange={() => inlineEdit.toggleBold()}
               />
               <StyleToggle
-                label="Italic"
+                label={t("toolbar.italic")}
                 icon={Italic}
                 pressed={inlineEdit.italic}
                 disabled={inlineEdit.saving}
@@ -823,7 +838,7 @@ export function EditorToolbar() {
                 value={inlineEdit.colorHex}
                 disabled={inlineEdit.saving}
                 onChange={inlineEdit.setColorHex}
-                title="Text color"
+                title={t("toolbar.textColor")}
               />
               <Separator orientation="vertical" className="mx-0.5 h-6" />
               <span className="whitespace-nowrap text-[11px] text-muted-foreground">
@@ -840,44 +855,44 @@ export function EditorToolbar() {
                 onValueChange={(v) =>
                   v[0] && app.setEditTextScope(v[0] as EditTextScope)
                 }
-                aria-label="Edit scope"
+                aria-label={t("toolbar.editScope")}
                 className="shrink-0"
               >
-                <Tip label="Line" desc="Edit a single line at a time">
+                <Tip label={t("toolbar.scopeLine")} desc={t("toolbar.scopeLineDescription")}>
                   <ToggleGroupItem
                     value="line"
-                    aria-label="Edit one line"
+                    aria-label={t("toolbar.scopeLineAria")}
                     className="h-7 w-auto px-2.5 text-xs"
                   >
-                    Line
+                    {t("toolbar.scopeLine")}
                   </ToggleGroupItem>
                 </Tip>
-                <Tip label="Paragraph" desc="Edit the whole paragraph around the clicked line">
+                <Tip label={t("toolbar.scopeParagraph")} desc={t("toolbar.scopeParagraphDescription")}>
                   <ToggleGroupItem
                     value="paragraph"
-                    aria-label="Edit the paragraph"
+                    aria-label={t("toolbar.scopeParagraphAria")}
                     className="h-7 w-auto px-2.5 text-xs"
                   >
-                    Paragraph
+                    {t("toolbar.scopeParagraph")}
                   </ToggleGroupItem>
                 </Tip>
                 <Tip
-                  label="Block"
-                  desc="Edit the whole contiguous text block, across paragraph breaks"
+                  label={t("toolbar.scopeBlock")}
+                  desc={t("toolbar.scopeBlockDescription")}
                 >
                   <ToggleGroupItem
                     value="block"
-                    aria-label="Edit the text block"
+                    aria-label={t("toolbar.scopeBlockAria")}
                     className="h-7 w-auto px-2.5 text-xs"
                   >
-                    Block
+                    {t("toolbar.scopeBlock")}
                   </ToggleGroupItem>
                 </Tip>
               </ToggleGroup>
               <Separator orientation="vertical" className="h-6 shrink-0" />
               <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
                 <TextCursorInput className="h-3.5 w-3.5 shrink-0" />
-                <span>Click text to edit it. Font, size and color apply to the whole scope.</span>
+                <span>{t("toolbar.editTextHint")}</span>
               </div>
             </div>
           )
@@ -999,13 +1014,13 @@ export function EditorToolbar() {
               onValueChange={(v) =>
                 v[0] && patchSelectedMark({ symbol: v[0] as MarkSymbol })
               }
-              aria-label="Mark symbol"
+              aria-label={t("toolbar.markSymbol")}
               className="shrink-0"
             >
-              <ToggleGroupItem value="check" aria-label="Check" className="h-7 w-8">
+              <ToggleGroupItem value="check" aria-label={t("toolbar.check")} className="h-7 w-8">
                 <Check className="h-4 w-4" />
               </ToggleGroupItem>
-              <ToggleGroupItem value="cross" aria-label="Cross" className="h-7 w-8">
+              <ToggleGroupItem value="cross" aria-label={t("toolbar.cross")} className="h-7 w-8">
                 <X className="h-4 w-4" />
               </ToggleGroupItem>
             </ToggleGroup>
@@ -1013,13 +1028,12 @@ export function EditorToolbar() {
             <ColorSwatch
               value={selectedMark.color}
               onChange={(v) => patchSelectedMark({ color: v })}
-              title="Color"
+              title={t("toolbar.color")}
             />
           </div>
         ) : app.tool === "select" ? (
           <span className="flex shrink-0 items-center gap-1.5 text-xs text-muted-foreground">
-            Click to select · drag to move · double-click text or fields to edit ·
-            Enter/F2 edits selected text or fields
+            {t("toolbar.selectHint")}
           </span>
         ) : app.tool === "highlight" ? (
           <div className="flex items-center gap-2">
@@ -1028,22 +1042,22 @@ export function EditorToolbar() {
               onValueChange={(v) =>
                 v[0] && app.setHighlightMode(v[0] as "text" | "area")
               }
-              aria-label="Highlighter mode"
+              aria-label={t("toolbar.highlighterMode")}
               className="shrink-0"
             >
               <ToggleGroupItem
                 value="text"
-                aria-label="Highlight text"
+                aria-label={t("toolbar.highlightText")}
                 className="h-7 w-auto px-2.5 text-xs"
               >
-                Text
+                {t("toolbar.modeText")}
               </ToggleGroupItem>
               <ToggleGroupItem
                 value="area"
-                aria-label="Highlight area"
+                aria-label={t("toolbar.highlightArea")}
                 className="h-7 w-auto px-2.5 text-xs"
               >
-                Area
+                {t("toolbar.modeArea")}
               </ToggleGroupItem>
             </ToggleGroup>
             <Separator orientation="vertical" className="h-6 shrink-0" />
@@ -1057,7 +1071,7 @@ export function EditorToolbar() {
           <div className="flex items-center gap-2">
             <span className="hidden shrink-0 items-center gap-1 text-xs text-muted-foreground sm:flex">
               <Highlighter className="h-3.5 w-3.5" />
-              Drag over text to mark it
+              {t("toolbar.markupHint")}
             </span>
             <ColorPresets
               colors={INK_PRESETS}
@@ -1081,30 +1095,30 @@ export function EditorToolbar() {
               onValueChange={(v) =>
                 v[0] && app.setMarkSymbol(v[0] as MarkSymbol)
               }
-              aria-label="Mark symbol"
+              aria-label={t("toolbar.markSymbol")}
               className="shrink-0"
             >
-              <ToggleGroupItem value="check" aria-label="Check" className="h-7 w-8">
+              <ToggleGroupItem value="check" aria-label={t("toolbar.check")} className="h-7 w-8">
                 <Check className="h-4 w-4" />
               </ToggleGroupItem>
-              <ToggleGroupItem value="cross" aria-label="Cross" className="h-7 w-8">
+              <ToggleGroupItem value="cross" aria-label={t("toolbar.cross")} className="h-7 w-8">
                 <X className="h-4 w-4" />
               </ToggleGroupItem>
             </ToggleGroup>
             <Separator orientation="vertical" className="h-6 shrink-0" />
-            <ColorSwatch value={app.markColor} onChange={app.setMarkColor} title="Color" />
+            <ColorSwatch value={app.markColor} onChange={app.setMarkColor} title={t("toolbar.color")} />
             <span className="hidden shrink-0 items-center gap-1 text-xs text-muted-foreground sm:flex">
-              Click to place · drag to size
+              {t("toolbar.markHint")}
             </span>
           </div>
         ) : app.tool === "link" ? (
           <span className="flex shrink-0 items-center gap-1.5 text-xs text-muted-foreground">
             <Link2 className="h-3.5 w-3.5" />
-            Drag a box over the page to create a link, then set its target.
+            {t("toolbar.linkHint")}
           </span>
         ) : isMeasureTool ? (
           <>
-            <ColorSwatch value={app.toolColor} onChange={app.setToolColor} title="Color" />
+            <ColorSwatch value={app.toolColor} onChange={app.setToolColor} title={t("toolbar.color")} />
             <Separator orientation="vertical" className="h-6 shrink-0" />
             <Button
               variant={app.measureCalibrating ? "default" : "outline"}
@@ -1116,31 +1130,31 @@ export function EditorToolbar() {
               }}
             >
               <Ruler className="h-3.5 w-3.5" />
-              Calibrate
+              {t("toolbar.calibrate")}
             </Button>
             <span className="shrink-0 text-xs text-muted-foreground">
               {app.measureScale
                 ? `1 pt = ${formatScale(app.measureScale.scale)} ${app.measureScale.unit}`
-                : "Not calibrated — measuring in PDF points"}
+                : t("toolbar.notCalibrated")}
             </span>
             <span className="hidden shrink-0 items-center gap-1 text-xs text-muted-foreground lg:flex">
               {app.measureCalibrating
-                ? "· Draw a line over something of known length"
+                ? t("toolbar.calibratingHint")
                 : app.tool === "measuredist"
-                  ? "· Click two points or drag"
-                  : "· Click to place points · double-click or Enter finishes · Esc cancels"}
+                  ? t("toolbar.distanceHint")
+                  : t("toolbar.pointsHint")}
             </span>
           </>
         ) : isPolyTool ? (
           <>
-            <ColorSwatch value={app.toolColor} onChange={app.setToolColor} title="Color" />
+            <ColorSwatch value={app.toolColor} onChange={app.setToolColor} title={t("toolbar.color")} />
             <span className="hidden shrink-0 items-center gap-1 text-xs text-muted-foreground sm:flex">
-              Click to place points · double-click or Enter finishes · Esc cancels
+              {t("toolbar.polyHint")}
             </span>
           </>
         ) : (
           showColor && (
-            <ColorSwatch value={app.toolColor} onChange={app.setToolColor} title="Color" />
+            <ColorSwatch value={app.toolColor} onChange={app.setToolColor} title={t("toolbar.color")} />
           )
         )}
         {showStroke && app.tool !== "ink" && (
@@ -1152,8 +1166,8 @@ export function EditorToolbar() {
             <Input
               key={`name-${selectedFormField.id}`}
               defaultValue={selectedFormField.fieldName}
-              aria-label="Field name"
-              placeholder="field name"
+              aria-label={t("toolbar.fieldName")}
+              placeholder={t("toolbar.fieldNamePlaceholder")}
               className="h-7 w-32 shrink-0 px-2 text-xs"
               onBlur={(e) =>
                 patchSelectedFormField({
@@ -1166,8 +1180,8 @@ export function EditorToolbar() {
               <Input
                 key={`opts-${selectedFormField.id}`}
                 defaultValue={(selectedFormField.options ?? []).join(", ")}
-                aria-label="Dropdown options"
-                placeholder="options, comma-separated"
+                aria-label={t("toolbar.dropdownOptions")}
+                placeholder={t("toolbar.dropdownOptionsPlaceholder")}
                 className="h-7 w-56 shrink-0 px-2 text-xs"
                 onBlur={(e) =>
                   patchSelectedFormField({
@@ -1181,8 +1195,8 @@ export function EditorToolbar() {
               <Input
                 key={`val-${selectedFormField.id}`}
                 defaultValue={selectedFormField.optionValue ?? ""}
-                aria-label="Radio option value"
-                placeholder="option value"
+                aria-label={t("toolbar.radioOptionValue")}
+                placeholder={t("toolbar.radioOptionValuePlaceholder")}
                 className="h-7 w-28 shrink-0 px-2 text-xs"
                 onBlur={(e) =>
                   patchSelectedFormField({
@@ -1202,8 +1216,8 @@ export function EditorToolbar() {
                 app.fieldOps[app.selectedField.key]?.newName ??
                 app.selectedField.fieldName
               }
-              aria-label="Existing field name"
-              placeholder="field name"
+              aria-label={t("toolbar.existingFieldName")}
+              placeholder={t("toolbar.fieldNamePlaceholder")}
               className="h-7 w-32 shrink-0 px-2 text-xs"
               onBlur={(e) => {
                 const v = e.target.value.trim();
@@ -1223,14 +1237,14 @@ export function EditorToolbar() {
                 app.setSelectedField(null);
               }}
             >
-              Delete field
+              {t("toolbar.deleteField")}
             </Button>
           </>
         )}
       </DragScroll>
         {selectedAnn && (
           <div className="flex shrink-0 items-center gap-1">
-            <Tip label={selectedAnn.locked ? "Unlock object" : "Lock object"}>
+            <Tip label={selectedAnn.locked ? t("toolbar.unlockObject") : t("toolbar.lockObject")}>
               <Button
                 variant="ghost"
                 size="icon"
@@ -1240,7 +1254,7 @@ export function EditorToolbar() {
                     ? "bg-amber-500/10 text-amber-700 hover:bg-amber-500/20 dark:text-amber-300"
                     : "text-muted-foreground",
                 )}
-                aria-label={selectedAnn.locked ? "Unlock object" : "Lock object"}
+                aria-label={selectedAnn.locked ? t("toolbar.unlockObject") : t("toolbar.lockObject")}
                 aria-pressed={!!selectedAnn.locked}
                 onClick={toggleSelectedLock}
               >
@@ -1252,35 +1266,35 @@ export function EditorToolbar() {
               </Button>
             </Tip>
             {!selectedAnn.locked && ROTATABLE_KINDS.has(selectedAnn.kind) && (
-              <Tip label="Rotate 90°" desc="Or drag the round handle above the selection">
+              <Tip label={t("toolbar.rotate90")} desc={t("toolbar.rotateDescription")}>
                 <Button
                   variant="ghost"
                   size="icon"
                   className="h-8 w-8 text-muted-foreground"
-                  aria-label="Rotate 90 degrees"
+                  aria-label={t("toolbar.rotate90Aria")}
                   onClick={rotateSelected}
                 >
                   <RotateCw className="h-4 w-4" />
                 </Button>
               </Tip>
             )}
-            {!selectedAnn.locked && <Tip label="Duplicate">
+            {!selectedAnn.locked && <Tip label={t("toolbar.duplicate")}>
               <Button
                 variant="ghost"
                 size="icon"
                 className="h-8 w-8 text-muted-foreground"
-                aria-label="Duplicate"
+                aria-label={t("toolbar.duplicate")}
                 onClick={duplicateSelected}
               >
                 <Copy className="h-4 w-4" />
               </Button>
             </Tip>}
-            {!selectedAnn.locked && <Tip label="Delete">
+            {!selectedAnn.locked && <Tip label={t("toolbar.delete")}>
               <Button
                 variant="ghost"
                 size="icon"
                 className="h-8 w-8 text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
-                aria-label="Delete"
+                aria-label={t("toolbar.delete")}
                 onClick={deleteSelected}
               >
                 <Trash2 className="h-4 w-4" />

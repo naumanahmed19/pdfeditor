@@ -65,7 +65,8 @@ import {
   toolSearchFields,
   type ToolScreen,
 } from "../tools/toolRegistry";
-import { useTranslation } from "../../i18n";
+import i18n, { useTranslation } from "../../i18n";
+import type { TFunction } from "i18next";
 import { ProBadge } from "../ui/pro-badge";
 import { ActivityBar, type ActivityBarItem } from "./ActivityBar";
 import { EditorToolsPanel } from "../viewer/EditorToolsPanel";
@@ -107,6 +108,7 @@ export const TOOL_SIDEBAR_ACTIVITIES = [
 export const Sidebar = memo(SidebarImpl);
 
 function SidebarImpl() {
+  const { t } = useTranslation();
   const app = useAppSelector(
     (s) => ({
       formBuilder: s.formBuilder,
@@ -183,12 +185,21 @@ function SidebarImpl() {
           ? "layers"
           : activeTab;
   const hasToolSidebar = app.screen === "merge" || app.screen === "createimages";
+  const activityLabel = (item: { key: string; label: string }) =>
+    t(`sidebar.activities.${item.key}`, { defaultValue: item.label });
   const activities = SIDEBAR_ACTIVITIES.map((item) => ({
     ...item,
+    label: activityLabel(item),
     disabled: item.key !== "recent" && item.key !== "tools" && !app.pdf,
   }));
-  const activeLabel =
-    SIDEBAR_ACTIVITIES.find((item) => item.key === activeTab)?.label ?? "Recent";
+  const toolActivities = TOOL_SIDEBAR_ACTIVITIES.map((item) => ({
+    ...item,
+    label: activityLabel(item),
+  }));
+  const activeItem = SIDEBAR_ACTIVITIES.find((item) => item.key === activeTab);
+  const activeLabel = activeItem
+    ? activityLabel(activeItem)
+    : t("sidebar.activities.recent");
 
   const selectActivity = (next: SidebarTab) => {
     if (next === activeActivityTab && app.sidebarOpen) {
@@ -229,12 +240,15 @@ function SidebarImpl() {
   };
 
   const sidebarToggle = (
-    <Tip label={app.sidebarOpen ? "Hide sidebar" : "Show sidebar"} side="right">
+    <Tip
+      label={t(app.sidebarOpen ? "sidebar.hideSidebar" : "sidebar.showSidebar")}
+      side="right"
+    >
       <Button
         variant="ghost"
         size="icon"
         className="h-9 w-9"
-        aria-label={app.sidebarOpen ? "Hide sidebar" : "Show sidebar"}
+        aria-label={t(app.sidebarOpen ? "sidebar.hideSidebar" : "sidebar.showSidebar")}
         onClick={() => app.setSidebarOpen(!app.sidebarOpen)}
       >
         <PanelLeft className="h-[18px] w-[18px]" />
@@ -244,11 +258,11 @@ function SidebarImpl() {
 
   const activityFooter = (
     <div className="flex flex-col items-center gap-0.5">
-      <Tip label="Settings" side="right">
+      <Tip label={t("screens.settings")} side="right">
         <Button
           variant="ghost"
           size="icon"
-          aria-label="Settings"
+          aria-label={t("screens.settings")}
           data-active={app.screen === "settings" || undefined}
           className={cn(
             "h-9 w-9 text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
@@ -276,7 +290,7 @@ function SidebarImpl() {
     >
       {hasToolSidebar ? (
         <ActivityBar
-          items={TOOL_SIDEBAR_ACTIVITIES}
+          items={toolActivities}
           activeItem={toolTab}
           panelOpen={app.sidebarOpen}
           onSelect={selectToolActivity}
@@ -305,12 +319,12 @@ function SidebarImpl() {
           {hasToolSidebar ? (
             toolTab === "tools" ? (
               <>
-                <SidebarPanelHeader>Tools</SidebarPanelHeader>
+                <SidebarPanelHeader>{t("sidebar.activities.tools")}</SidebarPanelHeader>
                 <ToolsPanel onSelectScreen={openTool} />
               </>
             ) : toolTab === "recent" ? (
               <>
-                <SidebarPanelHeader>Recent</SidebarPanelHeader>
+                <SidebarPanelHeader>{t("sidebar.activities.recent")}</SidebarPanelHeader>
                 <RecentList />
               </>
             ) : (
@@ -333,7 +347,7 @@ function SidebarImpl() {
             ) : app.pdf &&
               (activeTab === "attachments" || activeTab === "signatures") ? (
               <SidebarTabsPanel
-                ariaLabel="Document data"
+                ariaLabel={t("sidebar.tabs.documentData")}
                 value={activeTab}
                 onChange={(next) => {
                   setDocumentPanelTab(next);
@@ -342,19 +356,19 @@ function SidebarImpl() {
                 tabs={[
                   {
                     value: "attachments",
-                    label: "Attachments",
+                    label: t("sidebar.tabs.attachments"),
                     content: <AttachmentsPanel />,
                   },
                   {
                     value: "signatures",
-                    label: "Signatures",
+                    label: t("sidebar.tabs.signatures"),
                     content: <SignaturesPanel />,
                   },
                 ]}
               />
             ) : app.pdf && (activeTab === "layers" || activeTab === "objects") ? (
               <SidebarTabsPanel
-                ariaLabel="Document content"
+                ariaLabel={t("sidebar.tabs.documentContent")}
                 value={activeTab}
                 onChange={(next) => {
                   setContentPanelTab(next);
@@ -363,12 +377,12 @@ function SidebarImpl() {
                 tabs={[
                   {
                     value: "objects",
-                    label: "Objects",
+                    label: t("sidebar.tabs.objects"),
                     content: <ObjectsPanel />,
                   },
                   {
                     value: "layers",
-                    label: "Layers",
+                    label: t("sidebar.tabs.layers"),
                     content: <LayersPanel />,
                   },
                 ]}
@@ -413,14 +427,15 @@ function PageOutlinePanel({
   pdf: PdfDoc;
   value: "pages" | "outline";
 }) {
+  const { t } = useTranslation();
   return (
     <SidebarTabsPanel
-      ariaLabel="Document navigation"
+      ariaLabel={t("sidebar.tabs.documentNavigation")}
       value={value}
       onChange={onChange}
       tabs={[
-        { value: "pages", label: "Pages", content: <ThumbnailList /> },
-        { value: "outline", label: "Outline", content: <OutlinePanel pdf={pdf} /> },
+        { value: "pages", label: t("sidebar.tabs.pages"), content: <ThumbnailList /> },
+        { value: "outline", label: t("sidebar.tabs.outline"), content: <OutlinePanel pdf={pdf} /> },
       ]}
     />
   );
@@ -503,16 +518,15 @@ function ToolsPanel({
   const flattenDocument = async () => {
     if (!app.pdf) return;
     const ok = await app.requestConfirm({
-      title: "Flatten the document?",
-      message:
-        "All annotations and form fields are baked permanently into the page content and stop being editable or fillable. This cannot be undone after saving.",
-      confirmLabel: "Flatten",
+      title: t("titlebar.flattenTitle"),
+      message: t("titlebar.flattenMessage"),
+      confirmLabel: t("titlebar.flattenConfirm"),
     });
     if (!ok) return;
     await app.applyBytesOp(async (bytes) => {
       const { flattenPdf } = await import("../../lib/pdfium");
       return flattenPdf(bytes);
-    }, "Document flattened");
+    }, t("titlebar.documentFlattened"));
   };
 
   const selectScreen = (screen: ToolScreen) => {
@@ -730,6 +744,7 @@ function ToolTile({
 
 /** All note annotations across pages, with click-to-jump. */
 function CommentsPanel() {
+  const { t } = useTranslation();
   const app = useAppSelector(
     (s) => ({ annotations: s.annotations, scrollToPage: s.scrollToPage, setSelected: s.setSelected, isMobile: s.isMobile, setSidebarOpen: s.setSidebarOpen }),
     shallowEqual,
@@ -746,8 +761,8 @@ function CommentsPanel() {
     return (
       <EmptyStateMessage
         icon={MessageSquare}
-        title="No comments yet"
-        description="Use the Comment tool in Edit mode to add notes to this document."
+        title={t("sidebar.comments.emptyTitle")}
+        description={t("sidebar.comments.emptyDescription")}
       />
     );
   }
@@ -771,11 +786,11 @@ function CommentsPanel() {
                 style={{ background: ann.color }}
               />
               <span className="text-[10px] font-medium text-muted-foreground">
-                Page {page + 1}
+                {t("sidebar.comments.page", { page: page + 1 })}
               </span>
             </span>
             <span className="line-clamp-3 whitespace-pre-wrap">
-              {ann.text || "(empty comment)"}
+              {ann.text || t("sidebar.comments.emptyComment")}
             </span>
           </button>
         ))}
@@ -805,6 +820,13 @@ const OBJECT_KIND_LABEL: Record<Annotation["kind"], string> = {
   formfield: "Form field",
 };
 
+/** The localized name of an object kind (English text is the fallback). */
+function objectKindLabel(kind: Annotation["kind"]): string {
+  return i18n.t(`sidebar.objects.kinds.${kind}`, {
+    defaultValue: OBJECT_KIND_LABEL[kind],
+  });
+}
+
 export function annotationObjectLabel(ann: Annotation): string {
   const detail =
     ann.kind === "text" || ann.kind === "note"
@@ -815,10 +837,10 @@ export function annotationObjectLabel(ann: Annotation): string {
           ? ann.value
           : ann.kind === "mark"
             ? ann.symbol === "check"
-              ? "Check mark"
-              : "Cross mark"
+              ? i18n.t("sidebar.objects.checkMark")
+              : i18n.t("sidebar.objects.crossMark")
             : "";
-  return detail || OBJECT_KIND_LABEL[ann.kind];
+  return detail || objectKindLabel(ann.kind);
 }
 
 export function annotationObjectSecondaryLabel(
@@ -829,7 +851,7 @@ export function annotationObjectSecondaryLabel(
   if (label.trim().toLocaleLowerCase() === kind.trim().toLocaleLowerCase()) {
     return null;
   }
-  return `${kind}${locked ? " · Locked" : ""}`;
+  return locked ? i18n.t("sidebar.objects.kindLocked", { kind }) : kind;
 }
 
 export function collectAnnotationObjects(
@@ -866,6 +888,7 @@ export function groupAnnotationObjectsByPage(
 /** User-added page elements. Locked rows remain selectable here so they can
  * be inspected or unlocked even though canvas clicks intentionally pass through. */
 function ObjectsPanel() {
+  const { t } = useTranslation();
   const app = useAppSelector(
     (s) => ({
       annotations: s.annotations,
@@ -890,8 +913,8 @@ function ObjectsPanel() {
     return (
       <EmptyStateMessage
         icon={Layers2}
-        title="No objects yet"
-        description="Text, images, shapes, and other added elements will appear here."
+        title={t("sidebar.objects.emptyTitle")}
+        description={t("sidebar.objects.emptyDescription")}
       />
     );
   }
@@ -899,8 +922,8 @@ function ObjectsPanel() {
   return (
     <div className="scrollbar-soft min-h-0 flex-1 overflow-y-auto px-2 py-2">
       <div className="mb-2 flex items-center justify-between px-1 text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
-        <span>{objects.length} object{objects.length === 1 ? "" : "s"}</span>
-        <span>Lock to protect</span>
+        <span>{t("sidebar.objects.count", { count: objects.length })}</span>
+        <span>{t("sidebar.objects.lockToProtect")}</span>
       </div>
       <div className="flex flex-col gap-1">
         {pageGroups.map(({ page, objects: pageObjects }) => {
@@ -912,7 +935,10 @@ function ObjectsPanel() {
                 type="button"
                 aria-controls={contentId}
                 aria-expanded={!collapsed}
-                aria-label={`${collapsed ? "Expand" : "Collapse"} page ${page + 1} objects`}
+                aria-label={t(
+                  collapsed ? "sidebar.objects.expandPage" : "sidebar.objects.collapsePage",
+                  { page: page + 1 },
+                )}
                 className="mt-1 flex w-full items-center gap-1 rounded-md px-1 py-1 text-left text-[10px] font-semibold uppercase tracking-wide text-muted-foreground transition-colors hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground"
                 onClick={() => {
                   setCollapsedPages((current) => {
@@ -929,8 +955,12 @@ function ObjectsPanel() {
                   <ChevronDown className="h-3.5 w-3.5 shrink-0" />
                 )}
                 <span className="min-w-0 flex-1 truncate">
-                  Page {page + 1}
-                  {page === app.currentPage ? " · Current" : ""}
+                  {t(
+                    page === app.currentPage
+                      ? "sidebar.objects.pageCurrent"
+                      : "sidebar.objects.page",
+                    { page: page + 1 },
+                  )}
                 </span>
                 <span className="shrink-0 font-normal normal-case">
                   {pageObjects.length}
@@ -942,7 +972,7 @@ function ObjectsPanel() {
                     const selected =
                       app.selected?.page === page && app.selected.id === ann.id;
                     const label = annotationObjectLabel(ann);
-                    const kind = OBJECT_KIND_LABEL[ann.kind];
+                    const kind = objectKindLabel(ann.kind);
                     const secondaryLabel = annotationObjectSecondaryLabel(
                       label,
                       kind,
@@ -962,7 +992,7 @@ function ObjectsPanel() {
                         <button
                           type="button"
                           className="min-w-0 flex-1 text-left"
-                          aria-label={`Select ${kind}: ${label}`}
+                          aria-label={t("sidebar.objects.select", { kind, label })}
                           onClick={() => {
                             app.scrollToPage(page);
                             app.setMultiSelected(null);
@@ -979,10 +1009,21 @@ function ObjectsPanel() {
                             </span>
                           )}
                         </button>
-                        <Tip label={ann.locked ? "Unlock object" : "Lock object"}>
+                        <Tip
+                          label={t(
+                            ann.locked
+                              ? "sidebar.objects.unlockObject"
+                              : "sidebar.objects.lockObject",
+                          )}
+                        >
                           <button
                             type="button"
-                            aria-label={`${ann.locked ? "Unlock" : "Lock"} ${label}`}
+                            aria-label={t(
+                              ann.locked
+                                ? "sidebar.objects.unlockNamed"
+                                : "sidebar.objects.lockNamed",
+                              { label },
+                            )}
                             aria-pressed={!!ann.locked}
                             className={cn(
                               "flex h-7 w-7 shrink-0 items-center justify-center rounded-md transition-colors",
@@ -1019,12 +1060,12 @@ function ObjectsPanel() {
   );
 }
 
-function timeAgo(ts: number): string {
+function timeAgo(ts: number, t: TFunction): string {
   const s = Math.max(0, (Date.now() - ts) / 1000);
-  if (s < 60) return "just now";
-  if (s < 3600) return `${Math.floor(s / 60)}m ago`;
-  if (s < 86400) return `${Math.floor(s / 3600)}h ago`;
-  return `${Math.floor(s / 86400)}d ago`;
+  if (s < 60) return t("sidebar.recent.justNow");
+  if (s < 3600) return t("sidebar.recent.minutesAgo", { count: Math.floor(s / 60) });
+  if (s < 86400) return t("sidebar.recent.hoursAgo", { count: Math.floor(s / 3600) });
+  return t("sidebar.recent.daysAgo", { count: Math.floor(s / 86400) });
 }
 
 function collectFileNames(
@@ -1038,6 +1079,7 @@ function collectFileNames(
 }
 
 function RecentList() {
+  const { t } = useTranslation();
   const app = useAppSelector(
     (s) => ({ folderRoot: s.folderRoot, recentFiles: s.recentFiles, requestOpen: s.requestOpen, openFolder: s.openFolder, folderBusy: s.folderBusy, recentLoading: s.recentLoading, clearRecent: s.clearRecent, closeAllTabs: s.closeAllTabs }),
     shallowEqual,
@@ -1063,21 +1105,21 @@ function RecentList() {
           count={app.recentFiles.filter((r) => r.open).length}
           onToggle={() => setOpenExpanded((expanded) => !expanded)}
         >
-          Open
+          {t("sidebar.recent.open")}
         </SectionToggle>
         <div className="flex items-center gap-0.5">
-          <Tip label="Open a PDF">
+          <Tip label={t("sidebar.recent.openPdf")}>
             <button
-              aria-label="Open a PDF"
+              aria-label={t("sidebar.recent.openPdf")}
               onClick={() => void app.requestOpen()}
               className="flex h-5 w-5 items-center justify-center rounded text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-foreground"
             >
               <Plus className="h-3.5 w-3.5" />
             </button>
           </Tip>
-          <Tip label="Open a folder of PDFs">
+          <Tip label={t("sidebar.recent.openFolder")}>
             <button
-              aria-label="Open a folder of PDFs"
+              aria-label={t("sidebar.recent.openFolder")}
               onClick={() => void app.openFolder()}
               disabled={app.folderBusy}
               className="flex h-5 w-5 items-center justify-center rounded text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-foreground disabled:opacity-50"
@@ -1091,9 +1133,9 @@ function RecentList() {
           </Tip>
           {hasOpenDocs && (
             <Menu>
-              <Tip label="More open document actions">
+              <Tip label={t("sidebar.recent.moreActions")}>
                 <MenuTrigger
-                  aria-label="More open document actions"
+                  aria-label={t("sidebar.recent.moreActions")}
                   className="flex h-5 w-5 items-center justify-center rounded text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-foreground"
                 >
                   <MoreVertical className="h-3.5 w-3.5" />
@@ -1102,7 +1144,7 @@ function RecentList() {
               <MenuContent align="end" className="min-w-40">
                 <MenuItem onClick={() => app.closeAllTabs()}>
                   <X className="h-4 w-4" />
-                  Close all
+                  {t("sidebar.recent.closeAll")}
                 </MenuItem>
               </MenuContent>
             </Menu>
@@ -1127,8 +1169,7 @@ function RecentList() {
 
               {!openDocs.length && !app.folderRoot && (
                 <p className="px-2 pb-2 text-[11px] text-muted-foreground">
-                  No document open. Use + to open a file or the folder icon to browse
-                  a folder.
+                  {t("sidebar.recent.noDocument")}
                 </p>
               )}
             </>
@@ -1144,12 +1185,12 @@ function RecentList() {
               count={closedDocs.length}
               onToggle={() => setClosedExpanded((expanded) => !expanded)}
             >
-              Recently closed
+              {t("sidebar.recent.recentlyClosed")}
             </SectionToggle>
-            <Tip label="Clear all" side="top">
+            <Tip label={t("sidebar.recent.clearAll")} side="top">
               <button
                 type="button"
-                aria-label="Clear all recently closed items"
+                aria-label={t("sidebar.recent.clearAllAria")}
                 onClick={() => void app.clearRecent()}
                 className="flex h-5 w-5 items-center justify-center rounded text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-foreground"
               >
@@ -1185,6 +1226,7 @@ function RecentListSkeleton() {
 }
 
 function FolderSection({ root }: { root: FolderNode }) {
+  const { t } = useTranslation();
   const app = useAppSelector(
     (s) => ({ openFolder: s.openFolder, closeFolder: s.closeFolder }),
     shallowEqual,
@@ -1207,19 +1249,19 @@ function FolderSection({ root }: { root: FolderNode }) {
             <span className="min-w-0 flex-1 truncate text-xs font-medium">{root.name}</span>
           </Tip>
         </button>
-        <Tip label="Open another folder">
+        <Tip label={t("sidebar.recent.openAnotherFolder")}>
           <button
             onClick={() => void app.openFolder()}
-            aria-label="Open another folder"
+            aria-label={t("sidebar.recent.openAnotherFolder")}
             className="rounded p-0.5 text-muted-foreground opacity-0 transition-colors hover:bg-accent hover:text-foreground group-hover:opacity-100"
           >
             <FolderOpen className="h-3 w-3" />
           </button>
         </Tip>
-        <Tip label="Close folder">
+        <Tip label={t("sidebar.recent.closeFolder")}>
           <button
             onClick={() => app.closeFolder()}
-            aria-label="Close folder"
+            aria-label={t("sidebar.recent.closeFolder")}
             className="rounded p-0.5 text-muted-foreground opacity-0 transition-colors hover:bg-accent hover:text-foreground group-hover:opacity-100"
           >
             <X className="h-3 w-3" />
@@ -1235,6 +1277,7 @@ function FolderSection({ root }: { root: FolderNode }) {
 }
 
 function RecentRow({ r }: { r: RecentFile }) {
+  const { t } = useTranslation();
   const app = useAppSelector(
     (s) => ({ activeTabId: s.activeTabId, tabs: s.tabs, openRecent: s.openRecent, removeRecent: s.removeRecent, isMobile: s.isMobile, setSidebarOpen: s.setSidebarOpen, openInPane: s.openInPane, closeTab: s.closeTab }),
     shallowEqual,
@@ -1242,8 +1285,8 @@ function RecentRow({ r }: { r: RecentFile }) {
   const isActive = r.id === app.activeTabId;
   // "Loaded" = actually in memory (a live tab). An open doc that isn't loaded
   // is one restored from last session but not yet activated — it loads on click.
-  const isLoaded = app.tabs.some((t) => t.id === r.id);
-  const hasEdits = app.tabs.find((t) => t.id === r.id)?.hasEdits ?? false;
+  const isLoaded = app.tabs.some((tab) => tab.id === r.id);
+  const hasEdits = app.tabs.find((tab) => tab.id === r.id)?.hasEdits ?? false;
   const open = () => {
     void app.openRecent(r.id);
     if (app.isMobile) app.setSidebarOpen(false);
@@ -1280,10 +1323,10 @@ function RecentRow({ r }: { r: RecentFile }) {
           <Tip
             label={
               !isLoaded
-                ? "Open — click to load"
+                ? t("sidebar.recent.notLoaded")
                 : hasEdits
-                  ? "Unsaved edits"
-                  : "Currently open"
+                  ? t("sidebar.recent.unsavedEdits")
+                  : t("sidebar.recent.currentlyOpen")
             }
           >
             <span
@@ -1299,10 +1342,10 @@ function RecentRow({ r }: { r: RecentFile }) {
           </Tip>
           <div className="hidden shrink-0 items-center gap-0.5 group-hover:flex">
             {isLoaded && (
-              <Tip label="Open in a split pane">
+              <Tip label={t("sidebar.recent.openInSplit")}>
                 <button
                   className="rounded-sm p-0.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-                  aria-label="Open in a split pane"
+                  aria-label={t("sidebar.recent.openInSplit")}
                   onClick={(e) => {
                     e.stopPropagation();
                     app.openInPane(r.id);
@@ -1312,10 +1355,10 @@ function RecentRow({ r }: { r: RecentFile }) {
                 </button>
               </Tip>
             )}
-            <Tip label="Close document">
+            <Tip label={t("sidebar.recent.closeDocument")}>
               <button
                 className="rounded-sm p-0.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-                aria-label="Close document"
+                aria-label={t("sidebar.recent.closeDocument")}
                 onClick={(e) => {
                   e.stopPropagation();
                   app.closeTab(r.id);
@@ -1329,12 +1372,12 @@ function RecentRow({ r }: { r: RecentFile }) {
       ) : (
         <>
           <span className="shrink-0 text-[10px] text-muted-foreground group-hover:hidden group-focus-within:hidden">
-            {timeAgo(r.lastOpened)}
+            {timeAgo(r.lastOpened, t)}
           </span>
-          <Tip label="Remove from recents">
+          <Tip label={t("sidebar.recent.removeFromRecents")}>
             <button
               type="button"
-              aria-label={`Remove ${r.name} from recents`}
+              aria-label={t("sidebar.recent.removeNamed", { name: r.name })}
               className="hidden shrink-0 rounded-sm p-0.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground group-hover:block group-focus-within:block"
               onClick={(e) => {
                 e.stopPropagation();
@@ -1380,6 +1423,7 @@ function SectionToggle({
 }
 
 function ThumbnailList() {
+  const { t } = useTranslation();
   const app = useAppSelector(
     (s) => ({ pdf: s.pdf, numPages: s.numPages, docVersion: s.docVersion, currentPage: s.currentPage, setScreen: s.setScreen, scrollToPage: s.scrollToPage, isMobile: s.isMobile, setSidebarOpen: s.setSidebarOpen, applyBytesOp: s.applyBytesOp }),
     shallowEqual,
@@ -1389,10 +1433,10 @@ function ThumbnailList() {
   const insertBlankPageAt = (atIndex: number) => {
     const label =
       atIndex === 0
-        ? "Inserted blank page at beginning"
+        ? t("sidebar.pages.insertedAtBeginning")
         : atIndex >= app.numPages
-          ? "Inserted blank page at end"
-          : `Inserted blank page between pages ${atIndex} and ${atIndex + 1}`;
+          ? t("sidebar.pages.insertedAtEnd")
+          : t("sidebar.pages.insertedBetween", { before: atIndex, after: atIndex + 1 });
     void app.applyBytesOp(async (bytes) => {
       const { insertBlankPage } = await import("../../lib/pdftools");
       return insertBlankPage(bytes, atIndex);
@@ -1403,7 +1447,7 @@ function ThumbnailList() {
     <div className="scrollbar-soft min-h-0 flex-1 overflow-y-auto px-3 py-2">
       <div className="flex flex-col gap-2">
         <PageInsertSlot
-          label="Insert blank page at beginning"
+          label={t("sidebar.pages.insertAtBeginning")}
           onClick={() => insertBlankPageAt(0)}
         />
         {Array.from({ length: app.numPages }, (_, i) => (
@@ -1421,8 +1465,8 @@ function ThumbnailList() {
             <PageInsertSlot
               label={
                 i === app.numPages - 1
-                  ? "Insert blank page at end"
-                  : `Insert blank page between pages ${i + 1} and ${i + 2}`
+                  ? t("sidebar.pages.insertAtEnd")
+                  : t("sidebar.pages.insertBetween", { before: i + 1, after: i + 2 })
               }
               onClick={() => insertBlankPageAt(i + 1)}
             />
@@ -1629,6 +1673,7 @@ function FolderTreeNode({ node, depth }: { node: FolderNode; depth: number }) {
 }
 
 function OutlinePanel({ pdf }: { pdf: PdfDoc }) {
+  const { t } = useTranslation();
   const app = useAppSelector(
     (s) => ({ currentPage: s.currentPage, scrollToPage: s.scrollToPage, isMobile: s.isMobile, setSidebarOpen: s.setSidebarOpen, applyBytesOp: s.applyBytesOp }),
     shallowEqual,
@@ -1649,7 +1694,9 @@ function OutlinePanel({ pdf }: { pdf: PdfDoc }) {
   }, [pdf]);
 
   if (outline === null) {
-    return <p className="px-4 py-3 text-xs text-muted-foreground">Loading…</p>;
+    return (
+      <p className="px-4 py-3 text-xs text-muted-foreground">{t("sidebar.loading")}</p>
+    );
   }
 
   const startEdit = () =>
@@ -1661,7 +1708,7 @@ function OutlinePanel({ pdf }: { pdf: PdfDoc }) {
       .applyBytesOp(async (b) => {
         const { setOutline: writeOutline } = await import("../../lib/pdftools");
         return writeOutline(b, draft);
-      }, "Outline updated")
+      }, t("sidebar.outline.updated"))
       .then(() => setDraft(null));
   };
 
@@ -1670,17 +1717,21 @@ function OutlinePanel({ pdf }: { pdf: PdfDoc }) {
       <div className="flex min-h-0 flex-1 flex-col">
         <div className="flex items-center gap-1 px-3 pb-1 pt-2">
           <span className="flex-1 text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
-            Editing outline
+            {t("sidebar.outline.editing")}
           </span>
-          <Tip label="Add an entry for the current page">
+          <Tip label={t("sidebar.outline.addEntry")}>
             <button
               onClick={() =>
                 setDraft((d) => [
                   ...(d ?? []),
-                  { title: `Page ${app.currentPage + 1}`, pageIndex: app.currentPage, children: [] },
+                  {
+                    title: t("sidebar.outline.entryTitle", { page: app.currentPage + 1 }),
+                    pageIndex: app.currentPage,
+                    children: [],
+                  },
                 ])
               }
-              aria-label="Add an entry for the current page"
+              aria-label={t("sidebar.outline.addEntry")}
               className="flex h-5 w-5 items-center justify-center rounded text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-foreground"
             >
               <Plus className="h-3.5 w-3.5" />
@@ -1692,8 +1743,8 @@ function OutlinePanel({ pdf }: { pdf: PdfDoc }) {
             <EmptyStateMessage
               className="h-full min-h-32"
               icon={FileText}
-              title="No outline entries"
-              description="Use + above to add an entry for the current page."
+              title={t("sidebar.outline.noEntriesTitle")}
+              description={t("sidebar.outline.noEntriesDescription")}
             />
           ) : (
             <OutlineEditorTree nodes={draft} depth={0} onChange={(n) => setDraft(n)} />
@@ -1704,13 +1755,13 @@ function OutlinePanel({ pdf }: { pdf: PdfDoc }) {
             onClick={save}
             className="rounded-md bg-primary px-2.5 py-1 text-xs font-medium text-primary-foreground hover:opacity-90"
           >
-            Save outline
+            {t("sidebar.outline.save")}
           </button>
           <button
             onClick={() => setDraft(null)}
             className="rounded-md px-2.5 py-1 text-xs text-muted-foreground hover:bg-sidebar-accent hover:text-foreground"
           >
-            Cancel
+            {t("sidebar.outline.cancel")}
           </button>
         </div>
       </div>
@@ -1721,21 +1772,21 @@ function OutlinePanel({ pdf }: { pdf: PdfDoc }) {
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="flex items-center gap-1 px-3 pb-1 pt-2">
         <span className="flex-1" />
-        <Tip label="Edit outline" desc="Add, rename, or remove entries">
+        <Tip label={t("sidebar.outline.editOutline")} desc={t("sidebar.outline.editOutlineDesc")}>
           <button
             onClick={startEdit}
-            aria-label="Edit outline"
+            aria-label={t("sidebar.outline.editOutline")}
             className="flex h-5 items-center gap-1 rounded px-1.5 text-[11px] text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-foreground"
           >
-            <Pencil className="h-3 w-3" /> Edit
+            <Pencil className="h-3 w-3" /> {t("sidebar.outline.edit")}
           </button>
         </Tip>
       </div>
       {!outline.length ? (
         <EmptyStateMessage
           icon={FileText}
-          title="No outline yet"
-          description="Use Edit to add navigation entries for this document."
+          title={t("sidebar.outline.emptyTitle")}
+          description={t("sidebar.outline.emptyDescription")}
         />
       ) : (
         <div className="scrollbar-soft min-h-0 flex-1 overflow-y-auto px-2 py-1">
@@ -1795,6 +1846,7 @@ function OutlineEditorTree({
   depth: number;
   onChange: (next: OutlineInput[]) => void;
 }) {
+  const { t } = useTranslation();
   const app = useAppSelector(
     (s) => ({ currentPage: s.currentPage }),
     shallowEqual,
@@ -1829,33 +1881,40 @@ function OutlineEditorTree({
               onChange={(e) => patch(i, { ...n, title: e.target.value })}
               className="h-6 min-w-0 flex-1 rounded border border-transparent bg-transparent px-1 text-xs text-sidebar-foreground focus:border-input focus:bg-background focus:outline-none"
             />
-            <Tip label="Retarget to the current page">
+            <Tip label={t("sidebar.outline.retarget")}>
               <button
                 className={cn(btn, "text-[9px] font-semibold tabular-nums")}
-                aria-label="Retarget to the current page"
+                aria-label={t("sidebar.outline.retarget")}
                 onClick={() => patch(i, { ...n, pageIndex: app.currentPage })}
               >
-                {n.pageIndex === null ? "—" : `p${n.pageIndex + 1}`}
+                {n.pageIndex === null
+                  ? "—"
+                  : t("sidebar.outline.pageShort", { page: n.pageIndex + 1 })}
               </button>
             </Tip>
             <div className="hidden shrink-0 items-center group-hover:flex">
-              <Tip label="Move up">
-                <button className={btn} aria-label="Move up" disabled={i === 0} onClick={() => move(i, -1)}><ArrowUp className="h-3 w-3" /></button>
+              <Tip label={t("sidebar.outline.moveUp")}>
+                <button className={btn} aria-label={t("sidebar.outline.moveUp")} disabled={i === 0} onClick={() => move(i, -1)}><ArrowUp className="h-3 w-3" /></button>
               </Tip>
-              <Tip label="Move down">
-                <button className={btn} aria-label="Move down" disabled={i === nodes.length - 1} onClick={() => move(i, 1)}><ArrowDown className="h-3 w-3" /></button>
+              <Tip label={t("sidebar.outline.moveDown")}>
+                <button className={btn} aria-label={t("sidebar.outline.moveDown")} disabled={i === nodes.length - 1} onClick={() => move(i, 1)}><ArrowDown className="h-3 w-3" /></button>
               </Tip>
-              <Tip label="Add sub-entry" desc="Targets the current page">
+              <Tip
+                label={t("sidebar.outline.addSubEntry")}
+                desc={t("sidebar.outline.addSubEntryDesc")}
+              >
                 <button
                   className={btn}
-                  aria-label="Add sub-entry"
+                  aria-label={t("sidebar.outline.addSubEntry")}
                   onClick={() =>
                     patch(i, {
                       ...n,
                       children: [
                         ...n.children,
                         {
-                          title: `Page ${app.currentPage + 1}`,
+                          title: t("sidebar.outline.entryTitle", {
+                            page: app.currentPage + 1,
+                          }),
                           pageIndex: app.currentPage,
                           children: [],
                         },
@@ -1866,8 +1925,8 @@ function OutlineEditorTree({
                   <Plus className="h-3 w-3" />
                 </button>
               </Tip>
-              <Tip label="Remove" desc="Also removes child entries">
-                <button className={btn} aria-label="Remove outline entry" onClick={() => patch(i, null)}>
+              <Tip label={t("sidebar.outline.remove")} desc={t("sidebar.outline.removeDesc")}>
+                <button className={btn} aria-label={t("sidebar.outline.removeAria")} onClick={() => patch(i, null)}>
                   <Trash2 className="h-3 w-3 text-destructive" />
                 </button>
               </Tip>
@@ -1888,6 +1947,7 @@ function OutlineEditorTree({
 
 /** View / add / remove / save the document's embedded files. */
 function AttachmentsPanel() {
+  const { t } = useTranslation();
   const app = useAppSelector(
     (s) => ({ docBytes: s.docBytes, docVersion: s.docVersion, applyBytesOp: s.applyBytesOp }),
     shallowEqual,
@@ -1927,7 +1987,9 @@ function AttachmentsPanel() {
       setTimeout(() => URL.revokeObjectURL(url), 10_000);
     } catch (err) {
       toast.error(
-        `Could not read attachment: ${err instanceof Error ? err.message : "error"}`,
+        t("sidebar.attachments.readError", {
+          error: err instanceof Error ? err.message : t("sidebar.attachments.unknownError"),
+        }),
       );
     }
   };
@@ -1937,26 +1999,26 @@ function AttachmentsPanel() {
     void app.applyBytesOp(async (b) => {
       const { addAttachment } = await import("../../lib/pdfium");
       return addAttachment(b, f.name, data);
-    }, `Attached ${f.name}`);
+    }, t("sidebar.attachments.attached", { name: f.name }));
   };
 
   const remove = (att: AttachmentInfo) => {
     void app.applyBytesOp(async (b) => {
       const { removeAttachment } = await import("../../lib/pdfium");
       return removeAttachment(b, att.index);
-    }, `Removed ${att.name}`);
+    }, t("sidebar.attachments.removed", { name: att.name }));
   };
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="flex items-center gap-1 px-3 pb-1 pt-2">
         <span className="flex-1 text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
-          Attached files
+          {t("sidebar.attachments.title")}
         </span>
-        <Tip label="Attach a file to this document">
+        <Tip label={t("sidebar.attachments.add")}>
           <button
             onClick={() => fileRef.current?.click()}
-            aria-label="Attach a file to this document"
+            aria-label={t("sidebar.attachments.add")}
             className="flex h-5 w-5 items-center justify-center rounded text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-foreground"
           >
             <Plus className="h-3.5 w-3.5" />
@@ -1975,13 +2037,13 @@ function AttachmentsPanel() {
       </div>
       <div className="scrollbar-soft min-h-0 flex-1 overflow-y-auto px-2 py-1">
         {list === null ? (
-          <p className="px-2 py-2 text-xs text-muted-foreground">Loading…</p>
+          <p className="px-2 py-2 text-xs text-muted-foreground">{t("sidebar.loading")}</p>
         ) : list.length === 0 ? (
           <EmptyStateMessage
             className="h-full"
             icon={Paperclip}
-            title="No attachments"
-            description="Use + above to embed a file in the saved PDF."
+            title={t("sidebar.attachments.emptyTitle")}
+            description={t("sidebar.attachments.emptyDescription")}
           />
         ) : (
           <div className="flex flex-col gap-0.5">
@@ -1991,26 +2053,28 @@ function AttachmentsPanel() {
                 className="group flex items-center gap-1.5 rounded-md px-2 py-1.5 text-xs hover:bg-sidebar-accent"
               >
                 <Paperclip className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
-                <Tip label={att.name || "(unnamed)"}>
-                  <span className="min-w-0 flex-1 truncate">{att.name || "(unnamed)"}</span>
+                <Tip label={att.name || t("sidebar.attachments.unnamed")}>
+                  <span className="min-w-0 flex-1 truncate">
+                    {att.name || t("sidebar.attachments.unnamed")}
+                  </span>
                 </Tip>
                 <span className="shrink-0 text-[10px] text-muted-foreground group-hover:hidden">
                   {formatBytes(att.size)}
                 </span>
                 <div className="hidden shrink-0 items-center gap-0.5 group-hover:flex">
-                  <Tip label="Save file">
+                  <Tip label={t("sidebar.attachments.save")}>
                     <button
                       className="rounded-sm p-0.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-                      aria-label="Save file"
+                      aria-label={t("sidebar.attachments.save")}
                       onClick={() => void download(att)}
                     >
                       <Download className="h-3 w-3" />
                     </button>
                   </Tip>
-                  <Tip label="Remove attachment">
+                  <Tip label={t("sidebar.attachments.remove")}>
                     <button
                       className="rounded-sm p-0.5 text-muted-foreground transition-colors hover:bg-accent hover:text-destructive"
-                      aria-label="Remove attachment"
+                      aria-label={t("sidebar.attachments.remove")}
                       onClick={() => remove(att)}
                     >
                       <Trash2 className="h-3 w-3" />
@@ -2032,6 +2096,7 @@ function AttachmentsPanel() {
  *  is document state that persists in the saved file (Acrobat does the
  *  same on save), so it participates in undo/edited tracking. */
 function LayersPanel() {
+  const { t } = useTranslation();
   const app = useAppSelector(
     (s) => ({ docBytes: s.docBytes, docVersion: s.docVersion, applyBytesOp: s.applyBytesOp }),
     shallowEqual,
@@ -2070,7 +2135,7 @@ function LayersPanel() {
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="flex items-center gap-1 px-3 pb-1 pt-2">
         <span className="flex-1 text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
-          Layers
+          {t("sidebar.layers.title")}
         </span>
         {!!layers?.length && (
           <>
@@ -2080,10 +2145,10 @@ function LayersPanel() {
               className="h-5 px-1.5 text-[11px] text-muted-foreground hover:bg-sidebar-accent"
               disabled={allVisible}
               onClick={() =>
-                setVisibility(layers.map((l) => l.id), true, "All layers shown")
+                setVisibility(layers.map((l) => l.id), true, t("sidebar.layers.allShown"))
               }
             >
-              Show all
+              {t("sidebar.layers.showAll")}
             </Button>
             <Button
               variant="ghost"
@@ -2091,23 +2156,23 @@ function LayersPanel() {
               className="h-5 px-1.5 text-[11px] text-muted-foreground hover:bg-sidebar-accent"
               disabled={allHidden}
               onClick={() =>
-                setVisibility(layers.map((l) => l.id), false, "All layers hidden")
+                setVisibility(layers.map((l) => l.id), false, t("sidebar.layers.allHidden"))
               }
             >
-              Hide all
+              {t("sidebar.layers.hideAll")}
             </Button>
           </>
         )}
       </div>
       <div className="scrollbar-soft min-h-0 flex-1 overflow-y-auto px-2 py-1">
         {layers === null ? (
-          <p className="px-2 py-2 text-xs text-muted-foreground">Loading…</p>
+          <p className="px-2 py-2 text-xs text-muted-foreground">{t("sidebar.loading")}</p>
         ) : layers.length === 0 ? (
           <EmptyStateMessage
             className="h-full"
             icon={Layers}
-            title="No document layers"
-            description="Layers are usually found in CAD exports and print-production PDFs."
+            title={t("sidebar.layers.emptyTitle")}
+            description={t("sidebar.layers.emptyDescription")}
           />
         ) : (
           <div className="flex flex-col gap-0.5">
@@ -2117,14 +2182,19 @@ function LayersPanel() {
                 className="flex items-center gap-1.5 rounded-md py-0.5 pr-1 text-xs hover:bg-sidebar-accent"
                 style={{ paddingLeft: 4 + l.depth * 14 }}
               >
-                <Tip label={l.visible ? "Hide layer" : "Show layer"}>
+                <Tip label={t(l.visible ? "sidebar.layers.hide" : "sidebar.layers.show")}>
                   <Button
                     variant="ghost"
                     size="icon"
                     className="h-6 w-6 shrink-0 text-muted-foreground hover:bg-sidebar-accent hover:text-foreground"
-                    aria-label={`${l.visible ? "Hide" : "Show"} layer ${l.name}`}
+                    aria-label={t(
+                      l.visible ? "sidebar.layers.hideNamed" : "sidebar.layers.showNamed",
+                      { name: l.name },
+                    )}
                     aria-pressed={l.visible}
-                    onClick={() => setVisibility([l.id], !l.visible, "Layer visibility changed")}
+                    onClick={() =>
+                      setVisibility([l.id], !l.visible, t("sidebar.layers.visibilityChanged"))
+                    }
                   >
                     {l.visible ? (
                       <Eye className="h-3.5 w-3.5" />
@@ -2156,6 +2226,7 @@ function LayersPanel() {
  *  whether the file changed since signing. Verification runs entirely
  *  locally against the in-memory bytes. */
 function SignaturesPanel() {
+  const { t } = useTranslation();
   const app = useAppSelector(
     (s) => ({
       docBytes: s.docBytes,
@@ -2188,12 +2259,12 @@ function SignaturesPanel() {
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="flex items-center gap-1 px-3 pb-1 pt-2">
         <span className="flex-1 text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
-          Digital signatures
+          {t("sidebar.signatures.title")}
         </span>
-        <Tip label="Sign with a certificate (.p12/.pfx)">
+        <Tip label={t("sidebar.signatures.sign")}>
           <button
             onClick={() => app.setSignModalOpen(true)}
-            aria-label="Sign with a certificate (.p12/.pfx)"
+            aria-label={t("sidebar.signatures.sign")}
             className="flex h-5 w-5 items-center justify-center rounded text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-foreground"
           >
             <Plus className="h-3.5 w-3.5" />
@@ -2202,13 +2273,13 @@ function SignaturesPanel() {
       </div>
       <div className="scrollbar-soft min-h-0 flex-1 overflow-y-auto px-2 py-1">
         {list === null ? (
-          <p className="px-2 py-2 text-xs text-muted-foreground">Verifying…</p>
+          <p className="px-2 py-2 text-xs text-muted-foreground">{t("sidebar.signatures.verifying")}</p>
         ) : list.length === 0 ? (
           <EmptyStateMessage
             className="h-full"
             icon={ShieldCheck}
-            title="No digital signatures"
-            description="Use + above to sign with a .p12 or .pfx certificate."
+            title={t("sidebar.signatures.emptyTitle")}
+            description={t("sidebar.signatures.emptyDescription")}
           />
         ) : (
           <div className="flex flex-col gap-1.5">
@@ -2216,9 +2287,7 @@ function SignaturesPanel() {
               <SignatureRow key={`${sig.fieldName}-${i}`} sig={sig} />
             ))}
             <p className="px-2 pt-1 text-[10px] leading-snug text-muted-foreground">
-              Verified locally. Signer identity is not checked against a
-              trusted-authority store, so treat "who signed" as claimed, not
-              proven.
+              {t("sidebar.signatures.disclaimer")}
             </p>
           </div>
         )}
@@ -2228,17 +2297,18 @@ function SignaturesPanel() {
 }
 
 function SignatureRow({ sig }: { sig: SignatureInfo }) {
+  const { t } = useTranslation();
   const revisionNote = sig.status === "valid" && !sig.coversWholeDocument;
   const [Icon, tone, headline] =
     sig.status === "valid"
       ? revisionNote
-        ? ([ShieldCheck, "text-amber-500", "Valid — earlier revision"] as const)
-        : ([ShieldCheck, "text-green-600", "Valid"] as const)
+        ? ([ShieldCheck, "text-amber-500", "validEarlierRevision"] as const)
+        : ([ShieldCheck, "text-green-600", "valid"] as const)
       : sig.status === "modified"
-        ? ([ShieldAlert, "text-destructive", "Document modified"] as const)
+        ? ([ShieldAlert, "text-destructive", "modified"] as const)
         : sig.status === "invalid"
-          ? ([ShieldAlert, "text-destructive", "Invalid"] as const)
-          : ([ShieldQuestion, "text-amber-500", "Not verifiable"] as const);
+          ? ([ShieldAlert, "text-destructive", "invalid"] as const)
+          : ([ShieldQuestion, "text-amber-500", "unverifiable"] as const);
 
   const when = sig.signingTime ? new Date(sig.signingTime).toLocaleString() : null;
 
@@ -2248,32 +2318,42 @@ function SignatureRow({ sig }: { sig: SignatureInfo }) {
         <Icon className={cn("h-3.5 w-3.5 shrink-0", tone)} />
         <Tip label={sig.fieldName}>
           <span className="min-w-0 flex-1 truncate font-medium">
-            {sig.signerName ?? "(unknown signer)"}
+            {sig.signerName ?? t("sidebar.signatures.unknownSigner")}
           </span>
         </Tip>
-        <span className={cn("shrink-0 text-[10px] font-medium", tone)}>{headline}</span>
+        <span className={cn("shrink-0 text-[10px] font-medium", tone)}>{t(`sidebar.signatures.status.${headline}`)}
+        </span>
       </div>
       <p className="pt-1 text-[11px] leading-snug text-muted-foreground">
         {sig.statusDetail}
       </p>
       <div className="flex flex-col gap-0.5 pt-1 text-[10px] leading-snug text-muted-foreground">
-        {sig.signerOrg && <span>Organization: {sig.signerOrg}</span>}
-        {when && <span>Signed: {when}</span>}
-        {sig.reason && <span>Reason: {sig.reason}</span>}
-        {sig.location && <span>Location: {sig.location}</span>}
+        {sig.signerOrg && (
+          <span>{t("sidebar.signatures.organization", { value: sig.signerOrg })}</span>
+        )}
+        {when && <span>{t("sidebar.signatures.signed", { value: when })}</span>}
+        {sig.reason && <span>{t("sidebar.signatures.reason", { value: sig.reason })}</span>}
+        {sig.location && (
+          <span>{t("sidebar.signatures.location", { value: sig.location })}</span>
+        )}
         {sig.selfSigned ? (
-          <span>Self-signed certificate</span>
+          <span>{t("sidebar.signatures.selfSigned")}</span>
         ) : (
-          sig.certIssuer && <span>Issued by: {sig.certIssuer}</span>
+          sig.certIssuer && (
+            <span>{t("sidebar.signatures.issuedBy", { value: sig.certIssuer })}</span>
+          )
         )}
         {sig.certOutsideValidity && (
           <span className="text-destructive">
-            Certificate was outside its validity period at signing time
+            {t("sidebar.signatures.outsideValidity")}
           </span>
         )}
         {sig.digestAlgorithm && (
           <span>
-            Field: {sig.fieldName} · {sig.digestAlgorithm}
+            {t("sidebar.signatures.field", {
+              field: sig.fieldName,
+              algorithm: sig.digestAlgorithm,
+            })}
           </span>
         )}
       </div>

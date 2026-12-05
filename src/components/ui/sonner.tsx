@@ -1,13 +1,17 @@
 import { Toaster as Sonner, type ToasterProps } from "sonner";
+import { useTranslation } from "../../i18n";
 
 export function Toaster(props: ToasterProps) {
+  const { t } = useTranslation();
   return (
     <Sonner
       closeButton
+      containerAriaLabel={t("dialogs.notifications")}
       className="toaster group"
       position="bottom-right"
       visibleToasts={5}
       toastOptions={{
+        closeButtonAriaLabel: t("dialogs.closeNotification"),
         classNames: {
           // pr-8 reserves room so text never runs under the inline close button.
           toast:

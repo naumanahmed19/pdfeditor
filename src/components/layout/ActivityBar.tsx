@@ -2,6 +2,7 @@ import { type LucideIcon } from "lucide-react";
 import { type ReactNode } from "react";
 import { cn } from "../../lib/utils";
 import { Tip } from "../ui/tooltip";
+import { useTranslation } from "../../i18n";
 
 export interface ActivityBarItem<Key extends string> {
   key: Key;
@@ -28,9 +29,10 @@ export function ActivityBar<Key extends string>({
   footer,
   className,
 }: ActivityBarProps<Key>) {
+  const { t } = useTranslation();
   return (
     <nav
-      aria-label="Sidebar views"
+      aria-label={t("dialogs.sidebarViews")}
       data-testid="activity-bar"
       className={cn(
         "flex w-12 shrink-0 flex-col items-center overflow-hidden bg-sidebar",

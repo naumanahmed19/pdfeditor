@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { check, type Update } from "@tauri-apps/plugin-updater";
 import { relaunch } from "@tauri-apps/plugin-process";
 import { Button } from "../ui/button";
+import i18n, { useTranslation } from "../../i18n";
 import {
   isAppUpdaterEnabled,
   UPDATE_CHECK_EVENT,
@@ -12,6 +13,7 @@ import {
 type InstallState = "idle" | "downloading" | "installing" | "failed";
 
 export function UpdateNotifier() {
+  const { t } = useTranslation();
   const [update, setUpdate] = useState<Update | null>(null);
   const [installState, setInstallState] = useState<InstallState>("idle");
   const [progress, setProgress] = useState<number | null>(null);
@@ -31,13 +33,13 @@ export function UpdateNotifier() {
         setInstallState("idle");
         setProgress(null);
       } else if (manual) {
-        toast.success("PickPDF is up to date");
+        toast.success(i18n.t("dialogs.update.upToDate"));
       }
     } catch (error) {
       console.error("Update check failed", error);
       if (manual) {
-        toast.error("Could not check for updates", {
-          description: "Check your connection and try again.",
+        toast.error(i18n.t("dialogs.update.checkFailed"), {
+          description: i18n.t("dialogs.update.checkFailedDescription"),
         });
       }
     } finally {
@@ -105,12 +107,12 @@ export function UpdateNotifier() {
   const status =
     installState === "downloading"
       ? progress == null
-        ? "Downloading update…"
-        : `Downloading update… ${Math.round(progress)}%`
+        ? t("dialogs.update.downloading")
+        : t("dialogs.update.downloadingPercent", { percent: Math.round(progress) })
       : installState === "installing"
-        ? "Installing update…"
+        ? t("dialogs.update.installing")
         : installState === "failed"
-          ? "The update could not be installed. Please try again."
+          ? t("dialogs.update.failed")
           : null;
 
   return (
@@ -119,23 +121,23 @@ export function UpdateNotifier() {
         className="w-full max-w-md rounded-2xl border bg-card p-6 shadow-shell"
         role="dialog"
         aria-modal="true"
-        aria-label={`PickPDF ${update.version} update available`}
+        aria-label={t("dialogs.update.dialogLabel", { version: update.version })}
       >
         <div className="flex items-start justify-between gap-4">
           <div>
             <p className="text-xs font-medium uppercase tracking-wide text-primary">
-              Update available
+              {t("dialogs.update.available")}
             </p>
             <h2 className="pt-1 text-lg font-semibold">PickPDF {update.version}</h2>
             <p className="pt-1 text-sm text-muted-foreground">
-              You are currently using version {update.currentVersion}.
+              {t("dialogs.update.currentVersion", { version: update.currentVersion })}
             </p>
           </div>
           <Button
             variant="ghost"
             size="icon"
             className="-mr-2 -mt-2 h-8 w-8"
-            aria-label="Install this update later"
+            aria-label={t("dialogs.update.installLater")}
             onClick={dismiss}
             disabled={busy}
           >
@@ -173,7 +175,7 @@ export function UpdateNotifier() {
 
         <div className="mt-6 flex justify-end gap-2">
           <Button variant="ghost" onClick={dismiss} disabled={busy}>
-            Later
+            {t("dialogs.update.later")}
           </Button>
           <Button onClick={() => void install()} disabled={busy}>
             {busy ? (
@@ -181,7 +183,7 @@ export function UpdateNotifier() {
             ) : (
               <Download className="h-4 w-4" />
             )}
-            {installState === "failed" ? "Try again" : "Update and restart"}
+            {installState === "failed" ? t("dialogs.update.tryAgain") : t("dialogs.update.updateAndRestart")}
           </Button>
         </div>
       </div>
