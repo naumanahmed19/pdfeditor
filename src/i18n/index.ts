@@ -9,7 +9,6 @@
 import i18next from "i18next";
 import { initReactI18next, Trans, useTranslation } from "react-i18next";
 import { useSyncExternalStore } from "react";
-import en from "./locales/en.json";
 import {
   FALLBACK_LANGUAGE,
   type LanguagePreference,
@@ -23,10 +22,30 @@ import {
 export { Trans, useTranslation };
 export { UI_LANGUAGES, type LanguagePreference } from "./languages";
 
-const loaders = import.meta.glob<{ default: Record<string, unknown> }>([
-  "./locales/*.json",
-  "!./locales/en.json",
-]);
+type Messages = Record<string, unknown>;
+
+/**
+ * Each language is a folder of area files (`locales/<lang>/<area>.json`);
+ * the file name is the key's first segment, so `settings.json` holds the
+ * `settings.*` keys. Separate files keep parallel work from colliding.
+ */
+function bundle(files: Record<string, Messages>): Messages {
+  const out: Messages = {};
+  for (const [path, messages] of Object.entries(files)) {
+    const area = path.split("/").pop()!.replace(/\.json$/, "");
+    out[area] = messages;
+  }
+  return out;
+}
+
+const en = bundle(
+  import.meta.glob<Messages>("./locales/en/*.json", { eager: true, import: "default" }),
+);
+
+const loaders = import.meta.glob<Messages>(
+  ["./locales/*/*.json", "!./locales/en/*.json"],
+  { import: "default" },
+);
 
 void i18next.use(initReactI18next).init({
   lng: FALLBACK_LANGUAGE,
@@ -39,10 +58,11 @@ void i18next.use(initReactI18next).init({
 
 async function ensureLoaded(code: string) {
   if (i18next.hasResourceBundle(code, "translation")) return;
-  const load = loaders[`./locales/${code}.json`];
-  if (!load) return;
-  const mod = await load();
-  i18next.addResourceBundle(code, "translation", mod.default, true, true);
+  const prefix = `./locales/${code}/`;
+  const paths = Object.keys(loaders).filter((p) => p.startsWith(prefix));
+  if (!paths.length) return;
+  const files = await Promise.all(paths.map(async (p) => [p, await loaders[p]()] as const));
+  i18next.addResourceBundle(code, "translation", bundle(Object.fromEntries(files)), true, true);
 }
 
 function applyDocumentLanguage(code: string) {

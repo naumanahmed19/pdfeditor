@@ -1,7 +1,18 @@
 import { describe, expect, it } from "vitest";
 import { resolveLanguage, resolveSystemLanguage, type UiLanguage } from "./languages";
-import en from "./locales/en.json";
-import es from "./locales/es.json";
+import { readdirSync, readFileSync } from "node:fs";
+import path from "node:path";
+
+const LOCALES_DIR = path.resolve(__dirname, "locales");
+
+function loadLocale(code: string): Tree {
+  const dir = path.join(LOCALES_DIR, code);
+  const out: Tree = {};
+  for (const file of readdirSync(dir).filter((f) => f.endsWith(".json"))) {
+    out[file.replace(/\.json$/, "")] = JSON.parse(readFileSync(path.join(dir, file), "utf8"));
+  }
+  return out;
+}
 
 const withPtBr: UiLanguage[] = [
   { code: "en", nativeName: "English", dir: "ltr" },
@@ -59,8 +70,12 @@ const placeholders = (s: string) =>
   [...s.matchAll(/\{\{\s*(\w+)[^}]*\}\}|<(\w+)>/g)].map((m) => m[1] ?? m[2]).sort();
 
 describe("locale files", () => {
-  const source = flatten(en as Tree);
-  const locales: Record<string, Tree> = { es: es as Tree };
+  const source = flatten(loadLocale("en"));
+  const locales: Record<string, Tree> = Object.fromEntries(
+    readdirSync(LOCALES_DIR)
+      .filter((d) => d !== "en")
+      .map((d) => [d, loadLocale(d)]),
+  );
 
   for (const [code, tree] of Object.entries(locales)) {
     const target = flatten(tree);

@@ -1,0 +1,83 @@
+{
+  "organize": {
+    "title": "Organize pages",
+    "menuLabel": "Organize pages",
+    "description": "Reorder, rotate, delete, duplicate, or insert pages."
+  },
+  "rotate": {
+    "title": "Rotate pages",
+    "menuLabel": "Rotate pages…",
+    "description": "Turn selected pages, or the whole PDF, left, right, or upside down."
+  },
+  "watermark": {
+    "title": "Watermark & numbers",
+    "menuLabel": "Watermark & numbers",
+    "description": "Add watermark text or page numbers."
+  },
+  "pagenumbers": {
+    "title": "Page numbers",
+    "menuLabel": "Page numbers…",
+    "description": "Number every page at the bottom of the document."
+  },
+  "headerfooter": {
+    "title": "Headers & footers",
+    "menuLabel": "Headers & footers…",
+    "description": "Add headers, footers, dates, and Bates numbers."
+  },
+  "branding": {
+    "title": "Branding",
+    "menuLabel": "Branding…",
+    "description": "Letterhead, cover pages, stamps, signature blocks, and templates in your firm's brand."
+  },
+  "crop": {
+    "title": "Crop pages",
+    "menuLabel": "Crop pages…",
+    "description": "Trim margins or crop a page region."
+  },
+  "compress": {
+    "title": "Compress",
+    "menuLabel": "Compress…",
+    "description": "Reduce PDF size by recompressing images."
+  },
+  "export": {
+    "title": "Export",
+    "menuLabel": "Export (Word / JPG / PNG / text)…",
+    "description": "Convert to Word, JPG or PNG images, HTML, or plain text."
+  },
+  "compare": {
+    "title": "Compare documents",
+    "commandLabel": "Compare",
+    "menuLabel": "Compare documents…",
+    "description": "Compare the open PDF with another document."
+  },
+  "pdfa": {
+    "title": "PDF/A check",
+    "menuLabel": "PDF/A check…",
+    "description": "Preflight the open PDF against PDF/A-2b rules."
+  },
+  "unlock": {
+    "title": "Unlock PDF",
+    "menuLabel": "Unlock PDF…",
+    "description": "Remove a password or editing restrictions from the open PDF."
+  },
+  "merge": {
+    "title": "Merge PDFs",
+    "menuLabel": "Merge PDFs",
+    "description": "Combine PDFs and images into one document."
+  },
+  "split": {
+    "title": "Split & extract",
+    "menuLabel": "Split & extract",
+    "description": "Choose a PDF, select pages visually, or split into single pages."
+  },
+  "createimages": {
+    "title": "Images to PDF",
+    "menuLabel": "Images to PDF…",
+    "description": "Build a PDF from PNG or JPEG images, one page each."
+  },
+  "createdoc": {
+    "title": "Word or text to PDF",
+    "menuLabel": "Word or text to PDF…",
+    "description": "Convert a .docx or plain-text file into a PDF."
+  }
+}

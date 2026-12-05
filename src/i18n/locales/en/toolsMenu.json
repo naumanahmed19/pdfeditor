@@ -1,0 +1,19 @@
+{
+  "currentPdf": "Current PDF",
+  "currentPdfTools": "Current PDF tools",
+  "generalTools": "General tools",
+  "makeSearchable": "Make searchable (OCR)",
+  "makeSearchableShort": "Make searchable",
+  "makeSearchableDescription": "Add a searchable text layer to scanned pages.",
+  "flatten": "Flatten document",
+  "pro": "Pro",
+  "flattenDescription": "Bake annotations and form fields into page content.",
+  "documentSecurity": "Document security",
+  "protectDocument": "Protect document",
+  "securityDescription": "Add, review, change, or remove PDF password protection.",
+  "signWithCertificate": "Sign with certificate",
+  "signWithCertificateDescription": "Digitally sign this PDF with a .p12 or .pfx certificate.",
+  "searchTools": "Search tools",
+  "noToolsFound": "No tools found",
+  "noToolsMatch": "No tools match “{{query}}”."
+}
