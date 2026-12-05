@@ -60,9 +60,12 @@ import { TOOL_SIDEBAR_CONTENT_ID } from "../tools/ToolFileSidebar";
 import {
   CURRENT_PDF_TOOLS,
   GENERAL_TOOLS,
+  localizeTool,
   matchesToolSearch,
+  toolSearchFields,
   type ToolScreen,
 } from "../tools/toolRegistry";
+import { useTranslation } from "../../i18n";
 import { ProBadge } from "../ui/pro-badge";
 import { ActivityBar, type ActivityBarItem } from "./ActivityBar";
 import { EditorToolsPanel } from "../viewer/EditorToolsPanel";
@@ -480,6 +483,7 @@ function ToolsPanel({
   onSelectScreen: (screen: ToolScreen) => void;
 }) {
   const [query, setQuery] = useState("");
+  const { t } = useTranslation();
   const app = useAppSelector(
     (s) => ({
       applyBytesOp: s.applyBytesOp,
@@ -517,28 +521,28 @@ function ToolsPanel({
   };
 
   const matchesDefinition = (tool: (typeof CURRENT_PDF_TOOLS)[number]) =>
-    matchesToolSearch(query, [
-      tool.title,
-      tool.commandLabel,
-      tool.menuLabel,
-      tool.description,
-      ...(tool.aliases ?? []),
-    ]);
+    matchesToolSearch(query, toolSearchFields(tool, t));
   const visibleCurrentTools = CURRENT_PDF_TOOLS.filter(matchesDefinition);
   const visibleGeneralTools = GENERAL_TOOLS.filter(matchesDefinition);
   const showOcr = matchesToolSearch(query, [
+    t("toolsMenu.makeSearchableShort"),
+    t("toolsMenu.makeSearchableDescription"),
     "Make searchable",
     "Add a searchable text layer to scanned pages",
     "OCR",
     "scan",
   ]);
   const showFlatten = matchesToolSearch(query, [
+    t("toolsMenu.flatten"),
+    t("toolsMenu.flattenDescription"),
     "Flatten document",
     "Bake annotations and form fields into page content",
     "annotations",
     "forms",
   ]);
   const showSecurity = matchesToolSearch(query, [
+    t(app.activeProtected ? "toolsMenu.documentSecurity" : "toolsMenu.protectDocument"),
+    t("toolsMenu.securityDescription"),
     app.activeProtected ? "Document security" : "Protect document",
     "Add, review, change, or remove PDF password protection",
     "password",
@@ -547,6 +551,8 @@ function ToolsPanel({
     "unlock",
   ]);
   const showCertificateSigning = matchesToolSearch(query, [
+    t("toolsMenu.signWithCertificate"),
+    t("toolsMenu.signWithCertificateDescription"),
     "Sign with certificate",
     "Digitally sign this PDF with a P12 or PFX certificate",
     "digital signature",
@@ -570,8 +576,8 @@ function ToolsPanel({
           <Input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search tools"
-            aria-label="Search tools"
+            placeholder={t("toolsMenu.searchTools")}
+            aria-label={t("toolsMenu.searchTools")}
             className="h-8 bg-background pl-8 text-xs"
           />
         </div>
@@ -581,8 +587,8 @@ function ToolsPanel({
         {!hasResults ? (
           <EmptyStateMessage
             icon={Search}
-            title="No tools found"
-            description={`No tools match “${query.trim()}”.`}
+            title={t("toolsMenu.noToolsFound")}
+            description={t("toolsMenu.noToolsMatch", { query: query.trim() })}
             className="min-h-56"
           />
         ) : (
@@ -592,13 +598,13 @@ function ToolsPanel({
               showFlatten ||
               showSecurity ||
               showCertificateSigning) && (
-              <ToolTileGroup label="Current PDF">
+              <ToolTileGroup label={t("toolsMenu.currentPdf")}>
                 {visibleCurrentTools.map((tool) => (
                   <ToolTile
                     key={tool.screen}
                     icon={tool.icon}
-                    title={tool.title}
-                    description={tool.description}
+                    title={localizeTool(tool, t).title}
+                    description={localizeTool(tool, t).description}
                     pro={tool.tier === "pro"}
                     onClick={() => selectScreen(tool.screen)}
                   />
@@ -606,8 +612,8 @@ function ToolsPanel({
                 {showOcr && (
                   <ToolTile
                     icon={ScanText}
-                    title="Make searchable"
-                    description="Add a searchable text layer to scanned pages."
+                    title={t("toolsMenu.makeSearchableShort")}
+                    description={t("toolsMenu.makeSearchableDescription")}
                     disabled={!app.pdf || app.ocrBusy}
                     onClick={() => void app.runOcrText()}
                   />
@@ -615,8 +621,8 @@ function ToolsPanel({
                 {showFlatten && (
                   <ToolTile
                     icon={Layers2}
-                    title="Flatten document"
-                    description="Bake annotations and form fields into page content."
+                    title={t("toolsMenu.flatten")}
+                    description={t("toolsMenu.flattenDescription")}
                     disabled={!app.pdf}
                     onClick={() => void flattenDocument()}
                   />
@@ -624,10 +630,12 @@ function ToolsPanel({
                 {showSecurity && (
                   <ToolTile
                     icon={app.activeProtected ? LockOpen : Lock}
-                    title={
-                      app.activeProtected ? "Document security" : "Protect document"
-                    }
-                    description="Add, review, change, or remove PDF password protection."
+                    title={t(
+                      app.activeProtected
+                        ? "toolsMenu.documentSecurity"
+                        : "toolsMenu.protectDocument",
+                    )}
+                    description={t("toolsMenu.securityDescription")}
                     disabled={!app.pdf}
                     onClick={() => app.setSecurityModalOpen(true)}
                   />
@@ -635,8 +643,8 @@ function ToolsPanel({
                 {showCertificateSigning && (
                   <ToolTile
                     icon={FileSignature}
-                    title="Sign with certificate"
-                    description="Digitally sign this PDF with a .p12 or .pfx certificate."
+                    title={t("toolsMenu.signWithCertificate")}
+                    description={t("toolsMenu.signWithCertificateDescription")}
                     disabled={!app.pdf}
                     onClick={() => app.setSignModalOpen(true)}
                   />
@@ -645,13 +653,13 @@ function ToolsPanel({
             )}
 
             {visibleGeneralTools.length > 0 && (
-              <ToolTileGroup label="General tools">
+              <ToolTileGroup label={t("toolsMenu.generalTools")}>
                 {visibleGeneralTools.map((tool) => (
                   <ToolTile
                     key={tool.screen}
                     icon={tool.icon}
-                    title={tool.title}
-                    description={tool.description}
+                    title={localizeTool(tool, t).title}
+                    description={localizeTool(tool, t).description}
                     pro={tool.tier === "pro"}
                     onClick={() => selectScreen(tool.screen)}
                   />

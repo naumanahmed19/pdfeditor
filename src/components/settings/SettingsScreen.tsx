@@ -41,17 +41,23 @@ import { isHandheldDevice } from "../../lib/device";
 import { OCR_LANGUAGE_OPTIONS } from "../../lib/ocrLanguages";
 import { ACCENTS } from "../../lib/accents";
 import { FORM_FIELD_THEMES, setFormFieldSkin, useFormFieldSkin } from "../viewer/formFieldTheme";
+import {
+  setLanguagePreference,
+  systemLanguageName,
+  Trans,
+  UI_LANGUAGES,
+  useLanguagePreference,
+  useTranslation,
+} from "../../i18n";
 import type { ProviderKind } from "../../types";
 
-const PROVIDERS: Array<{ value: ProviderKind; label: string; hint: string }> = [
-  {
-    value: "browser",
-    label: "Built-in",
-    hint: "Runs privately on your device — no setup or API key. Downloads once, then works offline. Uses your GPU when available, otherwise CPU (slower).",
-  },
-  { value: "ollama", label: "Ollama", hint: "Local models via Ollama (default port 11434)" },
-  { value: "lmstudio", label: "LM Studio", hint: "Local models via LM Studio server (default port 1234)" },
-  { value: "openai_compatible", label: "Custom API", hint: "Any OpenAI-compatible endpoint" },
+/** Labels and hints are i18n keys under `settings.providers` (Ollama and
+ *  LM Studio are product names and stay as they are). */
+const PROVIDERS: Array<{ value: ProviderKind; label: string; labelKey?: string; hintKey: string }> = [
+  { value: "browser", label: "Built-in", labelKey: "settings.providers.browser", hintKey: "settings.providers.browserHint" },
+  { value: "ollama", label: "Ollama", hintKey: "settings.providers.ollamaHint" },
+  { value: "lmstudio", label: "LM Studio", hintKey: "settings.providers.lmstudioHint" },
+  { value: "openai_compatible", label: "Custom API", labelKey: "settings.providers.custom", hintKey: "settings.providers.customHint" },
 ];
 
 /** On a phone/tablet only a remote Custom API works: Ollama & LM Studio speak to
@@ -84,6 +90,8 @@ const CUSTOM_API_PRESETS = [
 
 export function SettingsScreen() {
   const app = useApp();
+  const { t } = useTranslation();
+  const languagePreference = useLanguagePreference();
   const s = app.settings;
   const fieldSkin = useFormFieldSkin();
   const handheld = isHandheldDevice();
@@ -129,8 +137,8 @@ export function SettingsScreen() {
     setModels(r.models);
     setStatus(
       r.ok
-        ? `Connected — ${r.models.length} model(s) found`
-        : `Not connected: ${r.error ?? "server unreachable"}`,
+        ? t("settings.connected", { count: r.models.length })
+        : t("settings.notConnected", { error: r.error ?? t("settings.serverUnreachable") }),
     );
   };
 
@@ -142,37 +150,50 @@ export function SettingsScreen() {
   return (
     <div className="scrollbar-soft h-full overflow-y-auto p-4 sm:p-6">
       <div className="mx-auto max-w-2xl">
-        <h1 className="text-lg font-semibold">Settings</h1>
-        <p className="pb-5 pt-1 text-sm text-muted-foreground">
-          Configure the AI provider used by the assistant and “Edit with AI” features.
-          Everything runs against your own local or remote endpoint — documents never
-          leave your machine otherwise.
-        </p>
+        <h1 className="text-lg font-semibold">{t("settings.title")}</h1>
+        <p className="pb-5 pt-1 text-sm text-muted-foreground">{t("settings.intro")}</p>
 
-        <Panel title="Appearance">
-          <Row title="Theme" description="Color scheme for the whole app.">
+        <Panel title={t("settings.appearance")}>
+          <Row title={t("settings.language")} description={t("settings.languageDescription")}>
+            <Select
+              value={languagePreference}
+              onChange={(e) => setLanguagePreference(e.target.value)}
+              aria-label={t("settings.language")}
+              className="h-8 w-full px-2 text-xs sm:w-72"
+            >
+              <option value="system">
+                {t("settings.languageSystem", { language: systemLanguageName() })}
+              </option>
+              {UI_LANGUAGES.map((l) => (
+                <option key={l.code} value={l.code} lang={l.code}>
+                  {l.nativeName}
+                </option>
+              ))}
+            </Select>
+          </Row>
+          <Row title={t("settings.theme")} description={t("settings.themeDescription")}>
             <div className="inline-flex rounded-md bg-muted p-0.5">
-              {(["light", "dark"] as const).map((t) => (
+              {(["light", "dark"] as const).map((theme) => (
                 <button
-                  key={t}
+                  key={theme}
                   onClick={() => {
-                    if (app.theme !== t) app.toggleTheme();
+                    if (app.theme !== theme) app.toggleTheme();
                   }}
                   className={cn(
-                    "h-7 rounded-sm px-3 text-xs font-medium capitalize transition",
-                    app.theme === t
+                    "h-7 rounded-sm px-3 text-xs font-medium transition",
+                    app.theme === theme
                       ? "bg-background text-foreground shadow-sm"
                       : "text-muted-foreground",
                   )}
                 >
-                  {t}
+                  {t(theme === "light" ? "settings.themeLight" : "settings.themeDark")}
                 </button>
               ))}
             </div>
           </Row>
           <Row
-            title="Form field skin"
-            description="How fillable form fields look — a blue tint, or a neutral default."
+            title={t("settings.formFieldSkin")}
+            description={t("settings.formFieldSkinDescription")}
           >
             <div className="inline-flex rounded-md bg-muted p-0.5">
               {(["blue", "shadcn"] as const).map((skin) => (
@@ -186,12 +207,14 @@ export function SettingsScreen() {
                       : "text-muted-foreground",
                   )}
                 >
-                  {FORM_FIELD_THEMES[skin].label}
+                  {t(`settings.formFieldSkins.${skin}`, {
+                    defaultValue: FORM_FIELD_THEMES[skin].label,
+                  })}
                 </button>
               ))}
             </div>
           </Row>
-          <Row title="Accent color" description="Primary color used across buttons and highlights.">
+          <Row title={t("settings.accentColor")} description={t("settings.accentColorDescription")}>
             <div className="flex flex-wrap items-center justify-end gap-1.5">
               {ACCENTS.map((a) => (
                 <Tip key={a.id} label={a.label}>
@@ -213,11 +236,13 @@ export function SettingsScreen() {
           </Row>
         </Panel>
 
-        <Panel title="AI provider">
-          <Row title="Provider" description="Where AI requests are sent.">
+        <Panel title={t("settings.aiProvider")}>
+          <Row title={t("settings.provider")} description={t("settings.providerDescription")}>
             <div className="inline-flex rounded-md bg-muted p-0.5">
-              {providers.map((p) => (
-                <Tip key={p.value} label={p.label} desc={p.hint}>
+              {providers.map((p) => {
+                const label = p.labelKey ? t(p.labelKey) : p.label;
+                return (
+                <Tip key={p.value} label={label} desc={t(p.hintKey)}>
                   <button
                     onClick={() => app.setSettings({ ...s, provider: p.value })}
                     className={cn(
@@ -227,15 +252,16 @@ export function SettingsScreen() {
                         : "text-muted-foreground",
                     )}
                   >
-                    {p.label}
+                    {label}
                   </button>
                 </Tip>
-              ))}
+                );
+              })}
             </div>
           </Row>
 
           {s.provider === "ollama" && (
-            <Row title="Ollama URL" description="Base URL of the Ollama server.">
+            <Row title={t("settings.ollamaUrl")} description={t("settings.ollamaUrlDescription")}>
               <Input
                 className="w-full sm:w-64"
                 value={s.ollamaBaseUrl}
@@ -244,7 +270,7 @@ export function SettingsScreen() {
             </Row>
           )}
           {s.provider === "lmstudio" && (
-            <Row title="LM Studio URL" description="Base URL of the LM Studio local server.">
+            <Row title={t("settings.lmStudioUrl")} description={t("settings.lmStudioUrlDescription")}>
               <Input
                 className="w-full sm:w-64"
                 value={s.lmStudioBaseUrl}
@@ -255,24 +281,24 @@ export function SettingsScreen() {
           {s.provider === "openai_compatible" && (
             <>
               <Row
-                title="API base URL"
-                description="Choose a preset or type the exact OpenAI-compatible root."
+                title={t("settings.apiBaseUrl")}
+                description={t("settings.apiBaseUrlDescription")}
               >
                 <Combobox
                   value={s.customBaseUrl}
                   options={baseUrlOptions}
                   onValueChange={setCustomBaseUrl}
                   placeholder="https://api.example.com/v1"
-                  searchPlaceholder="Search or paste a base URL..."
-                  emptyText="No matching URL."
+                  searchPlaceholder={t("settings.apiBaseUrlSearch")}
+                  emptyText={t("settings.apiBaseUrlEmpty")}
                   allowCustom
-                  aria-label="API base URL"
+                  aria-label={t("settings.apiBaseUrl")}
                   className="w-full sm:w-80"
                 />
               </Row>
               <Row
-                title="API key"
-                description={`${usesGoogleApi ? "Sent as x-goog-api-key." : "Sent as a Bearer token."} Kept only for this app session.`}
+                title={t("settings.apiKey")}
+                description={t(usesGoogleApi ? "settings.apiKeyGoogle" : "settings.apiKeyBearer")}
               >
                 <Input
                   className="w-full sm:w-64"
@@ -288,22 +314,22 @@ export function SettingsScreen() {
             <BrowserModelSection handheld={handheld} />
           ) : (
             <Row
-              title="Model"
+              title={t("settings.model")}
               description={
                 s.provider === "openai_compatible"
-                  ? "Choose a discovered model, or enter any model ID supported by the endpoint."
-                  : `Choose a discovered model or enter one manually. Default is "${DEFAULT_MODEL}".`
+                  ? t("settings.modelDescriptionCustom")
+                  : t("settings.modelDescription", { model: DEFAULT_MODEL })
               }
             >
               <Combobox
                 value={s.model}
                 options={modelOptions.map((m) => ({ value: m }))}
                 onValueChange={(model) => app.setSettings({ ...s, model })}
-                placeholder="Enter model ID"
-                searchPlaceholder="Search or enter a model ID..."
-                emptyText="No matching model."
+                placeholder={t("settings.modelPlaceholder")}
+                searchPlaceholder={t("settings.modelSearch")}
+                emptyText={t("settings.modelEmpty")}
                 allowCustom
-                aria-label="Model"
+                aria-label={t("settings.model")}
                 className="w-full sm:w-80"
               />
             </Row>
@@ -311,8 +337,8 @@ export function SettingsScreen() {
 
           {s.provider !== "browser" && (
             <Row
-              title="Connection"
-              description={status ?? "Checking…"}
+              title={t("settings.connection")}
+              description={status ?? t("settings.checking")}
               descriptionClass={ok === false ? "text-destructive" : ok ? "text-emerald-600" : undefined}
             >
               <Button variant="outline" size="sm" className="gap-1.5" onClick={() => void refresh()} disabled={checking}>
@@ -321,19 +347,19 @@ export function SettingsScreen() {
                 ) : (
                   <RefreshCw className="h-3.5 w-3.5" />
                 )}
-                Test
+                {t("settings.test")}
               </Button>
             </Row>
           )}
 
         </Panel>
 
-        <Panel title="Generation">
-          <Row title="Temperature" description="Lower is more focused, higher more creative.">
+        <Panel title={t("settings.generation")}>
+          <Row title={t("settings.temperature")} description={t("settings.temperatureDescription")}>
             <div className="flex items-center gap-3 text-xs text-muted-foreground">
               <Slider
                 className="w-40"
-                aria-label="Temperature"
+                aria-label={t("settings.temperature")}
                 min={0}
                 max={1}
                 step={0.1}
@@ -344,41 +370,37 @@ export function SettingsScreen() {
             </div>
           </Row>
           <Row
-            title="Document context"
-            description="Max characters of PDF text sent with each request. Reduce for small local models."
+            title={t("settings.documentContext")}
+            description={t("settings.documentContextDescription")}
           >
             <Select
               value={s.contextChars}
               onChange={(e) => app.setSettings({ ...s, contextChars: Number(e.target.value) })}
-              aria-label="Document context size"
+              aria-label={t("settings.documentContextLabel")}
               className="h-8 w-36 px-2 text-xs"
             >
               {[4000, 8000, 14000, 24000, 40000].map((n) => (
                 <option key={n} value={n}>
-                  {n.toLocaleString()} chars
+                  {t("settings.chars", { count: n })}
                 </option>
               ))}
             </Select>
           </Row>
         </Panel>
 
-        <Panel title="OCR">
+        <Panel title={t("settings.ocr")}>
           <Row
-            title="Recognition language"
-            description={
-              "Used by “Make searchable (OCR)”. Each language's model downloads once, then " +
-              "recognition runs on your device. Right-to-left and vertical scripts (e.g. Arabic, " +
-              "Hebrew, Japanese) may come out less accurate."
-            }
+            title={t("settings.recognitionLanguage")}
+            description={t("settings.recognitionLanguageDescription")}
           >
             <Combobox
               value={app.ocrLanguage}
               options={[...OCR_LANGUAGE_OPTIONS]}
               onValueChange={app.setOcrLanguage}
               showLabel
-              searchPlaceholder="Search languages…"
-              emptyText="No matching language."
-              aria-label="OCR recognition language"
+              searchPlaceholder={t("settings.searchLanguages")}
+              emptyText={t("settings.noMatchingLanguage")}
+              aria-label={t("settings.ocrLanguageLabel")}
               className="h-8 w-full text-xs sm:w-56"
             />
           </Row>
@@ -386,8 +408,10 @@ export function SettingsScreen() {
 
         {!handheld && (
           <p className="pt-4 text-xs text-muted-foreground">
-            Tip: for Ollama run <code className="rounded bg-muted px-1 py-0.5">ollama pull gemma3</code>,
-            for LM Studio enable the local server (Developer tab) and enable CORS if requests fail.
+            <Trans
+              i18nKey="settings.tipOllama"
+              components={{ code: <code className="rounded bg-muted px-1 py-0.5" /> }}
+            />
           </p>
         )}
       </div>
@@ -440,6 +464,7 @@ type DownloadState = "checking" | "idle" | "downloading" | "preparing" | "ready"
  */
 function BrowserModelSection({ handheld }: { handheld: boolean }) {
   const app = useApp();
+  const { t } = useTranslation();
   const s = app.settings;
   const models = availableBrowserModels(handheld);
   const selected = effectiveBrowserModel(s.browserModelId, handheld);
@@ -447,11 +472,9 @@ function BrowserModelSection({ handheld }: { handheld: boolean }) {
   return (
     <>
       <Row
-        title="Model"
+        title={t("settings.model")}
         description={
-          handheld
-            ? "Phones and tablets use the lightweight Qwen2.5 — Gemma 4 (~3 GB) needs a desktop, so it's desktop-only."
-            : "Higher quality vs. a much smaller, faster download. Switch any time; each caches separately."
+          handheld ? t("settings.builtInModelHandheld") : t("settings.builtInModelDesktop")
         }
       >
         {handheld ? (
@@ -490,6 +513,7 @@ function BrowserModelSection({ handheld }: { handheld: boolean }) {
  * cache, all without having to start a chat.
  */
 function BrowserModelPanel({ model }: { model: BrowserModelConfig }) {
+  const { t } = useTranslation();
   const [state, setState] = useState<DownloadState>("checking");
   const [progress, setProgress] = useState<ModelLoadProgress | null>(null);
   const [error, setError] = useState("");
@@ -525,14 +549,14 @@ function BrowserModelPanel({ model }: { model: BrowserModelConfig }) {
       if (mountedRef.current) {
         setState("ready");
         setProgress(null);
-        toast.success(`${model.name} is ready — it now runs offline`);
+        toast.success(t("settings.modelReady", { model: model.name }));
       }
     } catch (e) {
       if (!mountedRef.current) return;
       if ((e as Error).name === "AbortError") {
         setState((await verifyBrowserModelDownloaded(model)) ? "ready" : "idle");
       } else {
-        setError((e as Error).message || "Download failed");
+        setError((e as Error).message || t("settings.downloadFailed"));
         setState("error");
       }
     } finally {
@@ -550,10 +574,10 @@ function BrowserModelPanel({ model }: { model: BrowserModelConfig }) {
       setState("idle");
       setProgress(null);
       setError("");
-      toast.success("Cached model data cleared — it will download again on next use");
+      toast.success(t("settings.cacheCleared"));
     } catch (e) {
       if (!mountedRef.current) return;
-      setError((e as Error).message || "Could not clear the model cache");
+      setError((e as Error).message || t("settings.clearCacheFailed"));
       setState("error");
     }
   };
@@ -565,41 +589,40 @@ function BrowserModelPanel({ model }: { model: BrowserModelConfig }) {
     <div className="border-t px-4 py-3">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
         <div className="min-w-0">
-          <p className="text-sm">Download</p>
+          <p className="text-sm">{t("settings.download")}</p>
           <p className="pt-0.5 text-xs text-muted-foreground">
-            {model.name} runs privately on your device — no server or API
-            key. Downloads once ({model.sizeLabel}), then works offline.{" "}
+            {t("settings.downloadDescription", { model: model.name, size: model.sizeLabel })}{" "}
             {handheld
-              ? "On phones and tablets it runs on the CPU (slower, but avoids mobile-GPU crashes)."
+              ? t("settings.downloadHandheld")
               : gpu
-                ? "Uses your GPU (WebGPU) when available."
-                : "No WebGPU detected — it will run on CPU (slower)."}
+                ? t("settings.downloadGpu")
+                : t("settings.downloadNoGpu")}
           </p>
         </div>
         <div className="shrink-0">
           {state === "checking" && (
             <span className="inline-flex items-center gap-1.5 px-2 py-1 text-xs text-muted-foreground">
-              <Loader2 className="h-3.5 w-3.5 animate-spin" /> Checking cache…
+              <Loader2 className="h-3.5 w-3.5 animate-spin" /> {t("settings.checkingCache")}
             </span>
           )}
           {state === "ready" && (
             <span className="inline-flex items-center gap-1.5 rounded-md border border-emerald-500/40 bg-emerald-500/10 px-2 py-1 text-xs font-medium text-emerald-600">
-              <Check className="h-3.5 w-3.5" /> Ready · offline
+              <Check className="h-3.5 w-3.5" /> {t("settings.readyOffline")}
             </span>
           )}
           {state === "idle" && (
             <Button size="sm" className="gap-1.5" onClick={() => void start()}>
-              <Download className="h-3.5 w-3.5" /> Download model
+              <Download className="h-3.5 w-3.5" /> {t("settings.downloadModel")}
             </Button>
           )}
           {state === "error" && (
             <Button size="sm" className="gap-1.5" onClick={() => void start()}>
-              <RefreshCw className="h-3.5 w-3.5" /> Retry
+              <RefreshCw className="h-3.5 w-3.5" /> {t("settings.retry")}
             </Button>
           )}
           {busy && (
             <Button variant="outline" size="sm" className="gap-1.5" onClick={cancel}>
-              <X className="h-3.5 w-3.5" /> Cancel
+              <X className="h-3.5 w-3.5" /> {t("settings.cancel")}
             </Button>
           )}
         </div>
@@ -617,7 +640,7 @@ function BrowserModelPanel({ model }: { model: BrowserModelConfig }) {
             />
           </div>
           <p className="pt-1.5 text-xs text-muted-foreground">
-            {progress?.text || "Starting…"}
+            {progress?.text || t("settings.starting")}
           </p>
         </div>
       )}
@@ -634,7 +657,7 @@ function BrowserModelPanel({ model }: { model: BrowserModelConfig }) {
           onClick={() => void clear()}
           className="mt-2 inline-flex items-center gap-1 text-xs text-muted-foreground underline-offset-2 transition-colors hover:text-foreground hover:underline"
         >
-          <Trash2 className="h-3 w-3" /> Clear cached model data
+          <Trash2 className="h-3 w-3" /> {t("settings.clearCache")}
         </button>
       )}
     </div>

@@ -68,7 +68,9 @@ import {
   CommandShortcut,
 } from "../ui/command";
 import { Tip } from "../ui/tooltip";
-import { TOOL_DEFINITIONS } from "../tools/toolRegistry";
+import { localizeTool, TOOL_DEFINITIONS, toolSearchFields } from "../tools/toolRegistry";
+import { useTranslation } from "../../i18n";
+import type { TFunction } from "i18next";
 
 type CommandGroupId =
   | "global"
@@ -293,14 +295,21 @@ const EDITOR_TOOLS: Array<{
   },
 ];
 
-const DOCUMENT_SCREENS = TOOL_DEFINITIONS.map((tool) => ({
-  screen: tool.screen as Screen,
-  label: tool.commandLabel ?? tool.title,
-  description: tool.tier === "pro" ? `Pro · ${tool.description}` : tool.description,
-  icon: tool.icon,
-  needsPdf: tool.category === "current",
-  aliases: tool.aliases,
-}));
+function documentScreens(t: TFunction) {
+  return TOOL_DEFINITIONS.map((tool) => {
+    const text = localizeTool(tool, t);
+    return {
+      screen: tool.screen as Screen,
+      label: text.commandLabel,
+      description:
+        tool.tier === "pro" ? `${t("toolsMenu.pro")} · ${text.description}` : text.description,
+      icon: tool.icon,
+      needsPdf: tool.category === "current",
+      // English names stay searchable when the UI is in another language.
+      aliases: toolSearchFields(tool, t).filter((f) => f !== text.commandLabel),
+    };
+  });
+}
 
 function normalizeSearch(value: string): string {
   return value.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
@@ -388,6 +397,7 @@ function CommandRow({
 }
 
 export function CommandPalette() {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const imageRef = useRef<HTMLInputElement>(null);
   const app = useAppSelector(
@@ -674,7 +684,7 @@ export function CommandPalette() {
     ];
 
     const documentCommands: PaletteCommand[] = [
-      ...DOCUMENT_SCREENS.map((tool) => ({
+      ...documentScreens(t).map((tool) => ({
         id: `screen-${tool.screen}`,
         group: "document" as const,
         label: tool.label,
@@ -892,6 +902,7 @@ export function CommandPalette() {
   }, [
     app,
     hasPdfReason,
+    t,
   ]);
 
   const visibleCommandGroups = useMemo(

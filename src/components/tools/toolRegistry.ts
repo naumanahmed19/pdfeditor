@@ -16,6 +16,7 @@ import {
   Scissors,
   type LucideIcon,
 } from "lucide-react";
+import type { TFunction } from "i18next";
 import { type Screen } from "../../types";
 
 export type ToolCategory = "current" | "general";
@@ -244,4 +245,51 @@ export function matchesToolSearch(
   const normalizedQuery = query.trim().toLowerCase();
   if (!normalizedQuery) return true;
   return fields.some((field) => field?.toLowerCase().includes(normalizedQuery));
+}
+
+export interface LocalizedToolText {
+  title: string;
+  menuLabel: string;
+  commandLabel: string;
+  description: string;
+}
+
+type Translate = TFunction;
+
+/**
+ * A tool's display text in the current UI language (keys `tools.<screen>.*`
+ * in `src/i18n/locales`), falling back to the English in this registry.
+ * Call from a component that uses `useTranslation()` so it re-renders when
+ * the language changes.
+ */
+export function localizeTool(tool: ToolDefinition, t: Translate): LocalizedToolText {
+  const key = `tools.${tool.screen}`;
+  const title = t(`${key}.title`, { defaultValue: tool.title });
+  return {
+    title,
+    menuLabel: t(`${key}.menuLabel`, { defaultValue: tool.menuLabel }),
+    commandLabel: tool.commandLabel
+      ? t(`${key}.commandLabel`, { defaultValue: tool.commandLabel })
+      : title,
+    description: t(`${key}.description`, { defaultValue: tool.description }),
+  };
+}
+
+/**
+ * Search fields for a tool: the localized text plus the English text and
+ * aliases, so "merge" still finds "Combinar PDF" in Spanish.
+ */
+export function toolSearchFields(tool: ToolDefinition, t: Translate): string[] {
+  const local = localizeTool(tool, t);
+  return [
+    local.title,
+    local.commandLabel,
+    local.menuLabel,
+    local.description,
+    tool.title,
+    tool.commandLabel ?? "",
+    tool.menuLabel,
+    tool.description,
+    ...(tool.aliases ?? []),
+  ].filter(Boolean);
 }

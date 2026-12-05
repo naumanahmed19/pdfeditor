@@ -62,20 +62,22 @@ import { TemplatesScreen } from "./components/tools/TemplatesScreen";
 import { TOOL_HEADER_ACTIONS_ID } from "./components/tools/ToolPageHeader";
 import {
   FILE_SCOPED_TOOL_SCREENS,
+  localizeTool,
   TOOL_DEFINITIONS,
 } from "./components/tools/toolRegistry";
+import type { TFunction } from "i18next";
+import { useTranslation } from "./i18n";
 import { ChromeExtensionBridge } from "./components/ChromeExtensionBridge";
 import { AndroidFileOpenBridge } from "./components/AndroidFileOpenBridge";
 
-const SCREEN_TITLES: Record<string, string> = {
-  viewer: "Viewer & Editor",
-  welcome: "Welcome",
-  templates: "New from template",
-  settings: "Settings",
-  ...Object.fromEntries(
-    TOOL_DEFINITIONS.map((tool) => [tool.screen, tool.title]),
-  ),
-};
+const TOOL_BY_SCREEN_ID = new Map(TOOL_DEFINITIONS.map((tool) => [tool.screen as string, tool]));
+
+/** The header title for a screen, in the current UI language. */
+function screenTitle(screen: string, t: TFunction): string {
+  const tool = TOOL_BY_SCREEN_ID.get(screen);
+  if (tool) return localizeTool(tool, t).title;
+  return t(`screens.${screen}`, { defaultValue: screen });
+}
 
 /**
  * Tool screens that act on the currently open document — their header shows a
@@ -306,6 +308,7 @@ function DocActions() {
 
 function ContentHeader() {
   const app = useApp();
+  const { t } = useTranslation();
   const fileRef = useRef<HTMLInputElement>(null);
 
   // Split view: the header IS a row of pane segments (aligned with panes).
@@ -406,17 +409,17 @@ function ContentHeader() {
           <FileText className="h-4 w-4 shrink-0 text-muted-foreground" />
           <button
             className="min-w-0 max-w-[40vw] truncate rounded px-1 font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-            title="Back to document"
+            title={t("screens.backToDocument")}
             onClick={() => app.setScreen("viewer")}
           >
             {app.docName}
           </button>
           <ChevronRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground/60" />
-          <span className="shrink-0 font-medium">{SCREEN_TITLES[app.screen]}</span>
+          <span className="shrink-0 font-medium">{screenTitle(app.screen, t)}</span>
         </div>
       ) : (
         <span className="shrink-0 whitespace-nowrap text-sm font-medium">
-          {SCREEN_TITLES[app.screen]}
+          {screenTitle(app.screen, t)}
         </span>
       )}
       {app.screen !== "viewer" && app.screen !== "welcome" && (
