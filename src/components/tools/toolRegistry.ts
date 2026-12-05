@@ -6,6 +6,7 @@ import {
   FileCheck2,
   FileOutput,
   FilePlus2,
+  FileSpreadsheet,
   GitCompare,
   Hash,
   Heading,
@@ -218,6 +219,17 @@ export const TOOL_DEFINITIONS: ToolDefinition[] = [
     category: "general",
     aliases: ["create pdf", "docx", "word", "text", "convert"],
     menuOrder: 40,
+  },
+  {
+    screen: "bulkfill",
+    title: "Fill from spreadsheet",
+    menuLabel: "Fill from spreadsheet…",
+    description: "Fill one form many times: one PDF per spreadsheet row.",
+    icon: FileSpreadsheet,
+    category: "general",
+    aliases: ["mail merge", "bulk fill", "batch", "csv", "excel", "form", "fill forms"],
+    menuOrder: 50,
+    tier: "pro",
   },
 ];
 
