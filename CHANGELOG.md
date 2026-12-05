@@ -1,5 +1,29 @@
 # Changelog
 
+## [0.9.0](https://github.com/naumanahmed19/pdfeditor/compare/v0.8.0...v0.9.0) (2026-12-05)
+
+
+### Features
+
+* add Android application support ([7744ac4](https://github.com/naumanahmed19/pdfeditor/commit/7744ac4a9f6aaa8623967a9edaa303e4aabf04f4))
+* **branding:** add Pro-gated branding tools ([c7cee97](https://github.com/naumanahmed19/pdfeditor/commit/c7cee97f0a1c51e9a1cbeea09f137cd0b7b0b539))
+* **branding:** add Pro-gated branding tools ([523c49f](https://github.com/naumanahmed19/pdfeditor/commit/523c49f1d494eaf094eaf30c8d7b5b847fce0a6d))
+* **branding:** use an uploaded letterhead and print registration details ([7a76096](https://github.com/naumanahmed19/pdfeditor/commit/7a7609666babe96c22e67e7b2f39ccd3b48b5039))
+* **tools:** add JPG export and standalone rotate, page number, and unlock tools ([cc8b65e](https://github.com/naumanahmed19/pdfeditor/commit/cc8b65e27fcb435e61824993d9c159dd9c4476ce))
+* **tools:** add JPG export and standalone rotate, page number, and unlock tools ([b242412](https://github.com/naumanahmed19/pdfeditor/commit/b242412df2fa73f34a062e88983532fc219dd58a))
+
+
+### Bug Fixes
+
+* **android:** confirm saves without assuming the filename ([9b5a577](https://github.com/naumanahmed19/pdfeditor/commit/9b5a5777366026b7c3d310981b1ee1adef6b3154))
+* **android:** link the privacy policy in the app ([e28c78a](https://github.com/naumanahmed19/pdfeditor/commit/e28c78a979a38c31c4f9af9ed916b04bab305c1b))
+* **android:** prepare PickPDF for Google Play ([e27acc5](https://github.com/naumanahmed19/pdfeditor/commit/e27acc5fe1e017d5c1261153c5e18325baf836db))
+* **android:** prepare PickPDF for Google Play ([5a733fb](https://github.com/naumanahmed19/pdfeditor/commit/5a733fbbef72f7dc9804b0be1fab4f1d1f448f8a))
+* **editor:** keep text intact when an edit needs a substitute font ([5247bc2](https://github.com/naumanahmed19/pdfeditor/commit/5247bc27c010a0f4ebe5b944b6240f52752e3862))
+* **editor:** keep text intact when an edit needs a substitute font ([5f0cd24](https://github.com/naumanahmed19/pdfeditor/commit/5f0cd24d79d762b0ef650b5ca01c6d8d68ece3d6))
+* migrate macOS release jobs to supported runners ([3a50c72](https://github.com/naumanahmed19/pdfeditor/commit/3a50c72c8ee422cd70bce3dabaae8c50205395e0))
+* migrate macOS release jobs to supported runners ([41a0c72](https://github.com/naumanahmed19/pdfeditor/commit/41a0c72aa51ce7088b8c5376f9915725e90a6687))
+
 ## [0.8.0](https://github.com/naumanahmed19/pdfeditor/compare/v0.7.0...v0.8.0) (2026-12-04)
 
 
