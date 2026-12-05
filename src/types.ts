@@ -458,6 +458,7 @@ export type Screen =
   | "crop"
   | "headerfooter"
   | "branding"
+  | "bulkfill"
   | "export"
   | "compare"
   | "pdfa"

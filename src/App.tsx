@@ -55,6 +55,7 @@ import {
   WatermarkScreen,
 } from "./components/tools/ToolsScreens";
 import { BrandingScreen } from "./components/tools/BrandingScreen";
+import { BulkFillScreen } from "./components/tools/BulkFillScreen";
 import { CompareScreen } from "./components/tools/CompareScreen";
 import { DocToPdfScreen, ImagesToPdfScreen } from "./components/tools/CreatePdfScreen";
 import { PdfaScreen } from "./components/tools/PdfaScreen";
@@ -548,6 +549,7 @@ function Shell() {
             {app.screen === "crop" && <CropScreen />}
             {app.screen === "headerfooter" && <HeaderFooterScreen />}
             {app.screen === "branding" && <BrandingScreen />}
+            {app.screen === "bulkfill" && <BulkFillScreen />}
             {app.screen === "export" && <ExportScreen />}
             {app.screen === "compare" && <CompareScreen />}
             {app.screen === "pdfa" && <PdfaScreen />}
