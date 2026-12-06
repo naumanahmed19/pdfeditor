@@ -1,0 +1,39 @@
+{
+  "title": "둘러보기",
+  "close": "패널 닫기",
+  "show": "둘러보기 표시",
+  "hide": "둘러보기 숨기기",
+  "news": {
+    "title": "새 소식",
+    "new": "새로운"
+  },
+  "promo": {
+    "label": "추천"
+  },
+  "versions": {
+    "title": "어디서나 PickPDF",
+    "all": "모든 다운로드 보기",
+    "windows": {
+      "name": "Windows",
+      "detail": "네이티브 데스크톱 앱, 오프라인 작동"
+    },
+    "mac": {
+      "name": "macOS",
+      "detail": "Mac App Store에서"
+    },
+    "linux": {
+      "name": "Linux",
+      "detail": "AppImage, .deb, .rpm"
+    },
+    "chrome": {
+      "name": "Chrome 확장 프로그램",
+      "detail": "어느 탭의 PDF든 PickPDF에서 열기"
+    }
+  },
+  "coffee": {
+    "button": "커피 한 잔 사주기",
+    "title": "PickPDF를 무료로 유지하기",
+    "body": "PickPDF는 무료이고 비공개이며 계정이 필요 없습니다. 시간을 아꼈다면 커피 한 잔이 큰 힘이 됩니다.",
+    "cta": "커피 한 잔 사주기"
+  }
+}

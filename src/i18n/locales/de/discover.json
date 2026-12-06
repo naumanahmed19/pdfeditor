@@ -1,0 +1,39 @@
+{
+  "title": "Entdecken",
+  "close": "Panel schließen",
+  "show": "Entdecken einblenden",
+  "hide": "Entdecken ausblenden",
+  "news": {
+    "title": "Neuigkeiten",
+    "new": "Neu"
+  },
+  "promo": {
+    "label": "Empfohlen"
+  },
+  "versions": {
+    "title": "PickPDF überall nutzen",
+    "all": "Alle Downloads ansehen",
+    "windows": {
+      "name": "Windows",
+      "detail": "Native Desktop-App, funktioniert offline"
+    },
+    "mac": {
+      "name": "macOS",
+      "detail": "Im Mac App Store"
+    },
+    "linux": {
+      "name": "Linux",
+      "detail": "AppImage, .deb und .rpm"
+    },
+    "chrome": {
+      "name": "Chrome-Erweiterung",
+      "detail": "PDFs aus jedem Tab in PickPDF öffnen"
+    }
+  },
+  "coffee": {
+    "button": "Spendier mir einen Kaffee",
+    "title": "PickPDF kostenlos halten",
+    "body": "PickPDF ist kostenlos, privat und braucht kein Konto. Wenn es dir Zeit gespart hat, hilft ein Kaffee, dass es so bleibt.",
+    "cta": "Spendier mir einen Kaffee"
+  }
+}

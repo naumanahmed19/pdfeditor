@@ -1,0 +1,39 @@
+{
+  "title": "Descubrir",
+  "close": "Cerrar panel",
+  "show": "Mostrar Descubrir",
+  "hide": "Ocultar Descubrir",
+  "news": {
+    "title": "Novedades",
+    "new": "Nuevo"
+  },
+  "promo": {
+    "label": "Destacado"
+  },
+  "versions": {
+    "title": "PickPDF en todas partes",
+    "all": "Ver todas las descargas",
+    "windows": {
+      "name": "Windows",
+      "detail": "App de escritorio nativa, funciona sin conexión"
+    },
+    "mac": {
+      "name": "macOS",
+      "detail": "En la Mac App Store"
+    },
+    "linux": {
+      "name": "Linux",
+      "detail": "AppImage, .deb y .rpm"
+    },
+    "chrome": {
+      "name": "Extensión de Chrome",
+      "detail": "Abre PDF de cualquier pestaña en PickPDF"
+    }
+  },
+  "coffee": {
+    "button": "Invítame a un café",
+    "title": "Mantén PickPDF gratis",
+    "body": "PickPDF es gratis, privado y sin cuenta. Si te ahorró tiempo, un café ayuda a que siga así.",
+    "cta": "Invítame a un café"
+  }
+}

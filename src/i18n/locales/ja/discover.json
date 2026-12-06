@@ -1,0 +1,39 @@
+{
+  "title": "ディスカバー",
+  "close": "パネルを閉じる",
+  "show": "ディスカバーを表示",
+  "hide": "ディスカバーを非表示",
+  "news": {
+    "title": "新着情報",
+    "new": "新着"
+  },
+  "promo": {
+    "label": "おすすめ"
+  },
+  "versions": {
+    "title": "どこでも PickPDF",
+    "all": "すべてのダウンロードを見る",
+    "windows": {
+      "name": "Windows",
+      "detail": "ネイティブデスクトップアプリ、オフラインで動作"
+    },
+    "mac": {
+      "name": "macOS",
+      "detail": "Mac App Store で入手"
+    },
+    "linux": {
+      "name": "Linux",
+      "detail": "AppImage、.deb、.rpm"
+    },
+    "chrome": {
+      "name": "Chrome 拡張機能",
+      "detail": "どのタブの PDF も PickPDF で開く"
+    }
+  },
+  "coffee": {
+    "button": "コーヒーをおごる",
+    "title": "PickPDF を無料のままに",
+    "body": "PickPDF は無料・プライベートでアカウント不要です。時間の節約になったら、コーヒーで応援してください。",
+    "cta": "コーヒーをおごる"
+  }
+}

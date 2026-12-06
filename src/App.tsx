@@ -40,6 +40,7 @@ import { EditorToolbar } from "./components/viewer/Toolbar";
 import { SignatureModal } from "./components/viewer/SignatureModal";
 import { CalibrateModal } from "./components/viewer/CalibrateModal";
 import { AiPanel } from "./components/ai/AiPanel";
+import { DiscoverPanel } from "./components/discover/DiscoverPanel";
 import { SettingsScreen } from "./components/settings/SettingsScreen";
 import {
   CompressScreen,
@@ -563,6 +564,7 @@ function Shell() {
           </div>
         </main>
         <AiPanel key={app.activeTabId ?? "general"} />
+        <DiscoverPanel />
 
         {/* Mobile drawer backdrops */}
         {app.sidebarOpen && (
@@ -575,6 +577,12 @@ function Shell() {
           <div
             className="fixed inset-0 top-[42px] z-40 bg-black/40 lg:hidden"
             onClick={() => app.setAiOpen(false)}
+          />
+        )}
+        {app.discoverOpen && app.isMobile && (
+          <div
+            className="fixed inset-0 top-[42px] z-40 bg-black/40 lg:hidden"
+            onClick={() => app.setDiscoverOpen(false)}
           />
         )}
       </div>
