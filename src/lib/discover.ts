@@ -9,7 +9,7 @@ import { MAC_APP_STORE_URL } from "../components/layout/AboutModal";
 
 export const DONATE_URL = "https://buymeacoffee.com/sohail.ahm";
 /** Send people to the download page, never to the GitHub releases. */
-export const DOWNLOAD_PAGE_URL = "https://pickpdf.app/download#get";
+export const DOWNLOAD_PAGE_URL = "https://pickpdf.app/download";
 export const WINDOWS_DOWNLOAD_URL = DOWNLOAD_PAGE_URL;
 export const LINUX_DOWNLOAD_URL = DOWNLOAD_PAGE_URL;
 export const CHROME_EXTENSION_URL = DOWNLOAD_PAGE_URL;
