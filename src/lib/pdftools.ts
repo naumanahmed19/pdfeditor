@@ -10,6 +10,7 @@ import {
   PDFOptionList,
   PDFRadioGroup,
   PDFRef,
+  PDFSignature,
   PDFString,
   PDFTextField,
   StandardFonts,
@@ -46,6 +47,7 @@ import { hasLinkTarget, linkHref } from "./linktarget";
 import type { OcrPage } from "./ocr";
 import type { RedactRect } from "./pdfium";
 import { hexToRgb01 } from "./utils";
+import type { BulkField } from "./bulkfill";
 import { MARK_STROKE_FRAC, markSegments } from "./marks";
 import { CLOUD_RADIUS, cloudPathD, polyPathD } from "./poly";
 import {
@@ -1037,6 +1039,67 @@ function fillFormValues(doc: PDFDocument, formValues: Record<string, unknown>) {
     form.updateFieldAppearances();
   } catch {
     /* appearance regeneration is best-effort */
+  }
+}
+
+export interface FormSummary {
+  /** Fields a spreadsheet can fill; signature fields and buttons are left out. */
+  fields: BulkField[];
+  /** The document carries at least one applied signature, which filling breaks. */
+  signed: boolean;
+}
+
+/** List the fillable AcroForm fields of a document, in document order. */
+export async function readFormFields(bytes: Uint8Array): Promise<FormSummary> {
+  const doc = await load(bytes);
+  // Don't let getForm() invent an empty /AcroForm on documents without one.
+  if (!doc.catalog.AcroForm()) return { fields: [], signed: false };
+  const fields: BulkField[] = [];
+  let signed = false;
+  for (const field of doc.getForm().getFields()) {
+    const name = field.getName();
+    if (field instanceof PDFTextField) fields.push({ name, type: "text" });
+    else if (field instanceof PDFCheckBox) fields.push({ name, type: "checkbox" });
+    else if (field instanceof PDFRadioGroup) fields.push({ name, type: "radio", options: field.getOptions() });
+    else if (field instanceof PDFDropdown) fields.push({ name, type: "dropdown", options: field.getOptions() });
+    else if (field instanceof PDFOptionList) fields.push({ name, type: "list", options: field.getOptions() });
+    else if (field instanceof PDFSignature && field.acroField.dict.has(PDFName.of("V"))) signed = true;
+  }
+  return { fields, signed };
+}
+
+/**
+ * Return a copy of the form with `values` filled in (field name -> value).
+ * With `flatten` the fields become plain page content, so the result can no
+ * longer be edited and can be merged with other copies of the same form.
+ */
+export async function fillForm(
+  bytes: Uint8Array,
+  values: Record<string, unknown>,
+  options: { flatten?: boolean } = {},
+): Promise<Uint8Array> {
+  const doc = await load(bytes);
+  fillFormValues(doc, values);
+  let out = await doc.save();
+  // pdf-lib's appearances are best-effort; PDFium's render in every viewer.
+  try {
+    const { regenerateFormAppearances } = await import("./pdfium");
+    out = await regenerateFormAppearances(out);
+  } catch {
+    /* PDFium unavailable — keep the pdf-lib output */
+  }
+  if (!options.flatten) return out;
+  try {
+    const { flattenPdf } = await import("./pdfium");
+    // PDFium draws the widgets into the pages but leaves the now-empty field
+    // list behind; drop it so the copy no longer reports itself as a form.
+    const flat = await load(await flattenPdf(out));
+    flat.catalog.delete(PDFName.of("AcroForm"));
+    return flat.save();
+  } catch {
+    const flat = await load(out);
+    flat.getForm().flatten();
+    return flat.save();
   }
 }
 
