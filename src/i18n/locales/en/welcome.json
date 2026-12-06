@@ -2,6 +2,7 @@
   "tagline": "Read, annotate, sign & edit PDFs.",
   "mobileHint": "Open a PDF from Files or share one into PickPDF.",
   "dropHint": "Tip: drag a PDF anywhere onto this page to open it.",
+  "privacy": "Your PDF opens on this device. Nothing is uploaded.",
   "start": "Start",
   "openPdf": "Open a PDF…",
   "openFolder": "Open a folder of PDFs…",

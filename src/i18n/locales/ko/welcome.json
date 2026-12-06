@@ -2,6 +2,7 @@
   "tagline": "PDF 읽기, 주석, 서명 및 편집.",
   "mobileHint": "파일 앱에서 PDF를 열거나 PickPDF로 공유하세요.",
   "dropHint": "팁: 이 페이지 아무 곳에나 PDF를 끌어다 놓으면 열립니다.",
+  "privacy": "PDF는 이 기기에서 열립니다. 아무것도 업로드되지 않습니다.",
   "start": "시작",
   "openPdf": "PDF 열기…",
   "openFolder": "PDF 폴더 열기…",

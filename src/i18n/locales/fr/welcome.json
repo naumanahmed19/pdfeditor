@@ -2,6 +2,7 @@
   "tagline": "Lisez, annotez, signez et modifiez vos PDF.",
   "mobileHint": "Ouvrez un PDF depuis Fichiers ou partagez-en un vers PickPDF.",
   "dropHint": "Astuce : faites glisser un PDF n'importe où sur cette page pour l'ouvrir.",
+  "privacy": "Votre PDF s'ouvre sur cet appareil. Rien n'est envoyé en ligne.",
   "start": "Démarrer",
   "openPdf": "Ouvrir un PDF…",
   "openFolder": "Ouvrir un dossier de PDF…",

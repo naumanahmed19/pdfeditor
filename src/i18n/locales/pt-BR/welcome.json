@@ -2,6 +2,7 @@
   "tagline": "Leia, anote, assine e edite PDFs.",
   "mobileHint": "Abra um PDF do app Arquivos ou compartilhe um com o PickPDF.",
   "dropHint": "Dica: arraste um PDF para qualquer lugar desta página para abri-lo.",
+  "privacy": "Seu PDF abre neste dispositivo. Nada é enviado.",
   "start": "Começar",
   "openPdf": "Abrir um PDF…",
   "openFolder": "Abrir uma pasta de PDFs…",

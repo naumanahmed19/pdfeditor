@@ -13,7 +13,8 @@
     "size": "サイズ",
     "color": "色",
     "pages": "ページ",
-    "invalidPages_other": "有効なページを入力してください。例: \"1-3, 5\"（文書は {{count}} ページです）"
+    "invalidPages_other": "有効なページを入力してください。例: \"1-3, 5\"（文書は {{count}} ページです）",
+    "staysOnDevice": "PDF はこのデバイス上で開きます。アップロードは一切されません。"
   },
   "drop": {
     "pdfOnly": "このツールで使用できるのはPDFファイルです",

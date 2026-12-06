@@ -17,7 +17,8 @@
     "pages": "Pagine",
     "invalidPages_one": "Inserisci pagine valide, ad es. \"1-3, 5\" (il documento ha {{count}} pagina)",
     "invalidPages_many": "Inserisci pagine valide, ad es. \"1-3, 5\" (il documento ha {{count}} pagine)",
-    "invalidPages_other": "Inserisci pagine valide, ad es. \"1-3, 5\" (il documento ha {{count}} pagine)"
+    "invalidPages_other": "Inserisci pagine valide, ad es. \"1-3, 5\" (il documento ha {{count}} pagine)",
+    "staysOnDevice": "Il PDF si apre su questo dispositivo. Non viene caricato nulla."
   },
   "drop": {
     "pdfOnly": "Questo strumento accetta file PDF",

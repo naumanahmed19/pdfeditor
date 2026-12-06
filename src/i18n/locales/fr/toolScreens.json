@@ -17,7 +17,8 @@
     "pages": "Pages",
     "invalidPages_one": "Saisissez des pages valides, par ex. « 1-3, 5 » (le document compte {{count}} page)",
     "invalidPages_many": "Saisissez des pages valides, par ex. « 1-3, 5 » (le document compte {{count}} pages)",
-    "invalidPages_other": "Saisissez des pages valides, par ex. « 1-3, 5 » (le document compte {{count}} pages)"
+    "invalidPages_other": "Saisissez des pages valides, par ex. « 1-3, 5 » (le document compte {{count}} pages)",
+    "staysOnDevice": "Votre PDF s'ouvre sur cet appareil. Rien n'est envoyé en ligne."
   },
   "drop": {
     "pdfOnly": "Cet outil accepte les fichiers PDF",

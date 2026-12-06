@@ -15,7 +15,8 @@
     "color": "Color",
     "pages": "Pages",
     "invalidPages_one": "Enter valid pages, e.g. \"1-3, 5\" (document has {{count}} page)",
-    "invalidPages_other": "Enter valid pages, e.g. \"1-3, 5\" (document has {{count}} pages)"
+    "invalidPages_other": "Enter valid pages, e.g. \"1-3, 5\" (document has {{count}} pages)",
+    "staysOnDevice": "Your PDF opens on this device. Nothing is uploaded."
   },
   "drop": {
     "pdfOnly": "This tool accepts PDF files",

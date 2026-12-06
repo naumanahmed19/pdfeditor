@@ -2,6 +2,7 @@
   "tagline": "PDFの閲覧、注釈、署名、編集を。",
   "mobileHint": "「ファイル」からPDFを開くか、PickPDF に共有してください。",
   "dropHint": "ヒント: このページのどこにでもPDFをドラッグすると開けます。",
+  "privacy": "PDF はこのデバイス上で開きます。アップロードは一切されません。",
   "start": "開始",
   "openPdf": "PDFを開く…",
   "openFolder": "PDFのフォルダーを開く…",

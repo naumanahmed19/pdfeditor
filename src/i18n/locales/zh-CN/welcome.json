@@ -2,6 +2,7 @@
   "tagline": "阅读、注释、签署和编辑 PDF。",
   "mobileHint": "从“文件”中打开 PDF，或将 PDF 分享到 PickPDF。",
   "dropHint": "提示：将 PDF 拖到此页面的任意位置即可打开。",
+  "privacy": "PDF 在此设备上打开，不会上传任何内容。",
   "start": "开始",
   "openPdf": "打开 PDF…",
   "openFolder": "打开 PDF 文件夹…",

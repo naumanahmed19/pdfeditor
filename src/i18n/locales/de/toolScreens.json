@@ -15,7 +15,8 @@
     "color": "Farbe",
     "pages": "Seiten",
     "invalidPages_one": "Geben Sie gültige Seiten ein, z. B. „1-3, 5“ (das Dokument hat {{count}} Seite)",
-    "invalidPages_other": "Geben Sie gültige Seiten ein, z. B. „1-3, 5“ (das Dokument hat {{count}} Seiten)"
+    "invalidPages_other": "Geben Sie gültige Seiten ein, z. B. „1-3, 5“ (das Dokument hat {{count}} Seiten)",
+    "staysOnDevice": "Ihr PDF wird auf diesem Gerät geöffnet. Nichts wird hochgeladen."
   },
   "drop": {
     "pdfOnly": "Dieses Werkzeug akzeptiert PDF-Dateien",
