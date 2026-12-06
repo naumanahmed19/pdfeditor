@@ -1,0 +1,129 @@
+{
+  "style": {
+    "presets": "Préréglages",
+    "presetsFor": "Préréglages : {{label}}",
+    "fontFamily": "Police",
+    "fontSize": "Taille de police",
+    "bold": "Gras",
+    "italic": "Italique",
+    "underline": "Souligné",
+    "strikethrough": "Barré",
+    "alignLeft": "Aligner à gauche",
+    "alignCenter": "Centrer",
+    "alignRight": "Aligner à droite",
+    "spacing": "Interligne et espacement des caractères",
+    "lineHeight": "Interligne",
+    "letterSpacing": "Espacement des caractères",
+    "none": "Aucun",
+    "textColor": "Couleur du texte",
+    "paragraphFormat": "Format de paragraphe",
+    "normal": "Normal",
+    "heading": "Titre {{level}}",
+    "bulletList": "Liste à puces",
+    "numberedList": "Liste numérotée",
+    "decreaseIndent": "Diminuer le retrait",
+    "increaseIndent": "Augmenter le retrait",
+    "colorValue": "Couleur {{color}}",
+    "customColor": "Couleur personnalisée",
+    "strokeSize": "Contour {{size}}",
+    "strokeWidth": "Épaisseur du contour",
+    "noBorder": "Sans bordure",
+    "fill": "Remplissage",
+    "fillColor": "Couleur de remplissage"
+  },
+  "inline": {
+    "newCharsMayFallback_one": "Le nouveau caractère « {{chars}} » pourra utiliser {{font}} à l'enregistrement.",
+    "newCharsMayFallback_many": "Les nouveaux caractères « {{chars}} » pourront utiliser {{font}} à l'enregistrement.",
+    "newCharsMayFallback_other": "Les nouveaux caractères « {{chars}} » pourront utiliser {{font}} à l'enregistrement.",
+    "originalCantDraw": "La police d'origine ne peut pas afficher « {{chars}} » ; l'enregistrement utilisera {{font}}.",
+    "hintMultiline": "Entrée ajoute une ligne · Ctrl+Entrée enregistre · Échap annule",
+    "hintSingleLine": "Entrée enregistre · Échap annule",
+    "committedPreview": "Aperçu du texte PDF validé",
+    "editPdfText": "Modifier le texte du PDF",
+    "done": "Terminé",
+    "resizeWidth": "Redimensionner la largeur du texte",
+    "widthPt": "Largeur : {{width}} pt",
+    "overlaps": "Chevauche le contenu de la page"
+  },
+  "align": {
+    "left": "Aligner les bords gauches",
+    "centerH": "Aligner les centres horizontalement",
+    "right": "Aligner les bords droits",
+    "top": "Aligner les bords supérieurs",
+    "centerV": "Aligner les centres verticalement",
+    "bottom": "Aligner les bords inférieurs",
+    "distributeH": "Répartir horizontalement",
+    "distributeV": "Répartir verticalement"
+  },
+  "link": {
+    "properties": "Propriétés du lien",
+    "delete": "Supprimer le lien",
+    "goToPage": "Aller à la page {{page}}",
+    "targets": {
+      "url": "Lien vers une URL externe",
+      "email": "Lien vers une adresse e-mail",
+      "phone": "Lien vers un numéro de téléphone",
+      "page": "Lien vers une page du document"
+    }
+  },
+  "object": {
+    "changeColor": "Modifier la couleur",
+    "kinds": {
+      "text": "Texte",
+      "image": "Image",
+      "path": "Forme"
+    },
+    "stroke": "Contour",
+    "width": "Épaisseur",
+    "replaceImage": "Remplacer l'image",
+    "replaceImageDescription": "Conserve sa position et sa taille",
+    "delete": "Supprimer l'objet",
+    "deleteFailed": "Impossible de supprimer cet objet.",
+    "moveFailed": "Impossible de déplacer cet objet.",
+    "editFailed": "Impossible de modifier cet objet.",
+    "restyleFailed": "Impossible de modifier le style de cet objet.",
+    "imageReplaced": "Image remplacée"
+  },
+  "toolsPanel": {
+    "search": "Rechercher des outils d'édition",
+    "noResults": "Aucun outil d'édition ne correspond à « {{query}} ».",
+    "groups": {
+      "basic": "Base",
+      "text": "Texte",
+      "markup": "Annotation",
+      "shapes": "Formes",
+      "measure": "Mesure",
+      "cleanup": "Nettoyage",
+      "insert": "Insertion"
+    },
+    "image": {
+      "name": "Image",
+      "description": "Placer une image PNG ou JPEG sur la page"
+    },
+    "form": {
+      "name": "Création de formulaires",
+      "description": "Concevoir des champs à remplir et l'ordre de tabulation"
+    },
+    "signature": {
+      "name": "Signature",
+      "description": "Dessiner, saisir, importer ou réutiliser une signature"
+    },
+    "stamp": {
+      "name": "Tampon {{label}}",
+      "withDate": "Placer ce tampon avec la date du jour",
+      "description": "Placer ce tampon sur la page"
+    }
+  },
+  "calibrate": {
+    "enterLength": "Saisissez la longueur réelle de la ligne tracée.",
+    "noLength": "La ligne d'étalonnage n'a pas de longueur — tracez-la à nouveau.",
+    "done": "Étalonné : 1 pt = {{scale}} {{unit}}. Les mesures nouvelles et existantes s'affichent désormais en {{unit}}.",
+    "title": "Étalonner les mesures",
+    "description": "La ligne tracée mesure {{length}} sur la page. Saisissez sa longueur réelle pour définir l'échelle du document.",
+    "lineIs": "Cette ligne mesure",
+    "lengthPlaceholder": "longueur",
+    "knownLength": "Longueur connue",
+    "unit": "Unité",
+    "setScale": "Définir l'échelle"
+  }
+}

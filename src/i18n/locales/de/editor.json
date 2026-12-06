@@ -1,0 +1,128 @@
+{
+  "style": {
+    "presets": "Vorlagen",
+    "presetsFor": "Vorlagen für {{label}}",
+    "fontFamily": "Schriftart",
+    "fontSize": "Schriftgröße",
+    "bold": "Fett",
+    "italic": "Kursiv",
+    "underline": "Unterstrichen",
+    "strikethrough": "Durchgestrichen",
+    "alignLeft": "Linksbündig",
+    "alignCenter": "Zentriert",
+    "alignRight": "Rechtsbündig",
+    "spacing": "Zeilen- und Zeichenabstand",
+    "lineHeight": "Zeilenhöhe",
+    "letterSpacing": "Zeichenabstand",
+    "none": "Keine",
+    "textColor": "Textfarbe",
+    "paragraphFormat": "Absatzformat",
+    "normal": "Normal",
+    "heading": "Überschrift {{level}}",
+    "bulletList": "Aufzählung",
+    "numberedList": "Nummerierte Liste",
+    "decreaseIndent": "Einzug verkleinern",
+    "increaseIndent": "Einzug vergrößern",
+    "colorValue": "Farbe {{color}}",
+    "customColor": "Benutzerdefinierte Farbe",
+    "strokeSize": "Kontur {{size}}",
+    "strokeWidth": "Konturstärke",
+    "noBorder": "Kein Rahmen",
+    "fill": "Füllung",
+    "fillColor": "Füllfarbe"
+  },
+  "inline": {
+    "newCharsMayFallback_one": "Das neue Zeichen „{{chars}}“ verwendet beim Speichern eventuell {{font}}.",
+    "newCharsMayFallback_other": "Die neuen Zeichen „{{chars}}“ verwenden beim Speichern eventuell {{font}}.",
+    "originalCantDraw": "Die Originalschrift kann „{{chars}}“ nicht darstellen; beim Speichern wird {{font}} verwendet.",
+    "hintMultiline": "Eingabe fügt eine Zeile hinzu · Strg+Eingabe speichert · Esc bricht ab",
+    "hintSingleLine": "Eingabe speichert · Esc bricht ab",
+    "committedPreview": "Vorschau des übernommenen PDF-Texts",
+    "editPdfText": "PDF-Text bearbeiten",
+    "done": "Fertig",
+    "resizeWidth": "Textbreite ändern",
+    "widthPt": "{{width}} pt breit",
+    "overlaps": "Überlappt Seiteninhalt"
+  },
+  "align": {
+    "left": "Linke Kanten ausrichten",
+    "centerH": "Horizontal zentrieren",
+    "right": "Rechte Kanten ausrichten",
+    "top": "Obere Kanten ausrichten",
+    "centerV": "Vertikal zentrieren",
+    "bottom": "Untere Kanten ausrichten",
+    "distributeH": "Horizontal verteilen",
+    "distributeV": "Vertikal verteilen"
+  },
+  "link": {
+    "properties": "Linkeigenschaften",
+    "delete": "Link löschen",
+    "goToPage": "Gehe zu Seite {{page}}",
+    "targets": {
+      "url": "Link zu externer URL",
+      "email": "Link zu E-Mail-Adresse",
+      "phone": "Link zu Telefonnummer",
+      "page": "Link zu Seite im Dokument"
+    }
+  },
+  "object": {
+    "changeColor": "Farbe ändern",
+    "kinds": {
+      "text": "Text",
+      "image": "Bild",
+      "path": "Form"
+    },
+    "stroke": "Kontur",
+    "width": "Breite",
+    "replaceImage": "Bild ersetzen",
+    "replaceImageDescription": "Behält Position und Größe bei",
+    "delete": "Objekt löschen",
+    "deleteFailed": "Das Objekt konnte nicht gelöscht werden.",
+    "moveFailed": "Das Objekt konnte nicht verschoben werden.",
+    "editFailed": "Das Objekt konnte nicht bearbeitet werden.",
+    "restyleFailed": "Das Format des Objekts konnte nicht geändert werden.",
+    "imageReplaced": "Bild ersetzt"
+  },
+  "toolsPanel": {
+    "search": "Editor-Werkzeuge durchsuchen",
+    "noResults": "Keine Editor-Werkzeuge für „{{query}}“ gefunden.",
+    "groups": {
+      "basic": "Basis",
+      "text": "Text",
+      "markup": "Markieren",
+      "shapes": "Formen",
+      "measure": "Messen",
+      "cleanup": "Bereinigen",
+      "insert": "Einfügen"
+    },
+    "image": {
+      "name": "Bild",
+      "description": "Ein PNG- oder JPEG-Bild auf der Seite platzieren"
+    },
+    "form": {
+      "name": "Formulareditor",
+      "description": "Ausfüllbare Felder und Tab-Reihenfolge gestalten"
+    },
+    "signature": {
+      "name": "Unterschrift",
+      "description": "Eine Unterschrift zeichnen, eingeben, hochladen oder wiederverwenden"
+    },
+    "stamp": {
+      "name": "Stempel {{label}}",
+      "withDate": "Diesen Stempel mit dem heutigen Datum platzieren",
+      "description": "Diesen Stempel auf der Seite platzieren"
+    }
+  },
+  "calibrate": {
+    "enterLength": "Geben Sie die tatsächliche Länge der gezeichneten Linie ein.",
+    "noLength": "Die Kalibrierungslinie hat keine Länge – zeichnen Sie sie erneut.",
+    "done": "Kalibriert: 1 pt = {{scale}} {{unit}}. Neue und vorhandene Messungen werden jetzt in {{unit}} angezeigt.",
+    "title": "Messungen kalibrieren",
+    "description": "Die gezeichnete Linie ist auf der Seite {{length}} lang. Geben Sie ihre tatsächliche Länge ein, um den Maßstab des Dokuments festzulegen.",
+    "lineIs": "Diese Linie ist",
+    "lengthPlaceholder": "Länge",
+    "knownLength": "Bekannte Länge",
+    "unit": "Einheit",
+    "setScale": "Maßstab festlegen"
+  }
+}

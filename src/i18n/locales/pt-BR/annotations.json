@@ -1,0 +1,59 @@
+{
+  "whiteoutWarning": {
+    "title": "O corretivo oculta o texto, mas não o remove",
+    "description": "O texto coberto continua existindo no PDF salvo e pode ser selecionado ou extraído. Não use o corretivo para redigir informações confidenciais."
+  },
+  "link": {
+    "unset": "Link — clique para definir um destino",
+    "page": "Ir para a página {{page}}",
+    "email": "Enviar e-mail para {{email}}",
+    "phone": "Ligar para {{phone}}"
+  },
+  "layer": {
+    "setLength": "{{length}} — definir comprimento…"
+  },
+  "note": {
+    "markerColor": "Cor do marcador",
+    "delete": "Excluir comentário",
+    "placeholder": "Escreva um comentário…"
+  },
+  "item": {
+    "stampAlt": "carimbo",
+    "discardMessage": "As alterações nesta caixa de texto não foram salvas.",
+    "startTyping": "Comece a digitar aqui…",
+    "done": "Concluído",
+    "cancelEditing": "Cancelar edição de texto",
+    "overlaps": "Sobrepõe o conteúdo da página",
+    "resizeEdge": {
+      "n": "Redimensionar borda superior do texto",
+      "e": "Redimensionar borda direita do texto",
+      "s": "Redimensionar borda inferior do texto",
+      "w": "Redimensionar borda esquerda do texto"
+    },
+    "dragToRotate": "Arraste para girar",
+    "rotateSnap": "Shift ajusta em incrementos de 15°"
+  },
+  "lock": {
+    "allowChanges": "Permitir alterações novamente",
+    "preventChanges": "Impedir alterações acidentais"
+  },
+  "reader": {
+    "fit": "Ajustar"
+  },
+  "pageView": {
+    "wordSpaces": "espaços entre palavras",
+    "readTextFailed": "Não foi possível ler o texto desta página para edição.",
+    "undrawable": "Este texto não pode ser salvo: a fonte do PDF não tem os novos caracteres e nenhuma fonte substituta consegue desenhar o restante da linha. Use uma caixa de texto.",
+    "cannotReflow": "Essas quebras de linha não podem ser refluídas entre estilos de parágrafo diferentes nem ao alterar a fonte ou o tamanho na mesma edição.",
+    "pastBottom": "Esta edição empurraria o parágrafo para além da parte inferior da página.",
+    "overlapTitle": "O texto quebrado sobrepõe o conteúdo da página",
+    "overlapMessage": "O texto quebrado sobreporia o conteúdo existente da página. Manter a sobreposição ou cancelar e encurtar ou redimensionar o texto?",
+    "keepOverlap": "Manter sobreposição",
+    "keepEditing": "Continuar editando",
+    "substituteFont": "Foi usada uma fonte semelhante porque “{{font}}” não contém {{chars}}.",
+    "editFailed": "Não foi possível editar este texto no local — use a ferramenta Texto para sobrepor uma correção.",
+    "discardTitle": "Descartar alterações no texto?",
+    "discardMessage": "As alterações neste texto não foram salvas.",
+    "discard": "Descartar"
+  }
+}

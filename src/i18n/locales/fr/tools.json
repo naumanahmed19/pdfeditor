@@ -79,5 +79,10 @@
     "title": "Word ou texte en PDF",
     "menuLabel": "Word ou texte en PDF…",
     "description": "Convertissez un fichier .docx ou texte brut en PDF."
+  },
+  "bulkfill": {
+    "title": "Remplir depuis un tableur",
+    "menuLabel": "Remplir depuis un tableur…",
+    "description": "Remplissez un même formulaire plusieurs fois : un PDF par ligne du tableur."
   }
 }

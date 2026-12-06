@@ -1,0 +1,94 @@
+{
+  "groups": {
+    "global": "Allgemein",
+    "document": "Dokumentwerkzeuge",
+    "sidebar": "Seitenleiste & Bereiche",
+    "editor": "Editor-Werkzeuge",
+    "insert": "Einfügen & Signieren"
+  },
+  "searchPlaceholder": "Werkzeuge, Bereiche und Aktionen suchen…",
+  "empty": "Kein verfügbarer Befehl.",
+  "unavailable": "Nicht verfügbar",
+  "commandFailed": "Befehl fehlgeschlagen: {{message}}",
+  "unknownError": "unbekannter Fehler",
+  "footer": {
+    "toolbar": "Symbolleiste",
+    "sidebar": "Seitenleiste",
+    "toolsMenu": "Menü „Werkzeuge“"
+  },
+  "reasons": {
+    "openPdfFirst": "Öffnen Sie zuerst eine PDF",
+    "unlockPermissions": "Dokumentberechtigungen entsperren",
+    "openingFolder": "Ordner wird geöffnet…",
+    "printingNotAllowed": "Drucken ist nicht zulässig",
+    "ocrRunning": "OCR läuft bereits"
+  },
+  "global": {
+    "openPdf": { "label": "PDF öffnen", "description": "Eine oder mehrere PDFs zum Öffnen auswählen." },
+    "newTemplate": { "description": "Eine leere PDF erstellen oder mit einer Vorlage beginnen." },
+    "openFolder": { "label": "Ordner mit PDFs öffnen", "description": "Einen lokalen Ordner in der Seitenleiste durchsuchen." },
+    "save": { "label": "Speichern", "description": "Das aktive Dokument speichern." },
+    "downloadCopy": { "label": "Kopie herunterladen", "description": "Die aktive PDF als Datei herunterladen." },
+    "print": { "label": "Drucken", "description": "Druckoptionen für die aktive PDF öffnen." },
+    "search": { "label": "Dokument durchsuchen", "description": "Das Suchfeld des Dokuments fokussieren." },
+    "findReplace": { "label": "Suchen und ersetzen", "description": "Ersetzen-Steuerelemente der Dokumentsuche öffnen." },
+    "properties": { "label": "Dokumenteigenschaften", "description": "PDF-Metadaten und Seiteninformationen anzeigen." },
+    "security": {
+      "label": "Dokumentsicherheit",
+      "protectLabel": "Dokument schützen",
+      "description": "Berechtigungen prüfen oder diese PDF schützen."
+    },
+    "signCertificate": {
+      "label": "Mit Zertifikat signieren",
+      "description": "Diese PDF mit einem .p12/.pfx-Zertifikat digital signieren."
+    },
+    "ai": {
+      "show": "KI-Assistent einblenden",
+      "hide": "KI-Assistent ausblenden",
+      "description": "Den Bereich des KI-Assistenten ein- oder ausblenden."
+    },
+    "settings": { "description": "App-Einstellungen öffnen." },
+    "about": { "description": "App-Informationen anzeigen." }
+  },
+  "document": {
+    "ocr": { "label": "Durchsuchbar machen (OCR)", "description": "Gescannten Seiten eine durchsuchbare Textebene hinzufügen." },
+    "flatten": {
+      "label": "Dokument reduzieren",
+      "description": "Anmerkungen und Formularfelder in den Seiteninhalt übernehmen.",
+      "confirmTitle": "Dokument reduzieren?",
+      "confirmMessage": "Alle Anmerkungen und Formularfelder werden dauerhaft in den Seiteninhalt übernommen und können danach weder bearbeitet noch ausgefüllt werden. Nach dem Speichern lässt sich dies nicht rückgängig machen.",
+      "confirmLabel": "Reduzieren",
+      "done": "Dokument reduziert"
+    }
+  },
+  "sidebar": {
+    "toggleDescription": "Die linke Seitenleiste ein- oder ausblenden.",
+    "pages": { "label": "Bereich „Seiten“", "description": "Seitenminiaturen anzeigen." },
+    "outline": { "label": "Bereich „Lesezeichen“", "description": "Lesezeichen der PDF anzeigen oder bearbeiten." },
+    "comments": { "label": "Bereich „Kommentare“", "description": "Notizzettel-Kommentare durchsuchen." },
+    "attachments": { "label": "Bereich „Anhänge“", "description": "In die PDF eingebettete Dateien anzeigen." },
+    "signatures": { "label": "Bereich „Signaturen“", "description": "Digitale Signaturen und ihre Gültigkeit überprüfen." },
+    "objects": { "label": "Bereich „Objekte“", "description": "Hinzugefügte Seitenobjekte auswählen und sperren." },
+    "layers": { "label": "Bereich „Ebenen“", "description": "Optionale Inhaltsebenen (OCG) ein- oder ausblenden." },
+    "formBuilder": { "label": "Bereich „Formulareditor“", "description": "Die Palette für ausfüllbare Formularfelder öffnen." }
+  },
+  "editorTools": {
+    "measuredist": "Abstand messen",
+    "measureperim": "Umfang messen",
+    "measurearea": "Fläche messen"
+  },
+  "insert": {
+    "image": { "label": "Bild einfügen", "description": "Ein PNG- oder JPEG-Bild auswählen und auf der Seite platzieren." },
+    "formBuilder": {
+      "label": "Formulareditor",
+      "closeLabel": "Formulareditor schließen",
+      "description": "Ausfüllbare Text-, Kontrollkästchen-, Dropdown-, Datums- und Unterschriftsfelder gestalten."
+    },
+    "stamp": {
+      "label": "Stempel {{label}}",
+      "description": "Diesen Stempel auf der Seite platzieren.",
+      "descriptionDated": "Diesen Stempel mit dem heutigen Datum platzieren."
+    },
+    "signature": { "label": "Unterschrift", "description": "Eine gespeicherte Unterschrift zeichnen, eingeben, hochladen oder wiederverwenden." }
+  }
+}

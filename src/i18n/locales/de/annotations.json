@@ -1,0 +1,59 @@
+{
+  "whiteoutWarning": {
+    "title": "Abdecken verbirgt Text, entfernt ihn aber nicht",
+    "description": "Der abgedeckte Text ist in der gespeicherten PDF weiterhin vorhanden und kann ausgewählt oder extrahiert werden. Verwenden Sie Abdecken nicht, um vertrauliche Informationen zu schwärzen."
+  },
+  "link": {
+    "unset": "Link – klicken, um ein Ziel festzulegen",
+    "page": "Gehe zu Seite {{page}}",
+    "email": "E-Mail an {{email}}",
+    "phone": "{{phone}} anrufen"
+  },
+  "layer": {
+    "setLength": "{{length}} – Länge festlegen…"
+  },
+  "note": {
+    "markerColor": "Markierungsfarbe",
+    "delete": "Kommentar löschen",
+    "placeholder": "Kommentar schreiben…"
+  },
+  "item": {
+    "stampAlt": "Stempel",
+    "discardMessage": "Ihre Änderungen an diesem Textfeld wurden nicht gespeichert.",
+    "startTyping": "Hier mit der Eingabe beginnen…",
+    "done": "Fertig",
+    "cancelEditing": "Textbearbeitung abbrechen",
+    "overlaps": "Überlappt Seiteninhalt",
+    "resizeEdge": {
+      "n": "Obere Textkante ziehen",
+      "e": "Rechte Textkante ziehen",
+      "s": "Untere Textkante ziehen",
+      "w": "Linke Textkante ziehen"
+    },
+    "dragToRotate": "Zum Drehen ziehen",
+    "rotateSnap": "Umschalt rastet in 15°-Schritten ein"
+  },
+  "lock": {
+    "allowChanges": "Änderungen wieder zulassen",
+    "preventChanges": "Versehentliche Änderungen verhindern"
+  },
+  "reader": {
+    "fit": "Anpassen"
+  },
+  "pageView": {
+    "wordSpaces": "Wortabstände",
+    "readTextFailed": "Der Text dieser Seite konnte nicht zum Bearbeiten gelesen werden.",
+    "undrawable": "Dieser Text kann nicht gespeichert werden: Der Schrift der PDF fehlen die neuen Zeichen, und keine Ersatzschrift kann den Rest der Zeile darstellen. Verwenden Sie stattdessen ein Textfeld.",
+    "cannotReflow": "Diese Zeilenumbrüche können nicht über Absätze mit unterschiedlichen Formaten hinweg neu umbrochen werden oder während in derselben Bearbeitung Schrift oder Größe geändert werden.",
+    "pastBottom": "Durch diese Bearbeitung würde der Absatz über den unteren Seitenrand hinausragen.",
+    "overlapTitle": "Umbrochener Text überlappt Seiteninhalt",
+    "overlapMessage": "Der umbrochene Text würde vorhandenen Seiteninhalt überlappen. Überlappung beibehalten oder abbrechen und den Text kürzen bzw. die Größe ändern?",
+    "keepOverlap": "Überlappung beibehalten",
+    "keepEditing": "Weiter bearbeiten",
+    "substituteFont": "Eine ähnliche Schrift wurde verwendet, da „{{font}}“ {{chars}} nicht enthält.",
+    "editFailed": "Dieser Text konnte nicht direkt bearbeitet werden – verwenden Sie stattdessen das Text-Werkzeug, um eine Korrektur darüberzulegen.",
+    "discardTitle": "Textänderungen verwerfen?",
+    "discardMessage": "Ihre Änderungen an diesem Text wurden nicht gespeichert.",
+    "discard": "Verwerfen"
+  }
+}

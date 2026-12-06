@@ -1,0 +1,94 @@
+{
+  "groups": {
+    "global": "全局",
+    "document": "文档工具",
+    "sidebar": "侧边栏和面板",
+    "editor": "编辑工具",
+    "insert": "插入和签名"
+  },
+  "searchPlaceholder": "搜索工具、面板和操作…",
+  "empty": "没有可用的命令。",
+  "unavailable": "不可用",
+  "commandFailed": "命令失败：{{message}}",
+  "unknownError": "未知错误",
+  "footer": {
+    "toolbar": "工具栏",
+    "sidebar": "侧边栏",
+    "toolsMenu": "工具菜单"
+  },
+  "reasons": {
+    "openPdfFirst": "请先打开 PDF",
+    "unlockPermissions": "解锁文档权限",
+    "openingFolder": "正在打开文件夹…",
+    "printingNotAllowed": "不允许打印",
+    "ocrRunning": "OCR 已在运行"
+  },
+  "global": {
+    "openPdf": { "label": "打开 PDF", "description": "选择一个或多个要打开的 PDF。" },
+    "newTemplate": { "description": "创建空白 PDF 或从模板开始。" },
+    "openFolder": { "label": "打开 PDF 文件夹", "description": "在侧边栏中浏览本地文件夹。" },
+    "save": { "label": "保存", "description": "保存当前文档。" },
+    "downloadCopy": { "label": "下载副本", "description": "将当前 PDF 导出为下载的文件。" },
+    "print": { "label": "打印", "description": "打开当前 PDF 的打印选项。" },
+    "search": { "label": "搜索文档", "description": "聚焦到文档搜索框。" },
+    "findReplace": { "label": "查找和替换", "description": "打开文档搜索的替换控件。" },
+    "properties": { "label": "文档属性", "description": "查看 PDF 元数据和页面信息。" },
+    "security": {
+      "label": "文档安全性",
+      "protectLabel": "保护文档",
+      "description": "查看权限或保护此 PDF。"
+    },
+    "signCertificate": {
+      "label": "使用证书签名",
+      "description": "使用 .p12/.pfx 证书对此 PDF 进行数字签名。"
+    },
+    "ai": {
+      "show": "显示 AI 助手",
+      "hide": "隐藏 AI 助手",
+      "description": "切换 AI 助手面板。"
+    },
+    "settings": { "description": "打开应用设置。" },
+    "about": { "description": "查看应用信息。" }
+  },
+  "document": {
+    "ocr": { "label": "使其可搜索 (OCR)", "description": "为扫描页面添加可搜索的文本层。" },
+    "flatten": {
+      "label": "拼合文档",
+      "description": "将注释和表单域合并到页面内容中。",
+      "confirmTitle": "拼合文档？",
+      "confirmMessage": "所有注释和表单域都将永久合并到页面内容中，之后无法再编辑或填写。保存后无法撤消。",
+      "confirmLabel": "拼合",
+      "done": "文档已拼合"
+    }
+  },
+  "sidebar": {
+    "toggleDescription": "切换左侧边栏。",
+    "pages": { "label": "页面面板", "description": "显示页面缩略图。" },
+    "outline": { "label": "书签面板", "description": "显示或编辑 PDF 书签。" },
+    "comments": { "label": "批注面板", "description": "浏览附注批注。" },
+    "attachments": { "label": "附件面板", "description": "查看 PDF 中嵌入的文件。" },
+    "signatures": { "label": "签名面板", "description": "验证数字签名及其有效性。" },
+    "objects": { "label": "对象面板", "description": "选择并锁定添加的页面对象。" },
+    "layers": { "label": "图层面板", "description": "显示或隐藏可选内容图层 (OCG)。" },
+    "formBuilder": { "label": "表单生成器面板", "description": "打开可填写表单域面板。" }
+  },
+  "editorTools": {
+    "measuredist": "测量距离",
+    "measureperim": "测量周长",
+    "measurearea": "测量面积"
+  },
+  "insert": {
+    "image": { "label": "插入图像", "description": "选择 PNG 或 JPEG 图像并将其放置在页面上。" },
+    "formBuilder": {
+      "label": "表单生成器",
+      "closeLabel": "关闭表单生成器",
+      "description": "设计可填写的文本、复选框、下拉列表、日期和签名域。"
+    },
+    "stamp": {
+      "label": "{{label}}图章",
+      "description": "在页面上放置此图章。",
+      "descriptionDated": "放置带有今天日期的此图章。"
+    },
+    "signature": { "label": "签名", "description": "手写、键入、上传或重复使用已保存的签名。" }
+  }
+}

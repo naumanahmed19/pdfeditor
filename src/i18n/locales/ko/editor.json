@@ -1,0 +1,127 @@
+{
+  "style": {
+    "presets": "사전 설정",
+    "presetsFor": "{{label}} 사전 설정",
+    "fontFamily": "글꼴",
+    "fontSize": "글꼴 크기",
+    "bold": "굵게",
+    "italic": "기울임꼴",
+    "underline": "밑줄",
+    "strikethrough": "취소선",
+    "alignLeft": "왼쪽 맞춤",
+    "alignCenter": "가운데 맞춤",
+    "alignRight": "오른쪽 맞춤",
+    "spacing": "줄 및 문자 간격",
+    "lineHeight": "줄 높이",
+    "letterSpacing": "문자 간격",
+    "none": "없음",
+    "textColor": "텍스트 색",
+    "paragraphFormat": "단락 서식",
+    "normal": "보통",
+    "heading": "제목 {{level}}",
+    "bulletList": "글머리 기호 목록",
+    "numberedList": "번호 매기기 목록",
+    "decreaseIndent": "들여쓰기 줄이기",
+    "increaseIndent": "들여쓰기 늘리기",
+    "colorValue": "색 {{color}}",
+    "customColor": "사용자 지정 색",
+    "strokeSize": "선 {{size}}",
+    "strokeWidth": "선 두께",
+    "noBorder": "테두리 없음",
+    "fill": "채우기",
+    "fillColor": "채우기 색"
+  },
+  "inline": {
+    "newCharsMayFallback_other": "새 문자 “{{chars}}”은(는) 저장 시 {{font}} 글꼴을 사용할 수 있습니다.",
+    "originalCantDraw": "원본 글꼴로 “{{chars}}”을(를) 표시할 수 없어 저장 시 {{font}} 글꼴을 사용합니다.",
+    "hintMultiline": "Enter로 줄 추가 · Ctrl+Enter로 저장 · Esc로 취소",
+    "hintSingleLine": "Enter로 저장 · Esc로 취소",
+    "committedPreview": "확정된 PDF 텍스트 미리 보기",
+    "editPdfText": "PDF 텍스트 편집",
+    "done": "완료",
+    "resizeWidth": "텍스트 너비 조정",
+    "widthPt": "너비 {{width}} pt",
+    "overlaps": "페이지 콘텐츠와 겹침"
+  },
+  "align": {
+    "left": "왼쪽 가장자리 맞춤",
+    "centerH": "가로 가운데 맞춤",
+    "right": "오른쪽 가장자리 맞춤",
+    "top": "위쪽 가장자리 맞춤",
+    "centerV": "세로 가운데 맞춤",
+    "bottom": "아래쪽 가장자리 맞춤",
+    "distributeH": "가로 간격 균등 분배",
+    "distributeV": "세로 간격 균등 분배"
+  },
+  "link": {
+    "properties": "링크 속성",
+    "delete": "링크 삭제",
+    "goToPage": "{{page}}페이지로 이동",
+    "targets": {
+      "url": "외부 URL에 연결",
+      "email": "이메일 주소에 연결",
+      "phone": "전화번호에 연결",
+      "page": "문서 내 페이지에 연결"
+    }
+  },
+  "object": {
+    "changeColor": "색 변경",
+    "kinds": {
+      "text": "텍스트",
+      "image": "이미지",
+      "path": "도형"
+    },
+    "stroke": "선",
+    "width": "두께",
+    "replaceImage": "이미지 바꾸기",
+    "replaceImageDescription": "위치와 크기를 유지합니다",
+    "delete": "개체 삭제",
+    "deleteFailed": "개체를 삭제할 수 없습니다.",
+    "moveFailed": "개체를 이동할 수 없습니다.",
+    "editFailed": "개체를 편집할 수 없습니다.",
+    "restyleFailed": "개체의 스타일을 변경할 수 없습니다.",
+    "imageReplaced": "이미지를 바꿨습니다"
+  },
+  "toolsPanel": {
+    "search": "편집기 도구 검색",
+    "noResults": "“{{query}}”과(와) 일치하는 편집기 도구가 없습니다.",
+    "groups": {
+      "basic": "기본",
+      "text": "텍스트",
+      "markup": "마크업",
+      "shapes": "도형",
+      "measure": "측정",
+      "cleanup": "정리",
+      "insert": "삽입"
+    },
+    "image": {
+      "name": "이미지",
+      "description": "페이지에 PNG 또는 JPEG 배치"
+    },
+    "form": {
+      "name": "양식 작성기",
+      "description": "입력 가능한 필드와 탭 순서 디자인"
+    },
+    "signature": {
+      "name": "서명",
+      "description": "서명을 그리거나, 입력하거나, 업로드하거나, 재사용"
+    },
+    "stamp": {
+      "name": "{{label}} 스탬프",
+      "withDate": "오늘 날짜와 함께 이 스탬프 배치",
+      "description": "페이지에 이 스탬프 배치"
+    }
+  },
+  "calibrate": {
+    "enterLength": "그린 선의 실제 길이를 입력하세요.",
+    "noLength": "보정 선의 길이가 없습니다. 다시 그리세요.",
+    "done": "보정됨: 1 pt = {{scale}} {{unit}}. 새 측정값과 기존 측정값이 이제 {{unit}} 단위로 표시됩니다.",
+    "title": "측정 보정",
+    "description": "그린 선의 페이지상 길이는 {{length}}입니다. 실제 길이를 입력하여 문서의 축척을 설정하세요.",
+    "lineIs": "이 선의 길이",
+    "lengthPlaceholder": "길이",
+    "knownLength": "알려진 길이",
+    "unit": "단위",
+    "setScale": "축척 설정"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "unknownError": "未知错误",
+  "error": "错误",
+  "password": {
+    "required": "需要密码",
+    "wrongRetry": "密码错误，请重试。",
+    "lockedTitle": "已锁定到 PickPDF",
+    "lockedMessage": "“{{name}}”已锁定到 PickPDF。请输入密码以打开。",
+    "tooManyAttempts": "密码错误次数过多"
+  },
+  "history": {
+    "discardFailed": "放弃失败：{{error}}"
+  },
+  "autosave": {
+    "tooLarge": "此文档大于 {{size}} MB，已对其停用自动保存和崩溃恢复。",
+    "tooLargeDescription": "你的编辑仍可正常进行；请保存以保留编辑。"
+  },
+  "open": {
+    "annotationsImported_other": "已导入 {{count}} 个注释以供编辑",
+    "annotationsImportedDescription": "文档中的高亮、批注和形状现在是可编辑的对象。保存时会将它们写回为真正的注释。",
+    "recovered": "已恢复 {{name}} 中未保存的更改",
+    "recoveredDescription": "这些更改尚未写入磁盘上的文件，请保存以保留。",
+    "lockedOpened": "已打开 PickPDF 锁定的文档",
+    "lockedOpenedDescription": "保存后仍将锁定到 PickPDF。",
+    "restricted": "受保护的文档，部分操作受限",
+    "restrictedDescription": "不允许：{{actions}}。可通过“文件 → 文档安全性”使用权限密码解锁。",
+    "unlock": "解锁",
+    "encrypted": "此文档已加密",
+    "encryptedFullAccessKept": "你拥有此文档的完全权限。保存后仍受密码保护。",
+    "encryptedFullAccess": "你拥有此文档的完全权限。",
+    "scanned": "这似乎是扫描的 PDF",
+    "scannedDescription": "运行 OCR 可使其文字可搜索、可选择，并可供 AI 读取。",
+    "failed": "无法打开 PDF：{{error}}",
+    "restoreTitle": "恢复未保存的更改？",
+    "restoreMessage": "PickPDF 保留了“{{name}}”中从未保存到文件的更改。要恢复这些更改，还是按磁盘上的原样打开文件？从磁盘打开将丢弃保留的更改。",
+    "restoreConfirm": "恢复更改",
+    "openFromDisk": "从磁盘打开",
+    "folderFailed": "无法打开文件夹：{{error}}",
+    "fileFailed": "无法打开 {{name}}：{{error}}",
+    "pickerPdfDocuments": "PDF 文档",
+    "fileUnavailable": "文件已不可用"
+  },
+  "recent": {
+    "removeFailed": "无法移除最近项目",
+    "clearFailed": "无法清除最近项目"
+  },
+  "close": {
+    "unsavedTitle": "未保存的编辑",
+    "unsavedMessage": "“{{name}}”有未保存的编辑。仍要关闭吗？",
+    "closeAnyway": "仍然关闭",
+    "unsavedAllMessage_other": "{{count}} 个文档有未保存的编辑。仍要关闭所有文档吗？",
+    "closeAll": "全部关闭"
+  },
+  "permissions": {
+    "noPrint": "此文档的权限不允许打印。",
+    "noFillForms": "此文档的权限不允许填写表单域。请使用权限密码解锁（文件 → 文档安全性）。",
+    "noChangePages": "此文档的权限不允许更改其页面。请使用权限密码解锁（文件 → 文档安全性）。",
+    "noTool": "此文档的权限不允许执行该操作。请使用权限密码解锁（文件 → 文档安全性）。",
+    "noAddFields": "此文档的权限不允许添加表单域。请使用权限密码解锁（文件 → 文档安全性）。",
+    "safeCopyFailed": "无法创建安全的编辑副本：{{error}}",
+    "unlocked": "权限已解锁，已获得完全访问权限",
+    "wrongPassword": "权限密码不正确"
+  },
+  "pages": {
+    "pendingBaked": "待处理的编辑已先保存到文档中。",
+    "opFailed": "{{label}}失败：{{error}}"
+  },
+  "edit": {
+    "finishFailed": "无法完成 PDF 编辑：{{error}}"
+  },
+  "redact": {
+    "noBoxes": "请先绘制一个或多个涂黑框。",
+    "confirmTitle_other": "应用 {{count}} 个涂黑框？",
+    "confirmMessage": "将从文档中永久删除：每个框下的文字（包括表单域文字）、与框有接触的所有图像（整个图像都会被删除），以及完全位于框内的矢量图形。每个区域上会涂上黑框，并在保留结果之前进行验证。\n\n不会删除：批注/注释和文档元数据。如果其中可能包含敏感内容，请单独检查。",
+    "confirm": "应用涂黑",
+    "done_other": "已涂黑 {{count}} 个区域，验证通过：涂黑区域中没有残留可提取的文字或图像",
+    "failedUnknown": "涂黑失败：未知错误",
+    "failed": "{{error}}。文档未被更改，涂黑框已保留。"
+  },
+  "save": {
+    "reprotectFailedTitle": "无法重新应用保护",
+    "reprotectFailedMessage": "“{{name}}”受密码保护，但重新应用保护失败（{{error}}）。改为保存一份未受保护的副本吗？",
+    "saveUnprotected": "保存为未受保护",
+    "removesProtectionTitle": "保存将移除保护",
+    "removesProtectionMessage": "“{{name}}”在打开时受密码保护，而 PickPDF 无法重新应用该保护。现在保存将移除所保存文件的保护。要继续吗？",
+    "breaksSignatureTitle_other": "保存将破坏签名",
+    "breaksSignatureMessage_other": "“{{name}}”带有 {{count}} 个数字签名，你的更改将使其失效。在保存的文件中，其他 PDF 查看器会将其显示为无效。要继续吗？",
+    "saveAnyway": "仍然保存",
+    "downloadCancelled": "已取消下载，未写入任何文件。",
+    "protectedDownloaded": "已下载受保护的 PDF",
+    "downloaded": "已下载 PDF",
+    "renamedOnDisk": "已在 PickPDF 中重命名为 {{name}}，磁盘上的文件保留原名称",
+    "renamed": "已重命名为 {{name}}，保存的副本将使用此名称",
+    "cancelled": "已取消保存，未写入任何文件。",
+    "protectedSuffix": "（受保护）",
+    "savedMobile": "PDF 已保存{{suffix}}",
+    "savedTo": "已保存到 {{name}}{{suffix}}",
+    "pickerPdfDocument": "PDF 文档",
+    "copyDownloaded": "已下载 PDF 副本{{suffix}}",
+    "copyDownloadedDescription": "浏览器无法确认文件已写入，因此此文档仍处于未保存状态。",
+    "failed": "保存失败：{{error}}，将改为下载副本。"
+  },
+  "protect": {
+    "breaksSignatureTitle": "保护将破坏签名",
+    "breaksSignatureMessage": "“{{name}}”带有数字签名。添加保护会重写文件，因此其他 PDF 查看器会将签名显示为无效。要继续吗？",
+    "protectAnyway": "仍然保护",
+    "addedOnDisk": "已添加保护，磁盘上的 {{name}} 现在需要密码才能打开。打开的副本仍可编辑。",
+    "failed": "保护失败：{{error}}",
+    "removed": "已移除保护，请保存以写入解锁的文件",
+    "removeTitle": "移除保护",
+    "removeNeedsOwner": "请输入权限（所有者）密码以移除此文档的保护。",
+    "removeEnterPassword": "请输入文档的密码。",
+    "passwordNotAccepted": "密码未被接受，请重试。",
+    "removeFailed": "移除保护失败：{{error}}"
+  },
+  "ocr": {
+    "confirmTitle": "使其可搜索 (OCR)",
+    "confirmMessage": "识别此文档中的文字，以便进行搜索、复制和 AI 处理。每种语言首次运行时会下载识别模型，识别本身在你的设备上进行。从右到左和竖排文字（例如阿拉伯文、希伯来文、日文）的识别准确度可能较低。",
+    "run": "运行 OCR",
+    "language": "文档语言",
+    "preparingFirstRun": "正在准备 OCR…（首次运行需下载模型）",
+    "preparing": "正在准备 OCR…",
+    "recognizing": "正在识别文字 - 第 {{page}} 页，共 {{total}} 页…",
+    "noText": "未能识别此文档中的任何文字。",
+    "complete_other": "OCR 已完成，共 {{count, number}} 个词。现在可以对此文档进行搜索、复制和 AI 处理。",
+    "failed": "OCR 失败：{{error}}"
+  },
+  "search": {
+    "noReplacements": "未进行任何替换（已跳过 {{skipped}} 处）。",
+    "replaced": "已替换 {{n}} 处。",
+    "replacedSkipped": "已替换 {{n}} 处（已跳过 {{skipped}} 处）。",
+    "replaceFailed": "替换失败：{{error}}",
+    "replaceAllFailed": "全部替换失败：{{error}}"
+  }
+}

@@ -79,5 +79,10 @@
     "title": "Word ou texto para PDF",
     "menuLabel": "Word ou texto para PDF…",
     "description": "Converta um arquivo .docx ou de texto simples em PDF."
+  },
+  "bulkfill": {
+    "title": "Preencher a partir de planilha",
+    "menuLabel": "Preencher a partir de planilha…",
+    "description": "Preencha um formulário várias vezes: um PDF por linha da planilha."
   }
 }

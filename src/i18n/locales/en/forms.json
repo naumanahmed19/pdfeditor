@@ -129,9 +129,9 @@
       "number": "Number",
       "currency": "Currency ($)",
       "percent": "Percentage",
-      "phone": "Phone",
-      "ssn": "SSN",
-      "zip": "ZIP code",
+      "phone": "Phone (US)",
+      "ssn": "SSN (US)",
+      "zip": "ZIP code (US)",
       "email": "Email"
     },
     "optionValue": "This option's value",

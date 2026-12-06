@@ -1,0 +1,28 @@
+{
+  "close": "閉じる",
+  "commandPalette": "コマンドパレット",
+  "color": {
+    "valueLabel": "{{label}}: {{value}}",
+    "none": "なし",
+    "noColor": "色なし",
+    "custom": "カスタム",
+    "customColor": "カスタムの色",
+    "pick": "色を選択"
+  },
+  "combobox": {
+    "placeholder": "選択...",
+    "searchPlaceholder": "検索...",
+    "empty": "選択肢が見つかりません。",
+    "useCustom": "カスタムの値を使用"
+  },
+  "window": {
+    "minimize": "最小化",
+    "maximize": "最大化",
+    "restore": "元のサイズに戻す"
+  },
+  "errorBoundary": {
+    "title": "問題が発生しました",
+    "reload": "アプリを再読み込み",
+    "continue": "続行を試す"
+  }
+}

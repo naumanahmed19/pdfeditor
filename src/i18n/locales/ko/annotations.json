@@ -1,0 +1,59 @@
+{
+  "whiteoutWarning": {
+    "title": "화이트아웃은 텍스트를 가릴 뿐 제거하지 않습니다",
+    "description": "가려진 텍스트는 저장된 PDF 안에 그대로 남아 있어 선택하거나 추출할 수 있습니다. 기밀 정보를 교정할 때는 화이트아웃을 사용하지 마세요."
+  },
+  "link": {
+    "unset": "링크 — 클릭하여 대상 설정",
+    "page": "{{page}}페이지로 이동",
+    "email": "{{email}}에 이메일 보내기",
+    "phone": "{{phone}}에 전화 걸기"
+  },
+  "layer": {
+    "setLength": "{{length}} — 길이 설정…"
+  },
+  "note": {
+    "markerColor": "표식 색",
+    "delete": "코멘트 삭제",
+    "placeholder": "코멘트 작성…"
+  },
+  "item": {
+    "stampAlt": "스탬프",
+    "discardMessage": "이 텍스트 상자의 변경 내용이 저장되지 않았습니다.",
+    "startTyping": "여기에 입력하세요…",
+    "done": "완료",
+    "cancelEditing": "텍스트 편집 취소",
+    "overlaps": "페이지 콘텐츠와 겹침",
+    "resizeEdge": {
+      "n": "텍스트 위쪽 가장자리 크기 조정",
+      "e": "텍스트 오른쪽 가장자리 크기 조정",
+      "s": "텍스트 아래쪽 가장자리 크기 조정",
+      "w": "텍스트 왼쪽 가장자리 크기 조정"
+    },
+    "dragToRotate": "끌어서 회전",
+    "rotateSnap": "Shift 키를 누르면 15° 단위로 회전"
+  },
+  "lock": {
+    "allowChanges": "다시 변경 허용",
+    "preventChanges": "실수로 인한 변경 방지"
+  },
+  "reader": {
+    "fit": "맞춤"
+  },
+  "pageView": {
+    "wordSpaces": "단어 간격",
+    "readTextFailed": "편집을 위해 이 페이지의 텍스트를 읽을 수 없습니다.",
+    "undrawable": "이 텍스트는 저장할 수 없습니다. PDF 글꼴에 새 문자가 없고, 줄의 나머지 부분을 표시할 수 있는 대체 글꼴도 없습니다. 대신 텍스트 상자를 사용하세요.",
+    "cannotReflow": "단락 스타일이 섞여 있거나 같은 편집에서 글꼴 또는 크기를 변경하는 경우에는 이 줄 바꿈을 다시 배치할 수 없습니다.",
+    "pastBottom": "이 편집을 적용하면 단락이 페이지 아래쪽을 벗어납니다.",
+    "overlapTitle": "줄 바꿈된 텍스트가 페이지 콘텐츠와 겹침",
+    "overlapMessage": "줄 바꿈된 텍스트가 기존 페이지 콘텐츠와 겹칩니다. 겹침을 유지할까요, 아니면 취소하고 텍스트를 줄이거나 크기를 조정할까요?",
+    "keepOverlap": "겹침 유지",
+    "keepEditing": "계속 편집",
+    "substituteFont": "\"{{font}}\"에 {{chars}}이(가) 없어 비슷한 글꼴을 사용했습니다.",
+    "editFailed": "이 텍스트를 제자리에서 편집할 수 없습니다. 텍스트 도구로 수정 내용을 덮어 추가하세요.",
+    "discardTitle": "텍스트 변경 내용을 버릴까요?",
+    "discardMessage": "이 텍스트의 변경 내용이 저장되지 않았습니다.",
+    "discard": "버리기"
+  }
+}

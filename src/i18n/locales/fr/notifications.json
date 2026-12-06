@@ -1,0 +1,149 @@
+{
+  "unknownError": "erreur inconnue",
+  "error": "erreur",
+  "password": {
+    "required": "Mot de passe requis",
+    "wrongRetry": "Mot de passe incorrect — réessayez.",
+    "lockedTitle": "Verrouillé par PickPDF",
+    "lockedMessage": "« {{name}} » est verrouillé par PickPDF. Saisissez son mot de passe pour l'ouvrir.",
+    "tooManyAttempts": "Trop de tentatives avec un mot de passe incorrect"
+  },
+  "history": {
+    "discardFailed": "Échec de l'abandon : {{error}}"
+  },
+  "autosave": {
+    "tooLarge": "Ce document dépasse {{size}} Mo — l'enregistrement automatique et la récupération après plantage sont désactivés pour celui-ci.",
+    "tooLargeDescription": "Vos modifications fonctionnent normalement ; enregistrez pour les conserver."
+  },
+  "open": {
+    "annotationsImported_one": "{{count}} annotation importée pour modification",
+    "annotationsImported_many": "{{count}} annotations importées pour modification",
+    "annotationsImported_other": "{{count}} annotations importées pour modification",
+    "annotationsImportedDescription": "Les surlignages, commentaires et formes du document sont désormais des objets modifiables. L'enregistrement les réécrit sous forme de véritables annotations.",
+    "recovered": "Modifications non enregistrées récupérées dans {{name}}",
+    "recoveredDescription": "Elles ne figurent pas encore dans le fichier sur le disque — enregistrez pour les conserver.",
+    "lockedOpened": "Document verrouillé par PickPDF ouvert",
+    "lockedOpenedDescription": "L'enregistrement conservera le verrouillage PickPDF.",
+    "restricted": "Document protégé — certaines actions sont restreintes",
+    "restrictedDescription": "Non autorisé : {{actions}}. Déverrouillez avec le mot de passe des autorisations via Fichier → Sécurité du document.",
+    "unlock": "Déverrouiller",
+    "encrypted": "Ce document est chiffré",
+    "encryptedFullAccessKept": "Vous disposez de toutes les autorisations. L'enregistrement conserve la protection par mot de passe.",
+    "encryptedFullAccess": "Vous disposez de toutes les autorisations.",
+    "scanned": "Ce PDF semble numérisé",
+    "scannedDescription": "Lancez l'OCR pour rendre son texte interrogeable, sélectionnable et lisible par l'IA.",
+    "failed": "Impossible d'ouvrir le PDF : {{error}}",
+    "restoreTitle": "Restaurer les modifications non enregistrées ?",
+    "restoreMessage": "PickPDF a conservé des modifications de « {{name}} » qui n'ont jamais été enregistrées dans le fichier. Les restaurer, ou ouvrir le fichier tel qu'il est sur le disque ? L'ouverture depuis le disque supprime les modifications conservées.",
+    "restoreConfirm": "Restaurer les modifications",
+    "openFromDisk": "Ouvrir depuis le disque",
+    "folderFailed": "Impossible d'ouvrir le dossier : {{error}}",
+    "fileFailed": "Impossible d'ouvrir {{name}} : {{error}}",
+    "pickerPdfDocuments": "Documents PDF",
+    "fileUnavailable": "Le fichier n'est plus disponible"
+  },
+  "recent": {
+    "removeFailed": "Impossible de retirer l'élément récent",
+    "clearFailed": "Impossible d'effacer les éléments récents"
+  },
+  "close": {
+    "unsavedTitle": "Modifications non enregistrées",
+    "unsavedMessage": "« {{name}} » contient des modifications non enregistrées. Le fermer quand même ?",
+    "closeAnyway": "Fermer quand même",
+    "unsavedAllMessage_one": "{{count}} document contient des modifications non enregistrées. Fermer quand même tous les documents ?",
+    "unsavedAllMessage_many": "{{count}} documents contiennent des modifications non enregistrées. Fermer quand même tous les documents ?",
+    "unsavedAllMessage_other": "{{count}} documents contiennent des modifications non enregistrées. Fermer quand même tous les documents ?",
+    "closeAll": "Tout fermer"
+  },
+  "permissions": {
+    "noPrint": "Les autorisations de ce document ne permettent pas l'impression.",
+    "noFillForms": "Les autorisations de ce document ne permettent pas de remplir les champs de formulaire. Déverrouillez avec le mot de passe des autorisations (Fichier → Sécurité du document).",
+    "noChangePages": "Les autorisations de ce document ne permettent pas de modifier ses pages. Déverrouillez avec le mot de passe des autorisations (Fichier → Sécurité du document).",
+    "noTool": "Les autorisations de ce document ne le permettent pas. Déverrouillez avec le mot de passe des autorisations (Fichier → Sécurité du document).",
+    "noAddFields": "Les autorisations de ce document ne permettent pas d'ajouter des champs de formulaire. Déverrouillez avec le mot de passe des autorisations (Fichier → Sécurité du document).",
+    "safeCopyFailed": "Impossible de créer une copie de travail sécurisée : {{error}}",
+    "unlocked": "Autorisations déverrouillées — accès complet accordé",
+    "wrongPassword": "Mot de passe des autorisations incorrect"
+  },
+  "pages": {
+    "pendingBaked": "Les modifications en attente ont d'abord été enregistrées dans le document.",
+    "opFailed": "Échec de l'opération « {{label}} » : {{error}}"
+  },
+  "edit": {
+    "finishFailed": "Impossible de terminer la modification du PDF : {{error}}"
+  },
+  "redact": {
+    "noBoxes": "Tracez d'abord un ou plusieurs cadres de biffure.",
+    "confirmTitle_one": "Appliquer {{count}} cadre de biffure ?",
+    "confirmTitle_many": "Appliquer {{count}} cadres de biffure ?",
+    "confirmTitle_other": "Appliquer {{count}} cadres de biffure ?",
+    "confirmMessage": "Supprimés définitivement du document : le texte sous chaque cadre (y compris le texte des champs de formulaire), toute image touchée par un cadre (l'image entière est supprimée) et les graphiques vectoriels entièrement contenus dans un cadre. Un cadre noir est peint sur chaque zone, et le résultat est vérifié avant d'être conservé.\n\nNon supprimés : les commentaires/annotations et les métadonnées du document — vérifiez-les séparément s'ils peuvent contenir des informations sensibles.",
+    "confirm": "Appliquer les biffures",
+    "done_one": "{{count}} zone biffée — vérifié : aucun texte ni aucune image extractible ne subsiste dans les zones biffées",
+    "done_many": "{{count}} zones biffées — vérifié : aucun texte ni aucune image extractible ne subsiste dans les zones biffées",
+    "done_other": "{{count}} zones biffées — vérifié : aucun texte ni aucune image extractible ne subsiste dans les zones biffées",
+    "failedUnknown": "Échec de la biffure : erreur inconnue",
+    "failed": "{{error}}. Le document n'a PAS été modifié et vos cadres de biffure ont été conservés."
+  },
+  "save": {
+    "reprotectFailedTitle": "Impossible de réappliquer la protection",
+    "reprotectFailedMessage": "« {{name}} » est protégé par mot de passe, mais la réapplication de sa protection a échoué ({{error}}). Enregistrer plutôt une copie NON PROTÉGÉE ?",
+    "saveUnprotected": "Enregistrer sans protection",
+    "removesProtectionTitle": "L'enregistrement supprime la protection",
+    "removesProtectionMessage": "« {{name}} » était protégé par mot de passe à son ouverture, et PickPDF ne peut pas réappliquer cette protection. Si vous enregistrez maintenant, le fichier enregistré ne sera plus protégé. Continuer ?",
+    "breaksSignatureTitle_one": "L'enregistrement invalide la signature",
+    "breaksSignatureTitle_many": "L'enregistrement invalide les signatures",
+    "breaksSignatureTitle_other": "L'enregistrement invalide les signatures",
+    "breaksSignatureMessage_one": "« {{name}} » comporte {{count}} signature numérique que vos modifications vont invalider. Les autres visionneuses PDF l'afficheront comme non valide dans le fichier enregistré. Continuer ?",
+    "breaksSignatureMessage_many": "« {{name}} » comporte {{count}} signatures numériques que vos modifications vont invalider. Les autres visionneuses PDF les afficheront comme non valides dans le fichier enregistré. Continuer ?",
+    "breaksSignatureMessage_other": "« {{name}} » comporte {{count}} signatures numériques que vos modifications vont invalider. Les autres visionneuses PDF les afficheront comme non valides dans le fichier enregistré. Continuer ?",
+    "saveAnyway": "Enregistrer quand même",
+    "downloadCancelled": "Téléchargement annulé — aucun fichier n'a été écrit.",
+    "protectedDownloaded": "PDF protégé téléchargé",
+    "downloaded": "PDF téléchargé",
+    "renamedOnDisk": "Renommé en {{name}} dans PickPDF — le fichier sur le disque conserve son nom d'origine",
+    "renamed": "Renommé en {{name}} — les copies enregistrées utiliseront ce nom",
+    "cancelled": "Enregistrement annulé — aucun fichier n'a été écrit.",
+    "protectedSuffix": " (protégé)",
+    "savedMobile": "PDF enregistré{{suffix}}",
+    "savedTo": "Enregistré dans {{name}}{{suffix}}",
+    "pickerPdfDocument": "Document PDF",
+    "copyDownloaded": "Copie du PDF téléchargée{{suffix}}",
+    "copyDownloadedDescription": "Le navigateur ne peut pas confirmer que le fichier a été écrit : ce document reste donc non enregistré.",
+    "failed": "Échec de l'enregistrement : {{error}} — téléchargement d'une copie à la place."
+  },
+  "protect": {
+    "breaksSignatureTitle": "La protection invalide la signature",
+    "breaksSignatureMessage": "« {{name}} » est signé numériquement. L'ajout d'une protection réécrit le fichier : les autres visionneuses PDF afficheront la signature comme non valide. Continuer ?",
+    "protectAnyway": "Protéger quand même",
+    "addedOnDisk": "Protection ajoutée — {{name}} sur le disque exige désormais le mot de passe. La copie ouverte reste modifiable.",
+    "failed": "Échec de la protection : {{error}}",
+    "removed": "Protection supprimée — enregistrez pour écrire le fichier déverrouillé",
+    "removeTitle": "Supprimer la protection",
+    "removeNeedsOwner": "Saisissez le mot de passe des autorisations (propriétaire) pour supprimer la protection de ce document.",
+    "removeEnterPassword": "Saisissez le mot de passe du document.",
+    "passwordNotAccepted": "Ce mot de passe n'a pas été accepté — réessayez.",
+    "removeFailed": "Échec de la suppression de la protection : {{error}}"
+  },
+  "ocr": {
+    "confirmTitle": "Rendre interrogeable (OCR)",
+    "confirmMessage": "Reconnaît le texte de ce document pour que la recherche, la copie et l'IA puissent l'exploiter. La première exécution pour chaque langue télécharge un modèle de reconnaissance ; la reconnaissance elle-même s'exécute sur votre appareil. Les écritures de droite à gauche et verticales (par ex. arabe, hébreu, japonais) peuvent être moins précises.",
+    "run": "Lancer l'OCR",
+    "language": "Langue du document",
+    "preparingFirstRun": "Préparation de l'OCR… (la première exécution télécharge un modèle)",
+    "preparing": "Préparation de l'OCR…",
+    "recognizing": "Reconnaissance du texte — page {{page}} sur {{total}}…",
+    "noText": "Aucun texte n'a pu être reconnu dans ce document.",
+    "complete_one": "OCR terminée — {{count, number}} mot. La recherche, la copie et l'IA fonctionnent désormais sur ce document.",
+    "complete_many": "OCR terminée — {{count, number}} mots. La recherche, la copie et l'IA fonctionnent désormais sur ce document.",
+    "complete_other": "OCR terminée — {{count, number}} mots. La recherche, la copie et l'IA fonctionnent désormais sur ce document.",
+    "failed": "Échec de l'OCR : {{error}}"
+  },
+  "search": {
+    "noReplacements": "Aucun remplacement effectué ({{skipped}} ignoré(s)).",
+    "replaced": "{{n}} remplacé(s).",
+    "replacedSkipped": "{{n}} remplacé(s) ({{skipped}} ignoré(s)).",
+    "replaceFailed": "Échec du remplacement : {{error}}",
+    "replaceAllFailed": "Échec du remplacement global : {{error}}"
+  }
+}

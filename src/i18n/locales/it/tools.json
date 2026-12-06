@@ -79,5 +79,10 @@
     "title": "Da Word o testo a PDF",
     "menuLabel": "Da Word o testo a PDF…",
     "description": "Converti un file .docx o di testo semplice in un PDF."
+  },
+  "bulkfill": {
+    "title": "Compila da foglio di calcolo",
+    "menuLabel": "Compila da foglio di calcolo…",
+    "description": "Compila lo stesso modulo più volte: un PDF per ogni riga del foglio di calcolo."
   }
 }

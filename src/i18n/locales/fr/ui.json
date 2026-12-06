@@ -1,0 +1,28 @@
+{
+  "close": "Fermer",
+  "commandPalette": "Palette de commandes",
+  "color": {
+    "valueLabel": "{{label}} : {{value}}",
+    "none": "aucune",
+    "noColor": "Aucune couleur",
+    "custom": "Personnalisée",
+    "customColor": "Couleur personnalisée",
+    "pick": "Choisir une couleur"
+  },
+  "combobox": {
+    "placeholder": "Sélectionner…",
+    "searchPlaceholder": "Rechercher…",
+    "empty": "Aucune option trouvée.",
+    "useCustom": "Utiliser une valeur personnalisée"
+  },
+  "window": {
+    "minimize": "Réduire",
+    "maximize": "Agrandir",
+    "restore": "Restaurer"
+  },
+  "errorBoundary": {
+    "title": "Une erreur s'est produite",
+    "reload": "Recharger l'application",
+    "continue": "Essayer de continuer"
+  }
+}

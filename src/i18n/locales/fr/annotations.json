@@ -1,0 +1,59 @@
+{
+  "whiteoutWarning": {
+    "title": "Le masque blanc cache le texte, il ne le supprime pas",
+    "description": "Le texte couvert reste présent dans le PDF enregistré et peut être sélectionné ou extrait. N'utilisez pas le masque blanc pour biffer des informations confidentielles."
+  },
+  "link": {
+    "unset": "Lien — cliquez pour définir une cible",
+    "page": "Aller à la page {{page}}",
+    "email": "Écrire à {{email}}",
+    "phone": "Appeler le {{phone}}"
+  },
+  "layer": {
+    "setLength": "{{length}} — définir la longueur…"
+  },
+  "note": {
+    "markerColor": "Couleur du marqueur",
+    "delete": "Supprimer le commentaire",
+    "placeholder": "Écrire un commentaire…"
+  },
+  "item": {
+    "stampAlt": "tampon",
+    "discardMessage": "Vos modifications de cette zone de texte n'ont pas été enregistrées.",
+    "startTyping": "Commencez à saisir ici…",
+    "done": "Terminé",
+    "cancelEditing": "Annuler la modification du texte",
+    "overlaps": "Chevauche le contenu de la page",
+    "resizeEdge": {
+      "n": "Redimensionner le bord supérieur du texte",
+      "e": "Redimensionner le bord droit du texte",
+      "s": "Redimensionner le bord inférieur du texte",
+      "w": "Redimensionner le bord gauche du texte"
+    },
+    "dragToRotate": "Faire glisser pour faire pivoter",
+    "rotateSnap": "Maj aimante par pas de 15°"
+  },
+  "lock": {
+    "allowChanges": "Autoriser à nouveau les modifications",
+    "preventChanges": "Empêcher les modifications accidentelles"
+  },
+  "reader": {
+    "fit": "Ajuster"
+  },
+  "pageView": {
+    "wordSpaces": "espaces entre les mots",
+    "readTextFailed": "Impossible de lire le texte de cette page pour le modifier.",
+    "undrawable": "Ce texte ne peut pas être enregistré : la police du PDF ne contient pas les nouveaux caractères et aucune police de remplacement ne peut afficher le reste de la ligne. Utilisez plutôt une zone de texte.",
+    "cannotReflow": "Ces retours à la ligne ne peuvent pas être recalculés sur des styles de paragraphe différents, ni lorsque la police ou la taille change dans la même modification.",
+    "pastBottom": "Cette modification ferait déborder le paragraphe en bas de la page.",
+    "overlapTitle": "Le texte renvoyé à la ligne chevauche le contenu de la page",
+    "overlapMessage": "Le texte renvoyé à la ligne chevaucherait le contenu existant de la page. Conserver le chevauchement, ou annuler et raccourcir ou redimensionner le texte ?",
+    "keepOverlap": "Conserver le chevauchement",
+    "keepEditing": "Continuer la modification",
+    "substituteFont": "Une police similaire a été utilisée, car « {{font}} » ne contient pas {{chars}}.",
+    "editFailed": "Impossible de modifier ce texte sur place — utilisez l'outil Texte pour superposer une correction.",
+    "discardTitle": "Abandonner les modifications du texte ?",
+    "discardMessage": "Vos modifications de ce texte n'ont pas été enregistrées.",
+    "discard": "Abandonner"
+  }
+}

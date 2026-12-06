@@ -131,9 +131,9 @@
       "number": "Número",
       "currency": "Moneda ($)",
       "percent": "Porcentaje",
-      "phone": "Teléfono",
+      "phone": "Teléfono (EE. UU.)",
       "ssn": "N.º de la Seguridad Social (EE. UU.)",
-      "zip": "Código postal",
+      "zip": "Código ZIP (EE. UU.)",
       "email": "Correo electrónico"
     },
     "optionValue": "Valor de esta opción",

@@ -1,0 +1,94 @@
+{
+  "groups": {
+    "global": "Geral",
+    "document": "Ferramentas de documento",
+    "sidebar": "Barra lateral e painéis",
+    "editor": "Ferramentas do editor",
+    "insert": "Inserir e assinar"
+  },
+  "searchPlaceholder": "Pesquisar ferramentas, painéis e ações…",
+  "empty": "Nenhum comando disponível.",
+  "unavailable": "Indisponível",
+  "commandFailed": "Falha no comando: {{message}}",
+  "unknownError": "erro desconhecido",
+  "footer": {
+    "toolbar": "Barra de ferramentas",
+    "sidebar": "Barra lateral",
+    "toolsMenu": "Menu Ferramentas"
+  },
+  "reasons": {
+    "openPdfFirst": "Abra um PDF primeiro",
+    "unlockPermissions": "Desbloqueie as permissões do documento",
+    "openingFolder": "Abrindo pasta…",
+    "printingNotAllowed": "A impressão não é permitida",
+    "ocrRunning": "O OCR já está em execução"
+  },
+  "global": {
+    "openPdf": { "label": "Abrir PDF", "description": "Escolha um ou mais PDFs para abrir." },
+    "newTemplate": { "description": "Crie um PDF em branco ou comece a partir de um modelo." },
+    "openFolder": { "label": "Abrir pasta de PDFs", "description": "Navegue em uma pasta local pela barra lateral." },
+    "save": { "label": "Salvar", "description": "Salve o documento ativo." },
+    "downloadCopy": { "label": "Baixar uma cópia", "description": "Exporte o PDF ativo como um arquivo baixado." },
+    "print": { "label": "Imprimir", "description": "Abra as opções de impressão do PDF ativo." },
+    "search": { "label": "Pesquisar no documento", "description": "Coloque o foco na caixa de pesquisa do documento." },
+    "findReplace": { "label": "Localizar e substituir", "description": "Abra os controles de substituição da pesquisa no documento." },
+    "properties": { "label": "Propriedades do documento", "description": "Veja os metadados do PDF e as informações das páginas." },
+    "security": {
+      "label": "Segurança do documento",
+      "protectLabel": "Proteger documento",
+      "description": "Revise as permissões ou proteja este PDF."
+    },
+    "signCertificate": {
+      "label": "Assinar com certificado",
+      "description": "Assine digitalmente este PDF com um certificado .p12/.pfx."
+    },
+    "ai": {
+      "show": "Mostrar assistente de IA",
+      "hide": "Ocultar assistente de IA",
+      "description": "Mostre ou oculte o painel do assistente de IA."
+    },
+    "settings": { "description": "Abra as configurações do aplicativo." },
+    "about": { "description": "Veja informações sobre o aplicativo." }
+  },
+  "document": {
+    "ocr": { "label": "Tornar pesquisável (OCR)", "description": "Adicione uma camada de texto pesquisável às páginas digitalizadas." },
+    "flatten": {
+      "label": "Nivelar documento",
+      "description": "Incorpore anotações e campos de formulário ao conteúdo da página.",
+      "confirmTitle": "Nivelar o documento?",
+      "confirmMessage": "Todas as anotações e campos de formulário serão incorporados permanentemente ao conteúdo da página e deixarão de ser editáveis ou preenchíveis. Isso não pode ser desfeito depois de salvar.",
+      "confirmLabel": "Nivelar",
+      "done": "Documento nivelado"
+    }
+  },
+  "sidebar": {
+    "toggleDescription": "Mostre ou oculte a barra lateral esquerda.",
+    "pages": { "label": "Painel Páginas", "description": "Mostre as miniaturas das páginas." },
+    "outline": { "label": "Painel Marcadores", "description": "Mostre ou edite os marcadores do PDF." },
+    "comments": { "label": "Painel Comentários", "description": "Navegue pelos comentários em notas adesivas." },
+    "attachments": { "label": "Painel Anexos", "description": "Veja os arquivos incorporados ao PDF." },
+    "signatures": { "label": "Painel Assinaturas", "description": "Verifique as assinaturas digitais e sua validade." },
+    "objects": { "label": "Painel Objetos", "description": "Selecione e bloqueie os objetos adicionados à página." },
+    "layers": { "label": "Painel Camadas", "description": "Mostre ou oculte camadas de conteúdo opcional (OCG)." },
+    "formBuilder": { "label": "Painel Criador de formulários", "description": "Abra a paleta de campos de formulário preenchíveis." }
+  },
+  "editorTools": {
+    "measuredist": "Medir distância",
+    "measureperim": "Medir perímetro",
+    "measurearea": "Medir área"
+  },
+  "insert": {
+    "image": { "label": "Inserir imagem", "description": "Escolha um PNG ou JPEG e coloque-o na página." },
+    "formBuilder": {
+      "label": "Criador de formulários",
+      "closeLabel": "Fechar o criador de formulários",
+      "description": "Crie campos preenchíveis de texto, caixa de seleção, lista suspensa, data e assinatura."
+    },
+    "stamp": {
+      "label": "Carimbo {{label}}",
+      "description": "Coloque este carimbo na página.",
+      "descriptionDated": "Coloque este carimbo com a data de hoje."
+    },
+    "signature": { "label": "Assinatura", "description": "Desenhe, digite, carregue ou reutilize uma assinatura salva." }
+  }
+}

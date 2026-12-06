@@ -1,0 +1,28 @@
+{
+  "close": "Закрыть",
+  "commandPalette": "Палитра команд",
+  "color": {
+    "valueLabel": "{{label}}: {{value}}",
+    "none": "нет",
+    "noColor": "Без цвета",
+    "custom": "Другой",
+    "customColor": "Другой цвет",
+    "pick": "Выбрать цвет"
+  },
+  "combobox": {
+    "placeholder": "Выберите…",
+    "searchPlaceholder": "Поиск…",
+    "empty": "Ничего не найдено.",
+    "useCustom": "Использовать своё значение"
+  },
+  "window": {
+    "minimize": "Свернуть",
+    "maximize": "Развернуть",
+    "restore": "Восстановить"
+  },
+  "errorBoundary": {
+    "title": "Что-то пошло не так",
+    "reload": "Перезапустить приложение",
+    "continue": "Попробовать продолжить"
+  }
+}

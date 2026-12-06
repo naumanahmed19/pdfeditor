@@ -1,0 +1,94 @@
+{
+  "groups": {
+    "global": "전역",
+    "document": "문서 도구",
+    "sidebar": "사이드바 및 패널",
+    "editor": "편집기 도구",
+    "insert": "삽입 및 서명"
+  },
+  "searchPlaceholder": "도구, 패널 및 작업 검색...",
+  "empty": "사용 가능한 명령이 없습니다.",
+  "unavailable": "사용할 수 없음",
+  "commandFailed": "명령 실패: {{message}}",
+  "unknownError": "알 수 없는 오류",
+  "footer": {
+    "toolbar": "도구 모음",
+    "sidebar": "사이드바",
+    "toolsMenu": "도구 메뉴"
+  },
+  "reasons": {
+    "openPdfFirst": "먼저 PDF를 여세요",
+    "unlockPermissions": "문서 권한 잠금 해제",
+    "openingFolder": "폴더 여는 중...",
+    "printingNotAllowed": "인쇄가 허용되지 않습니다",
+    "ocrRunning": "OCR이 이미 실행 중입니다"
+  },
+  "global": {
+    "openPdf": { "label": "PDF 열기", "description": "열 PDF를 하나 이상 선택합니다." },
+    "newTemplate": { "description": "빈 PDF를 만들거나 템플릿으로 시작합니다." },
+    "openFolder": { "label": "PDF 폴더 열기", "description": "사이드바에서 로컬 폴더를 찾아봅니다." },
+    "save": { "label": "저장", "description": "현재 문서를 저장합니다." },
+    "downloadCopy": { "label": "사본 다운로드", "description": "현재 PDF를 다운로드 파일로 내보냅니다." },
+    "print": { "label": "인쇄", "description": "현재 PDF의 인쇄 옵션을 엽니다." },
+    "search": { "label": "문서 검색", "description": "문서 검색 상자로 포커스를 이동합니다." },
+    "findReplace": { "label": "찾기 및 바꾸기", "description": "문서 검색의 바꾸기 컨트롤을 엽니다." },
+    "properties": { "label": "문서 속성", "description": "PDF 메타데이터와 페이지 정보를 봅니다." },
+    "security": {
+      "label": "문서 보안",
+      "protectLabel": "문서 보호",
+      "description": "권한을 검토하거나 이 PDF를 보호합니다."
+    },
+    "signCertificate": {
+      "label": "인증서로 서명",
+      "description": ".p12/.pfx 인증서로 이 PDF에 디지털 서명합니다."
+    },
+    "ai": {
+      "show": "AI 어시스턴트 표시",
+      "hide": "AI 어시스턴트 숨기기",
+      "description": "AI 어시스턴트 패널을 표시하거나 숨깁니다."
+    },
+    "settings": { "description": "앱 설정을 엽니다." },
+    "about": { "description": "앱 정보를 봅니다." }
+  },
+  "document": {
+    "ocr": { "label": "검색 가능하게 만들기(OCR)", "description": "스캔한 페이지에 검색 가능한 텍스트 레이어를 추가합니다." },
+    "flatten": {
+      "label": "문서 평면화",
+      "description": "주석과 양식 필드를 페이지 콘텐츠에 고정합니다.",
+      "confirmTitle": "문서를 평면화할까요?",
+      "confirmMessage": "모든 주석과 양식 필드가 페이지 콘텐츠에 영구적으로 고정되어 더 이상 편집하거나 입력할 수 없습니다. 저장한 후에는 되돌릴 수 없습니다.",
+      "confirmLabel": "평면화",
+      "done": "문서를 평면화했습니다"
+    }
+  },
+  "sidebar": {
+    "toggleDescription": "왼쪽 사이드바를 표시하거나 숨깁니다.",
+    "pages": { "label": "페이지 패널", "description": "페이지 축소판을 표시합니다." },
+    "outline": { "label": "개요 패널", "description": "PDF 개요 항목을 표시하거나 편집합니다." },
+    "comments": { "label": "코멘트 패널", "description": "스티커 메모 코멘트를 찾아봅니다." },
+    "attachments": { "label": "첨부 파일 패널", "description": "PDF에 포함된 파일을 봅니다." },
+    "signatures": { "label": "서명 패널", "description": "디지털 서명과 유효성을 확인합니다." },
+    "objects": { "label": "개체 패널", "description": "추가한 페이지 개체를 선택하고 잠급니다." },
+    "layers": { "label": "레이어 패널", "description": "선택적 콘텐츠 레이어(OCG)를 표시하거나 숨깁니다." },
+    "formBuilder": { "label": "양식 작성기 패널", "description": "입력 가능한 양식 필드 팔레트를 엽니다." }
+  },
+  "editorTools": {
+    "measuredist": "거리 측정",
+    "measureperim": "둘레 측정",
+    "measurearea": "면적 측정"
+  },
+  "insert": {
+    "image": { "label": "이미지 삽입", "description": "PNG 또는 JPEG를 선택하여 페이지에 배치합니다." },
+    "formBuilder": {
+      "label": "양식 작성기",
+      "closeLabel": "양식 작성기 닫기",
+      "description": "입력 가능한 텍스트, 체크 상자, 드롭다운, 날짜 및 서명 필드를 디자인합니다."
+    },
+    "stamp": {
+      "label": "{{label}} 스탬프",
+      "description": "페이지에 이 스탬프를 배치합니다.",
+      "descriptionDated": "오늘 날짜와 함께 이 스탬프를 배치합니다."
+    },
+    "signature": { "label": "서명", "description": "서명을 그리거나, 입력하거나, 업로드하거나, 저장된 서명을 재사용합니다." }
+  }
+}

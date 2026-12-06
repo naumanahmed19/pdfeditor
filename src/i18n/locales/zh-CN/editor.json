@@ -1,0 +1,127 @@
+{
+  "style": {
+    "presets": "预设",
+    "presetsFor": "{{label}}预设",
+    "fontFamily": "字体",
+    "fontSize": "字号",
+    "bold": "粗体",
+    "italic": "斜体",
+    "underline": "下划线",
+    "strikethrough": "删除线",
+    "alignLeft": "左对齐",
+    "alignCenter": "居中对齐",
+    "alignRight": "右对齐",
+    "spacing": "行距和字距",
+    "lineHeight": "行高",
+    "letterSpacing": "字距",
+    "none": "无",
+    "textColor": "文字颜色",
+    "paragraphFormat": "段落格式",
+    "normal": "正文",
+    "heading": "标题 {{level}}",
+    "bulletList": "项目符号列表",
+    "numberedList": "编号列表",
+    "decreaseIndent": "减少缩进",
+    "increaseIndent": "增加缩进",
+    "colorValue": "颜色 {{color}}",
+    "customColor": "自定义颜色",
+    "strokeSize": "描边 {{size}}",
+    "strokeWidth": "描边宽度",
+    "noBorder": "无边框",
+    "fill": "填充",
+    "fillColor": "填充颜色"
+  },
+  "inline": {
+    "newCharsMayFallback_other": "保存时，新字符“{{chars}}”可能会使用 {{font}}。",
+    "originalCantDraw": "原始字体无法绘制“{{chars}}”，保存时将使用 {{font}}。",
+    "hintMultiline": "Enter 换行 · Ctrl+Enter 保存 · Esc 取消",
+    "hintSingleLine": "Enter 保存 · Esc 取消",
+    "committedPreview": "已提交的 PDF 文字预览",
+    "editPdfText": "编辑 PDF 文字",
+    "done": "完成",
+    "resizeWidth": "调整文字宽度",
+    "widthPt": "宽 {{width}} pt",
+    "overlaps": "与页面内容重叠"
+  },
+  "align": {
+    "left": "左边缘对齐",
+    "centerH": "水平居中对齐",
+    "right": "右边缘对齐",
+    "top": "上边缘对齐",
+    "centerV": "垂直居中对齐",
+    "bottom": "下边缘对齐",
+    "distributeH": "水平分布",
+    "distributeV": "垂直分布"
+  },
+  "link": {
+    "properties": "链接属性",
+    "delete": "删除链接",
+    "goToPage": "转到第 {{page}} 页",
+    "targets": {
+      "url": "链接到外部 URL",
+      "email": "链接到电子邮件地址",
+      "phone": "链接到电话号码",
+      "page": "链接到内部页面"
+    }
+  },
+  "object": {
+    "changeColor": "更改颜色",
+    "kinds": {
+      "text": "文字",
+      "image": "图像",
+      "path": "形状"
+    },
+    "stroke": "描边",
+    "width": "宽度",
+    "replaceImage": "替换图像",
+    "replaceImageDescription": "保留其位置和大小",
+    "delete": "删除对象",
+    "deleteFailed": "无法删除该对象。",
+    "moveFailed": "无法移动该对象。",
+    "editFailed": "无法编辑该对象。",
+    "restyleFailed": "无法更改该对象的样式。",
+    "imageReplaced": "已替换图像"
+  },
+  "toolsPanel": {
+    "search": "搜索编辑工具",
+    "noResults": "没有与“{{query}}”匹配的编辑工具。",
+    "groups": {
+      "basic": "基本",
+      "text": "文字",
+      "markup": "标记",
+      "shapes": "形状",
+      "measure": "测量",
+      "cleanup": "清理",
+      "insert": "插入"
+    },
+    "image": {
+      "name": "图像",
+      "description": "在页面上放置 PNG 或 JPEG 图像"
+    },
+    "form": {
+      "name": "表单生成器",
+      "description": "设计可填写的域和 Tab 键顺序"
+    },
+    "signature": {
+      "name": "签名",
+      "description": "手写、键入、上传或重复使用签名"
+    },
+    "stamp": {
+      "name": "{{label}}图章",
+      "withDate": "放置带有今天日期的此图章",
+      "description": "在页面上放置此图章"
+    }
+  },
+  "calibrate": {
+    "enterLength": "请输入所画直线的实际长度。",
+    "noLength": "校准线没有长度，请重新绘制。",
+    "done": "已校准：1 pt = {{scale}} {{unit}}。新的和现有的测量值现在以 {{unit}} 显示。",
+    "title": "校准测量",
+    "description": "你所画直线在页面上的长度为 {{length}}。输入其实际长度以设置文档比例。",
+    "lineIs": "此直线长",
+    "lengthPlaceholder": "长度",
+    "knownLength": "已知长度",
+    "unit": "单位",
+    "setScale": "设置比例"
+  }
+}

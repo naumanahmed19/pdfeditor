@@ -1,0 +1,59 @@
+{
+  "whiteoutWarning": {
+    "title": "涂白只会遮盖文字，不会将其删除",
+    "description": "被遮盖的文字仍存在于保存的 PDF 中，可以被选中或提取。请勿使用涂白来去除机密信息。"
+  },
+  "link": {
+    "unset": "链接 - 单击以设置目标",
+    "page": "转到第 {{page}} 页",
+    "email": "发送电子邮件至 {{email}}",
+    "phone": "拨打 {{phone}}"
+  },
+  "layer": {
+    "setLength": "{{length}} - 设置长度…"
+  },
+  "note": {
+    "markerColor": "标记颜色",
+    "delete": "删除批注",
+    "placeholder": "输入批注…"
+  },
+  "item": {
+    "stampAlt": "图章",
+    "discardMessage": "你对此文本框所做的更改尚未保存。",
+    "startTyping": "在此处开始输入…",
+    "done": "完成",
+    "cancelEditing": "取消文字编辑",
+    "overlaps": "与页面内容重叠",
+    "resizeEdge": {
+      "n": "调整文字上边缘",
+      "e": "调整文字右边缘",
+      "s": "调整文字下边缘",
+      "w": "调整文字左边缘"
+    },
+    "dragToRotate": "拖动以旋转",
+    "rotateSnap": "按住 Shift 以 15° 为增量旋转"
+  },
+  "lock": {
+    "allowChanges": "重新允许更改",
+    "preventChanges": "防止意外更改"
+  },
+  "reader": {
+    "fit": "适合"
+  },
+  "pageView": {
+    "wordSpaces": "单词间距",
+    "readTextFailed": "无法读取此页的文字以进行编辑。",
+    "undrawable": "无法保存此文字：PDF 的字体缺少新字符，且没有可绘制该行其余部分的替代字体。请改用文本框。",
+    "cannotReflow": "当段落样式不一致，或在同一次编辑中更改字体或字号时，这些换行无法重排。",
+    "pastBottom": "此编辑会使段落超出页面底部。",
+    "overlapTitle": "换行后的文字与页面内容重叠",
+    "overlapMessage": "换行后的文字会与现有页面内容重叠。要保留重叠，还是取消并缩短文字或调整大小？",
+    "keepOverlap": "保留重叠",
+    "keepEditing": "继续编辑",
+    "substituteFont": "由于“{{font}}”不包含 {{chars}}，已使用相近的字体。",
+    "editFailed": "无法直接编辑此文字，请改用“添加文字”工具覆盖更正内容。",
+    "discardTitle": "放弃文字更改？",
+    "discardMessage": "你对此文字所做的更改尚未保存。",
+    "discard": "放弃"
+  }
+}

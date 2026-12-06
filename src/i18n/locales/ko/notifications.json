@@ -1,0 +1,135 @@
+{
+  "unknownError": "알 수 없는 오류",
+  "error": "오류",
+  "password": {
+    "required": "암호 필요",
+    "wrongRetry": "암호가 틀렸습니다. 다시 시도하세요.",
+    "lockedTitle": "PickPDF로 잠김",
+    "lockedMessage": "“{{name}}”은(는) PickPDF로 잠겨 있습니다. 열려면 암호를 입력하세요.",
+    "tooManyAttempts": "잘못된 암호 입력 시도가 너무 많습니다"
+  },
+  "history": {
+    "discardFailed": "취소 실패: {{error}}"
+  },
+  "autosave": {
+    "tooLarge": "이 문서는 {{size}} MB보다 커서 자동 저장 및 충돌 복구가 비활성화됩니다.",
+    "tooLargeDescription": "편집은 정상적으로 작동합니다. 변경 내용을 유지하려면 저장하세요."
+  },
+  "open": {
+    "annotationsImported_other": "편집할 수 있도록 주석 {{count}}개를 가져왔습니다",
+    "annotationsImportedDescription": "문서의 강조 표시, 코멘트 및 도형이 이제 편집 가능한 개체입니다. 저장하면 실제 주석으로 다시 기록됩니다.",
+    "recovered": "{{name}}의 저장되지 않은 변경 내용을 복구했습니다",
+    "recoveredDescription": "아직 디스크의 파일에는 반영되지 않았습니다. 유지하려면 저장하세요.",
+    "lockedOpened": "PickPDF로 잠긴 문서를 열었습니다",
+    "lockedOpenedDescription": "저장해도 PickPDF 잠금이 유지됩니다.",
+    "restricted": "보호된 문서 — 일부 작업이 제한됩니다",
+    "restrictedDescription": "허용되지 않음: {{actions}}. 파일 → 문서 보안에서 권한 암호로 잠금 해제하세요.",
+    "unlock": "잠금 해제",
+    "encrypted": "이 문서는 암호화되어 있습니다",
+    "encryptedFullAccessKept": "이 문서에 대한 모든 권한이 있습니다. 저장해도 암호 보호가 유지됩니다.",
+    "encryptedFullAccess": "이 문서에 대한 모든 권한이 있습니다.",
+    "scanned": "스캔한 PDF로 보입니다",
+    "scannedDescription": "OCR을 실행하면 텍스트를 검색, 선택하고 AI가 읽을 수 있습니다.",
+    "failed": "PDF를 열 수 없습니다: {{error}}",
+    "restoreTitle": "저장되지 않은 변경 내용을 복원할까요?",
+    "restoreMessage": "PickPDF에 파일에 저장되지 않은 “{{name}}”의 변경 내용이 보관되어 있습니다. 복원할까요, 아니면 디스크에 있는 그대로 파일을 열까요? 디스크에서 열면 보관된 변경 내용은 삭제됩니다.",
+    "restoreConfirm": "변경 내용 복원",
+    "openFromDisk": "디스크에서 열기",
+    "folderFailed": "폴더를 열 수 없습니다: {{error}}",
+    "fileFailed": "{{name}}을(를) 열 수 없습니다: {{error}}",
+    "pickerPdfDocuments": "PDF 문서",
+    "fileUnavailable": "파일을 더 이상 사용할 수 없습니다"
+  },
+  "recent": {
+    "removeFailed": "최근 항목을 제거할 수 없습니다",
+    "clearFailed": "최근 항목을 지울 수 없습니다"
+  },
+  "close": {
+    "unsavedTitle": "저장되지 않은 편집",
+    "unsavedMessage": "“{{name}}”에 저장되지 않은 편집이 있습니다. 그래도 닫을까요?",
+    "closeAnyway": "그래도 닫기",
+    "unsavedAllMessage_other": "문서 {{count}}개에 저장되지 않은 편집이 있습니다. 그래도 모든 문서를 닫을까요?",
+    "closeAll": "모두 닫기"
+  },
+  "permissions": {
+    "noPrint": "이 문서의 권한에서 인쇄를 허용하지 않습니다.",
+    "noFillForms": "이 문서의 권한에서 양식 필드 입력을 허용하지 않습니다. 권한 암호로 잠금 해제하세요(파일 → 문서 보안).",
+    "noChangePages": "이 문서의 권한에서 페이지 변경을 허용하지 않습니다. 권한 암호로 잠금 해제하세요(파일 → 문서 보안).",
+    "noTool": "이 문서의 권한에서 해당 작업을 허용하지 않습니다. 권한 암호로 잠금 해제하세요(파일 → 문서 보안).",
+    "noAddFields": "이 문서의 권한에서 양식 필드 추가를 허용하지 않습니다. 권한 암호로 잠금 해제하세요(파일 → 문서 보안).",
+    "safeCopyFailed": "안전한 편집용 사본을 만들 수 없습니다: {{error}}",
+    "unlocked": "권한 잠금 해제됨 — 전체 액세스 권한이 부여되었습니다",
+    "wrongPassword": "권한 암호가 틀렸습니다"
+  },
+  "pages": {
+    "pendingBaked": "보류 중인 편집 내용을 먼저 문서에 저장했습니다.",
+    "opFailed": "{{label}} 실패: {{error}}"
+  },
+  "edit": {
+    "finishFailed": "PDF 편집을 완료할 수 없습니다: {{error}}"
+  },
+  "redact": {
+    "noBoxes": "먼저 교정 상자를 하나 이상 그리세요.",
+    "confirmTitle_other": "교정 상자 {{count}}개를 적용할까요?",
+    "confirmMessage": "문서에서 영구 삭제되는 항목: 각 상자 아래의 텍스트(양식 필드 텍스트 포함), 상자에 닿은 모든 이미지(이미지 전체가 제거됨), 상자 안에 완전히 들어간 벡터 그래픽. 각 영역 위에 검은색 상자가 그려지며, 결과를 확인한 후에 유지됩니다.\n\n제거되지 않는 항목: 코멘트/주석 및 문서 메타데이터 — 민감한 내용이 포함되어 있을 수 있다면 따로 검토하세요.",
+    "confirm": "교정 적용",
+    "done_other": "영역 {{count}}개를 교정했습니다 — 확인 완료: 교정된 영역에 추출 가능한 텍스트나 이미지가 남아 있지 않습니다",
+    "failedUnknown": "교정 실패: 알 수 없는 오류",
+    "failed": "{{error}}. 문서는 변경되지 않았으며 교정 상자는 유지되었습니다."
+  },
+  "save": {
+    "reprotectFailedTitle": "보호를 다시 적용할 수 없습니다",
+    "reprotectFailedMessage": "“{{name}}”은(는) 암호로 보호되어 있지만 보호를 다시 적용하지 못했습니다({{error}}). 대신 보호되지 않은 사본을 저장할까요?",
+    "saveUnprotected": "보호 없이 저장",
+    "removesProtectionTitle": "저장하면 보호가 제거됩니다",
+    "removesProtectionMessage": "“{{name}}”은(는) 열 때 암호로 보호되어 있었지만 PickPDF에서 해당 보호를 다시 적용할 수 없습니다. 지금 저장하면 저장된 파일에서 보호가 제거됩니다. 계속할까요?",
+    "breaksSignatureTitle_other": "저장하면 서명이 손상됩니다",
+    "breaksSignatureMessage_other": "“{{name}}”에는 변경 내용으로 인해 무효화될 디지털 서명 {{count}}개가 있습니다. 저장된 파일에서는 다른 PDF 뷰어에 서명이 유효하지 않은 것으로 표시됩니다. 계속할까요?",
+    "saveAnyway": "그래도 저장",
+    "downloadCancelled": "다운로드가 취소되었습니다. 파일이 기록되지 않았습니다.",
+    "protectedDownloaded": "보호된 PDF를 다운로드했습니다",
+    "downloaded": "PDF를 다운로드했습니다",
+    "renamedOnDisk": "PickPDF에서 {{name}}(으)로 이름을 바꿨습니다. 디스크의 파일은 원래 이름을 유지합니다",
+    "renamed": "{{name}}(으)로 이름을 바꿨습니다. 저장된 사본에 이 이름이 사용됩니다",
+    "cancelled": "저장이 취소되었습니다. 파일이 기록되지 않았습니다.",
+    "protectedSuffix": " (보호됨)",
+    "savedMobile": "PDF를 저장했습니다{{suffix}}",
+    "savedTo": "{{name}}에 저장했습니다{{suffix}}",
+    "pickerPdfDocument": "PDF 문서",
+    "copyDownloaded": "PDF 사본을 다운로드했습니다{{suffix}}",
+    "copyDownloadedDescription": "브라우저에서 파일이 기록되었는지 확인할 수 없으므로 이 문서는 저장되지 않은 상태로 유지됩니다.",
+    "failed": "저장 실패: {{error}} — 대신 사본을 다운로드합니다."
+  },
+  "protect": {
+    "breaksSignatureTitle": "보호하면 서명이 손상됩니다",
+    "breaksSignatureMessage": "“{{name}}”은(는) 디지털 서명되어 있습니다. 보호를 추가하면 파일이 다시 작성되므로 다른 PDF 뷰어에서 서명이 유효하지 않은 것으로 표시됩니다. 계속할까요?",
+    "protectAnyway": "그래도 보호",
+    "addedOnDisk": "보호 추가됨 — 이제 디스크의 {{name}}을(를) 열려면 암호가 필요합니다. 열린 사본은 계속 편집할 수 있습니다.",
+    "failed": "보호 실패: {{error}}",
+    "removed": "보호 제거됨 — 잠금 해제된 파일을 기록하려면 저장하세요",
+    "removeTitle": "보호 제거",
+    "removeNeedsOwner": "이 문서의 보호를 제거하려면 권한(소유자) 암호를 입력하세요.",
+    "removeEnterPassword": "문서 암호를 입력하세요.",
+    "passwordNotAccepted": "암호가 허용되지 않았습니다. 다시 시도하세요.",
+    "removeFailed": "보호 제거 실패: {{error}}"
+  },
+  "ocr": {
+    "confirmTitle": "검색 가능하게 만들기(OCR)",
+    "confirmMessage": "이 문서의 텍스트를 인식하여 검색, 복사 및 AI를 사용할 수 있게 합니다. 언어별로 처음 실행할 때 인식 모델을 다운로드하며, 인식 자체는 장치에서 실행됩니다. 오른쪽에서 왼쪽으로 쓰는 문자나 세로쓰기 문자(예: 아랍어, 히브리어, 일본어)는 정확도가 떨어질 수 있습니다.",
+    "run": "OCR 실행",
+    "language": "문서 언어",
+    "preparingFirstRun": "OCR 준비 중… (처음 실행 시 모델을 다운로드합니다)",
+    "preparing": "OCR 준비 중…",
+    "recognizing": "텍스트 인식 중 — {{total}}페이지 중 {{page}}페이지…",
+    "noText": "이 문서에서 인식할 수 있는 텍스트가 없습니다.",
+    "complete_other": "OCR 완료 — 단어 {{count, number}}개. 이제 이 문서에서 검색, 복사 및 AI를 사용할 수 있습니다.",
+    "failed": "OCR 실패: {{error}}"
+  },
+  "search": {
+    "noReplacements": "바꾼 항목이 없습니다({{skipped}}개 건너뜀).",
+    "replaced": "{{n}}개를 바꿨습니다.",
+    "replacedSkipped": "{{n}}개를 바꿨습니다({{skipped}}개 건너뜀).",
+    "replaceFailed": "바꾸기 실패: {{error}}",
+    "replaceAllFailed": "모두 바꾸기 실패: {{error}}"
+  }
+}
