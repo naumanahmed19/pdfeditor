@@ -1,0 +1,83 @@
+{
+  "organize": {
+    "title": "ページを整理",
+    "menuLabel": "ページを整理",
+    "description": "ページの並べ替え、回転、削除、複製、挿入を行います。"
+  },
+  "rotate": {
+    "title": "ページを回転",
+    "menuLabel": "ページを回転…",
+    "description": "選択したページまたはPDF全体を、左・右・上下逆に回転します。"
+  },
+  "watermark": {
+    "title": "透かしと番号",
+    "menuLabel": "透かしと番号",
+    "description": "透かしテキストやページ番号を追加します。"
+  },
+  "pagenumbers": {
+    "title": "ページ番号",
+    "menuLabel": "ページ番号…",
+    "description": "文書の下部に全ページの番号を付けます。"
+  },
+  "headerfooter": {
+    "title": "ヘッダーとフッター",
+    "menuLabel": "ヘッダーとフッター…",
+    "description": "ヘッダー、フッター、日付、ベイツ番号を追加します。"
+  },
+  "branding": {
+    "title": "ブランディング",
+    "menuLabel": "ブランディング…",
+    "description": "事務所のブランドで、レターヘッド、表紙、スタンプ、署名欄、テンプレートを作成します。"
+  },
+  "crop": {
+    "title": "ページをトリミング",
+    "menuLabel": "ページをトリミング…",
+    "description": "余白を削るか、ページの一部の領域を切り取ります。"
+  },
+  "compress": {
+    "title": "圧縮",
+    "menuLabel": "圧縮…",
+    "description": "画像を再圧縮してPDFのサイズを小さくします。"
+  },
+  "export": {
+    "title": "書き出し",
+    "menuLabel": "書き出し (Word / JPG / PNG / テキスト)…",
+    "description": "Word、JPG または PNG 画像、HTML、プレーンテキストに変換します。"
+  },
+  "compare": {
+    "title": "文書を比較",
+    "commandLabel": "比較",
+    "menuLabel": "文書を比較…",
+    "description": "開いているPDFを別の文書と比較します。"
+  },
+  "pdfa": {
+    "title": "PDF/A チェック",
+    "menuLabel": "PDF/A チェック…",
+    "description": "開いているPDFを PDF/A-2b の規則に照らしてプリフライトします。"
+  },
+  "unlock": {
+    "title": "PDFのロック解除",
+    "menuLabel": "PDFのロック解除…",
+    "description": "開いているPDFからパスワードや編集制限を解除します。"
+  },
+  "merge": {
+    "title": "PDFを結合",
+    "menuLabel": "PDFを結合",
+    "description": "PDFと画像を1つの文書にまとめます。"
+  },
+  "split": {
+    "title": "分割と抽出",
+    "menuLabel": "分割と抽出",
+    "description": "PDFを選び、ページを見ながら選択するか、1ページずつに分割します。"
+  },
+  "createimages": {
+    "title": "画像からPDF",
+    "menuLabel": "画像からPDF…",
+    "description": "PNG または JPEG 画像から、1枚につき1ページのPDFを作成します。"
+  },
+  "createdoc": {
+    "title": "Word またはテキストからPDF",
+    "menuLabel": "Word またはテキストからPDF…",
+    "description": ".docx またはプレーンテキストのファイルをPDFに変換します。"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "currentPdf": "PDF atual",
+  "currentPdfTools": "Ferramentas do PDF atual",
+  "generalTools": "Ferramentas gerais",
+  "makeSearchable": "Tornar pesquisável (OCR)",
+  "makeSearchableShort": "Tornar pesquisável",
+  "makeSearchableDescription": "Adicione uma camada de texto pesquisável às páginas digitalizadas.",
+  "flatten": "Nivelar documento",
+  "pro": "Pro",
+  "flattenDescription": "Incorpore anotações e campos de formulário ao conteúdo da página.",
+  "documentSecurity": "Segurança do documento",
+  "protectDocument": "Proteger documento",
+  "securityDescription": "Adicione, revise, altere ou remova a proteção por senha do PDF.",
+  "signWithCertificate": "Assinar com certificado",
+  "signWithCertificateDescription": "Assine digitalmente este PDF com um certificado .p12 ou .pfx.",
+  "searchTools": "Pesquisar ferramentas",
+  "noToolsFound": "Nenhuma ferramenta encontrada",
+  "noToolsMatch": "Nenhuma ferramenta corresponde a “{{query}}”."
+}

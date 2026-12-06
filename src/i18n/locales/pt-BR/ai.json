@@ -1,0 +1,84 @@
+{
+  "title": "Assistente de IA",
+  "selectionActions": {
+    "explain": {
+      "label": "Explicar",
+      "prompt": "Explique este texto de forma simples"
+    },
+    "rewrite": {
+      "label": "Reescrever",
+      "prompt": "Reescreva este texto de forma mais clara e profissional"
+    },
+    "fixGrammar": {
+      "label": "Corrigir gramática",
+      "prompt": "Corrija a gramática e a ortografia deste texto; mantenha o significado idêntico"
+    },
+    "translate": {
+      "label": "Traduzir para português",
+      "prompt": "Traduza este texto para o português do Brasil"
+    }
+  },
+  "quickActions": {
+    "summarize": {
+      "label": "Resumir",
+      "prompt": "Resuma este documento em alguns parágrafos curtos."
+    },
+    "summarizePage": {
+      "label": "Resumir página",
+      "prompt": "Resuma a página {{page}} em alguns parágrafos curtos."
+    },
+    "keyPoints": {
+      "label": "Pontos-chave",
+      "prompt": "Extraia os pontos-chave deste documento como uma lista com marcadores."
+    },
+    "explainPage": {
+      "label": "Explicar página",
+      "prompt": "Explique em termos simples do que trata a página {{page}}."
+    }
+  },
+  "modelsAvailable_one": "{{count}} modelo disponível",
+  "modelsAvailable_many": "{{count}} modelos disponíveis",
+  "modelsAvailable_other": "{{count}} modelos disponíveis",
+  "notReachable": "Inacessível",
+  "preparingOcr": "Preparando o OCR da página {{page}}…",
+  "recognizingText": "Reconhecendo o texto da página {{page}}…",
+  "openPdfForCommands": "Abra um PDF antes de usar os comandos do visualizador.",
+  "openPdfForNavigation": "Abra um PDF primeiro e depois diga qual página mostrar.",
+  "noSuchPage_one": "Este documento tem {{count}} página — não existe a página {{page}}.",
+  "noSuchPage_many": "Este documento tem {{count}} páginas — não existe a página {{page}}.",
+  "noSuchPage_other": "Este documento tem {{count}} páginas — não existe a página {{page}}.",
+  "movedToPage": "Movido para a página {{page}}.",
+  "zoomSet": "Zoom definido em {{percent}}%.",
+  "fittedWidth": "Ajustado à largura da página.",
+  "fittedPage": "Página inteira ajustada.",
+  "matchesFound_one": "{{count}} ocorrência de “{{query}}” encontrada e realçada.",
+  "matchesFound_many": "{{count}} ocorrências de “{{query}}” encontradas e realçadas.",
+  "matchesFound_other": "{{count}} ocorrências de “{{query}}” encontradas e realçadas.",
+  "noMatches": "Nenhuma ocorrência encontrada para “{{query}}”.",
+  "ocrFailed": "O OCR não reconheceu nenhum texto na página {{page}}. Verifique se a digitalização está nítida e se o idioma do OCR nas Configurações está correto.",
+  "requestFailed": "Falha na solicitação",
+  "yourApi": "sua API",
+  "contextTooLarge": "O documento é grande demais para a janela de contexto deste modelo. Tente perguntar sobre uma página (por exemplo, “Resuma a página 3”), reduza o “Contexto do documento” nas Configurações ou mude para um modelo com contexto maior.",
+  "checkProvider": "Verifique se o {{provider}} está em execução e se o modelo “{{model}}” está disponível (Configurações).",
+  "responseInterrupted": "Resposta interrompida: {{error}}",
+  "openPdfFirst": "Abra um PDF primeiro",
+  "inserted": "Inserido na página {{page}} — arraste para posicionar",
+  "typing": "O assistente está digitando",
+  "askAboutSelection": "Perguntar à IA sobre esta seleção",
+  "clearConversation": "Limpar conversa",
+  "hideAssistant": "Ocultar assistente",
+  "emptyWithDocument": "Pergunte qualquer coisa sobre o documento aberto ou use uma ação rápida.",
+  "emptyWithoutDocument": "Abra um PDF para conversar sobre o conteúdo ou faça uma pergunta geral.",
+  "responseActions": "Ações da resposta da IA",
+  "insertIntoPage": "Inserir na página",
+  "reportResponse": "Denunciar resposta",
+  "selected": "Selecionado: “{{text}}”",
+  "includeContext": "Incluir contexto do PDF",
+  "sentToApi": " (enviado para a API configurada)",
+  "restoringSession": "Restaurando sua sessão anterior…",
+  "placeholder": "Pergunte sobre o documento ou peça um texto para inserir…",
+  "model": "Modelo",
+  "switchProvider": "Trocar provedor…",
+  "stop": "Parar",
+  "send": "Enviar"
+}

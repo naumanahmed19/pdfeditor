@@ -1,0 +1,214 @@
+{
+  "ariaLabel": "PDF-Bearbeitungswerkzeuge",
+  "basicTools": "Basiswerkzeuge",
+  "editorTools": "Editor-Werkzeuge",
+  "editorToolsDescription": "Werkzeuge zum Bearbeiten, Markieren, Zeichnen, Messen, Bereinigen und Einfügen durchsuchen",
+  "tools": {
+    "read": {
+      "name": "Lesen",
+      "description": "Text auswählen und kopieren, Links folgen"
+    },
+    "pan": {
+      "name": "Hand",
+      "description": "Ziehen, um die Seite zu verschieben"
+    },
+    "select": {
+      "name": "Verschieben/Auswählen",
+      "description": "Anmerkungen, Seitenobjekte oder Formularfelder auswählen und verschieben"
+    },
+    "text": {
+      "name": "Text hinzufügen",
+      "description": "Ein neues Textfeld auf der Seite platzieren"
+    },
+    "edittext": {
+      "name": "Text bearbeiten",
+      "description": "Vorhandenen PDF-Text neu eingeben"
+    },
+    "highlight": {
+      "name": "Hervorheben",
+      "description": "Ausgewählten Text oder einen Bereich hervorheben"
+    },
+    "underline": {
+      "name": "Unterstreichen",
+      "description": "Vorhandenen PDF-Text unterstreichen"
+    },
+    "strikeout": {
+      "name": "Durchstreichen",
+      "description": "Vorhandenen PDF-Text durchstreichen"
+    },
+    "squiggly": {
+      "name": "Wellenlinie",
+      "description": "Text mit einer Wellenlinie unterstreichen"
+    },
+    "note": {
+      "name": "Kommentar",
+      "description": "Einen Notizzettel-Kommentar hinzufügen"
+    },
+    "ink": {
+      "name": "Freihand",
+      "description": "Freihandstriche zeichnen"
+    },
+    "mark": {
+      "name": "Häkchen/Kreuz",
+      "description": "Ein Häkchen oder Kreuz stempeln"
+    },
+    "link": {
+      "name": "Link",
+      "description": "Einen anklickbaren Linkbereich zeichnen"
+    },
+    "rect": {
+      "name": "Rechteck",
+      "description": "Ein Rechteck zeichnen"
+    },
+    "ellipse": {
+      "name": "Ellipse",
+      "description": "Eine Ellipse zeichnen"
+    },
+    "line": {
+      "name": "Linie",
+      "description": "Eine gerade Linie zeichnen"
+    },
+    "arrow": {
+      "name": "Pfeil",
+      "description": "Einen Pfeil zeichnen"
+    },
+    "polygon": {
+      "name": "Polygon",
+      "description": "Ecken setzen, dann zum Schließen Eingabe drücken oder doppelklicken"
+    },
+    "polyline": {
+      "name": "Polylinie",
+      "description": "Punkte setzen, dann zum Beenden Eingabe drücken oder doppelklicken"
+    },
+    "cloud": {
+      "name": "Wolke",
+      "description": "Eine gewellte Prüfwolke zeichnen"
+    },
+    "callout": {
+      "name": "Legende",
+      "description": "Eine Legende mit Zeiger zeichnen"
+    },
+    "measuredist": {
+      "name": "Abstand",
+      "description": "Einen geraden Abstand messen"
+    },
+    "measureperim": {
+      "name": "Umfang",
+      "description": "Entlang eines Pfads mit mehreren Punkten messen"
+    },
+    "measurearea": {
+      "name": "Fläche",
+      "description": "Eine umschlossene Fläche messen"
+    },
+    "whiteout": {
+      "name": "Abdecken",
+      "description": "Seiteninhalt mit einem gefüllten Feld abdecken"
+    },
+    "eraser": {
+      "name": "Radiergummi",
+      "description": "Anmerkungen durch Anklicken oder Darüberziehen löschen"
+    },
+    "redact": {
+      "name": "Schwärzen",
+      "description": "Inhalte zur dauerhaften Entfernung markieren"
+    }
+  },
+  "kinds": {
+    "text": "Text",
+    "rect": "Rechteck",
+    "ellipse": "Ellipse",
+    "line": "Linie",
+    "arrow": "Pfeil",
+    "polygon": "Polygon",
+    "polyline": "Polylinie",
+    "measure": "Messung",
+    "ink": "Zeichnung",
+    "mark": "Häkchen/Kreuz",
+    "link": "Link",
+    "highlight": "Hervorhebung",
+    "markup": "Textmarkierung",
+    "note": "Kommentar",
+    "image": "Bild",
+    "whiteout": "Abdeckung",
+    "redact": "Schwärzung",
+    "formfield": "Feld"
+  },
+  "undo": "Rückgängig",
+  "redo": "Wiederholen",
+  "restrictedDocument": "Eingeschränktes Dokument",
+  "lockedDocument": "Mit PickPDF gesperrtes Dokument",
+  "encryptedDocument": "Verschlüsseltes Dokument",
+  "restrictedDescription": "Berechtigungen anzeigen oder entsperren",
+  "lockedDescription": "Andere Viewer zeigen eine Hinweisseite. Sicherheitsoptionen öffnen.",
+  "encryptedDescription": "Sicherheitsoptionen öffnen",
+  "restricted": "Eingeschränkt",
+  "locked": "PickPDF-gesperrt",
+  "protected": "Geschützt",
+  "redactHint": "Felder über zu entfernende Inhalte ziehen",
+  "applyRedactionsTitle": "Schwärzungen anwenden",
+  "applyRedactionsDescription": "Löscht Text und Bilder unter jedem Schwärzungsfeld dauerhaft; Anmerkungen und Metadaten werden nicht entfernt.",
+  "applyRedactions_one": "{{count}} Schwärzung anwenden",
+  "applyRedactions_other": "{{count}} Schwärzungen anwenden",
+  "placeStampHint": "Zum Platzieren auf die Seite klicken – Esc zum Abbrechen",
+  "link": "Link",
+  "linked": "Verknüpft",
+  "linkDescription": "Dieses Textfeld zu einem anklickbaren Link machen",
+  "removeLink": "Link entfernen",
+  "objectLocked": "Gesperrt · zum Bearbeiten entsperren",
+  "fontFamily": "Schriftart",
+  "documentFont": "Dokumentschrift: {{font}}",
+  "originalFontNamed": "Original ({{font}})",
+  "originalFont": "Originalschrift",
+  "replaceFont": "Ersetzen: {{font}}",
+  "fontSize": "Schriftgröße",
+  "bold": "Fett",
+  "italic": "Kursiv",
+  "textColor": "Textfarbe",
+  "editScope": "Bearbeitungsumfang",
+  "scopeLine": "Zeile",
+  "scopeLineDescription": "Jeweils eine Zeile bearbeiten",
+  "scopeLineAria": "Eine Zeile bearbeiten",
+  "scopeParagraph": "Absatz",
+  "scopeParagraphDescription": "Den ganzen Absatz um die angeklickte Zeile bearbeiten",
+  "scopeParagraphAria": "Den Absatz bearbeiten",
+  "scopeBlock": "Block",
+  "scopeBlockDescription": "Den gesamten zusammenhängenden Textblock über Absatzumbrüche hinweg bearbeiten",
+  "scopeBlockAria": "Den Textblock bearbeiten",
+  "editTextHint": "Klicken Sie auf Text, um ihn zu bearbeiten. Schrift, Größe und Farbe gelten für den gesamten Umfang.",
+  "patch": "Füllung",
+  "stroke": "Kontur",
+  "color": "Farbe",
+  "markSymbol": "Markierungssymbol",
+  "check": "Häkchen",
+  "cross": "Kreuz",
+  "selectHint": "Klicken zum Auswählen · ziehen zum Verschieben · Text oder Felder doppelklicken zum Bearbeiten · Eingabe/F2 bearbeitet ausgewählten Text oder Felder",
+  "highlighterMode": "Textmarker-Modus",
+  "highlightText": "Text hervorheben",
+  "highlightArea": "Bereich hervorheben",
+  "modeText": "Text",
+  "modeArea": "Bereich",
+  "markupHint": "Über Text ziehen, um ihn zu markieren",
+  "markHint": "Klicken zum Platzieren · ziehen für Größe",
+  "linkHint": "Ziehen Sie ein Feld über die Seite, um einen Link zu erstellen, und legen Sie dann das Ziel fest.",
+  "calibrate": "Kalibrieren",
+  "notCalibrated": "Nicht kalibriert – Messung in PDF-Punkten",
+  "calibratingHint": "· Linie über ein Objekt bekannter Länge zeichnen",
+  "distanceHint": "· Zwei Punkte anklicken oder ziehen",
+  "pointsHint": "· Klicken zum Setzen von Punkten · Doppelklick oder Eingabe beendet · Esc bricht ab",
+  "polyHint": "Klicken zum Setzen von Punkten · Doppelklick oder Eingabe beendet · Esc bricht ab",
+  "fieldName": "Feldname",
+  "fieldNamePlaceholder": "Feldname",
+  "dropdownOptions": "Dropdown-Optionen",
+  "dropdownOptionsPlaceholder": "Optionen, durch Kommas getrennt",
+  "radioOptionValue": "Wert der Optionsschaltfläche",
+  "radioOptionValuePlaceholder": "Optionswert",
+  "existingFieldName": "Vorhandener Feldname",
+  "deleteField": "Feld löschen",
+  "lockObject": "Objekt sperren",
+  "unlockObject": "Objekt entsperren",
+  "rotate90": "90° drehen",
+  "rotate90Aria": "Um 90 Grad drehen",
+  "rotateDescription": "Oder den runden Griff über der Auswahl ziehen",
+  "duplicate": "Duplizieren",
+  "delete": "Löschen"
+}

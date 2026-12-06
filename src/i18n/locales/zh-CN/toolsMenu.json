@@ -1,0 +1,19 @@
+{
+  "currentPdf": "当前 PDF",
+  "currentPdfTools": "当前 PDF 工具",
+  "generalTools": "常规工具",
+  "makeSearchable": "使其可搜索 (OCR)",
+  "makeSearchableShort": "使其可搜索",
+  "makeSearchableDescription": "为扫描页面添加可搜索的文本层。",
+  "flatten": "拼合文档",
+  "pro": "Pro",
+  "flattenDescription": "将注释和表单域合并到页面内容中。",
+  "documentSecurity": "文档安全性",
+  "protectDocument": "保护文档",
+  "securityDescription": "添加、查看、更改或删除 PDF 密码保护。",
+  "signWithCertificate": "使用证书签名",
+  "signWithCertificateDescription": "使用 .p12 或 .pfx 证书对此 PDF 进行数字签名。",
+  "searchTools": "搜索工具",
+  "noToolsFound": "未找到工具",
+  "noToolsMatch": "没有与“{{query}}”匹配的工具。"
+}

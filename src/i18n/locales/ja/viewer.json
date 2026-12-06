@@ -1,0 +1,22 @@
+{
+  "previousPage": "前のページ",
+  "nextPage": "次のページ",
+  "zoomOut": "縮小",
+  "zoomIn": "拡大",
+  "zoomOptions": "ズームオプション",
+  "fitWidth": "幅に合わせる",
+  "fitPage": "ページに合わせる",
+  "actualSize": "実際のサイズ (100%)",
+  "twoPageSpread": "見開きページ",
+  "fullscreen": "全画面表示",
+  "exitFullscreen": "全画面表示を終了",
+  "aiActions": "このページのAIアクション",
+  "summarizePage": "このページを要約",
+  "summarizePagePrompt": "{{page}}ページを短い数段落で要約してください。",
+  "explainPage": "このページを説明",
+  "explainPagePrompt": "{{page}}ページの内容をわかりやすく説明してください。",
+  "keyPointsPage": "このページの要点",
+  "keyPointsPagePrompt": "{{page}}ページの要点を箇条書きで抽出してください。",
+  "hideAssistant": "アシスタントを隠す",
+  "openAssistant": "アシスタントを開く"
+}

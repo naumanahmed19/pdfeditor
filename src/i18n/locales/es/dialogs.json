@@ -34,7 +34,8 @@
   "drop": {
     "onlyPdf": "Aquí solo se pueden abrir archivos PDF",
     "skipped_one": "Se omitió {{count}} archivo que no es PDF",
-    "skipped_other": "Se omitieron {{count}} archivos que no son PDF"
+    "skipped_other": "Se omitieron {{count}} archivos que no son PDF",
+    "skipped_many": "Se omitieron {{count}} archivos que no son PDF"
   },
   "sidebarViews": "Vistas de la barra lateral",
   "viewer": {

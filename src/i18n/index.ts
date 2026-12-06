@@ -56,13 +56,15 @@ void i18next.use(initReactI18next).init({
   initAsync: false,
 });
 
-async function ensureLoaded(code: string) {
-  if (i18next.hasResourceBundle(code, "translation")) return;
+/** Loads a language's files; false when none ship for it (or it's English). */
+async function ensureLoaded(code: string): Promise<boolean> {
+  if (i18next.hasResourceBundle(code, "translation")) return true;
   const prefix = `./locales/${code}/`;
   const paths = Object.keys(loaders).filter((p) => p.startsWith(prefix));
-  if (!paths.length) return;
+  if (!paths.length) return false;
   const files = await Promise.all(paths.map(async (p) => [p, await loaders[p]()] as const));
   i18next.addResourceBundle(code, "translation", bundle(Object.fromEntries(files)), true, true);
+  return true;
 }
 
 function applyDocumentLanguage(code: string) {
@@ -78,12 +80,14 @@ const listeners = new Set<() => void>();
 async function applyPreference(next: LanguagePreference) {
   preference = next;
   listeners.forEach((l) => l());
-  const code = resolveLanguage(next, systemLanguages());
+  let code = resolveLanguage(next, systemLanguages());
   try {
-    await ensureLoaded(code);
+    // A listed language with no files would otherwise show English text
+    // under a non-English <html lang>, which mis-picks fonts and voices.
+    if (!(await ensureLoaded(code))) code = FALLBACK_LANGUAGE;
   } catch (e) {
-    console.warn(`[i18n] could not load "${code}", staying on English`, e);
-    return;
+    console.warn(`[i18n] could not load "${code}", using English`, e);
+    code = FALLBACK_LANGUAGE;
   }
   // A later choice may have superseded this one while the chunk loaded.
   if (preference !== next) return;

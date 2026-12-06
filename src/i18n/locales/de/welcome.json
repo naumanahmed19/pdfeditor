@@ -1,0 +1,81 @@
+{
+  "tagline": "PDFs lesen, kommentieren, unterschreiben und bearbeiten.",
+  "mobileHint": "Öffnen Sie eine PDF aus „Dateien“ oder teilen Sie eine mit PickPDF.",
+  "dropHint": "Tipp: Ziehen Sie eine PDF an eine beliebige Stelle dieser Seite, um sie zu öffnen.",
+  "start": "Start",
+  "openPdf": "PDF öffnen…",
+  "openFolder": "Ordner mit PDFs öffnen…",
+  "createBlank": "Leere PDF erstellen",
+  "recent": "Zuletzt verwendet",
+  "noRecent": "Noch keine zuletzt verwendeten Dateien – öffnen Sie eine PDF, um zu beginnen.",
+  "tools": "Werkzeuge",
+  "showFewerTools": "Weniger Werkzeuge anzeigen",
+  "showMoreTools_one": "{{count}} weiteres Werkzeug anzeigen",
+  "showMoreTools_other": "{{count}} weitere Werkzeuge anzeigen",
+  "justNow": "gerade eben",
+  "minutesAgo": "vor {{count}} Min.",
+  "hoursAgo": "vor {{count}} Std.",
+  "daysAgo": "vor {{count}} T.",
+  "quickTools": {
+    "organize": {
+      "label": "Organisieren",
+      "desc": "Seiten neu anordnen, drehen, löschen oder hinzufügen"
+    },
+    "merge": {
+      "label": "Zusammenführen",
+      "desc": "Mehrere PDFs zu einer kombinieren"
+    },
+    "createimages": {
+      "label": "Bilder in PDF",
+      "desc": "PNG- oder JPEG-Bilder in eine PDF umwandeln"
+    },
+    "createdoc": {
+      "label": "Word/Text in PDF",
+      "desc": "Eine .docx- oder .txt-Datei in eine PDF umwandeln"
+    },
+    "split": {
+      "label": "Teilen & extrahieren",
+      "desc": "Seiten extrahieren oder in Dateien aufteilen"
+    },
+    "compress": {
+      "label": "Komprimieren",
+      "desc": "Bilder mit einstellbarer Qualität verkleinern"
+    },
+    "watermark": {
+      "label": "Wasserzeichen",
+      "desc": "Text- oder Bild-Wasserzeichen hinzufügen"
+    },
+    "headerfooter": {
+      "label": "Kopf- & Fußzeilen",
+      "desc": "Seitenzahlen, Kopf- und Fußzeilen hinzufügen"
+    },
+    "crop": {
+      "label": "Zuschneiden",
+      "desc": "Seiten zuschneiden und Seitengröße anpassen"
+    },
+    "export": {
+      "label": "Exportieren",
+      "desc": "In Word, JPG, PNG, HTML oder Text umwandeln"
+    },
+    "rotate": {
+      "label": "Seiten drehen",
+      "desc": "Einige oder alle Seiten drehen"
+    },
+    "pagenumbers": {
+      "label": "Seitenzahlen",
+      "desc": "Jede Seite nummerieren"
+    },
+    "unlock": {
+      "label": "PDF entsperren",
+      "desc": "Kennwort oder Einschränkungen entfernen"
+    },
+    "compare": {
+      "label": "Vergleichen",
+      "desc": "Zwei PDFs nebeneinander vergleichen"
+    },
+    "pdfa": {
+      "label": "PDF/A-Prüfung",
+      "desc": "Preflight für die Archivierungstauglichkeit"
+    }
+  }
+}

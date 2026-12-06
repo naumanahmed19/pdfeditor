@@ -49,6 +49,7 @@
   "checking": "Comprobando…",
   "connected_one": "Conectado: {{count}} modelo encontrado",
   "connected_other": "Conectado: {{count}} modelos encontrados",
+  "connected_many": "Conectado: {{count}} modelos encontrados",
   "notConnected": "Sin conexión: {{error}}",
   "serverUnreachable": "no se puede acceder al servidor",
   "test": "Probar",

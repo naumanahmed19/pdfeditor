@@ -48,15 +48,36 @@
     "firstPageOnly": "Solo la primera página"
   },
   "letterheadLayouts": {
-    "classic": { "label": "Clásico", "hint": "Logotipo y nombre a la izquierda, lema a la derecha" },
-    "centered": { "label": "Centrado", "hint": "Logotipo y nombre centrados sobre una línea" },
-    "band": { "label": "Franja de color", "hint": "Una franja de tu color de acento en la parte superior" },
-    "own": { "label": "El tuyo", "hint": "El archivo de membrete que subiste en Kit de marca" }
+    "classic": {
+      "label": "Clásico",
+      "hint": "Logotipo y nombre a la izquierda, lema a la derecha"
+    },
+    "centered": {
+      "label": "Centrado",
+      "hint": "Logotipo y nombre centrados sobre una línea"
+    },
+    "band": {
+      "label": "Franja de color",
+      "hint": "Una franja de tu color de acento en la parte superior"
+    },
+    "own": {
+      "label": "El tuyo",
+      "hint": "El archivo de membrete que subiste en Kit de marca"
+    }
   },
   "coverLayouts": {
-    "classic": { "label": "Clásico", "hint": "Barra de acento en el borde izquierdo" },
-    "band": { "label": "Franja de color", "hint": "Título sobre un bloque de tu color de acento" },
-    "minimal": { "label": "Minimalista", "hint": "Todo centrado, con mucho espacio en blanco" }
+    "classic": {
+      "label": "Clásico",
+      "hint": "Barra de acento en el borde izquierdo"
+    },
+    "band": {
+      "label": "Franja de color",
+      "hint": "Título sobre un bloque de tu color de acento"
+    },
+    "minimal": {
+      "label": "Minimalista",
+      "hint": "Todo centrado, con mucho espacio en blanco"
+    }
   },
   "kit": {
     "couldNotRead": "No se pudo leer el archivo",
@@ -69,8 +90,14 @@
     "imported": "Kit de marca importado",
     "couldNotImport": "No se pudo importar el kit de marca",
     "fonts": {
-      "sans": { "label": "Sans serif", "hint": "Helvetica: limpia y moderna" },
-      "serif": { "label": "Serif", "hint": "Times: tradicional y formal" }
+      "sans": {
+        "label": "Sans serif",
+        "hint": "Helvetica: limpia y moderna"
+      },
+      "serif": {
+        "label": "Serif",
+        "hint": "Times: tradicional y formal"
+      }
     },
     "firm": {
       "title": "Tu empresa",
@@ -125,9 +152,18 @@
   },
   "templates": {
     "kinds": {
-      "letter": { "label": "Carta", "hint": "Una carta en tu membrete, firmada por tu firmante" },
-      "invoice": { "label": "Factura", "hint": "Factura detallada con impuestos y totales" },
-      "form": { "label": "Formulario rellenable", "hint": "Un formulario para clientes en el que se puede escribir" }
+      "letter": {
+        "label": "Carta",
+        "hint": "Una carta en tu membrete, firmada por tu firmante"
+      },
+      "invoice": {
+        "label": "Factura",
+        "hint": "Factura detallada con impuestos y totales"
+      },
+      "form": {
+        "label": "Formulario rellenable",
+        "hint": "Un formulario para clientes en el que se puede escribir"
+      }
     },
     "papers": {
       "letter": "Carta (EE. UU.)"

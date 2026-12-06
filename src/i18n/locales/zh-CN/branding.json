@@ -1,0 +1,246 @@
+{
+  "screen": {
+    "description": "让每份文档看起来都出自贵公司。只需设置一次品牌套件，即可将其用作信头、封面、图章、签名栏或新文档。",
+    "savePdf": "保存 PDF",
+    "proLockTitle": "品牌功能为 Pro 功能",
+    "proLockBody": "你可以在此免费设置品牌套件并预览所有工具。将其应用到文档的功能包含在从 Mac App Store 和 Microsoft Store 获取的 PickPDF 桌面版应用中。",
+    "getDesktopApp": "获取桌面版应用",
+    "previewAsPro": "以 Pro 预览（仅限开发）",
+    "devPreviewUnlocked": "Pro 已通过开发预览开关解锁。",
+    "lockAgain": "重新锁定",
+    "tabsLabel": "品牌工具",
+    "couldNotApply": "无法应用：{{error}}",
+    "documentCreated": "文档已创建",
+    "couldNotCreate": "无法创建文档：{{error}}",
+    "unknownError": "未知错误"
+  },
+  "tabs": {
+    "kit": "品牌套件",
+    "letterhead": "信头",
+    "cover": "封面",
+    "stamp": "图章",
+    "signature": "签名栏",
+    "templates": "模板",
+    "properties": "属性"
+  },
+  "common": {
+    "lockedApply": "{{label}} (Pro)",
+    "preview": "预览",
+    "updating": "正在更新",
+    "previewUnavailable": "无法预览：{{error}}",
+    "previousPage": "上一页",
+    "nextPage": "下一页",
+    "pageOf": "第 {{page, number}} / {{count, number}} 页",
+    "openPdfForPreview": "打开 PDF 以查看预览。",
+    "noDocument": "打开 PDF（标题栏 → 打开 PDF）以预览并{{what}}。",
+    "remove": "删除",
+    "layout": "版式",
+    "pages": "页面",
+    "name": "姓名",
+    "title": "标题",
+    "subject": "主题",
+    "closing": "结束语",
+    "date": "日期",
+    "firmName": "公司名称",
+    "todaysDate": "今天的日期",
+    "logo": "徽标",
+    "allPages": "所有页面",
+    "firstPageOnly": "仅第一页"
+  },
+  "letterheadLayouts": {
+    "classic": { "label": "经典", "hint": "徽标和名称在左侧，标语在右侧" },
+    "centered": { "label": "居中", "hint": "徽标和名称居中，下方有分隔线" },
+    "band": { "label": "色带", "hint": "页面顶部横贯一条强调色色带" },
+    "own": { "label": "自有信头", "hint": "你在品牌套件中上传的信头文件" }
+  },
+  "coverLayouts": {
+    "classic": { "label": "经典", "hint": "左侧边缘有一条强调色竖条" },
+    "band": { "label": "色带", "hint": "标题位于强调色色块上" },
+    "minimal": { "label": "简约", "hint": "所有内容居中，留白充足" }
+  },
+  "kit": {
+    "couldNotRead": "无法读取文件",
+    "couldNotSave": "无法在此设备上保存品牌套件",
+    "logoTooLarge": "请使用小于 {{size}} 的徽标",
+    "logoType": "请使用 PNG 或 JPEG 格式的徽标",
+    "letterheadTooLarge": "请使用小于 {{size}} 的信头文件",
+    "letterheadType": "请使用 PDF、PNG 或 JPEG 格式的信头",
+    "letterheadUnreadable": "无法读取此 PDF。如果它设有密码，请先移除密码。",
+    "imported": "已导入品牌套件",
+    "couldNotImport": "无法导入品牌套件",
+    "fonts": {
+      "sans": { "label": "无衬线", "hint": "Helvetica：简洁现代" },
+      "serif": { "label": "衬线", "hint": "Times：传统正式" }
+    },
+    "firm": {
+      "title": "贵公司",
+      "hint": "只需设置一次。所有品牌工具都会使用这些信息，且信息仅保存在此设备上。",
+      "tagline": "标语",
+      "contactLine": "联系信息行（页脚）",
+      "accentColor": "强调色",
+      "typeface": "字体",
+      "logoAlt": "徽标",
+      "logoFile": "徽标文件",
+      "replaceLogo": "替换徽标",
+      "addLogo": "添加徽标",
+      "logoFormats": "PNG 或 JPEG"
+    },
+    "details": {
+      "title": "注册信息",
+      "hint": "公司注册号、增值税号、监管机构等。以小字打印在信头底部。",
+      "label": "信息 {{n, number}} 标签",
+      "value": "信息 {{n, number}} 内容",
+      "remove": "删除信息 {{n, number}}",
+      "add": "添加信息"
+    },
+    "ownLetterhead": {
+      "title": "自有信头",
+      "hint": "已经有设计师制作的信头？将其上传，然后在“信头”和“模板”中选择“自有信头”作为版式。它会完全按照设计放置在页面内容之后。",
+      "file": "信头文件",
+      "replace": "替换信头",
+      "upload": "上传信头",
+      "added": "已添加信头",
+      "formats": "PDF（第一页）、PNG 或 JPEG",
+      "headerHeight": "页眉高度 (pt)",
+      "footerHeight": "页脚高度 (pt)",
+      "heightsHelp": "你的设计在页面顶部和底部所占的高度。模板和“为其留出空间”会让文字避开这些区域。72 pt 等于 1 英寸。"
+    },
+    "signatory": {
+      "title": "默认签署人",
+      "hint": "用于签名栏和信函。"
+    },
+    "app": {
+      "title": "本应用",
+      "hint": "让 PickPDF 本身展示贵公司的形象。",
+      "whiteLabel": "在标题栏中显示我的徽标和公司名称",
+      "whiteLabelHint": "在此设备上替换窗口顶部的 PickPDF 标志。"
+    },
+    "share": {
+      "title": "与同事共享",
+      "hint": "将品牌套件导出为文件，然后在另一台电脑上导入，使所有人的文档保持一致。",
+      "export": "导出品牌套件",
+      "file": "品牌套件文件",
+      "import": "导入品牌套件"
+    }
+  },
+  "templates": {
+    "kinds": {
+      "letter": { "label": "信函", "hint": "使用你的信头、由签署人落款的信函" },
+      "invoice": { "label": "发票", "hint": "列明各项目并含税额和合计的发票" },
+      "form": { "label": "可填写表单", "hint": "可供他人输入内容的客户表单" }
+    },
+    "papers": {
+      "letter": "US Letter"
+    },
+    "title": "文档模板",
+    "hint": "使用你的信头创建新文档，可直接编辑、签名或发送。",
+    "template": "模板",
+    "letterhead": "信头",
+    "paper": "纸张",
+    "letter": {
+      "title": "信函",
+      "recipient": "收件人（姓名和地址，每行一项）",
+      "body": "正文（段落之间空一行）"
+    },
+    "invoice": {
+      "title": "发票",
+      "number": "发票号码",
+      "dueDate": "到期日",
+      "billTo": "账单寄送至（姓名和地址，每行一项）",
+      "description": "说明",
+      "qty": "数量",
+      "rate": "单价",
+      "lineDescription": "第 {{n, number}} 行说明",
+      "lineQuantity": "第 {{n, number}} 行数量",
+      "lineRate": "第 {{n, number}} 行单价",
+      "removeLine": "删除第 {{n, number}} 行",
+      "addLine": "添加行",
+      "currency": "货币",
+      "taxName": "税种名称",
+      "taxRate": "税率 (%)",
+      "notes": "备注（付款条款、银行信息）",
+      "totalDue": "应付总额："
+    },
+    "form": {
+      "title": "可填写表单",
+      "introduction": "简介",
+      "fields": "字段，每行一个",
+      "help": "以 <code># </code> 开头的行为章节标题，以 <code>[ ] </code> 开头的行为复选框。标签以 <code>+</code> 结尾则生成较高的多行输入框。"
+    },
+    "create": "创建文档"
+  },
+  "properties": {
+    "title": "文档属性",
+    "hint": "收件人在“文件 → 属性”中看到的作者和公司。许多公司会忘记设置这些信息，导致发出的文件带有个人或前任作者的姓名。",
+    "author": "作者",
+    "company": "公司",
+    "keywords": "关键字（以逗号分隔）",
+    "auto": "自动设置作者和公司",
+    "autoHint": "在应用品牌工具或创建模板时自动设置。",
+    "apply": "应用到文档",
+    "updated": "文档属性已更新"
+  },
+  "letterhead": {
+    "title": "信头",
+    "hint": "页面顶部显示你的徽标、公司名称和标语，底部显示联系信息行。可在“品牌套件”中编辑。",
+    "makeRoom": "为其留出空间",
+    "makeRoomHint": "略微缩小页面内容，使信头不会遮挡靠近边缘的标题或文字。适用于页边距较窄的文档。",
+    "apply": "应用信头",
+    "added": "已添加信头",
+    "noDocument": "应用信头"
+  },
+  "cover": {
+    "title": "封面",
+    "hint": "用于文件包、报告和客户资料的品牌首页。它会以相同的页面大小插入到第 1 页之前。",
+    "subtitle": "副标题",
+    "preparedFor": "呈交对象",
+    "reference": "参考编号",
+    "apply": "插入封面",
+    "added": "已添加封面",
+    "noDocument": "添加封面"
+  },
+  "stamp": {
+    "title": "图章和水印",
+    "hint": "使用强调色并带有贵公司名称的标记。",
+    "kind": "标记类型",
+    "stamp": "图章",
+    "stampHint": "位于角落的带边框办公图章",
+    "watermark": "水印",
+    "watermarkHint": "横贯页面的浅色文字或徽标",
+    "wording": "文字",
+    "stampWording": "图章文字",
+    "custom": "自定义…",
+    "customWording": "自定义文字",
+    "position": "位置",
+    "corners": {
+      "top-right": "右上",
+      "top-left": "左上",
+      "bottom-right": "右下",
+      "bottom-left": "左下"
+    },
+    "show": "显示",
+    "watermarkContent": "水印内容",
+    "strength": "浓度",
+    "opacities": {
+      "faint": "浅",
+      "medium": "中",
+      "strong": "深"
+    },
+    "applyStamp": "应用图章",
+    "applyWatermark": "应用水印",
+    "stampAdded": "已添加图章",
+    "watermarkAdded": "已添加水印",
+    "noDocument": "加盖图章"
+  },
+  "signature": {
+    "title": "签名栏",
+    "hint": "格式统一并留有签名空间的落款。它将添加到预览中显示的页面上。",
+    "side": "位置",
+    "left": "左侧",
+    "right": "右侧",
+    "fromBottom": "距底部距离 (pt)",
+    "apply": "添加到第 {{page, number}} 页",
+    "added": "已添加签名栏",
+    "noDocument": "添加签名栏"
+  }
+}

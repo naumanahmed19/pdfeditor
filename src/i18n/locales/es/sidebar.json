@@ -35,6 +35,7 @@
     "emptyDescription": "Aquí aparecerán el texto, las imágenes, las formas y otros elementos añadidos.",
     "count_one": "{{count}} objeto",
     "count_other": "{{count}} objetos",
+    "count_many": "{{count}} objetos",
     "lockToProtect": "Bloquea para proteger",
     "page": "Página {{page}}",
     "pageCurrent": "Página {{page}} · Actual",

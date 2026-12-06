@@ -1,0 +1,19 @@
+{
+  "currentPdf": "Текущий PDF",
+  "currentPdfTools": "Инструменты для текущего PDF",
+  "generalTools": "Общие инструменты",
+  "makeSearchable": "Распознать текст (OCR)",
+  "makeSearchableShort": "Распознать текст",
+  "makeSearchableDescription": "Добавить текстовый слой для поиска в отсканированные страницы.",
+  "flatten": "Свести документ",
+  "pro": "Pro",
+  "flattenDescription": "Встроить аннотации и поля форм в содержимое страниц.",
+  "documentSecurity": "Защита документа",
+  "protectDocument": "Защитить документ",
+  "securityDescription": "Добавить, просмотреть, изменить или снять защиту PDF паролем.",
+  "signWithCertificate": "Подписать сертификатом",
+  "signWithCertificateDescription": "Поставить цифровую подпись сертификатом .p12 или .pfx.",
+  "searchTools": "Поиск инструментов",
+  "noToolsFound": "Инструменты не найдены",
+  "noToolsMatch": "Нет инструментов по запросу «{{query}}»."
+}

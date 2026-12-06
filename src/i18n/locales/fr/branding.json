@@ -1,0 +1,282 @@
+{
+  "screen": {
+    "description": "Donnez à chaque document l'image de votre cabinet. Configurez votre kit de marque une seule fois, puis appliquez-le sous forme de papier à en-tête, de page de garde, de tampon, de bloc de signature ou de nouveau document.",
+    "savePdf": "Enregistrer le PDF",
+    "proLockTitle": "L'image de marque est une fonction Pro",
+    "proLockBody": "Configurez votre kit de marque et prévisualisez gratuitement chaque outil ici. Leur application à un document est incluse dans l'application de bureau PickPDF disponible sur le Mac App Store et le Microsoft Store.",
+    "getDesktopApp": "Obtenir l'application de bureau",
+    "previewAsPro": "Aperçu en mode Pro (dév. uniquement)",
+    "devPreviewUnlocked": "Pro est déverrouillé par l'option d'aperçu de développement.",
+    "lockAgain": "Reverrouiller",
+    "tabsLabel": "Outils d'image de marque",
+    "couldNotApply": "Application impossible : {{error}}",
+    "documentCreated": "Document créé",
+    "couldNotCreate": "Impossible de créer le document : {{error}}",
+    "unknownError": "erreur inconnue"
+  },
+  "tabs": {
+    "kit": "Kit de marque",
+    "letterhead": "Papier à en-tête",
+    "cover": "Page de garde",
+    "stamp": "Tampons",
+    "signature": "Bloc de signature",
+    "templates": "Modèles",
+    "properties": "Propriétés"
+  },
+  "common": {
+    "lockedApply": "{{label}} (Pro)",
+    "preview": "Aperçu",
+    "updating": "Mise à jour",
+    "previewUnavailable": "Aperçu indisponible : {{error}}",
+    "previousPage": "Page précédente",
+    "nextPage": "Page suivante",
+    "pageOf": "Page {{page, number}} / {{count, number}}",
+    "openPdfForPreview": "Ouvrez un PDF pour afficher l'aperçu.",
+    "noDocument": "Ouvrez un PDF (barre de titre → Ouvrir un PDF) pour l'aperçu et pour {{what}}.",
+    "remove": "Supprimer",
+    "layout": "Disposition",
+    "pages": "Pages",
+    "name": "Nom",
+    "title": "Fonction",
+    "subject": "Objet",
+    "closing": "Formule de politesse",
+    "date": "Date",
+    "firmName": "Nom du cabinet",
+    "todaysDate": "Date du jour",
+    "logo": "Logo",
+    "allPages": "Toutes les pages",
+    "firstPageOnly": "Première page uniquement"
+  },
+  "letterheadLayouts": {
+    "classic": {
+      "label": "Classique",
+      "hint": "Logo et nom à gauche, slogan à droite"
+    },
+    "centered": {
+      "label": "Centré",
+      "hint": "Logo et nom centrés au-dessus d'un filet"
+    },
+    "band": {
+      "label": "Bandeau de couleur",
+      "hint": "Un bandeau de votre couleur d'accent en haut de page"
+    },
+    "own": {
+      "label": "Personnalisé",
+      "hint": "Le fichier de papier à en-tête importé dans Kit de marque"
+    }
+  },
+  "coverLayouts": {
+    "classic": {
+      "label": "Classique",
+      "hint": "Barre de couleur d'accent sur le bord gauche"
+    },
+    "band": {
+      "label": "Bandeau de couleur",
+      "hint": "Titre sur un bloc de votre couleur d'accent"
+    },
+    "minimal": {
+      "label": "Minimaliste",
+      "hint": "Tout centré, avec beaucoup d'espace blanc"
+    }
+  },
+  "kit": {
+    "couldNotRead": "Impossible de lire le fichier",
+    "couldNotSave": "Impossible d'enregistrer le kit de marque sur cet appareil",
+    "logoTooLarge": "Utilisez un logo de moins de {{size}}",
+    "logoType": "Utilisez un logo PNG ou JPEG",
+    "letterheadTooLarge": "Utilisez un fichier de papier à en-tête de moins de {{size}}",
+    "letterheadType": "Utilisez un papier à en-tête PDF, PNG ou JPEG",
+    "letterheadUnreadable": "Impossible de lire ce PDF. S'il est protégé par mot de passe, retirez d'abord la protection.",
+    "imported": "Kit de marque importé",
+    "couldNotImport": "Impossible d'importer le kit de marque",
+    "fonts": {
+      "sans": {
+        "label": "Sans empattement",
+        "hint": "Helvetica : net et moderne"
+      },
+      "serif": {
+        "label": "Avec empattement",
+        "hint": "Times : classique et formel"
+      }
+    },
+    "firm": {
+      "title": "Votre cabinet",
+      "hint": "À définir une seule fois. Tous les outils d'image de marque l'utilisent, et ces données restent sur cet appareil.",
+      "tagline": "Slogan",
+      "contactLine": "Ligne de contact (pieds de page)",
+      "accentColor": "Couleur d'accent",
+      "typeface": "Police",
+      "logoAlt": "Logo",
+      "logoFile": "Fichier du logo",
+      "replaceLogo": "Remplacer le logo",
+      "addLogo": "Ajouter un logo",
+      "logoFormats": "PNG ou JPEG"
+    },
+    "details": {
+      "title": "Mentions légales",
+      "hint": "SIREN, numéro de TVA, autorité de tutelle. Imprimés sur une petite ligne en bas de votre papier à en-tête.",
+      "label": "Libellé de la mention {{n, number}}",
+      "value": "Valeur de la mention {{n, number}}",
+      "remove": "Supprimer la mention {{n, number}}",
+      "add": "Ajouter une mention"
+    },
+    "ownLetterhead": {
+      "title": "Votre propre papier à en-tête",
+      "hint": "Vous avez déjà un papier à en-tête conçu par votre graphiste ? Importez-le et choisissez la disposition « Personnalisé » dans Papier à en-tête et Modèles. Il est placé derrière la page, exactement tel qu'il a été conçu.",
+      "file": "Fichier de papier à en-tête",
+      "replace": "Remplacer le papier à en-tête",
+      "upload": "Importer un papier à en-tête",
+      "added": "Papier à en-tête ajouté",
+      "formats": "PDF (première page), PNG ou JPEG",
+      "headerHeight": "Hauteur de l'en-tête (pt)",
+      "footerHeight": "Hauteur du pied de page (pt)",
+      "heightsHelp": "Espace occupé par votre design en haut et en bas de la page. Les modèles et l'option « Lui faire de la place » maintiennent le texte hors de ces zones. 72 pt correspondent à un pouce."
+    },
+    "signatory": {
+      "title": "Signataire par défaut",
+      "hint": "Utilisé pour les blocs de signature et les lettres."
+    },
+    "app": {
+      "title": "Cette application",
+      "hint": "Donnez à PickPDF l'identité de votre cabinet.",
+      "whiteLabel": "Afficher mon logo et le nom du cabinet dans la barre de titre",
+      "whiteLabelHint": "Remplace le logo PickPDF en haut de la fenêtre sur cet appareil."
+    },
+    "share": {
+      "title": "Partager avec vos collègues",
+      "hint": "Exportez le kit dans un fichier et importez-le sur un autre ordinateur pour que tous les documents soient cohérents.",
+      "export": "Exporter le kit de marque",
+      "file": "Fichier du kit de marque",
+      "import": "Importer un kit de marque"
+    }
+  },
+  "templates": {
+    "kinds": {
+      "letter": {
+        "label": "Lettre",
+        "hint": "Une lettre sur votre papier à en-tête, signée par votre signataire"
+      },
+      "invoice": {
+        "label": "Facture",
+        "hint": "Facture détaillée avec taxes et totaux"
+      },
+      "form": {
+        "label": "Formulaire à remplir",
+        "hint": "Un formulaire client que l'on peut remplir à l'écran"
+      }
+    },
+    "papers": {
+      "letter": "US Letter"
+    },
+    "title": "Modèles de documents",
+    "hint": "De nouveaux documents sur votre papier à en-tête, prêts à être modifiés, signés ou envoyés.",
+    "template": "Modèle",
+    "letterhead": "Papier à en-tête",
+    "paper": "Format",
+    "letter": {
+      "title": "Lettre",
+      "recipient": "Destinataire (nom et adresse, une information par ligne)",
+      "body": "Corps (laissez une ligne vide entre les paragraphes)"
+    },
+    "invoice": {
+      "title": "Facture",
+      "number": "Numéro de facture",
+      "dueDate": "Date d'échéance",
+      "billTo": "Facturer à (nom et adresse, une information par ligne)",
+      "description": "Désignation",
+      "qty": "Qté",
+      "rate": "Prix unitaire",
+      "lineDescription": "Désignation de la ligne {{n, number}}",
+      "lineQuantity": "Quantité de la ligne {{n, number}}",
+      "lineRate": "Prix unitaire de la ligne {{n, number}}",
+      "removeLine": "Supprimer la ligne {{n, number}}",
+      "addLine": "Ajouter une ligne",
+      "currency": "Devise",
+      "taxName": "Nom de la taxe",
+      "taxRate": "Taux de taxe (%)",
+      "notes": "Notes (conditions de paiement, coordonnées bancaires)",
+      "totalDue": "Total à payer :"
+    },
+    "form": {
+      "title": "Formulaire à remplir",
+      "introduction": "Introduction",
+      "fields": "Champs, un par ligne",
+      "help": "Commencez une ligne par <code># </code> pour un titre de section ou par <code>[ ] </code> pour une case à cocher. Terminez un libellé par <code>+</code> pour une zone haute sur plusieurs lignes."
+    },
+    "create": "Créer le document"
+  },
+  "properties": {
+    "title": "Propriétés du document",
+    "hint": "L'auteur et la société qu'un destinataire voit sous Fichier → Propriétés. Beaucoup de cabinets les oublient et envoient des fichiers portant un nom personnel ou celui d'un ancien auteur.",
+    "author": "Auteur",
+    "company": "Société",
+    "keywords": "Mots-clés (séparés par des virgules)",
+    "auto": "Définir automatiquement l'auteur et la société",
+    "autoHint": "À chaque application d'un outil d'image de marque ou création d'un modèle.",
+    "apply": "Appliquer au document",
+    "updated": "Propriétés du document mises à jour"
+  },
+  "letterhead": {
+    "title": "Papier à en-tête",
+    "hint": "Votre logo, le nom du cabinet et le slogan en haut de la page, et votre ligne de contact en bas. Modifiez-les dans Kit de marque.",
+    "makeRoom": "Lui faire de la place",
+    "makeRoomHint": "Réduit légèrement la page pour que le papier à en-tête ne recouvre jamais un titre ou un texte proche du bord. À utiliser pour les documents aux marges étroites.",
+    "apply": "Appliquer le papier à en-tête",
+    "added": "Papier à en-tête ajouté",
+    "noDocument": "appliquer votre papier à en-tête"
+  },
+  "cover": {
+    "title": "Page de garde",
+    "hint": "Une première page à vos couleurs pour les dossiers, rapports et documents clients. Elle est insérée avant la page 1, au même format.",
+    "subtitle": "Sous-titre",
+    "preparedFor": "Préparé pour",
+    "reference": "Référence",
+    "apply": "Insérer la page de garde",
+    "added": "Page de garde ajoutée",
+    "noDocument": "ajouter une page de garde"
+  },
+  "stamp": {
+    "title": "Tampons et filigranes",
+    "hint": "Des marques dans votre couleur d'accent, au nom de votre cabinet.",
+    "kind": "Type de marque",
+    "stamp": "Tampon",
+    "stampHint": "Un tampon encadré dans un coin",
+    "watermark": "Filigrane",
+    "watermarkHint": "Un texte ou votre logo en transparence sur la page",
+    "wording": "Libellé",
+    "stampWording": "Libellé du tampon",
+    "custom": "Personnalisé…",
+    "customWording": "Libellé personnalisé",
+    "position": "Position",
+    "corners": {
+      "top-right": "En haut à droite",
+      "top-left": "En haut à gauche",
+      "bottom-right": "En bas à droite",
+      "bottom-left": "En bas à gauche"
+    },
+    "show": "Afficher",
+    "watermarkContent": "Contenu du filigrane",
+    "strength": "Intensité",
+    "opacities": {
+      "faint": "Légère",
+      "medium": "Moyenne",
+      "strong": "Forte"
+    },
+    "applyStamp": "Appliquer le tampon",
+    "applyWatermark": "Appliquer le filigrane",
+    "stampAdded": "Tampon ajouté",
+    "watermarkAdded": "Filigrane ajouté",
+    "noDocument": "y apposer un tampon"
+  },
+  "signature": {
+    "title": "Bloc de signature",
+    "hint": "Une formule de signature homogène, avec un espace pour signer. Elle est placée sur la page affichée dans l'aperçu.",
+    "side": "Côté",
+    "left": "Gauche",
+    "right": "Droite",
+    "fromBottom": "Distance depuis le bas (pt)",
+    "apply": "Ajouter à la page {{page, number}}",
+    "added": "Bloc de signature ajouté",
+    "noDocument": "ajouter un bloc de signature"
+  }
+}

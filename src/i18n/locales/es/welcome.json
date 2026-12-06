@@ -12,25 +12,71 @@
   "showFewerTools": "Mostrar menos herramientas",
   "showMoreTools_one": "Mostrar {{count}} herramienta más",
   "showMoreTools_other": "Mostrar {{count}} herramientas más",
+  "showMoreTools_many": "Mostrar {{count}} herramientas más",
   "justNow": "ahora mismo",
   "minutesAgo": "hace {{count}} min",
   "hoursAgo": "hace {{count}} h",
   "daysAgo": "hace {{count}} d",
   "quickTools": {
-    "organize": { "label": "Organizar", "desc": "Reordena, gira, elimina o añade páginas" },
-    "merge": { "label": "Combinar", "desc": "Une varios PDF en uno solo" },
-    "createimages": { "label": "Imágenes a PDF", "desc": "Convierte imágenes PNG o JPEG en un PDF" },
-    "createdoc": { "label": "Word o texto a PDF", "desc": "Convierte un archivo .docx o .txt en un PDF" },
-    "split": { "label": "Dividir y extraer", "desc": "Extrae páginas o divide en varios archivos" },
-    "compress": { "label": "Comprimir", "desc": "Reduce las imágenes con calidad ajustable" },
-    "watermark": { "label": "Marca de agua", "desc": "Añade marcas de agua de texto o imagen" },
-    "headerfooter": { "label": "Encabezados y pies", "desc": "Añade números de página, encabezados y pies de página" },
-    "crop": { "label": "Recortar", "desc": "Recorta páginas y ajusta su tamaño" },
-    "export": { "label": "Exportar", "desc": "Convierte a Word, JPG, PNG, HTML o texto" },
-    "rotate": { "label": "Girar páginas", "desc": "Gira algunas o todas las páginas" },
-    "pagenumbers": { "label": "Números de página", "desc": "Numera cada página" },
-    "unlock": { "label": "Desbloquear PDF", "desc": "Quita una contraseña o restricciones" },
-    "compare": { "label": "Comparar", "desc": "Compara dos PDF lado a lado" },
-    "pdfa": { "label": "Comprobación PDF/A", "desc": "Verifica si está listo para archivo a largo plazo" }
+    "organize": {
+      "label": "Organizar",
+      "desc": "Reordena, gira, elimina o añade páginas"
+    },
+    "merge": {
+      "label": "Combinar",
+      "desc": "Une varios PDF en uno solo"
+    },
+    "createimages": {
+      "label": "Imágenes a PDF",
+      "desc": "Convierte imágenes PNG o JPEG en un PDF"
+    },
+    "createdoc": {
+      "label": "Word o texto a PDF",
+      "desc": "Convierte un archivo .docx o .txt en un PDF"
+    },
+    "split": {
+      "label": "Dividir y extraer",
+      "desc": "Extrae páginas o divide en varios archivos"
+    },
+    "compress": {
+      "label": "Comprimir",
+      "desc": "Reduce las imágenes con calidad ajustable"
+    },
+    "watermark": {
+      "label": "Marca de agua",
+      "desc": "Añade marcas de agua de texto o imagen"
+    },
+    "headerfooter": {
+      "label": "Encabezados y pies",
+      "desc": "Añade números de página, encabezados y pies de página"
+    },
+    "crop": {
+      "label": "Recortar",
+      "desc": "Recorta páginas y ajusta su tamaño"
+    },
+    "export": {
+      "label": "Exportar",
+      "desc": "Convierte a Word, JPG, PNG, HTML o texto"
+    },
+    "rotate": {
+      "label": "Girar páginas",
+      "desc": "Gira algunas o todas las páginas"
+    },
+    "pagenumbers": {
+      "label": "Números de página",
+      "desc": "Numera cada página"
+    },
+    "unlock": {
+      "label": "Desbloquear PDF",
+      "desc": "Quita una contraseña o restricciones"
+    },
+    "compare": {
+      "label": "Comparar",
+      "desc": "Compara dos PDF lado a lado"
+    },
+    "pdfa": {
+      "label": "Comprobación PDF/A",
+      "desc": "Verifica si está listo para archivo a largo plazo"
+    }
   }
 }

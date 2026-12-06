@@ -1,0 +1,215 @@
+{
+  "ariaLabel": "Ferramentas de edição de PDF",
+  "basicTools": "Ferramentas básicas",
+  "editorTools": "Ferramentas do editor",
+  "editorToolsDescription": "Ferramentas de edição, marcação, formas, medição, limpeza e inserção",
+  "tools": {
+    "read": {
+      "name": "Ler",
+      "description": "Selecionar e copiar texto e seguir links"
+    },
+    "pan": {
+      "name": "Mão",
+      "description": "Arraste para rolar a página"
+    },
+    "select": {
+      "name": "Mover / selecionar",
+      "description": "Selecionar e mover anotações, objetos da página ou campos de formulário"
+    },
+    "text": {
+      "name": "Adicionar texto",
+      "description": "Colocar uma nova caixa de texto na página"
+    },
+    "edittext": {
+      "name": "Editar texto",
+      "description": "Redigitar o texto existente do PDF"
+    },
+    "highlight": {
+      "name": "Realçar",
+      "description": "Realçar o texto selecionado ou uma área"
+    },
+    "underline": {
+      "name": "Sublinhar texto",
+      "description": "Sublinhar o texto existente do PDF"
+    },
+    "strikeout": {
+      "name": "Tachar texto",
+      "description": "Tachar o texto existente do PDF"
+    },
+    "squiggly": {
+      "name": "Sublinhado ondulado",
+      "description": "Adicionar um sublinhado ondulado ao texto"
+    },
+    "note": {
+      "name": "Comentário",
+      "description": "Adicionar um comentário em nota adesiva"
+    },
+    "ink": {
+      "name": "Desenho livre",
+      "description": "Desenhar traços à mão livre"
+    },
+    "mark": {
+      "name": "Visto / cruz",
+      "description": "Carimbar um visto ou uma cruz"
+    },
+    "link": {
+      "name": "Link",
+      "description": "Desenhar uma área de link clicável"
+    },
+    "rect": {
+      "name": "Retângulo",
+      "description": "Desenhar um retângulo"
+    },
+    "ellipse": {
+      "name": "Elipse",
+      "description": "Desenhar uma elipse"
+    },
+    "line": {
+      "name": "Linha",
+      "description": "Desenhar uma linha reta"
+    },
+    "arrow": {
+      "name": "Seta",
+      "description": "Desenhar uma seta"
+    },
+    "polygon": {
+      "name": "Polígono",
+      "description": "Posicione os vértices e pressione Enter ou clique duas vezes para fechar"
+    },
+    "polyline": {
+      "name": "Polilinha",
+      "description": "Posicione os pontos e pressione Enter ou clique duas vezes para concluir"
+    },
+    "cloud": {
+      "name": "Nuvem",
+      "description": "Desenhar uma nuvem de revisão ondulada"
+    },
+    "callout": {
+      "name": "Texto explicativo",
+      "description": "Desenhar uma nota explicativa com seta indicadora"
+    },
+    "measuredist": {
+      "name": "Distância",
+      "description": "Medir uma distância em linha reta"
+    },
+    "measureperim": {
+      "name": "Perímetro",
+      "description": "Medir ao longo de um caminho com vários pontos"
+    },
+    "measurearea": {
+      "name": "Área",
+      "description": "Medir uma área fechada"
+    },
+    "whiteout": {
+      "name": "Corretivo",
+      "description": "Cobrir o conteúdo da página com uma caixa preenchida"
+    },
+    "eraser": {
+      "name": "Borracha",
+      "description": "Excluir anotações clicando ou arrastando sobre elas"
+    },
+    "redact": {
+      "name": "Redigir",
+      "description": "Marcar conteúdo para remoção permanente"
+    }
+  },
+  "kinds": {
+    "text": "Texto",
+    "rect": "Retângulo",
+    "ellipse": "Elipse",
+    "line": "Linha",
+    "arrow": "Seta",
+    "polygon": "Polígono",
+    "polyline": "Polilinha",
+    "measure": "Medição",
+    "ink": "Desenho",
+    "mark": "Visto / cruz",
+    "link": "Link",
+    "highlight": "Realce",
+    "markup": "Marcação de texto",
+    "note": "Comentário",
+    "image": "Imagem",
+    "whiteout": "Corretivo",
+    "redact": "Redação",
+    "formfield": "Campo"
+  },
+  "undo": "Desfazer",
+  "redo": "Refazer",
+  "restrictedDocument": "Documento restrito",
+  "lockedDocument": "Documento bloqueado pelo PickPDF",
+  "encryptedDocument": "Documento criptografado",
+  "restrictedDescription": "Ver permissões ou desbloquear",
+  "lockedDescription": "Outros visualizadores mostram uma página de aviso. Abrir opções de segurança.",
+  "encryptedDescription": "Abrir opções de segurança",
+  "restricted": "Restrito",
+  "locked": "Bloqueado (PickPDF)",
+  "protected": "Protegido",
+  "redactHint": "Desenhe caixas sobre o conteúdo a remover",
+  "applyRedactionsTitle": "Aplicar redações",
+  "applyRedactionsDescription": "Exclui permanentemente o texto e as imagens sob cada caixa de redação; anotações e metadados não são removidos.",
+  "applyRedactions_one": "Aplicar {{count}} redação",
+  "applyRedactions_many": "Aplicar {{count}} redações",
+  "applyRedactions_other": "Aplicar {{count}} redações",
+  "placeStampHint": "Clique na página para posicionar — Esc para cancelar",
+  "link": "Link",
+  "linked": "Vinculado",
+  "linkDescription": "Transformar esta caixa de texto em um link clicável",
+  "removeLink": "Remover link",
+  "objectLocked": "Bloqueado · desbloqueie para editar este objeto",
+  "fontFamily": "Família da fonte",
+  "documentFont": "Fonte do documento: {{font}}",
+  "originalFontNamed": "Original ({{font}})",
+  "originalFont": "Fonte original",
+  "replaceFont": "Substituir: {{font}}",
+  "fontSize": "Tamanho da fonte",
+  "bold": "Negrito",
+  "italic": "Itálico",
+  "textColor": "Cor do texto",
+  "editScope": "Escopo da edição",
+  "scopeLine": "Linha",
+  "scopeLineDescription": "Editar uma linha de cada vez",
+  "scopeLineAria": "Editar uma linha",
+  "scopeParagraph": "Parágrafo",
+  "scopeParagraphDescription": "Editar o parágrafo inteiro em torno da linha clicada",
+  "scopeParagraphAria": "Editar o parágrafo",
+  "scopeBlock": "Bloco",
+  "scopeBlockDescription": "Editar todo o bloco de texto contínuo, incluindo quebras de parágrafo",
+  "scopeBlockAria": "Editar o bloco de texto",
+  "editTextHint": "Clique no texto para editá-lo. Fonte, tamanho e cor se aplicam a todo o escopo.",
+  "patch": "Fundo",
+  "stroke": "Traço",
+  "color": "Cor",
+  "markSymbol": "Símbolo da marca",
+  "check": "Visto",
+  "cross": "Cruz",
+  "selectHint": "Clique para selecionar · arraste para mover · clique duas vezes em textos ou campos para editar · Enter/F2 edita o texto ou campo selecionado",
+  "highlighterMode": "Modo do realce",
+  "highlightText": "Realçar texto",
+  "highlightArea": "Realçar área",
+  "modeText": "Texto",
+  "modeArea": "Área",
+  "markupHint": "Arraste sobre o texto para marcá-lo",
+  "markHint": "Clique para posicionar · arraste para dimensionar",
+  "linkHint": "Arraste uma caixa sobre a página para criar um link e depois defina o destino.",
+  "calibrate": "Calibrar",
+  "notCalibrated": "Não calibrado — medindo em pontos PDF",
+  "calibratingHint": "· Desenhe uma linha sobre algo de comprimento conhecido",
+  "distanceHint": "· Clique em dois pontos ou arraste",
+  "pointsHint": "· Clique para posicionar pontos · clique duas vezes ou Enter conclui · Esc cancela",
+  "polyHint": "Clique para posicionar pontos · clique duas vezes ou Enter conclui · Esc cancela",
+  "fieldName": "Nome do campo",
+  "fieldNamePlaceholder": "nome do campo",
+  "dropdownOptions": "Opções da lista suspensa",
+  "dropdownOptionsPlaceholder": "opções, separadas por vírgula",
+  "radioOptionValue": "Valor da opção do botão de opção",
+  "radioOptionValuePlaceholder": "valor da opção",
+  "existingFieldName": "Nome do campo existente",
+  "deleteField": "Excluir campo",
+  "lockObject": "Bloquear objeto",
+  "unlockObject": "Desbloquear objeto",
+  "rotate90": "Girar 90°",
+  "rotate90Aria": "Girar 90 graus",
+  "rotateDescription": "Ou arraste a alça redonda acima da seleção",
+  "duplicate": "Duplicar",
+  "delete": "Excluir"
+}

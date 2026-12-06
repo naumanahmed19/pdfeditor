@@ -1,0 +1,19 @@
+{
+  "currentPdf": "PDF corrente",
+  "currentPdfTools": "Strumenti per il PDF corrente",
+  "generalTools": "Strumenti generali",
+  "makeSearchable": "Rendi ricercabile (OCR)",
+  "makeSearchableShort": "Rendi ricercabile",
+  "makeSearchableDescription": "Aggiungi un livello di testo ricercabile alle pagine scansionate.",
+  "flatten": "Appiattisci documento",
+  "pro": "Pro",
+  "flattenDescription": "Incorpora annotazioni e campi modulo nel contenuto della pagina.",
+  "documentSecurity": "Sicurezza documento",
+  "protectDocument": "Proteggi documento",
+  "securityDescription": "Aggiungi, controlla, cambia o rimuovi la protezione con password del PDF.",
+  "signWithCertificate": "Firma con certificato",
+  "signWithCertificateDescription": "Firma digitalmente questo PDF con un certificato .p12 o .pfx.",
+  "searchTools": "Cerca strumenti",
+  "noToolsFound": "Nessuno strumento trovato",
+  "noToolsMatch": "Nessuno strumento corrisponde a «{{query}}»."
+}

@@ -1,0 +1,52 @@
+{
+  "cancel": "Annuler",
+  "continue": "Continuer",
+  "searchPlaceholder": "Rechercher…",
+  "password": "Mot de passe",
+  "unlock": "Déverrouiller",
+  "about": {
+    "label": "À propos de PickPDF",
+    "close": "Fermer la boîte de dialogue À propos",
+    "versionMobile": "Version {{version}} - Mobile",
+    "versionDesktop": "Version {{version}} - Bureau",
+    "versionWeb": "Version {{version}} - Web",
+    "checkForUpdates": "Rechercher des mises à jour",
+    "privacyPolicy": "Politique de confidentialité",
+    "tagline": "Un lecteur, éditeur, concepteur de formulaires et organiseur de PDF qui fonctionne en local, avec un assistant IA local intégré.",
+    "copyright": "Copyright {{year}} PickPDF."
+  },
+  "update": {
+    "upToDate": "PickPDF est à jour",
+    "checkFailed": "Impossible de rechercher des mises à jour",
+    "checkFailedDescription": "Vérifiez votre connexion et réessayez.",
+    "downloading": "Téléchargement de la mise à jour…",
+    "downloadingPercent": "Téléchargement de la mise à jour… {{percent}} %",
+    "installing": "Installation de la mise à jour…",
+    "failed": "Impossible d'installer la mise à jour. Veuillez réessayer.",
+    "dialogLabel": "Mise à jour PickPDF {{version}} disponible",
+    "available": "Mise à jour disponible",
+    "currentVersion": "Vous utilisez actuellement la version {{version}}.",
+    "installLater": "Installer cette mise à jour plus tard",
+    "later": "Plus tard",
+    "tryAgain": "Réessayer",
+    "updateAndRestart": "Mettre à jour et redémarrer"
+  },
+  "drop": {
+    "onlyPdf": "Seuls les fichiers PDF peuvent être ouverts ici",
+    "skipped_one": "{{count}} fichier non PDF ignoré",
+    "skipped_many": "{{count}} fichiers non PDF ignorés",
+    "skipped_other": "{{count}} fichiers non PDF ignorés"
+  },
+  "sidebarViews": "Vues du panneau latéral",
+  "viewer": {
+    "selectionHighlighted": "Sélection surlignée",
+    "selectionMarked": {
+      "underline": "Sélection marquée (soulignement)",
+      "strikeout": "Sélection marquée (barré)",
+      "squiggly": "Sélection marquée (soulignement ondulé)"
+    },
+    "annotationCopied": "Annotation copiée — Ctrl+V pour coller"
+  },
+  "notifications": "Notifications",
+  "closeNotification": "Fermer la notification"
+}

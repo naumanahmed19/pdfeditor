@@ -1,0 +1,19 @@
+{
+  "currentPdf": "現在のPDF",
+  "currentPdfTools": "現在のPDFのツール",
+  "generalTools": "一般ツール",
+  "makeSearchable": "検索可能にする (OCR)",
+  "makeSearchableShort": "検索可能にする",
+  "makeSearchableDescription": "スキャンしたページに検索可能なテキストレイヤーを追加します。",
+  "flatten": "文書をフラット化",
+  "pro": "Pro",
+  "flattenDescription": "注釈とフォームフィールドをページの内容に統合します。",
+  "documentSecurity": "文書のセキュリティ",
+  "protectDocument": "文書を保護",
+  "securityDescription": "PDFのパスワード保護を追加、確認、変更、または解除します。",
+  "signWithCertificate": "証明書で署名",
+  "signWithCertificateDescription": ".p12 または .pfx 証明書でこのPDFにデジタル署名します。",
+  "searchTools": "ツールを検索",
+  "noToolsFound": "ツールが見つかりません",
+  "noToolsMatch": "「{{query}}」に一致するツールはありません。"
+}

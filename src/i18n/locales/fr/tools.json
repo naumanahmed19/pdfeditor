@@ -1,0 +1,83 @@
+{
+  "organize": {
+    "title": "Organiser les pages",
+    "menuLabel": "Organiser les pages",
+    "description": "Réorganisez, faites pivoter, supprimez, dupliquez ou insérez des pages."
+  },
+  "rotate": {
+    "title": "Faire pivoter les pages",
+    "menuLabel": "Faire pivoter les pages…",
+    "description": "Faites pivoter les pages sélectionnées, ou tout le PDF, vers la gauche, la droite ou à l'envers."
+  },
+  "watermark": {
+    "title": "Filigrane et numéros",
+    "menuLabel": "Filigrane et numéros",
+    "description": "Ajoutez un filigrane texte ou des numéros de page."
+  },
+  "pagenumbers": {
+    "title": "Numéros de page",
+    "menuLabel": "Numéros de page…",
+    "description": "Numérotez chaque page en bas du document."
+  },
+  "headerfooter": {
+    "title": "En-têtes et pieds de page",
+    "menuLabel": "En-têtes et pieds de page…",
+    "description": "Ajoutez des en-têtes, des pieds de page, des dates et des numéros Bates."
+  },
+  "branding": {
+    "title": "Image de marque",
+    "menuLabel": "Image de marque…",
+    "description": "Papier à en-tête, pages de garde, tampons, blocs de signature et modèles aux couleurs de votre cabinet."
+  },
+  "crop": {
+    "title": "Recadrer les pages",
+    "menuLabel": "Recadrer les pages…",
+    "description": "Rognez les marges ou recadrez une zone de la page."
+  },
+  "compress": {
+    "title": "Compresser",
+    "menuLabel": "Compresser…",
+    "description": "Réduisez la taille du PDF en recompressant les images."
+  },
+  "export": {
+    "title": "Exporter",
+    "menuLabel": "Exporter (Word / JPG / PNG / texte)…",
+    "description": "Convertissez en Word, en images JPG ou PNG, en HTML ou en texte brut."
+  },
+  "compare": {
+    "title": "Comparer des documents",
+    "commandLabel": "Comparer",
+    "menuLabel": "Comparer des documents…",
+    "description": "Comparez le PDF ouvert avec un autre document."
+  },
+  "pdfa": {
+    "title": "Vérification PDF/A",
+    "menuLabel": "Vérification PDF/A…",
+    "description": "Contrôlez le PDF ouvert selon les règles PDF/A-2b."
+  },
+  "unlock": {
+    "title": "Déverrouiller un PDF",
+    "menuLabel": "Déverrouiller un PDF…",
+    "description": "Supprimez le mot de passe ou les restrictions de modification du PDF ouvert."
+  },
+  "merge": {
+    "title": "Fusionner des PDF",
+    "menuLabel": "Fusionner des PDF",
+    "description": "Combinez des PDF et des images en un seul document."
+  },
+  "split": {
+    "title": "Fractionner et extraire",
+    "menuLabel": "Fractionner et extraire",
+    "description": "Choisissez un PDF, sélectionnez des pages visuellement ou fractionnez-le en pages individuelles."
+  },
+  "createimages": {
+    "title": "Images en PDF",
+    "menuLabel": "Images en PDF…",
+    "description": "Créez un PDF à partir d'images PNG ou JPEG, une page par image."
+  },
+  "createdoc": {
+    "title": "Word ou texte en PDF",
+    "menuLabel": "Word ou texte en PDF…",
+    "description": "Convertissez un fichier .docx ou texte brut en PDF."
+  }
+}

@@ -15,6 +15,16 @@ export interface UiLanguage {
 export const UI_LANGUAGES: readonly UiLanguage[] = [
   { code: "en", nativeName: "English", dir: "ltr" },
   { code: "es", nativeName: "Español", dir: "ltr" },
+  { code: "pt-BR", nativeName: "Português (Brasil)", dir: "ltr" },
+  { code: "fr", nativeName: "Français", dir: "ltr" },
+  { code: "de", nativeName: "Deutsch", dir: "ltr" },
+  { code: "it", nativeName: "Italiano", dir: "ltr" },
+  { code: "ru", nativeName: "Русский", dir: "ltr" },
+  { code: "ja", nativeName: "日本語", dir: "ltr" },
+  { code: "ko", nativeName: "한국어", dir: "ltr" },
+  // Simplified Chinese; zh-TW / zh-HK systems also land here until a
+  // Traditional Chinese translation ships.
+  { code: "zh-CN", nativeName: "简体中文", dir: "ltr" },
 ];
 
 export const FALLBACK_LANGUAGE = "en";

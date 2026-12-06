@@ -1,0 +1,19 @@
+{
+  "unsavedEdits": "저장되지 않은 편집",
+  "paneMenu": "창 메뉴",
+  "editPane": "이 창 편집",
+  "print": "인쇄",
+  "splitDocument": "이 문서 분할 보기",
+  "closePane": "창 닫기",
+  "exitSplit": "분할 보기 종료",
+  "doubleClickToRename": "두 번 클릭하여 이름 바꾸기",
+  "documentName": "문서 이름",
+  "save": "저장",
+  "discardTitle": "저장되지 않은 편집을 모두 취소할까요?",
+  "discardDescription": "문서가 마지막으로 저장된 상태로 돌아갑니다.",
+  "discard": "취소",
+  "editsDiscarded": "편집을 취소했습니다",
+  "pageCount_other": "{{count}}페이지",
+  "splitEditor": "편집기 분할",
+  "openPdf": "PDF 열기"
+}

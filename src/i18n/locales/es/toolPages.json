@@ -33,10 +33,13 @@
     "openFirst": "Abre primero un PDF (barra de título → Abrir PDF) para ejecutar la comprobación PDF/A.",
     "errorCount_one": "{{count}} error",
     "errorCount_other": "{{count}} errores",
+    "errorCount_many": "{{count}} errores",
     "warningCount_one": "{{count}} advertencia",
     "warningCount_other": "{{count}} advertencias",
+    "warningCount_many": "{{count}} advertencias",
     "infoCount_one": "{{count}} aviso",
     "infoCount_other": "{{count}} avisos",
+    "infoCount_many": "{{count}} avisos",
     "validatedWith": "Validado localmente con veraPDF",
     "checking": "Comprobando…",
     "errors": "Errores",
@@ -64,6 +67,7 @@
   "createPdf": {
     "createdPages_one": "Se creó un PDF de {{count}} página",
     "createdPages_other": "Se creó un PDF de {{count}} páginas",
+    "createdPages_many": "Se creó un PDF de {{count}} páginas",
     "downloaded": "PDF descargado",
     "createFailed": "No se pudo crear el PDF: {{error}}",
     "error": "error",
@@ -95,6 +99,7 @@
   "templates": {
     "blankCreated_one": "PDF en blanco creado: {{count}} página.",
     "blankCreated_other": "PDF en blanco creado: {{count}} páginas.",
+    "blankCreated_many": "PDF en blanco creado: {{count}} páginas.",
     "blankFailed": "No se pudo crear el PDF en blanco: {{error}}",
     "error": "error",
     "formOpened": "{{name}} abierto: rellena los campos y luego guarda.",
@@ -172,6 +177,7 @@
     "remove": "Quitar {{name}}",
     "count_one": "{{count}} archivo · arrastra para reordenar",
     "count_other": "{{count}} archivos · arrastra para reordenar",
+    "count_many": "{{count}} archivos · arrastra para reordenar",
     "select": "Seleccionar {{name}}",
     "noPreview": "Sin vista previa",
     "dropOrBrowse": "Suelta o examina"

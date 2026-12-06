@@ -1,0 +1,19 @@
+{
+  "unsavedEdits": "未保存の編集",
+  "paneMenu": "ペインメニュー",
+  "editPane": "このペインを編集",
+  "print": "印刷",
+  "splitDocument": "この文書を分割表示",
+  "closePane": "ペインを閉じる",
+  "exitSplit": "分割表示を終了",
+  "doubleClickToRename": "ダブルクリックして名前を変更",
+  "documentName": "文書名",
+  "save": "保存",
+  "discardTitle": "未保存の編集をすべて破棄しますか？",
+  "discardDescription": "文書は最後に保存した状態に戻ります。",
+  "discard": "破棄",
+  "editsDiscarded": "編集を破棄しました",
+  "pageCount_other": "{{count}} ページ",
+  "splitEditor": "エディターを分割",
+  "openPdf": "PDFを開く"
+}

@@ -1,0 +1,246 @@
+{
+  "screen": {
+    "description": "Fai in modo che ogni documento sembri provenire dal tuo studio. Configura il kit del brand una sola volta, poi applicalo come carta intestata, copertina, timbro, blocco firma o nuovo documento.",
+    "savePdf": "Salva PDF",
+    "proLockTitle": "Il branding è una funzione Pro",
+    "proLockBody": "Configura il kit del brand e visualizza l'anteprima di ogni strumento gratuitamente. L'applicazione ai documenti è inclusa nell'app desktop PickPDF disponibile su Mac App Store e Microsoft Store.",
+    "getDesktopApp": "Scarica l'app desktop",
+    "previewAsPro": "Anteprima come Pro (solo sviluppo)",
+    "devPreviewUnlocked": "Pro è sbloccato dall'interruttore di anteprima per lo sviluppo.",
+    "lockAgain": "Blocca di nuovo",
+    "tabsLabel": "Strumenti di branding",
+    "couldNotApply": "Impossibile applicare: {{error}}",
+    "documentCreated": "Documento creato",
+    "couldNotCreate": "Impossibile creare il documento: {{error}}",
+    "unknownError": "errore sconosciuto"
+  },
+  "tabs": {
+    "kit": "Kit del brand",
+    "letterhead": "Carta intestata",
+    "cover": "Copertina",
+    "stamp": "Timbri",
+    "signature": "Blocco firma",
+    "templates": "Modelli",
+    "properties": "Proprietà"
+  },
+  "common": {
+    "lockedApply": "{{label}} (Pro)",
+    "preview": "Anteprima",
+    "updating": "Aggiornamento",
+    "previewUnavailable": "Anteprima non disponibile: {{error}}",
+    "previousPage": "Pagina precedente",
+    "nextPage": "Pagina successiva",
+    "pageOf": "Pagina {{page, number}} / {{count, number}}",
+    "openPdfForPreview": "Apri un PDF per vedere l'anteprima.",
+    "noDocument": "Apri un PDF (barra del titolo → Apri PDF) per l'anteprima e per {{what}}.",
+    "remove": "Rimuovi",
+    "layout": "Layout",
+    "pages": "Pagine",
+    "name": "Nome",
+    "title": "Titolo",
+    "subject": "Oggetto",
+    "closing": "Formula di chiusura",
+    "date": "Data",
+    "firmName": "Nome dello studio",
+    "todaysDate": "Data odierna",
+    "logo": "Logo",
+    "allPages": "Tutte le pagine",
+    "firstPageOnly": "Solo la prima pagina"
+  },
+  "letterheadLayouts": {
+    "classic": { "label": "Classico", "hint": "Logo e nome a sinistra, slogan a destra" },
+    "centered": { "label": "Centrato", "hint": "Logo e nome centrati sopra una linea" },
+    "band": { "label": "Fascia colorata", "hint": "Una fascia nel colore principale lungo il bordo superiore" },
+    "own": { "label": "Personalizzato", "hint": "Il file di carta intestata caricato nel kit del brand" }
+  },
+  "coverLayouts": {
+    "classic": { "label": "Classico", "hint": "Barra nel colore principale lungo il bordo sinistro" },
+    "band": { "label": "Fascia colorata", "hint": "Titolo su un blocco nel colore principale" },
+    "minimal": { "label": "Minimale", "hint": "Tutto centrato, molto spazio bianco" }
+  },
+  "kit": {
+    "couldNotRead": "Impossibile leggere il file",
+    "couldNotSave": "Impossibile salvare il kit del brand su questo dispositivo",
+    "logoTooLarge": "Usa un logo inferiore a {{size}}",
+    "logoType": "Usa un logo PNG o JPEG",
+    "letterheadTooLarge": "Usa un file di carta intestata inferiore a {{size}}",
+    "letterheadType": "Usa una carta intestata PDF, PNG o JPEG",
+    "letterheadUnreadable": "Impossibile leggere questo PDF. Se è protetto da password, rimuovila prima.",
+    "imported": "Kit del brand importato",
+    "couldNotImport": "Impossibile importare il kit del brand",
+    "fonts": {
+      "sans": { "label": "Senza grazie", "hint": "Helvetica: pulito e moderno" },
+      "serif": { "label": "Con grazie", "hint": "Times: tradizionale e formale" }
+    },
+    "firm": {
+      "title": "Il tuo studio",
+      "hint": "Impostalo una volta. Ogni strumento di branding lo usa e rimane su questo dispositivo.",
+      "tagline": "Slogan",
+      "contactLine": "Riga contatti (piè di pagina)",
+      "accentColor": "Colore principale",
+      "typeface": "Carattere",
+      "logoAlt": "Logo",
+      "logoFile": "File del logo",
+      "replaceLogo": "Sostituisci logo",
+      "addLogo": "Aggiungi logo",
+      "logoFormats": "PNG o JPEG"
+    },
+    "details": {
+      "title": "Dati di registrazione",
+      "hint": "Numero di iscrizione, partita IVA, ente di vigilanza. Stampati in una riga piccola in fondo alla carta intestata.",
+      "label": "Etichetta dato {{n, number}}",
+      "value": "Valore dato {{n, number}}",
+      "remove": "Rimuovi dato {{n, number}}",
+      "add": "Aggiungi dato"
+    },
+    "ownLetterhead": {
+      "title": "La tua carta intestata",
+      "hint": "Hai già una carta intestata del tuo grafico? Caricala e scegli «Personalizzato» come layout in Carta intestata e Modelli. Viene posizionata dietro la pagina, esattamente come progettata.",
+      "file": "File della carta intestata",
+      "replace": "Sostituisci carta intestata",
+      "upload": "Carica carta intestata",
+      "added": "Carta intestata aggiunta",
+      "formats": "PDF (prima pagina), PNG o JPEG",
+      "headerHeight": "Altezza intestazione (pt)",
+      "footerHeight": "Altezza piè di pagina (pt)",
+      "heightsHelp": "Quanta parte della pagina occupa il tuo design in alto e in basso. I modelli e «Fai spazio» tengono il testo fuori da queste aree. 72 pt corrispondono a un pollice."
+    },
+    "signatory": {
+      "title": "Firmatario predefinito",
+      "hint": "Usato per i blocchi firma e le lettere."
+    },
+    "app": {
+      "title": "Questa app",
+      "hint": "Fai in modo che PickPDF stesso mostri l'identità del tuo studio.",
+      "whiteLabel": "Mostra il mio logo e il nome dello studio nella barra del titolo",
+      "whiteLabelHint": "Sostituisce il marchio PickPDF nella parte superiore della finestra su questo dispositivo."
+    },
+    "share": {
+      "title": "Condividi con i colleghi",
+      "hint": "Esporta il kit in un file e importalo su un altro computer, così i documenti di tutti saranno coerenti.",
+      "export": "Esporta kit del brand",
+      "file": "File del kit del brand",
+      "import": "Importa kit del brand"
+    }
+  },
+  "templates": {
+    "kinds": {
+      "letter": { "label": "Lettera", "hint": "Una lettera sulla tua carta intestata, firmata dal tuo firmatario" },
+      "invoice": { "label": "Fattura", "hint": "Fattura dettagliata con imposte e totali" },
+      "form": { "label": "Modulo compilabile", "hint": "Un modulo per i clienti, compilabile digitando" }
+    },
+    "papers": {
+      "letter": "Letter USA"
+    },
+    "title": "Modelli di documento",
+    "hint": "Nuovi documenti sulla tua carta intestata, pronti da modificare, firmare o inviare.",
+    "template": "Modello",
+    "letterhead": "Carta intestata",
+    "paper": "Carta",
+    "letter": {
+      "title": "Lettera",
+      "recipient": "Destinatario (nome e indirizzo, una voce per riga)",
+      "body": "Corpo (lascia una riga vuota tra i paragrafi)"
+    },
+    "invoice": {
+      "title": "Fattura",
+      "number": "Numero fattura",
+      "dueDate": "Scadenza",
+      "billTo": "Intestatario (nome e indirizzo, una voce per riga)",
+      "description": "Descrizione",
+      "qty": "Qtà",
+      "rate": "Prezzo",
+      "lineDescription": "Descrizione riga {{n, number}}",
+      "lineQuantity": "Quantità riga {{n, number}}",
+      "lineRate": "Prezzo riga {{n, number}}",
+      "removeLine": "Rimuovi riga {{n, number}}",
+      "addLine": "Aggiungi riga",
+      "currency": "Valuta",
+      "taxName": "Nome imposta",
+      "taxRate": "Aliquota (%)",
+      "notes": "Note (termini di pagamento, coordinate bancarie)",
+      "totalDue": "Totale dovuto:"
+    },
+    "form": {
+      "title": "Modulo compilabile",
+      "introduction": "Introduzione",
+      "fields": "Campi, uno per riga",
+      "help": "Inizia una riga con <code># </code> per un titolo di sezione o con <code>[ ] </code> per una casella di spunta. Termina un'etichetta con <code>+</code> per una casella alta su più righe."
+    },
+    "create": "Crea documento"
+  },
+  "properties": {
+    "title": "Proprietà del documento",
+    "hint": "L'autore e la società che il destinatario vede in File → Proprietà. Molti studi se ne dimenticano e inviano file con il nome di una persona o di un autore precedente.",
+    "author": "Autore",
+    "company": "Società",
+    "keywords": "Parole chiave (separate da virgole)",
+    "auto": "Imposta automaticamente autore e società",
+    "autoHint": "Ogni volta che si applica uno strumento di branding o si crea un modello.",
+    "apply": "Applica al documento",
+    "updated": "Proprietà del documento aggiornate"
+  },
+  "letterhead": {
+    "title": "Carta intestata",
+    "hint": "Logo, nome dello studio e slogan nella parte superiore della pagina e la riga contatti in basso. Modificali nel kit del brand.",
+    "makeRoom": "Fai spazio",
+    "makeRoomHint": "Riduce leggermente la pagina in modo che la carta intestata non copra mai titoli o testo vicini al bordo. Usalo per documenti con margini stretti.",
+    "apply": "Applica carta intestata",
+    "added": "Carta intestata aggiunta",
+    "noDocument": "applicare la carta intestata"
+  },
+  "cover": {
+    "title": "Copertina",
+    "hint": "Una prima pagina con il tuo brand per fascicoli, report e documentazione per i clienti. Viene inserita prima della pagina 1, con lo stesso formato.",
+    "subtitle": "Sottotitolo",
+    "preparedFor": "Preparato per",
+    "reference": "Riferimento",
+    "apply": "Inserisci copertina",
+    "added": "Copertina aggiunta",
+    "noDocument": "aggiungere una copertina"
+  },
+  "stamp": {
+    "title": "Timbri e filigrane",
+    "hint": "Contrassegni nel colore principale, con il nome del tuo studio.",
+    "kind": "Tipo di contrassegno",
+    "stamp": "Timbro",
+    "stampHint": "Un timbro d'ufficio con bordo in un angolo",
+    "watermark": "Filigrana",
+    "watermarkHint": "Testo tenue o il tuo logo sulla pagina",
+    "wording": "Testo",
+    "stampWording": "Testo del timbro",
+    "custom": "Personalizzato…",
+    "customWording": "Testo personalizzato",
+    "position": "Posizione",
+    "corners": {
+      "top-right": "In alto a destra",
+      "top-left": "In alto a sinistra",
+      "bottom-right": "In basso a destra",
+      "bottom-left": "In basso a sinistra"
+    },
+    "show": "Mostra",
+    "watermarkContent": "Contenuto della filigrana",
+    "strength": "Intensità",
+    "opacities": {
+      "faint": "Tenue",
+      "medium": "Media",
+      "strong": "Forte"
+    },
+    "applyStamp": "Applica timbro",
+    "applyWatermark": "Applica filigrana",
+    "stampAdded": "Timbro aggiunto",
+    "watermarkAdded": "Filigrana aggiunta",
+    "noDocument": "timbrarlo"
+  },
+  "signature": {
+    "title": "Blocco firma",
+    "hint": "Una chiusura coerente con lo spazio per firmare. Viene inserito nella pagina mostrata nell'anteprima.",
+    "side": "Lato",
+    "left": "Sinistra",
+    "right": "Destra",
+    "fromBottom": "Distanza dal basso (pt)",
+    "apply": "Aggiungi a pagina {{page, number}}",
+    "added": "Blocco firma aggiunto",
+    "noDocument": "aggiungere un blocco firma"
+  }
+}

@@ -6,6 +6,7 @@
     "clearSelection": "Borrar selección",
     "selectedCount_one": "{{count}} seleccionado",
     "selectedCount_other": "{{count}} seleccionados",
+    "selectedCount_many": "{{count}} seleccionados",
     "working": "Procesando…",
     "unknownError": "error",
     "rotateLeft": "Girar a la izquierda",
@@ -14,12 +15,14 @@
     "color": "Color",
     "pages": "Páginas",
     "invalidPages_one": "Indica páginas válidas, p. ej. «1-3, 5» (el documento tiene {{count}} página)",
-    "invalidPages_other": "Indica páginas válidas, p. ej. «1-3, 5» (el documento tiene {{count}} páginas)"
+    "invalidPages_other": "Indica páginas válidas, p. ej. «1-3, 5» (el documento tiene {{count}} páginas)",
+    "invalidPages_many": "Indica páginas válidas, p. ej. «1-3, 5» (el documento tiene {{count}} páginas)"
   },
   "drop": {
     "pdfOnly": "Esta herramienta solo acepta archivos PDF",
     "skippedNonPdf_one": "Se omitió {{count}} archivo que no es PDF",
     "skippedNonPdf_other": "Se omitieron {{count}} archivos que no son PDF",
+    "skippedNonPdf_many": "Se omitieron {{count}} archivos que no son PDF",
     "firstFileOnly": "Esta herramienta trabaja con un PDF a la vez; se usará el primer archivo"
   },
   "organize": {
@@ -56,6 +59,7 @@
     "acceptedTypes": "Combinar acepta archivos PDF, PNG y JPEG",
     "skippedUnsupported_one": "Se omitió {{count}} archivo no compatible",
     "skippedUnsupported_other": "Se omitieron {{count}} archivos no compatibles",
+    "skippedUnsupported_many": "Se omitieron {{count}} archivos no compatibles",
     "needMoreFiles": "Añade al menos dos PDF, o una o más imágenes",
     "preparing": "Preparando la combinación…",
     "progress": "Archivo {{file}}/{{files}} · página {{page}}/{{pages}}",
@@ -75,6 +79,7 @@
     "addMore": "Añadir más PDF o imágenes",
     "removeTitle_one": "¿Quitar este archivo?",
     "removeTitle_other": "¿Quitar {{count}} archivos?",
+    "removeTitle_many": "¿Quitar {{count}} archivos?",
     "removeOneDescription": "«{{name}}» se quitará de la cola de combinación.",
     "thisFile": "Este archivo",
     "removeManyDescription": "Los {{count}} archivos seleccionados se quitarán de la cola de combinación.",
@@ -93,12 +98,14 @@
     "extractedOpened": "Páginas extraídas abiertas",
     "extracted_one": "Se extrajo {{count}} página",
     "extracted_other": "Se extrajeron {{count}} páginas",
+    "extracted_many": "Se extrajeron {{count}} páginas",
     "extractFailed": "Error al extraer: {{reason}}",
     "splitting": "Dividiendo {{done}}/{{total}}",
     "creatingZip": "Creando ZIP…",
     "creatingZipPercent": "Creando ZIP {{percent}} %",
     "splitDone_one": "Dividido en {{count}} archivo (zip)",
     "splitDone_other": "Dividido en {{count}} archivos (zip)",
+    "splitDone_many": "Dividido en {{count}} archivos (zip)",
     "splitFailed": "Error al dividir: {{reason}}",
     "changePdf": "Cambiar PDF",
     "openSelected": "Abrir selección",
@@ -106,6 +113,7 @@
     "splitAll": "Dividir todo",
     "pageCount_one": "{{count}} página",
     "pageCount_other": "{{count}} páginas",
+    "pageCount_many": "{{count}} páginas",
     "chooseToSplit": "Elige un PDF para dividir",
     "dropHere": "Suelta aquí un PDF",
     "emptyDescription": "Selecciona páginas visualmente para extraerlas o divide cada página en un PDF independiente.",
@@ -120,6 +128,7 @@
     "exportedWord": "Documento de Word exportado",
     "exportedImages_one": "Se exportó {{count}} imagen de página",
     "exportedImages_other": "Se exportaron {{count}} imágenes de página",
+    "exportedImages_many": "Se exportaron {{count}} imágenes de página",
     "failed": "Error al exportar: {{reason}}",
     "text": {
       "title": "Texto sin formato (.txt)",
@@ -179,8 +188,10 @@
     "description": "Haz clic en las páginas que quieras girar; si no seleccionas ninguna, gira todo el documento.",
     "scopeSelected_one": "{{count}} página seleccionada",
     "scopeSelected_other": "{{count}} páginas seleccionadas",
+    "scopeSelected_many": "{{count}} páginas seleccionadas",
     "scopeAll_one": "la única página ({{count}})",
     "scopeAll_other": "todas las páginas ({{count}})",
+    "scopeAll_many": "todas las páginas ({{count}})",
     "rotated": "Giro aplicado a {{scope}}",
     "appliesTo": "Se aplica a {{scope}}",
     "flip": "Voltear 180°"
@@ -223,6 +234,7 @@
     "noImages": "Ninguna imagen necesitaba recompresión con estos ajustes: el archivo no ha cambiado.",
     "result_one": "Se recomprimió {{count}} imagen: {{before}} → <b>{{after}}</b> ({{change}})",
     "result_other": "Se recomprimieron {{count}} imágenes: {{before}} → <b>{{after}}</b> ({{change}})",
+    "result_many": "Se recomprimieron {{count}} imágenes: {{before}} → <b>{{after}}</b> ({{change}})",
     "noGain": "sin mejora"
   },
   "crop": {
@@ -230,6 +242,7 @@
     "description": "Arrastra el recuadro sobre la zona que quieres conservar y aplícalo a esta página, a un intervalo o a todo el documento.",
     "cropped_one": "{{count}} página recortada",
     "cropped_other": "{{count}} páginas recortadas",
+    "cropped_many": "{{count}} páginas recortadas",
     "previousPage": "Página anterior",
     "nextPage": "Página siguiente",
     "pageOf": "Página {{page}} / {{total}}",

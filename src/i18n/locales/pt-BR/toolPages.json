@@ -1,0 +1,192 @@
+{
+  "compare": {
+    "openFirst": "Abra um PDF primeiro para compará-lo com outro.",
+    "openFirstHint": "Abra um PDF primeiro (barra de título → Abrir PDF) e depois escolha um segundo arquivo para comparar.",
+    "intro": "Compare <name/> com um segundo PDF — alterações de texto por palavra e uma diferença visual por pixel, página a página.",
+    "onlyInComparison": "Esta página existe apenas no PDF de comparação.",
+    "choose": "Escolha o PDF para comparar",
+    "staysLocal": "Ele fica no seu dispositivo — nada é enviado.",
+    "comparing": "Comparando {{name}} ({{pagesA, number}} páginas) com {{pagesB, number}} páginas",
+    "change": "Alterar",
+    "textDiff": "Diferenças de texto",
+    "pixelDiff": "Diferenças de pixels",
+    "pageOf": "Página {{page, number}} de {{total, number}}",
+    "onlyInB": "Somente em B",
+    "onlyInA": "Somente em A",
+    "textDiffers": "O texto é diferente nesta página",
+    "noTextChanges": "Nenhuma alteração de texto nesta página",
+    "removed": "removido",
+    "added": "adicionado",
+    "noText": "Não há texto extraível nesta página.",
+    "pixelLegend": "Vermelho = pixels alterados; cinza esmaecido = inalterado.",
+    "percentChanged": "{{percent}}% alterado",
+    "working": "Processando…",
+    "acceptsPdf": "A comparação aceita arquivos PDF",
+    "oneAtATime": "A comparação usa um PDF solto por vez; usando o primeiro arquivo",
+    "loadedDropSecond": "{{name}} carregado; solte um segundo PDF para comparar",
+    "diffFailed": "Falha na comparação: {{error}}",
+    "comparingAgainst": "Comparando com {{name}}",
+    "openFailed": "Não foi possível abrir esse PDF: {{error}}",
+    "error": "erro"
+  },
+  "pdfa": {
+    "openFirst": "Abra um PDF primeiro (barra de título → Abrir PDF) para executar a verificação PDF/A.",
+    "errorCount_one": "{{count}} erro",
+    "errorCount_many": "{{count}} erros",
+    "errorCount_other": "{{count}} erros",
+    "warningCount_one": "{{count}} aviso",
+    "warningCount_many": "{{count}} avisos",
+    "warningCount_other": "{{count}} avisos",
+    "infoCount_one": "{{count}} informação",
+    "infoCount_many": "{{count}} informações",
+    "infoCount_other": "{{count}} informações",
+    "validatedWith": "Validado localmente com veraPDF",
+    "checking": "Verificando…",
+    "errors": "Erros",
+    "warnings": "Avisos",
+    "review": "Revisar",
+    "passed": "Verificações aprovadas",
+    "veraInactive": "O veraPDF não está ativo",
+    "veraInstallHint": "Depois de instalar o veraPDF, adicione o inicializador dele ao PATH ou defina a variável de ambiente <code>VERAPDF_EXECUTABLE</code> e reinicie o PickPDF.",
+    "veraUnavailable": "{{detail}} Exibindo a verificação preliminar integrada do PickPDF.",
+    "veraFailed": "Falha na validação do veraPDF: {{detail}} Exibindo a verificação preliminar integrada.",
+    "unknownValidationError": "Erro de validação desconhecido",
+    "checkFailed": "Falha na verificação: {{error}}",
+    "error": "erro",
+    "veraTitle": "Validação de padrões pelo veraPDF",
+    "veraBody": "O documento foi verificado localmente em relação a {{profile}}. Nenhum arquivo foi enviado. Um resultado de conformidade é uma constatação do validador, não uma certificação legal.",
+    "preflightTitle": "Esta é uma verificação preliminar, não uma certificação.",
+    "preflightBody": "Ela inspeciona a estrutura do documento em relação a uma base orientada ao PDF/A-2b (criptografia, incorporação de fontes, transparência, JavaScript, anexos, XFA, metadados XMP, OutputIntent, regras de anotações). Ela não valida fluxos de conteúdo, espaços de cor em relação ao OutputIntent nem a conformidade do esquema XMP",
+    "preflightBodyEnd": ".",
+    "preflightBodyEndWeb": " — use o aplicativo para desktop com veraPDF para uma validação completa.",
+    "acceptsPdf": "A verificação PDF/A aceita arquivos PDF",
+    "oneAtATime": "A verificação PDF/A funciona com um PDF por vez; usando o primeiro arquivo",
+    "introWithName": "Verifique <name/> em relação ao PDF/A-2b para arquivamento. Executado localmente — nada é enviado.",
+    "intro": "Verifique o documento aberto em relação ao PDF/A-2b para arquivamento."
+  },
+  "createPdf": {
+    "createdPages_one": "PDF de {{count}} página criado",
+    "createdPages_many": "PDF de {{count}} páginas criado",
+    "createdPages_other": "PDF de {{count}} páginas criado",
+    "downloaded": "PDF baixado",
+    "createFailed": "Não foi possível criar o PDF: {{error}}",
+    "error": "erro",
+    "converted": "{{name}} convertido",
+    "convertFailed": "Não foi possível converter {{name}}: {{error}}",
+    "unreadableFile": "arquivo ilegível",
+    "imagesAccept": "Imagens para PDF aceita arquivos PNG e JPEG",
+    "docAccepts": "Word ou texto para PDF aceita arquivos .docx, .txt e .md",
+    "noImages": "Nenhuma imagem ainda. Adicione ou solte arquivos PNG e JPEG para começar.",
+    "addImages": "Adicionar imagens",
+    "imagesDescription": "Crie um novo PDF a partir de imagens PNG ou JPEG. Tudo é convertido localmente — os arquivos nunca saem deste dispositivo.",
+    "docDescription": "Converta um documento do Word ou texto simples em PDF. Tudo é convertido localmente — os arquivos nunca saem deste dispositivo.",
+    "pageSize": "Tamanho da página",
+    "fitToImage": "Ajustar à imagem",
+    "a4Portrait": "A4 retrato",
+    "letterPortrait": "Carta retrato",
+    "download": "Baixar",
+    "creating": "Criando…",
+    "createAndOpen": "Criar e abrir",
+    "dropImages": "Solte imagens aqui",
+    "dropImagesDescription": "Adicione vários arquivos PNG ou JPEG. Cada imagem vira uma página do PDF.",
+    "chooseImages": "Escolher imagens",
+    "addMoreImages": "Adicionar mais imagens",
+    "docCardTitle": "Documento do Word ou de texto para PDF",
+    "docCardBody": "Conversão básica de arquivos .docx e .txt: títulos, parágrafos, negrito/itálico e listas são mantidos. Layouts complexos — tabelas, imagens, colunas, fontes — não são preservados. Solte um arquivo em qualquer lugar desta tela ou use o botão abaixo.",
+    "converting": "Convertendo…",
+    "chooseDoc": "Escolher arquivo .docx ou .txt"
+  },
+  "templates": {
+    "blankCreated_one": "PDF em branco criado — {{count}} página.",
+    "blankCreated_many": "PDF em branco criado — {{count}} páginas.",
+    "blankCreated_other": "PDF em branco criado — {{count}} páginas.",
+    "blankFailed": "Não foi possível criar o PDF em branco: {{error}}",
+    "error": "erro",
+    "formOpened": "{{name}} aberto — preencha os campos e depois salve.",
+    "opened": "{{name}} aberto.",
+    "createFailed": "Não foi possível criar {{name}}: {{error}}",
+    "formsLabel": "Formulários preenchíveis",
+    "formsHint": "Campos de formulário reais, prontos para preencher no editor.",
+    "documentsLabel": "Documentos",
+    "documentsHint": "Pontos de partida em branco para escrever.",
+    "title": "Novo documento",
+    "intro": "Comece em branco com um tamanho de página escolhido ou a partir de um layout pronto. Os formulários abrem com campos preenchíveis; ao salvar, suas respostas são gravadas no PDF.",
+    "blankTitle": "PDF em branco",
+    "blankDescription": "Um documento vazio para começar do zero.",
+    "pageSize": "Tamanho da página",
+    "orientation": "Orientação",
+    "portrait": "Retrato",
+    "landscape": "Paisagem",
+    "pages": "Páginas",
+    "createBlank": "Criar em branco",
+    "sizes": {
+      "letter": "Carta",
+      "legal": "Ofício",
+      "tabloid": "Tabloide"
+    },
+    "items": {
+      "invoice": {
+        "name": "Fatura",
+        "description": "Fatura de cobrança com itens e totais."
+      },
+      "job-application": {
+        "name": "Candidatura de emprego",
+        "description": "Dados do candidato, disponibilidade e experiência."
+      },
+      "feedback": {
+        "name": "Pesquisa de satisfação",
+        "description": "Notas de 1 a 5 e comentários."
+      },
+      "nda": {
+        "name": "Acordo de confidencialidade",
+        "description": "NDA mútuo com linhas de assinatura."
+      },
+      "timesheet": {
+        "name": "Folha de ponto semanal",
+        "description": "Entrada/saída diária e total de horas."
+      },
+      "letter": {
+        "name": "Carta comercial",
+        "description": "Papel timbrado e linhas de corpo para escrever."
+      },
+      "meeting-notes": {
+        "name": "Ata de reunião",
+        "description": "Pauta, discussão e itens de ação."
+      },
+      "resume": {
+        "name": "Currículo",
+        "description": "Layout de currículo limpo em uma página."
+      }
+    }
+  },
+  "fileSidebar": {
+    "files": "Arquivos",
+    "select": "Selecionar {{name}}",
+    "fileActions": "Ações do arquivo {{name}}",
+    "moveEarlier": "Mover para antes",
+    "moveLater": "Mover para depois",
+    "duplicate": "Duplicar",
+    "rotateClockwise": "Girar no sentido horário",
+    "remove": "Remover"
+  },
+  "fileCollection": {
+    "moveEarlier": "Mover {{name}} para antes",
+    "moveLater": "Mover {{name}} para depois",
+    "duplicate": "Duplicar {{name}}",
+    "rotate": "Girar {{name}} no sentido horário",
+    "remove": "Remover {{name}}",
+    "count_one": "{{count}} arquivo · arraste para reordenar",
+    "count_many": "{{count}} arquivos · arraste para reordenar",
+    "count_other": "{{count}} arquivos · arraste para reordenar",
+    "select": "Selecionar {{name}}",
+    "noPreview": "Sem visualização",
+    "dropOrBrowse": "Solte ou procure"
+  },
+  "pagePreview": {
+    "pageOf": "Página {{page, number}} / {{total, number}}"
+  },
+  "pageGrid": {
+    "page": "Página {{page, number}}",
+    "selectPage": "Selecionar página {{page, number}}"
+  }
+}

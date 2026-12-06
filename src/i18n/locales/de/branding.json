@@ -1,0 +1,282 @@
+{
+  "screen": {
+    "description": "Lassen Sie jedes Dokument so aussehen, als käme es direkt aus Ihrem Unternehmen. Richten Sie Ihr Brand-Kit einmal ein und wenden Sie es dann als Briefkopf, Deckblatt, Stempel, Unterschriftenblock oder neues Dokument an.",
+    "savePdf": "PDF speichern",
+    "proLockTitle": "Branding ist eine Pro-Funktion",
+    "proLockBody": "Richten Sie Ihr Brand-Kit ein und sehen Sie sich hier jedes Werkzeug kostenlos in der Vorschau an. Das Anwenden auf ein Dokument ist in der PickPDF-Desktop-App aus dem Mac App Store und dem Microsoft Store enthalten.",
+    "getDesktopApp": "Desktop-App holen",
+    "previewAsPro": "Vorschau als Pro (nur Entwicklung)",
+    "devPreviewUnlocked": "Pro ist durch den Schalter für die Entwicklungsvorschau freigeschaltet.",
+    "lockAgain": "Wieder sperren",
+    "tabsLabel": "Branding-Werkzeuge",
+    "couldNotApply": "Anwenden fehlgeschlagen: {{error}}",
+    "documentCreated": "Dokument erstellt",
+    "couldNotCreate": "Dokument konnte nicht erstellt werden: {{error}}",
+    "unknownError": "unbekannter Fehler"
+  },
+  "tabs": {
+    "kit": "Brand-Kit",
+    "letterhead": "Briefkopf",
+    "cover": "Deckblatt",
+    "stamp": "Stempel",
+    "signature": "Unterschriftenblock",
+    "templates": "Vorlagen",
+    "properties": "Eigenschaften"
+  },
+  "common": {
+    "lockedApply": "{{label}} (Pro)",
+    "preview": "Vorschau",
+    "updating": "Wird aktualisiert",
+    "previewUnavailable": "Vorschau nicht verfügbar: {{error}}",
+    "previousPage": "Vorherige Seite",
+    "nextPage": "Nächste Seite",
+    "pageOf": "Seite {{page, number}} / {{count, number}}",
+    "openPdfForPreview": "Öffnen Sie eine PDF, um die Vorschau zu sehen.",
+    "noDocument": "Öffnen Sie eine PDF (Titelleiste → PDF öffnen), um eine Vorschau zu sehen und {{what}}.",
+    "remove": "Entfernen",
+    "layout": "Layout",
+    "pages": "Seiten",
+    "name": "Name",
+    "title": "Titel",
+    "subject": "Betreff",
+    "closing": "Grußformel",
+    "date": "Datum",
+    "firmName": "Firmenname",
+    "todaysDate": "Heutiges Datum",
+    "logo": "Logo",
+    "allPages": "Alle Seiten",
+    "firstPageOnly": "Nur erste Seite"
+  },
+  "letterheadLayouts": {
+    "classic": {
+      "label": "Klassisch",
+      "hint": "Logo und Name links, Slogan rechts"
+    },
+    "centered": {
+      "label": "Zentriert",
+      "hint": "Logo und Name zentriert über einer Linie"
+    },
+    "band": {
+      "label": "Farbband",
+      "hint": "Ein Band in Ihrer Akzentfarbe am oberen Rand"
+    },
+    "own": {
+      "label": "Eigener",
+      "hint": "Die Briefkopfdatei, die Sie im Brand-Kit hochgeladen haben"
+    }
+  },
+  "coverLayouts": {
+    "classic": {
+      "label": "Klassisch",
+      "hint": "Akzentbalken am linken Rand"
+    },
+    "band": {
+      "label": "Farbband",
+      "hint": "Titel auf einem Block in Ihrer Akzentfarbe"
+    },
+    "minimal": {
+      "label": "Minimal",
+      "hint": "Alles zentriert, viel Weißraum"
+    }
+  },
+  "kit": {
+    "couldNotRead": "Die Datei konnte nicht gelesen werden",
+    "couldNotSave": "Das Brand-Kit konnte auf diesem Gerät nicht gespeichert werden",
+    "logoTooLarge": "Verwenden Sie ein Logo unter {{size}}",
+    "logoType": "Verwenden Sie ein PNG- oder JPEG-Logo",
+    "letterheadTooLarge": "Verwenden Sie eine Briefkopfdatei unter {{size}}",
+    "letterheadType": "Verwenden Sie einen Briefkopf als PDF, PNG oder JPEG",
+    "letterheadUnreadable": "Diese PDF konnte nicht gelesen werden. Falls sie kennwortgeschützt ist, entfernen Sie das Kennwort zuerst.",
+    "imported": "Brand-Kit importiert",
+    "couldNotImport": "Das Brand-Kit konnte nicht importiert werden",
+    "fonts": {
+      "sans": {
+        "label": "Serifenlos",
+        "hint": "Helvetica: klar und modern"
+      },
+      "serif": {
+        "label": "Serifen",
+        "hint": "Times: klassisch und förmlich"
+      }
+    },
+    "firm": {
+      "title": "Ihr Unternehmen",
+      "hint": "Einmal festlegen. Jedes Branding-Werkzeug verwendet diese Angaben, und sie bleiben auf diesem Gerät.",
+      "tagline": "Slogan",
+      "contactLine": "Kontaktzeile (Fußzeilen)",
+      "accentColor": "Akzentfarbe",
+      "typeface": "Schrift",
+      "logoAlt": "Logo",
+      "logoFile": "Logodatei",
+      "replaceLogo": "Logo ersetzen",
+      "addLogo": "Logo hinzufügen",
+      "logoFormats": "PNG oder JPEG"
+    },
+    "details": {
+      "title": "Registerangaben",
+      "hint": "Handelsregisternummer, USt-IdNr., Aufsichtsbehörde. Werden als kleine Zeile am Fuß Ihres Briefkopfs gedruckt.",
+      "label": "Bezeichnung für Angabe {{n, number}}",
+      "value": "Wert für Angabe {{n, number}}",
+      "remove": "Angabe {{n, number}} entfernen",
+      "add": "Angabe hinzufügen"
+    },
+    "ownLetterhead": {
+      "title": "Eigener Briefkopf",
+      "hint": "Haben Sie bereits einen Briefkopf von Ihrem Designer? Laden Sie ihn hoch und wählen Sie unter „Briefkopf“ und „Vorlagen“ das Layout „Eigener“. Er wird hinter die Seite gelegt, genau wie gestaltet.",
+      "file": "Briefkopfdatei",
+      "replace": "Briefkopf ersetzen",
+      "upload": "Briefkopf hochladen",
+      "added": "Briefkopf hinzugefügt",
+      "formats": "PDF (erste Seite), PNG oder JPEG",
+      "headerHeight": "Kopfzeilenhöhe (pt)",
+      "footerHeight": "Fußzeilenhöhe (pt)",
+      "heightsHelp": "Wie viel der Seite Ihr Design oben und unten belegt. Vorlagen und „Platz dafür schaffen“ halten Text aus diesen Bereichen fern. 72 pt entsprechen einem Zoll."
+    },
+    "signatory": {
+      "title": "Standard-Unterzeichner",
+      "hint": "Wird für Unterschriftenblöcke und Briefe verwendet."
+    },
+    "app": {
+      "title": "Diese App",
+      "hint": "PickPDF selbst mit der Identität Ihres Unternehmens versehen.",
+      "whiteLabel": "Mein Logo und meinen Firmennamen in der Titelleiste anzeigen",
+      "whiteLabelHint": "Ersetzt auf diesem Gerät das PickPDF-Logo oben im Fenster."
+    },
+    "share": {
+      "title": "Mit Kollegen teilen",
+      "hint": "Exportieren Sie das Kit in eine Datei und importieren Sie es auf einem anderen Computer, damit alle Dokumente einheitlich aussehen.",
+      "export": "Brand-Kit exportieren",
+      "file": "Brand-Kit-Datei",
+      "import": "Brand-Kit importieren"
+    }
+  },
+  "templates": {
+    "kinds": {
+      "letter": {
+        "label": "Brief",
+        "hint": "Ein Brief auf Ihrem Briefkopf, unterzeichnet von Ihrem Unterzeichner"
+      },
+      "invoice": {
+        "label": "Rechnung",
+        "hint": "Rechnung mit Einzelposten, Steuer und Summen"
+      },
+      "form": {
+        "label": "Ausfüllbares Formular",
+        "hint": "Ein Kundenformular zum Ausfüllen am Bildschirm"
+      }
+    },
+    "papers": {
+      "letter": "US Letter"
+    },
+    "title": "Dokumentvorlagen",
+    "hint": "Neue Dokumente auf Ihrem Briefkopf – bereit zum Bearbeiten, Unterschreiben oder Versenden.",
+    "template": "Vorlage",
+    "letterhead": "Briefkopf",
+    "paper": "Papier",
+    "letter": {
+      "title": "Brief",
+      "recipient": "Empfänger (Name und Adresse, je eine Zeile)",
+      "body": "Text (Leerzeile zwischen Absätzen)"
+    },
+    "invoice": {
+      "title": "Rechnung",
+      "number": "Rechnungsnummer",
+      "dueDate": "Fälligkeitsdatum",
+      "billTo": "Rechnungsempfänger (Name und Adresse, je eine Zeile)",
+      "description": "Beschreibung",
+      "qty": "Menge",
+      "rate": "Preis",
+      "lineDescription": "Beschreibung Position {{n, number}}",
+      "lineQuantity": "Menge Position {{n, number}}",
+      "lineRate": "Preis Position {{n, number}}",
+      "removeLine": "Position {{n, number}} entfernen",
+      "addLine": "Position hinzufügen",
+      "currency": "Währung",
+      "taxName": "Steuerbezeichnung",
+      "taxRate": "Steuersatz (%)",
+      "notes": "Hinweise (Zahlungsbedingungen, Bankverbindung)",
+      "totalDue": "Gesamtbetrag:"
+    },
+    "form": {
+      "title": "Ausfüllbares Formular",
+      "introduction": "Einleitung",
+      "fields": "Felder, eines pro Zeile",
+      "help": "Beginnen Sie eine Zeile mit <code># </code> für eine Abschnittsüberschrift oder mit <code>[ ] </code> für ein Kontrollkästchen. Beenden Sie eine Bezeichnung mit <code>+</code> für ein hohes, mehrzeiliges Feld."
+    },
+    "create": "Dokument erstellen"
+  },
+  "properties": {
+    "title": "Dokumenteigenschaften",
+    "hint": "Autor und Firma, die ein Empfänger unter „Datei → Eigenschaften“ sieht. Viele Unternehmen vergessen diese Angaben und versenden Dateien mit dem Namen einer Privatperson oder eines früheren Autors.",
+    "author": "Autor",
+    "company": "Firma",
+    "keywords": "Stichwörter (durch Kommas getrennt)",
+    "auto": "Autor und Firma automatisch festlegen",
+    "autoHint": "Immer wenn ein Branding-Werkzeug angewendet oder eine Vorlage erstellt wird.",
+    "apply": "Auf Dokument anwenden",
+    "updated": "Dokumenteigenschaften aktualisiert"
+  },
+  "letterhead": {
+    "title": "Briefkopf",
+    "hint": "Ihr Logo, Firmenname und Slogan oben auf der Seite und Ihre Kontaktzeile unten. Bearbeiten Sie sie im Brand-Kit.",
+    "makeRoom": "Platz dafür schaffen",
+    "makeRoomHint": "Verkleinert die Seite leicht, damit der Briefkopf nie einen Titel oder Text am Rand verdeckt. Für Dokumente mit schmalen Rändern.",
+    "apply": "Briefkopf anwenden",
+    "added": "Briefkopf hinzugefügt",
+    "noDocument": "Ihren Briefkopf anzuwenden"
+  },
+  "cover": {
+    "title": "Deckblatt",
+    "hint": "Eine gebrandete erste Seite für Unterlagen, Berichte und Mandantenmappen. Sie wird vor Seite 1 in derselben Seitengröße eingefügt.",
+    "subtitle": "Untertitel",
+    "preparedFor": "Erstellt für",
+    "reference": "Referenz",
+    "apply": "Deckblatt einfügen",
+    "added": "Deckblatt hinzugefügt",
+    "noDocument": "ein Deckblatt hinzuzufügen"
+  },
+  "stamp": {
+    "title": "Stempel & Wasserzeichen",
+    "hint": "Markierungen in Ihrer Akzentfarbe mit dem Namen Ihres Unternehmens.",
+    "kind": "Art der Markierung",
+    "stamp": "Stempel",
+    "stampHint": "Ein umrandeter Firmenstempel in einer Ecke",
+    "watermark": "Wasserzeichen",
+    "watermarkHint": "Blasser Text oder Ihr Logo über die Seite",
+    "wording": "Text",
+    "stampWording": "Stempeltext",
+    "custom": "Benutzerdefiniert…",
+    "customWording": "Eigener Text",
+    "position": "Position",
+    "corners": {
+      "top-right": "Oben rechts",
+      "top-left": "Oben links",
+      "bottom-right": "Unten rechts",
+      "bottom-left": "Unten links"
+    },
+    "show": "Anzeigen",
+    "watermarkContent": "Inhalt des Wasserzeichens",
+    "strength": "Stärke",
+    "opacities": {
+      "faint": "Blass",
+      "medium": "Mittel",
+      "strong": "Kräftig"
+    },
+    "applyStamp": "Stempel anwenden",
+    "applyWatermark": "Wasserzeichen anwenden",
+    "stampAdded": "Stempel hinzugefügt",
+    "watermarkAdded": "Wasserzeichen hinzugefügt",
+    "noDocument": "sie zu stempeln"
+  },
+  "signature": {
+    "title": "Unterschriftenblock",
+    "hint": "Ein einheitlicher Abschluss mit Platz für die Unterschrift. Er wird auf der in der Vorschau gezeigten Seite eingefügt.",
+    "side": "Ausrichtung",
+    "left": "Links",
+    "right": "Rechts",
+    "fromBottom": "Abstand von unten (pt)",
+    "apply": "Zu Seite {{page, number}} hinzufügen",
+    "added": "Unterschriftenblock hinzugefügt",
+    "noDocument": "einen Unterschriftenblock hinzuzufügen"
+  }
+}

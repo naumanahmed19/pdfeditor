@@ -15,6 +15,7 @@
   "editsDiscarded": "Cambios descartados",
   "pageCount_one": "{{count}} página",
   "pageCount_other": "{{count}} páginas",
+  "pageCount_many": "{{count}} páginas",
   "splitEditor": "Dividir editor",
   "openPdf": "Abrir un PDF"
 }

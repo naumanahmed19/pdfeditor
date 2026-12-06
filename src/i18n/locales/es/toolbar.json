@@ -4,33 +4,114 @@
   "editorTools": "Herramientas del editor",
   "editorToolsDescription": "Explora las herramientas de edición, marcado, formas, medición, limpieza e inserción",
   "tools": {
-    "read": { "name": "Leer", "description": "Selecciona y copia texto, y sigue enlaces" },
-    "pan": { "name": "Desplazar", "description": "Arrastra para desplazar la página" },
-    "select": { "name": "Mover / seleccionar", "description": "Selecciona y mueve anotaciones, objetos de la página o campos de formulario" },
-    "text": { "name": "Añadir texto", "description": "Coloca un nuevo cuadro de texto en la página" },
-    "edittext": { "name": "Editar texto", "description": "Reescribe el texto existente del PDF" },
-    "highlight": { "name": "Resaltar", "description": "Resalta el texto seleccionado o un área" },
-    "underline": { "name": "Subrayar texto", "description": "Subraya el texto existente del PDF" },
-    "strikeout": { "name": "Tachar texto", "description": "Tacha el texto existente del PDF" },
-    "squiggly": { "name": "Subrayado ondulado", "description": "Añade un subrayado ondulado al texto" },
-    "note": { "name": "Comentario", "description": "Añade una nota adhesiva" },
-    "ink": { "name": "Dibujo libre", "description": "Dibuja trazos a mano alzada" },
-    "mark": { "name": "Marca / cruz", "description": "Estampa una marca de verificación o una cruz" },
-    "link": { "name": "Enlace", "description": "Dibuja un área de enlace en la que se puede hacer clic" },
-    "rect": { "name": "Rectángulo", "description": "Dibuja un rectángulo" },
-    "ellipse": { "name": "Elipse", "description": "Dibuja una elipse" },
-    "line": { "name": "Línea", "description": "Dibuja una línea recta" },
-    "arrow": { "name": "Flecha", "description": "Dibuja una flecha" },
-    "polygon": { "name": "Polígono", "description": "Coloca las esquinas y pulsa Intro o haz doble clic para cerrar" },
-    "polyline": { "name": "Polilínea", "description": "Coloca los puntos y pulsa Intro o haz doble clic para terminar" },
-    "cloud": { "name": "Nube", "description": "Dibuja una nube de revisión festoneada" },
-    "callout": { "name": "Llamada", "description": "Dibuja una nota de llamada con un puntero" },
-    "measuredist": { "name": "Distancia", "description": "Mide una distancia en línea recta" },
-    "measureperim": { "name": "Perímetro", "description": "Mide a lo largo de un trazado de varios puntos" },
-    "measurearea": { "name": "Área", "description": "Mide un área cerrada" },
-    "whiteout": { "name": "Corrector", "description": "Cubre el contenido de la página con un cuadro relleno" },
-    "eraser": { "name": "Borrador", "description": "Elimina anotaciones haciendo clic o arrastrando sobre ellas" },
-    "redact": { "name": "Censurar", "description": "Marca contenido para eliminarlo de forma permanente" }
+    "read": {
+      "name": "Leer",
+      "description": "Selecciona y copia texto, y sigue enlaces"
+    },
+    "pan": {
+      "name": "Desplazar",
+      "description": "Arrastra para desplazar la página"
+    },
+    "select": {
+      "name": "Mover / seleccionar",
+      "description": "Selecciona y mueve anotaciones, objetos de la página o campos de formulario"
+    },
+    "text": {
+      "name": "Añadir texto",
+      "description": "Coloca un nuevo cuadro de texto en la página"
+    },
+    "edittext": {
+      "name": "Editar texto",
+      "description": "Reescribe el texto existente del PDF"
+    },
+    "highlight": {
+      "name": "Resaltar",
+      "description": "Resalta el texto seleccionado o un área"
+    },
+    "underline": {
+      "name": "Subrayar texto",
+      "description": "Subraya el texto existente del PDF"
+    },
+    "strikeout": {
+      "name": "Tachar texto",
+      "description": "Tacha el texto existente del PDF"
+    },
+    "squiggly": {
+      "name": "Subrayado ondulado",
+      "description": "Añade un subrayado ondulado al texto"
+    },
+    "note": {
+      "name": "Comentario",
+      "description": "Añade una nota adhesiva"
+    },
+    "ink": {
+      "name": "Dibujo libre",
+      "description": "Dibuja trazos a mano alzada"
+    },
+    "mark": {
+      "name": "Marca / cruz",
+      "description": "Estampa una marca de verificación o una cruz"
+    },
+    "link": {
+      "name": "Enlace",
+      "description": "Dibuja un área de enlace en la que se puede hacer clic"
+    },
+    "rect": {
+      "name": "Rectángulo",
+      "description": "Dibuja un rectángulo"
+    },
+    "ellipse": {
+      "name": "Elipse",
+      "description": "Dibuja una elipse"
+    },
+    "line": {
+      "name": "Línea",
+      "description": "Dibuja una línea recta"
+    },
+    "arrow": {
+      "name": "Flecha",
+      "description": "Dibuja una flecha"
+    },
+    "polygon": {
+      "name": "Polígono",
+      "description": "Coloca las esquinas y pulsa Intro o haz doble clic para cerrar"
+    },
+    "polyline": {
+      "name": "Polilínea",
+      "description": "Coloca los puntos y pulsa Intro o haz doble clic para terminar"
+    },
+    "cloud": {
+      "name": "Nube",
+      "description": "Dibuja una nube de revisión festoneada"
+    },
+    "callout": {
+      "name": "Llamada",
+      "description": "Dibuja una nota de llamada con un puntero"
+    },
+    "measuredist": {
+      "name": "Distancia",
+      "description": "Mide una distancia en línea recta"
+    },
+    "measureperim": {
+      "name": "Perímetro",
+      "description": "Mide a lo largo de un trazado de varios puntos"
+    },
+    "measurearea": {
+      "name": "Área",
+      "description": "Mide un área cerrada"
+    },
+    "whiteout": {
+      "name": "Corrector",
+      "description": "Cubre el contenido de la página con un cuadro relleno"
+    },
+    "eraser": {
+      "name": "Borrador",
+      "description": "Elimina anotaciones haciendo clic o arrastrando sobre ellas"
+    },
+    "redact": {
+      "name": "Censurar",
+      "description": "Marca contenido para eliminarlo de forma permanente"
+    }
   },
   "kinds": {
     "text": "Texto",
@@ -68,6 +149,7 @@
   "applyRedactionsDescription": "Elimina de forma permanente el texto y las imágenes bajo cada cuadro de censura; las anotaciones y los metadatos no se eliminan.",
   "applyRedactions_one": "Aplicar {{count}} censura",
   "applyRedactions_other": "Aplicar {{count}} censuras",
+  "applyRedactions_many": "Aplicar {{count}} censuras",
   "placeStampHint": "Haz clic en la página para colocar — Esc para cancelar",
   "link": "Enlace",
   "linked": "Enlazado",

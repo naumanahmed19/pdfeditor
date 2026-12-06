@@ -1,0 +1,19 @@
+{
+  "currentPdf": "현재 PDF",
+  "currentPdfTools": "현재 PDF 도구",
+  "generalTools": "일반 도구",
+  "makeSearchable": "검색 가능하게 만들기(OCR)",
+  "makeSearchableShort": "검색 가능하게",
+  "makeSearchableDescription": "스캔한 페이지에 검색 가능한 텍스트 레이어를 추가합니다.",
+  "flatten": "문서 평면화",
+  "pro": "Pro",
+  "flattenDescription": "주석과 양식 필드를 페이지 콘텐츠에 고정합니다.",
+  "documentSecurity": "문서 보안",
+  "protectDocument": "문서 보호",
+  "securityDescription": "PDF 암호 보호를 추가, 확인, 변경 또는 제거합니다.",
+  "signWithCertificate": "인증서로 서명",
+  "signWithCertificateDescription": ".p12 또는 .pfx 인증서로 이 PDF에 디지털 서명합니다.",
+  "searchTools": "도구 검색",
+  "noToolsFound": "도구를 찾을 수 없음",
+  "noToolsMatch": "“{{query}}”와(과) 일치하는 도구가 없습니다."
+}

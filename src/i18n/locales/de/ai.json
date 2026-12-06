@@ -1,0 +1,81 @@
+{
+  "title": "KI-Assistent",
+  "selectionActions": {
+    "explain": {
+      "label": "Erklären",
+      "prompt": "Erkläre diesen Text in einfachen Worten"
+    },
+    "rewrite": {
+      "label": "Umformulieren",
+      "prompt": "Formuliere diesen Text klarer und professioneller um"
+    },
+    "fixGrammar": {
+      "label": "Grammatik korrigieren",
+      "prompt": "Korrigiere Grammatik und Rechtschreibung dieses Textes; die Bedeutung muss identisch bleiben"
+    },
+    "translate": {
+      "label": "Ins Deutsche übersetzen",
+      "prompt": "Übersetze diesen Text ins Deutsche"
+    }
+  },
+  "quickActions": {
+    "summarize": {
+      "label": "Zusammenfassen",
+      "prompt": "Fasse dieses Dokument in einigen kurzen Absätzen zusammen."
+    },
+    "summarizePage": {
+      "label": "Seite zusammenfassen",
+      "prompt": "Fasse Seite {{page}} in einigen kurzen Absätzen zusammen."
+    },
+    "keyPoints": {
+      "label": "Kernpunkte",
+      "prompt": "Fasse die Kernpunkte dieses Dokuments als Aufzählung zusammen."
+    },
+    "explainPage": {
+      "label": "Seite erklären",
+      "prompt": "Erkläre in einfachen Worten, worum es auf Seite {{page}} geht."
+    }
+  },
+  "modelsAvailable_one": "{{count}} Modell verfügbar",
+  "modelsAvailable_other": "{{count}} Modelle verfügbar",
+  "notReachable": "Nicht erreichbar",
+  "preparingOcr": "OCR für Seite {{page}} wird vorbereitet…",
+  "recognizingText": "Text auf Seite {{page}} wird erkannt…",
+  "openPdfForCommands": "Öffnen Sie eine PDF, bevor Sie Anzeigebefehle verwenden.",
+  "openPdfForNavigation": "Öffnen Sie zuerst eine PDF und sagen Sie mir dann, welche Seite angezeigt werden soll.",
+  "noSuchPage_one": "Dieses Dokument hat {{count}} Seite – eine Seite {{page}} gibt es nicht.",
+  "noSuchPage_other": "Dieses Dokument hat {{count}} Seiten – eine Seite {{page}} gibt es nicht.",
+  "movedToPage": "Zu Seite {{page}} gewechselt.",
+  "zoomSet": "Zoom auf {{percent}} % gesetzt.",
+  "fittedWidth": "An Seitenbreite angepasst.",
+  "fittedPage": "Ganze Seite angepasst.",
+  "matchesFound_one": "{{count}} Treffer für „{{query}}“ gefunden und hervorgehoben.",
+  "matchesFound_other": "{{count}} Treffer für „{{query}}“ gefunden und hervorgehoben.",
+  "noMatches": "Keine Treffer für „{{query}}“ gefunden.",
+  "ocrFailed": "Die OCR konnte auf Seite {{page}} keinen Text erkennen. Prüfen Sie, ob der Scan deutlich ist und die OCR-Sprache in den Einstellungen stimmt.",
+  "requestFailed": "Anfrage fehlgeschlagen",
+  "yourApi": "Ihre API",
+  "contextTooLarge": "Das Dokument ist für das Kontextfenster dieses Modells zu groß. Fragen Sie nach einer einzelnen Seite (z. B. „Fasse Seite 3 zusammen“), verringern Sie „Dokumentkontext“ in den Einstellungen oder wechseln Sie zu einem Modell mit größerem Kontext.",
+  "checkProvider": "Prüfen Sie, ob {{provider}} läuft und das Modell „{{model}}“ verfügbar ist (Einstellungen).",
+  "responseInterrupted": "Antwort unterbrochen: {{error}}",
+  "openPdfFirst": "Öffnen Sie zuerst eine PDF",
+  "inserted": "Auf Seite {{page}} eingefügt – zum Positionieren ziehen",
+  "typing": "Assistent schreibt",
+  "askAboutSelection": "KI zu dieser Auswahl fragen",
+  "clearConversation": "Unterhaltung löschen",
+  "hideAssistant": "Assistent ausblenden",
+  "emptyWithDocument": "Fragen Sie alles zum geöffneten Dokument oder nutzen Sie eine Schnellaktion.",
+  "emptyWithoutDocument": "Öffnen Sie eine PDF, um über ihren Inhalt zu chatten, oder stellen Sie eine allgemeine Frage.",
+  "responseActions": "Aktionen für KI-Antwort",
+  "insertIntoPage": "In Seite einfügen",
+  "reportResponse": "Antwort melden",
+  "selected": "Ausgewählt: „{{text}}“",
+  "includeContext": "PDF-Kontext einbeziehen",
+  "sentToApi": " (wird an Ihre konfigurierte API gesendet)",
+  "restoringSession": "Ihre vorherige Sitzung wird wiederhergestellt…",
+  "placeholder": "Fragen Sie zum Dokument oder lassen Sie Text zum Einfügen erstellen…",
+  "model": "Modell",
+  "switchProvider": "Anbieter wechseln…",
+  "stop": "Stopp",
+  "send": "Senden"
+}

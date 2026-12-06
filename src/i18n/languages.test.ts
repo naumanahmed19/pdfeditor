@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { resolveLanguage, resolveSystemLanguage, type UiLanguage } from "./languages";
+import { resolveLanguage, resolveSystemLanguage, UI_LANGUAGES, type UiLanguage } from "./languages";
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 
@@ -26,11 +26,18 @@ describe("resolveSystemLanguage", () => {
   });
 
   it("walks the preference list in order", () => {
-    expect(resolveSystemLanguage(["ja-JP", "es-ES", "en"])).toBe("es");
+    expect(resolveSystemLanguage(["nl-NL", "es-ES", "en"])).toBe("es");
+  });
+
+  it("maps Chinese, Portuguese and other regional systems to a shipped variant", () => {
+    expect(resolveSystemLanguage(["zh-TW"])).toBe("zh-CN");
+    expect(resolveSystemLanguage(["pt-PT"])).toBe("pt-BR");
+    expect(resolveSystemLanguage(["fr-CA"])).toBe("fr");
+    expect(resolveSystemLanguage(["ja-JP"])).toBe("ja");
   });
 
   it("falls back to English for unsupported or empty lists", () => {
-    expect(resolveSystemLanguage(["ja-JP", "zh-CN"])).toBe("en");
+    expect(resolveSystemLanguage(["nl-NL", "sv-SE"])).toBe("en");
     expect(resolveSystemLanguage([])).toBe("en");
     expect(resolveSystemLanguage(undefined)).toBe("en");
   });
@@ -67,7 +74,33 @@ function flatten(tree: Tree, prefix = ""): Map<string, string> {
 }
 
 const placeholders = (s: string) =>
-  [...s.matchAll(/\{\{\s*(\w+)[^}]*\}\}|<(\w+)>/g)].map((m) => m[1] ?? m[2]).sort();
+  [...s.matchAll(/\{\{\s*(\w+)[^}]*\}\}|<(\w+)\s*\/?>/g)].map((m) => m[1] ?? m[2]).sort();
+
+const PLURAL_SUFFIX = /_(zero|one|two|few|many|other)$/;
+
+/**
+ * The keys a locale must have: English's non-plural keys as they are, and for
+ * each English plural (`x_one` / `x_other`) exactly the forms that language
+ * uses (Intl.PluralRules — what i18next selects with). Each expected key maps
+ * to the English text whose placeholders it must keep.
+ */
+function expectedKeys(source: Map<string, string>, code: string): Map<string, string> {
+  const categories = new Intl.PluralRules(code).resolvedOptions().pluralCategories;
+  const out = new Map<string, string>();
+  for (const [key, text] of source) {
+    const m = key.match(PLURAL_SUFFIX);
+    if (!m) {
+      out.set(key, text);
+      continue;
+    }
+    if (m[1] !== "other") continue;
+    const base = key.slice(0, -"_other".length);
+    for (const cat of categories) {
+      out.set(`${base}_${cat}`, source.get(`${base}_${cat}`) ?? text);
+    }
+  }
+  return out;
+}
 
 describe("locale files", () => {
   const source = flatten(loadLocale("en"));
@@ -77,17 +110,36 @@ describe("locale files", () => {
       .map((d) => [d, loadLocale(d)]),
   );
 
+  it("ships a folder for every listed language", () => {
+    expect(Object.keys(locales).sort()).toEqual(
+      UI_LANGUAGES.map((l) => l.code).filter((c) => c !== "en").sort(),
+    );
+  });
+
   for (const [code, tree] of Object.entries(locales)) {
     const target = flatten(tree);
+    const expected = expectedKeys(source, code);
 
-    it(`${code} has exactly the English keys`, () => {
-      expect([...target.keys()].sort()).toEqual([...source.keys()].sort());
+    it(`${code} has the English keys, with its own plural forms`, () => {
+      expect([...target.keys()].sort()).toEqual([...expected.keys()].sort());
     });
 
     it(`${code} keeps every placeholder and tag`, () => {
-      for (const [key, text] of source) {
-        expect(placeholders(target.get(key) ?? ""), key).toEqual(placeholders(text));
+      for (const [key, english] of expected) {
+        const text = target.get(key) ?? "";
+        const want = placeholders(english);
+        const got = placeholders(text);
+        // A singular form may spell the number out ("una página").
+        if (key.endsWith("_one")) {
+          expect(got.filter((p) => p !== "count"), key).toEqual(want.filter((p) => p !== "count"));
+        } else {
+          expect(got, key).toEqual(want);
+        }
       }
+    });
+
+    it(`${code} has no empty translations`, () => {
+      for (const [key, text] of target) expect(text.trim(), key).not.toBe("");
     });
   }
 });

@@ -1,0 +1,50 @@
+{
+  "cancel": "取消",
+  "continue": "继续",
+  "searchPlaceholder": "搜索…",
+  "password": "密码",
+  "unlock": "解锁",
+  "about": {
+    "label": "关于 PickPDF",
+    "close": "关闭“关于”对话框",
+    "versionMobile": "版本 {{version}} - 移动版",
+    "versionDesktop": "版本 {{version}} - 桌面版",
+    "versionWeb": "版本 {{version}} - 网页版",
+    "checkForUpdates": "检查更新",
+    "privacyPolicy": "隐私政策",
+    "tagline": "本地优先的 PDF 阅读器、编辑器、表单设计器和整理工具，内置本地 AI 助手。",
+    "copyright": "版权所有 {{year}} PickPDF。"
+  },
+  "update": {
+    "upToDate": "PickPDF 已是最新版本",
+    "checkFailed": "无法检查更新",
+    "checkFailedDescription": "请检查网络连接后重试。",
+    "downloading": "正在下载更新…",
+    "downloadingPercent": "正在下载更新… {{percent}}%",
+    "installing": "正在安装更新…",
+    "failed": "无法安装更新，请重试。",
+    "dialogLabel": "PickPDF {{version}} 更新可用",
+    "available": "有可用更新",
+    "currentVersion": "你当前使用的是 {{version}} 版。",
+    "installLater": "稍后安装此更新",
+    "later": "稍后",
+    "tryAgain": "重试",
+    "updateAndRestart": "更新并重启"
+  },
+  "drop": {
+    "onlyPdf": "此处只能打开 PDF 文件",
+    "skipped_other": "已跳过 {{count}} 个非 PDF 文件"
+  },
+  "sidebarViews": "侧边栏视图",
+  "viewer": {
+    "selectionHighlighted": "已高亮所选内容",
+    "selectionMarked": {
+      "underline": "已标记所选内容（下划线）",
+      "strikeout": "已标记所选内容（删除线）",
+      "squiggly": "已标记所选内容（波浪线）"
+    },
+    "annotationCopied": "已复制注释，按 Ctrl+V 粘贴"
+  },
+  "notifications": "通知",
+  "closeNotification": "关闭通知"
+}
