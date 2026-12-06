@@ -159,7 +159,7 @@ export function SettingsScreen() {
               value={languagePreference}
               onChange={(e) => setLanguagePreference(e.target.value)}
               aria-label={t("settings.language")}
-              className="h-8 w-full px-2 text-xs sm:w-72"
+              className="h-8 w-full px-2 text-xs sm:w-56"
             >
               <option value="system">
                 {t("settings.languageSystem", { language: systemLanguageName() })}
@@ -440,8 +440,8 @@ function Row({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col gap-2 border-t px-4 py-3 first:border-t-0 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
-      <div className="min-w-0">
+    <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t px-4 py-3 first:border-t-0">
+      <div className="min-w-[12rem] flex-1">
         <p className="text-sm">{title}</p>
         {description && (
           <p className={cn("pt-0.5 text-xs text-muted-foreground", descriptionClass)}>
