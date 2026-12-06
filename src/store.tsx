@@ -63,7 +63,7 @@ import {
   type EncryptRecipe,
 } from "./lib/reprotect";
 import { isHandheldDevice } from "./lib/device";
-import { isTauriMobile } from "./lib/tauri";
+import { isTauri, isTauriMobile } from "./lib/tauri";
 import { downloadBytes, uid } from "./lib/utils";
 import {
   getStoredDoc,
@@ -104,6 +104,7 @@ const THEME_KEY = "pickpdf-theme";
 const ACCENT_KEY = "pickpdf-accent";
 const SIDEBAR_OPEN_KEY = "pickpdf-sidebar-open";
 const AI_OPEN_KEY = "pickpdf-ai-open";
+const DISCOVER_OPEN_KEY = "pickpdf-discover-open";
 
 export interface PendingStamp {
   dataUrl: string;
@@ -771,6 +772,11 @@ interface AppStore {
 
   aiOpen: boolean;
   setAiOpen: (v: boolean) => void;
+  /** Right-hand "Discover" panel (news, downloads, donations). Web and
+   *  Chrome extension only; it shares the right edge with the AI panel, so
+   *  opening one closes the other. */
+  discoverOpen: boolean;
+  setDiscoverOpen: (v: boolean) => void;
   /** Queue a prompt for the AI panel (opens it); the panel sends it. */
   aiAsk: { id: string; prompt: string } | null;
   askAi: (prompt: string) => void;
@@ -1270,15 +1276,38 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [isMobile, setIsMobile] = useState(
     () => typeof window !== "undefined" && window.innerWidth < 1024,
   );
-  const [aiOpen, setAiOpenState] = useState(() =>
+  // Web and the Chrome extension open the Discover panel by default; the
+  // desktop/mobile apps keep the AI assistant as their default right panel.
+  const [discoverOpen, setDiscoverOpenState] = useState(() =>
+    !isTauri &&
     loadBooleanPreference(
-      AI_OPEN_KEY,
-      typeof window === "undefined" || window.innerWidth >= 1024,
+      DISCOVER_OPEN_KEY,
+      typeof window !== "undefined" && window.innerWidth >= 1024,
     ),
+  );
+  const [aiOpen, setAiOpenState] = useState(() =>
+    discoverOpen
+      ? false
+      : loadBooleanPreference(
+          AI_OPEN_KEY,
+          isTauri && (typeof window === "undefined" || window.innerWidth >= 1024),
+        ),
   );
   const setAiOpen = useCallback((v: boolean) => {
     setAiOpenState(v);
     localStorage.setItem(AI_OPEN_KEY, v ? "1" : "0");
+    if (v) {
+      setDiscoverOpenState(false);
+      localStorage.setItem(DISCOVER_OPEN_KEY, "0");
+    }
+  }, []);
+  const setDiscoverOpen = useCallback((v: boolean) => {
+    setDiscoverOpenState(v);
+    localStorage.setItem(DISCOVER_OPEN_KEY, v ? "1" : "0");
+    if (v) {
+      setAiOpenState(false);
+      localStorage.setItem(AI_OPEN_KEY, "0");
+    }
   }, []);
   const [sidebarOpen, setSidebarOpenState] = useState(() =>
     loadBooleanPreference(
@@ -4988,6 +5017,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
     clearSearch,
     aiOpen,
     setAiOpen,
+    discoverOpen,
+    setDiscoverOpen,
     aiAsk,
     askAi,
     sidebarOpen,

@@ -1,0 +1,39 @@
+{
+  "title": "发现",
+  "close": "关闭面板",
+  "show": "显示发现",
+  "hide": "隐藏发现",
+  "news": {
+    "title": "最新动态",
+    "new": "新"
+  },
+  "promo": {
+    "label": "精选"
+  },
+  "versions": {
+    "title": "随处使用 PickPDF",
+    "all": "查看所有下载",
+    "windows": {
+      "name": "Windows",
+      "detail": "原生桌面应用，可离线使用"
+    },
+    "mac": {
+      "name": "macOS",
+      "detail": "在 Mac App Store"
+    },
+    "linux": {
+      "name": "Linux",
+      "detail": "AppImage、.deb 和 .rpm"
+    },
+    "chrome": {
+      "name": "Chrome 扩展",
+      "detail": "在 PickPDF 中打开任意标签页的 PDF"
+    }
+  },
+  "coffee": {
+    "button": "请我喝杯咖啡",
+    "title": "让 PickPDF 保持免费",
+    "body": "PickPDF 免费、私密且无需账户。如果它为你节省了时间，一杯咖啡能帮助它一直如此。",
+    "cta": "请我喝杯咖啡"
+  }
+}

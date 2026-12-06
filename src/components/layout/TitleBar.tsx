@@ -45,7 +45,8 @@ import {
 import { Checkbox } from "../ui/checkbox";
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
 import { cn } from "../../lib/utils";
-import { isTauriDesktop, isTauriMacOS } from "../../lib/tauri";
+import { isTauri, isTauriDesktop, isTauriMacOS } from "../../lib/tauri";
+import { Compass } from "lucide-react";
 import { WindowControls } from "./WindowControls";
 import { AboutModal } from "./AboutModal";
 import { PasswordModal } from "./PasswordModal";
@@ -69,6 +70,8 @@ function TitleBarImpl() {
       activeMatch: s.activeMatch,
       activeProtected: s.activeProtected,
       aiOpen: s.aiOpen,
+      discoverOpen: s.discoverOpen,
+      setDiscoverOpen: s.setDiscoverOpen,
       applyBytesOp: s.applyBytesOp,
       clearSearch: s.clearSearch,
       closeDocument: s.closeDocument,
@@ -755,6 +758,27 @@ function TitleBarImpl() {
           <CommandIcon className="h-4 w-4" />
         </Button>
       </Tip>
+
+      {!isTauri && (
+        <Tip label={app.discoverOpen ? t("discover.hide") : t("discover.show")}>
+          <Button
+            variant="ghost"
+            size="icon"
+            className={cn(
+              "h-7 w-7",
+              app.discoverOpen && "bg-background text-foreground shadow-sm hover:bg-background",
+            )}
+            aria-label={app.discoverOpen ? t("discover.hide") : t("discover.show")}
+            onClick={() => {
+              const next = !app.discoverOpen;
+              app.setDiscoverOpen(next);
+              if (next && app.isMobile) app.setSidebarOpen(false);
+            }}
+          >
+            <Compass className="h-4 w-4" />
+          </Button>
+        </Tip>
+      )}
 
       <Tip label={app.aiOpen ? t("titlebar.hideAi") : t("titlebar.showAi")}>
         <Button
