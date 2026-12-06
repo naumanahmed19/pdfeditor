@@ -1,6 +1,7 @@
 {
   "common": {
     "needsDocument": "Open a PDF first (title bar → Open PDF) to use this tool.",
+    "choosePdf": "Choose a PDF",
     "savePdf": "Save PDF",
     "selectAll": "Select all",
     "clearSelection": "Clear selection",

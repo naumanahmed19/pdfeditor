@@ -14,6 +14,7 @@ import {
 import { toast } from "sonner";
 import { AppProvider, useApp } from "./store";
 import { ErrorBoundary } from "./components/ErrorBoundary";
+import { useToolDeepLink } from "./components/tools/useToolDeepLink";
 import { Button } from "./components/ui/button";
 import {
   Menu,
@@ -440,6 +441,7 @@ function ContentHeader() {
 
 function Shell() {
   const app = useApp();
+  useToolDeepLink(app.screen, app.setScreen, app.sessionRestoring);
 
   // Global keyboard shortcuts.
   useEffect(() => {

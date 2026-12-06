@@ -1,6 +1,7 @@
 {
   "common": {
     "needsDocument": "Abre primero un PDF (barra de título → Abrir PDF) para usar esta herramienta.",
+    "choosePdf": "Elegir un PDF",
     "savePdf": "Guardar PDF",
     "selectAll": "Seleccionar todo",
     "clearSelection": "Borrar selección",
