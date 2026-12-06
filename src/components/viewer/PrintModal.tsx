@@ -5,6 +5,7 @@ import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { Radio, RadioGroup } from "../ui/radio";
 import { parsePageRanges } from "../../lib/utils";
+import { useTranslation } from "../../i18n";
 
 type RangeMode = "all" | "current" | "custom";
 type ScaleMode = "actual" | "fit" | "custom";
@@ -15,6 +16,7 @@ type ScaleMode = "actual" | "fit" | "custom";
  * browser's native print flow via the store's `printWith`.
  */
 export function PrintModal() {
+  const { t } = useTranslation();
   const app = useApp();
   const [rangeMode, setRangeMode] = useState<RangeMode>("all");
   const [customRange, setCustomRange] = useState("");
@@ -85,28 +87,31 @@ export function PrintModal() {
             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10">
               <Printer className="h-4 w-4 text-primary" />
             </div>
-            <h2 className="text-sm font-semibold">Print</h2>
+            <h2 className="text-sm font-semibold">{t("docDialogs.print.title")}</h2>
           </div>
           <Button
             variant="ghost"
             size="icon"
             className="h-7 w-7"
             onClick={() => app.setPrintModalOpen(false)}
+            aria-label={t("docDialogs.close")}
           >
             <X className="h-4 w-4" />
           </Button>
         </div>
 
-        <p className="pb-1.5 text-xs font-medium text-muted-foreground">Pages</p>
+        <p className="pb-1.5 text-xs font-medium text-muted-foreground">{t("docDialogs.print.pages")}</p>
         <RadioGroup
           value={rangeMode}
           onValueChange={(v) => setRangeMode(v as RangeMode)}
           className="pb-4"
         >
-          <Radio value="all">All ({app.numPages})</Radio>
-          <Radio value="current">Current page ({app.currentPage + 1})</Radio>
+          <Radio value="all">{t("docDialogs.print.all", { total: app.numPages })}</Radio>
+          <Radio value="current">
+            {t("docDialogs.print.current", { page: app.currentPage + 1 })}
+          </Radio>
           <div className="flex items-center gap-2">
-            <Radio value="custom">Pages</Radio>
+            <Radio value="custom">{t("docDialogs.print.pages")}</Radio>
             <Input
               value={customRange}
               onFocus={() => setRangeMode("custom")}
@@ -117,21 +122,23 @@ export function PrintModal() {
           </div>
           {rangeMode === "custom" && (
             <p className="pl-6 text-xs text-muted-foreground">
-              {customCount > 0 ? `${customCount} page(s) selected` : "Enter valid pages"}
+              {customCount > 0
+                ? t("docDialogs.print.selected", { count: customCount })
+                : t("docDialogs.print.invalid")}
             </p>
           )}
         </RadioGroup>
 
-        <p className="pb-1.5 text-xs font-medium text-muted-foreground">Scale</p>
+        <p className="pb-1.5 text-xs font-medium text-muted-foreground">{t("docDialogs.print.scale")}</p>
         <RadioGroup
           value={scaleMode}
           onValueChange={(v) => setScaleMode(v as ScaleMode)}
           className="pb-4"
         >
-          <Radio value="fit">Fit to paper (browser default)</Radio>
-          <Radio value="actual">Actual size (100%)</Radio>
+          <Radio value="fit">{t("docDialogs.print.fit")}</Radio>
+          <Radio value="actual">{t("docDialogs.print.actual")}</Radio>
           <div className="flex items-center gap-2">
-            <Radio value="custom">Custom</Radio>
+            <Radio value="custom">{t("docDialogs.print.custom")}</Radio>
             <Input
               type="number"
               min={10}
@@ -147,7 +154,7 @@ export function PrintModal() {
 
         <div className="flex justify-end gap-2">
           <Button variant="outline" size="sm" onClick={() => app.setPrintModalOpen(false)}>
-            Cancel
+            {t("dialogs.cancel")}
           </Button>
           <Button
             size="sm"
@@ -156,7 +163,7 @@ export function PrintModal() {
             onClick={() => void submit()}
           >
             <Printer className="h-3.5 w-3.5" />
-            {busy ? "Preparing…" : "Print"}
+            {busy ? t("docDialogs.print.preparing") : t("docDialogs.print.title")}
           </Button>
         </div>
       </div>

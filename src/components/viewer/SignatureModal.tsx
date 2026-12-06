@@ -5,6 +5,7 @@ import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { cn } from "../../lib/utils";
 import { toast } from "sonner";
+import { useTranslation } from "../../i18n";
 
 type Tab = "draw" | "type" | "upload";
 
@@ -15,6 +16,7 @@ const SIG_FONTS = [
 ];
 
 export function SignatureModal() {
+  const { t } = useTranslation();
   const app = useApp();
   const [tab, setTab] = useState<Tab>("draw");
 
@@ -27,9 +29,9 @@ export function SignatureModal() {
       if (save) app.addSignature(dataUrl);
       app.setSignatureModalOpen(false);
       if (!app.pdf) {
-        toast.info("Open a PDF, then click on a page to place the signature.");
+        toast.info(t("docDialogs.signature.openPdfToPlace"));
       } else {
-        toast.info("Click on the page where you want to place the signature.");
+        toast.info(t("docDialogs.signature.clickToPlace"));
       }
     };
     img.src = dataUrl;
@@ -45,30 +47,31 @@ export function SignatureModal() {
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between pb-3">
-          <h2 className="text-sm font-semibold">Insert signature</h2>
+          <h2 className="text-sm font-semibold">{t("docDialogs.signature.title")}</h2>
           <Button
             variant="ghost"
             size="icon"
             className="h-7 w-7"
             onClick={() => app.setSignatureModalOpen(false)}
+            aria-label={t("docDialogs.close")}
           >
             <X className="h-4 w-4" />
           </Button>
         </div>
 
         <div className="inline-flex rounded-md bg-muted p-0.5">
-          {(["draw", "type", "upload"] as Tab[]).map((t) => (
+          {(["draw", "type", "upload"] as Tab[]).map((key) => (
             <button
-              key={t}
-              onClick={() => setTab(t)}
+              key={key}
+              onClick={() => setTab(key)}
               className={cn(
                 "h-7 rounded-sm px-3 text-xs font-medium capitalize transition",
-                tab === t
+                tab === key
                   ? "bg-background text-foreground shadow-sm"
                   : "text-muted-foreground",
               )}
             >
-              {t}
+              {t(`docDialogs.signature.tabs.${key}`)}
             </button>
           ))}
         </div>
@@ -82,7 +85,7 @@ export function SignatureModal() {
         {app.signatures.length > 0 && (
           <div className="pt-5">
             <p className="pb-2 text-xs font-medium text-muted-foreground">
-              Saved signatures
+              {t("docDialogs.signature.saved")}
             </p>
             <div className="grid grid-cols-3 gap-2">
               {app.signatures.map((s) => (
@@ -93,11 +96,12 @@ export function SignatureModal() {
                 >
                   <img
                     src={s.dataUrl}
-                    alt="signature"
+                    alt={t("docDialogs.signature.alt")}
                     className="h-10 w-full object-contain"
                   />
                   <button
                     className="absolute -right-1.5 -top-1.5 hidden h-5 w-5 items-center justify-center rounded-full bg-destructive text-destructive-foreground group-hover:flex"
+                    aria-label={t("docDialogs.signature.delete")}
                     onClick={(e) => {
                       e.stopPropagation();
                       app.removeSignature(s.id);
@@ -116,6 +120,7 @@ export function SignatureModal() {
 }
 
 function DrawTab({ onUse }: { onUse: (dataUrl: string, save: boolean) => void }) {
+  const { t } = useTranslation();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const drawing = useRef(false);
   const hasInk = useRef(false);
@@ -151,7 +156,7 @@ function DrawTab({ onUse }: { onUse: (dataUrl: string, save: boolean) => void })
   const use = (save: boolean) => {
     const c = canvasRef.current;
     if (!c || !hasInk.current) {
-      toast.error("Draw a signature first");
+      toast.error(t("docDialogs.signature.drawFirst"));
       return;
     }
     onUse(c.toDataURL("image/png"), save);
@@ -186,14 +191,14 @@ function DrawTab({ onUse }: { onUse: (dataUrl: string, save: boolean) => void })
       />
       <div className="flex items-center justify-between pt-3">
         <Button variant="ghost" size="sm" onClick={clear}>
-          Clear
+          {t("docDialogs.signature.clear")}
         </Button>
         <div className="flex gap-2">
           <Button variant="outline" size="sm" onClick={() => use(false)}>
-            Use once
+            {t("docDialogs.signature.useOnce")}
           </Button>
           <Button size="sm" onClick={() => use(true)}>
-            Save & use
+            {t("docDialogs.signature.saveAndUse")}
           </Button>
         </div>
       </div>
@@ -202,12 +207,13 @@ function DrawTab({ onUse }: { onUse: (dataUrl: string, save: boolean) => void })
 }
 
 function TypeTab({ onUse }: { onUse: (dataUrl: string, save: boolean) => void }) {
+  const { t } = useTranslation();
   const [name, setName] = useState("");
   const [fontIdx, setFontIdx] = useState(0);
 
   const render = (save: boolean) => {
     if (!name.trim()) {
-      toast.error("Type your name first");
+      toast.error(t("docDialogs.signature.typeFirst"));
       return;
     }
     const canvas = document.createElement("canvas");
@@ -230,7 +236,7 @@ function TypeTab({ onUse }: { onUse: (dataUrl: string, save: boolean) => void })
       <Input
         value={name}
         onChange={(e) => setName(e.target.value)}
-        placeholder="Type your full name"
+        placeholder={t("docDialogs.signature.namePlaceholder")}
       />
       <div className="flex flex-col gap-1.5">
         {SIG_FONTS.map((f, i) => (
@@ -243,16 +249,16 @@ function TypeTab({ onUse }: { onUse: (dataUrl: string, save: boolean) => void })
               fontIdx === i ? "border-foreground/60 ring-1 ring-foreground/40" : "border-border",
             )}
           >
-            {name || "Your Name"}
+            {name || t("docDialogs.signature.yourName")}
           </button>
         ))}
       </div>
       <div className="flex justify-end gap-2">
         <Button variant="outline" size="sm" onClick={() => render(false)}>
-          Use once
+          {t("docDialogs.signature.useOnce")}
         </Button>
         <Button size="sm" onClick={() => render(true)}>
-          Save & use
+          {t("docDialogs.signature.saveAndUse")}
         </Button>
       </div>
     </div>
@@ -260,15 +266,16 @@ function TypeTab({ onUse }: { onUse: (dataUrl: string, save: boolean) => void })
 }
 
 function UploadTab({ onUse }: { onUse: (dataUrl: string, save: boolean) => void }) {
+  const { t } = useTranslation();
   const [dataUrl, setDataUrl] = useState<string | null>(null);
 
   return (
     <div className="flex flex-col gap-3">
       <label className="flex h-32 cursor-pointer items-center justify-center rounded-md border-2 border-dashed bg-muted/40 text-sm text-muted-foreground hover:border-foreground/40">
         {dataUrl ? (
-          <img src={dataUrl} alt="signature" className="max-h-28 object-contain" />
+          <img src={dataUrl} alt={t("docDialogs.signature.alt")} className="max-h-28 object-contain" />
         ) : (
-          "Click to choose a PNG or JPG of your signature"
+          t("docDialogs.signature.uploadPrompt")
         )}
         <input
           type="file"
@@ -290,10 +297,10 @@ function UploadTab({ onUse }: { onUse: (dataUrl: string, save: boolean) => void 
           disabled={!dataUrl}
           onClick={() => dataUrl && onUse(dataUrl, false)}
         >
-          Use once
+          {t("docDialogs.signature.useOnce")}
         </Button>
         <Button size="sm" disabled={!dataUrl} onClick={() => dataUrl && onUse(dataUrl, true)}>
-          Save & use
+          {t("docDialogs.signature.saveAndUse")}
         </Button>
       </div>
     </div>

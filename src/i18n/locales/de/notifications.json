@@ -1,0 +1,142 @@
+{
+  "unknownError": "unbekannter Fehler",
+  "error": "Fehler",
+  "password": {
+    "required": "Kennwort erforderlich",
+    "wrongRetry": "Falsches Kennwort – versuchen Sie es erneut.",
+    "lockedTitle": "Mit PickPDF gesperrt",
+    "lockedMessage": "„{{name}}“ ist mit PickPDF gesperrt. Geben Sie das Kennwort ein, um die Datei zu öffnen.",
+    "tooManyAttempts": "Zu viele falsche Kennworteingaben"
+  },
+  "history": {
+    "discardFailed": "Verwerfen fehlgeschlagen: {{error}}"
+  },
+  "autosave": {
+    "tooLarge": "Dieses Dokument ist größer als {{size}} MB – automatisches Speichern und Wiederherstellung nach Absturz sind dafür deaktiviert.",
+    "tooLargeDescription": "Ihre Änderungen funktionieren weiterhin normal; speichern Sie, um sie zu behalten."
+  },
+  "open": {
+    "annotationsImported_one": "{{count}} Anmerkung zur Bearbeitung importiert",
+    "annotationsImported_other": "{{count}} Anmerkungen zur Bearbeitung importiert",
+    "annotationsImportedDescription": "Die Hervorhebungen, Kommentare und Formen des Dokuments sind jetzt bearbeitbare Objekte. Beim Speichern werden sie wieder als echte Anmerkungen geschrieben.",
+    "recovered": "Nicht gespeicherte Änderungen in {{name}} wiederhergestellt",
+    "recoveredDescription": "Sie sind noch nicht in der Datei auf dem Datenträger – speichern Sie, um sie zu behalten.",
+    "lockedOpened": "Mit PickPDF gesperrtes Dokument geöffnet",
+    "lockedOpenedDescription": "Beim Speichern bleibt es mit PickPDF gesperrt.",
+    "restricted": "Geschütztes Dokument – einige Aktionen sind eingeschränkt",
+    "restrictedDescription": "Nicht zulässig: {{actions}}. Mit dem Berechtigungskennwort über Datei → Dokumentsicherheit entsperren.",
+    "unlock": "Entsperren",
+    "encrypted": "Dieses Dokument ist verschlüsselt",
+    "encryptedFullAccessKept": "Sie haben alle Berechtigungen dafür. Beim Speichern bleibt es kennwortgeschützt.",
+    "encryptedFullAccess": "Sie haben alle Berechtigungen dafür.",
+    "scanned": "Dies scheint eine gescannte PDF zu sein",
+    "scannedDescription": "Führen Sie OCR aus, damit der Text durchsuchbar, auswählbar und für die KI lesbar wird.",
+    "failed": "PDF konnte nicht geöffnet werden: {{error}}",
+    "restoreTitle": "Nicht gespeicherte Änderungen wiederherstellen?",
+    "restoreMessage": "PickPDF hat Änderungen an „{{name}}“ aufbewahrt, die nie in der Datei gespeichert wurden. Möchten Sie sie wiederherstellen oder die Datei im Zustand auf dem Datenträger öffnen? Beim Öffnen vom Datenträger gehen die aufbewahrten Änderungen verloren.",
+    "restoreConfirm": "Änderungen wiederherstellen",
+    "openFromDisk": "Vom Datenträger öffnen",
+    "folderFailed": "Ordner konnte nicht geöffnet werden: {{error}}",
+    "fileFailed": "{{name}} konnte nicht geöffnet werden: {{error}}",
+    "pickerPdfDocuments": "PDF-Dokumente",
+    "fileUnavailable": "Die Datei ist nicht mehr verfügbar"
+  },
+  "recent": {
+    "removeFailed": "Das zuletzt verwendete Element konnte nicht entfernt werden",
+    "clearFailed": "Die zuletzt verwendeten Elemente konnten nicht gelöscht werden"
+  },
+  "close": {
+    "unsavedTitle": "Nicht gespeicherte Änderungen",
+    "unsavedMessage": "„{{name}}“ enthält nicht gespeicherte Änderungen. Trotzdem schließen?",
+    "closeAnyway": "Trotzdem schließen",
+    "unsavedAllMessage_one": "{{count}} Dokument enthält nicht gespeicherte Änderungen. Trotzdem alle Dokumente schließen?",
+    "unsavedAllMessage_other": "{{count}} Dokumente enthalten nicht gespeicherte Änderungen. Trotzdem alle Dokumente schließen?",
+    "closeAll": "Alle schließen"
+  },
+  "permissions": {
+    "noPrint": "Die Berechtigungen dieses Dokuments lassen kein Drucken zu.",
+    "noFillForms": "Die Berechtigungen dieses Dokuments lassen das Ausfüllen von Formularfeldern nicht zu. Mit dem Berechtigungskennwort entsperren (Datei → Dokumentsicherheit).",
+    "noChangePages": "Die Berechtigungen dieses Dokuments lassen keine Änderung der Seiten zu. Mit dem Berechtigungskennwort entsperren (Datei → Dokumentsicherheit).",
+    "noTool": "Die Berechtigungen dieses Dokuments lassen das nicht zu. Mit dem Berechtigungskennwort entsperren (Datei → Dokumentsicherheit).",
+    "noAddFields": "Die Berechtigungen dieses Dokuments lassen das Hinzufügen von Formularfeldern nicht zu. Mit dem Berechtigungskennwort entsperren (Datei → Dokumentsicherheit).",
+    "safeCopyFailed": "Es konnte keine sichere Bearbeitungskopie erstellt werden: {{error}}",
+    "unlocked": "Berechtigungen entsperrt – Vollzugriff gewährt",
+    "wrongPassword": "Falsches Berechtigungskennwort"
+  },
+  "pages": {
+    "pendingBaked": "Ausstehende Änderungen wurden zuerst im Dokument gespeichert.",
+    "opFailed": "{{label}} fehlgeschlagen: {{error}}"
+  },
+  "edit": {
+    "finishFailed": "Die PDF-Bearbeitung konnte nicht abgeschlossen werden: {{error}}"
+  },
+  "redact": {
+    "noBoxes": "Zeichnen Sie zuerst ein oder mehrere Schwärzungsfelder.",
+    "confirmTitle_one": "{{count}} Schwärzungsfeld anwenden?",
+    "confirmTitle_other": "{{count}} Schwärzungsfelder anwenden?",
+    "confirmMessage": "Dauerhaft aus dem Dokument gelöscht werden: Text unter jedem Feld (einschließlich Text in Formularfeldern), jedes Bild, das ein Feld berührt (das ganze Bild wird entfernt), und Vektorgrafiken, die vollständig in einem Feld liegen. Über jeden Bereich wird ein schwarzes Feld gezeichnet, und das Ergebnis wird überprüft, bevor es übernommen wird.\n\nNicht entfernt werden: Kommentare/Anmerkungen und Dokumentmetadaten – prüfen Sie diese separat, falls sie vertrauliche Inhalte enthalten könnten.",
+    "confirm": "Schwärzungen anwenden",
+    "done_one": "{{count}} Bereich geschwärzt – überprüft: In den geschwärzten Bereichen ist kein extrahierbarer Text und kein Bild mehr vorhanden",
+    "done_other": "{{count}} Bereiche geschwärzt – überprüft: In den geschwärzten Bereichen ist kein extrahierbarer Text und kein Bild mehr vorhanden",
+    "failedUnknown": "Schwärzen fehlgeschlagen: unbekannter Fehler",
+    "failed": "{{error}}. Das Dokument wurde NICHT geändert, und Ihre Schwärzungsfelder wurden beibehalten."
+  },
+  "save": {
+    "reprotectFailedTitle": "Schutz kann nicht erneut angewendet werden",
+    "reprotectFailedMessage": "„{{name}}“ ist kennwortgeschützt, aber das erneute Anwenden des Schutzes ist fehlgeschlagen ({{error}}). Stattdessen eine UNGESCHÜTZTE Kopie speichern?",
+    "saveUnprotected": "Ungeschützt speichern",
+    "removesProtectionTitle": "Speichern entfernt den Schutz",
+    "removesProtectionMessage": "„{{name}}“ war beim Öffnen kennwortgeschützt, und PickPDF kann diesen Schutz nicht erneut anwenden. Wenn Sie jetzt speichern, wird der Schutz aus der gespeicherten Datei entfernt. Fortfahren?",
+    "breaksSignatureTitle_one": "Speichern macht die Signatur ungültig",
+    "breaksSignatureTitle_other": "Speichern macht die Signaturen ungültig",
+    "breaksSignatureMessage_one": "„{{name}}“ enthält {{count}} digitale Signatur, die durch Ihre Änderungen ungültig wird. Andere PDF-Viewer zeigen sie in der gespeicherten Datei als ungültig an. Fortfahren?",
+    "breaksSignatureMessage_other": "„{{name}}“ enthält {{count}} digitale Signaturen, die durch Ihre Änderungen ungültig werden. Andere PDF-Viewer zeigen sie in der gespeicherten Datei als ungültig an. Fortfahren?",
+    "saveAnyway": "Trotzdem speichern",
+    "downloadCancelled": "Download abgebrochen – es wurde keine Datei geschrieben.",
+    "protectedDownloaded": "Geschützte PDF heruntergeladen",
+    "downloaded": "PDF heruntergeladen",
+    "renamedOnDisk": "In PickPDF in {{name}} umbenannt – die Datei auf dem Datenträger behält ihren ursprünglichen Namen",
+    "renamed": "In {{name}} umbenannt – gespeicherte Kopien verwenden diesen Namen",
+    "cancelled": "Speichern abgebrochen – es wurde keine Datei geschrieben.",
+    "protectedSuffix": " (geschützt)",
+    "savedMobile": "PDF gespeichert{{suffix}}",
+    "savedTo": "Gespeichert unter {{name}}{{suffix}}",
+    "pickerPdfDocument": "PDF-Dokument",
+    "copyDownloaded": "PDF-Kopie heruntergeladen{{suffix}}",
+    "copyDownloadedDescription": "Der Browser kann nicht bestätigen, dass die Datei geschrieben wurde, daher bleibt dieses Dokument als nicht gespeichert markiert.",
+    "failed": "Speichern fehlgeschlagen: {{error}} – stattdessen wird eine Kopie heruntergeladen."
+  },
+  "protect": {
+    "breaksSignatureTitle": "Schützen macht die Signatur ungültig",
+    "breaksSignatureMessage": "„{{name}}“ ist digital signiert. Durch das Hinzufügen des Schutzes wird die Datei neu geschrieben, sodass andere PDF-Viewer die Signatur als ungültig anzeigen. Fortfahren?",
+    "protectAnyway": "Trotzdem schützen",
+    "addedOnDisk": "Schutz hinzugefügt – {{name}} auf dem Datenträger erfordert jetzt das Kennwort. Die geöffnete Kopie bleibt bearbeitbar.",
+    "failed": "Schützen fehlgeschlagen: {{error}}",
+    "removed": "Schutz entfernt – speichern Sie, um die entsperrte Datei zu schreiben",
+    "removeTitle": "Schutz entfernen",
+    "removeNeedsOwner": "Geben Sie das Berechtigungskennwort (Eigentümerkennwort) ein, um den Schutz dieses Dokuments zu entfernen.",
+    "removeEnterPassword": "Geben Sie das Kennwort des Dokuments ein.",
+    "passwordNotAccepted": "Das Kennwort wurde nicht akzeptiert – versuchen Sie es erneut.",
+    "removeFailed": "Schutz entfernen fehlgeschlagen: {{error}}"
+  },
+  "ocr": {
+    "confirmTitle": "Durchsuchbar machen (OCR)",
+    "confirmMessage": "Erkennt den Text in diesem Dokument, damit Suche, Kopieren und KI damit funktionieren. Beim ersten Durchlauf pro Sprache wird ein Erkennungsmodell heruntergeladen; die Erkennung selbst läuft auf Ihrem Gerät. Rechts-nach-links- und vertikale Schriften (z. B. Arabisch, Hebräisch, Japanisch) werden eventuell weniger genau erkannt.",
+    "run": "OCR ausführen",
+    "language": "Dokumentsprache",
+    "preparingFirstRun": "OCR wird vorbereitet… (beim ersten Durchlauf wird ein Modell heruntergeladen)",
+    "preparing": "OCR wird vorbereitet…",
+    "recognizing": "Text wird erkannt – Seite {{page}} von {{total}}…",
+    "noText": "In diesem Dokument konnte kein Text erkannt werden.",
+    "complete_one": "OCR abgeschlossen – {{count, number}} Wort. Suche, Kopieren und KI funktionieren jetzt mit diesem Dokument.",
+    "complete_other": "OCR abgeschlossen – {{count, number}} Wörter. Suche, Kopieren und KI funktionieren jetzt mit diesem Dokument.",
+    "failed": "OCR fehlgeschlagen: {{error}}"
+  },
+  "search": {
+    "noReplacements": "Keine Ersetzungen vorgenommen ({{skipped}} übersprungen).",
+    "replaced": "{{n}} ersetzt.",
+    "replacedSkipped": "{{n}} ersetzt ({{skipped}} übersprungen).",
+    "replaceFailed": "Ersetzen fehlgeschlagen: {{error}}",
+    "replaceAllFailed": "Alle ersetzen fehlgeschlagen: {{error}}"
+  }
+}

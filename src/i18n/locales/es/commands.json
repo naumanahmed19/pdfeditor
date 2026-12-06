@@ -1,0 +1,94 @@
+{
+  "groups": {
+    "global": "General",
+    "document": "Herramientas de documento",
+    "sidebar": "Barra lateral y paneles",
+    "editor": "Herramientas del editor",
+    "insert": "Insertar y firmar"
+  },
+  "searchPlaceholder": "Busca herramientas, paneles y acciones…",
+  "empty": "No hay ningún comando disponible.",
+  "unavailable": "No disponible",
+  "commandFailed": "Error del comando: {{message}}",
+  "unknownError": "error desconocido",
+  "footer": {
+    "toolbar": "Barra de herramientas",
+    "sidebar": "Barra lateral",
+    "toolsMenu": "Menú de herramientas"
+  },
+  "reasons": {
+    "openPdfFirst": "Abre primero un PDF",
+    "unlockPermissions": "Desbloquea los permisos del documento",
+    "openingFolder": "Abriendo carpeta…",
+    "printingNotAllowed": "No se permite imprimir",
+    "ocrRunning": "El OCR ya está en curso"
+  },
+  "global": {
+    "openPdf": { "label": "Abrir PDF", "description": "Elige uno o varios PDF para abrir." },
+    "newTemplate": { "description": "Crea un PDF en blanco o empieza desde una plantilla." },
+    "openFolder": { "label": "Abrir carpeta de PDF", "description": "Explora una carpeta local desde la barra lateral." },
+    "save": { "label": "Guardar", "description": "Guarda el documento activo." },
+    "downloadCopy": { "label": "Descargar una copia", "description": "Exporta el PDF activo como archivo descargado." },
+    "print": { "label": "Imprimir", "description": "Abre las opciones de impresión del PDF activo." },
+    "search": { "label": "Buscar en el documento", "description": "Enfoca el cuadro de búsqueda del documento." },
+    "findReplace": { "label": "Buscar y reemplazar", "description": "Abre los controles de reemplazo de la búsqueda." },
+    "properties": { "label": "Propiedades del documento", "description": "Consulta los metadatos del PDF y la información de las páginas." },
+    "security": {
+      "label": "Seguridad del documento",
+      "protectLabel": "Proteger documento",
+      "description": "Revisa los permisos o protege este PDF."
+    },
+    "signCertificate": {
+      "label": "Firmar con certificado",
+      "description": "Firma digitalmente este PDF con un certificado .p12/.pfx."
+    },
+    "ai": {
+      "show": "Mostrar asistente de IA",
+      "hide": "Ocultar asistente de IA",
+      "description": "Muestra u oculta el panel del asistente de IA."
+    },
+    "settings": { "description": "Abre la configuración de la aplicación." },
+    "about": { "description": "Consulta la información de la aplicación." }
+  },
+  "document": {
+    "ocr": { "label": "Hacer buscable (OCR)", "description": "Añade una capa de texto buscable a las páginas escaneadas." },
+    "flatten": {
+      "label": "Acoplar documento",
+      "description": "Integra las anotaciones y los campos de formulario en el contenido de la página.",
+      "confirmTitle": "¿Acoplar el documento?",
+      "confirmMessage": "Todas las anotaciones y campos de formulario se integran de forma permanente en el contenido de la página y dejan de ser editables o rellenables. No se puede deshacer después de guardar.",
+      "confirmLabel": "Acoplar",
+      "done": "Documento acoplado"
+    }
+  },
+  "sidebar": {
+    "toggleDescription": "Muestra u oculta la barra lateral izquierda.",
+    "pages": { "label": "Panel de páginas", "description": "Muestra las miniaturas de las páginas." },
+    "outline": { "label": "Panel de esquema", "description": "Muestra o edita las entradas del esquema del PDF." },
+    "comments": { "label": "Panel de comentarios", "description": "Explora los comentarios de notas adhesivas." },
+    "attachments": { "label": "Panel de adjuntos", "description": "Consulta los archivos incrustados en el PDF." },
+    "signatures": { "label": "Panel de firmas", "description": "Verifica las firmas digitales y su validez." },
+    "objects": { "label": "Panel de objetos", "description": "Selecciona y bloquea los objetos añadidos a la página." },
+    "layers": { "label": "Panel de capas", "description": "Muestra u oculta las capas de contenido opcional (OCG)." },
+    "formBuilder": { "label": "Panel del creador de formularios", "description": "Abre la paleta de campos de formulario rellenables." }
+  },
+  "editorTools": {
+    "measuredist": "Medir distancia",
+    "measureperim": "Medir perímetro",
+    "measurearea": "Medir área"
+  },
+  "insert": {
+    "image": { "label": "Insertar imagen", "description": "Elige un PNG o JPEG y colócalo en la página." },
+    "formBuilder": {
+      "label": "Creador de formularios",
+      "closeLabel": "Cerrar el creador de formularios",
+      "description": "Diseña campos rellenables de texto, casilla, lista desplegable, fecha y firma."
+    },
+    "stamp": {
+      "label": "Sello {{label}}",
+      "description": "Coloca este sello en la página.",
+      "descriptionDated": "Coloca este sello con la fecha de hoy."
+    },
+    "signature": { "label": "Firma", "description": "Dibuja, escribe, sube o reutiliza una firma guardada." }
+  }
+}

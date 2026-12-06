@@ -21,6 +21,7 @@ import {
 } from "../ui/dialog";
 import { Select } from "../ui/select";
 import { Textarea } from "../ui/textarea";
+import { useTranslation } from "../../i18n";
 
 interface AiReportDialogProps {
   open: boolean;
@@ -39,6 +40,7 @@ export function AiReportDialog({
   model,
   sendReport = openAiReportEmail,
 }: AiReportDialogProps) {
+  const { t } = useTranslation();
   const [category, setCategory] = useState<AiReportCategory>("inappropriate");
   const [details, setDetails] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -69,11 +71,11 @@ export function AiReportDialog({
       try {
         await copyAiReport(draft);
         toast.error(
-          `Could not open your email app. The report was copied; send it to ${AI_REPORT_EMAIL}.`,
+          t("docDialogs.aiReport.copiedError", { email: AI_REPORT_EMAIL }),
         );
       } catch {
         toast.error(
-          `Could not open your email app. Please report the response to ${AI_REPORT_EMAIL}.`,
+          t("docDialogs.aiReport.openError", { email: AI_REPORT_EMAIL }),
         );
       }
     } finally {
@@ -83,41 +85,42 @@ export function AiReportDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent aria-label="Report AI response" className="max-w-md">
+      <DialogContent aria-label={t("docDialogs.aiReport.title")} className="max-w-md">
         <DialogHeader>
-          <DialogTitle>Report AI response</DialogTitle>
+          <DialogTitle>{t("docDialogs.aiReport.title")}</DialogTitle>
           <DialogDescription>
-            This opens your email app and includes the AI response plus app,
-            provider and model details. Your prompt and PDF content are not included.
+            {t("docDialogs.aiReport.description")}
           </DialogDescription>
         </DialogHeader>
 
         <div className="grid gap-4">
           <label className="grid gap-1.5 text-sm">
-            <span className="font-medium">Reason</span>
+            <span className="font-medium">{t("docDialogs.aiReport.reason")}</span>
             <Select
               value={category}
               onChange={(event) =>
                 setCategory(event.target.value as AiReportCategory)
               }
-              aria-label="Report category"
+              aria-label={t("docDialogs.aiReport.category")}
             >
               {AI_REPORT_CATEGORIES.map((option) => (
                 <option key={option.value} value={option.value}>
-                  {option.label}
+                  {t(`docDialogs.aiReport.categories.${option.value}`, {
+                    defaultValue: option.label,
+                  })}
                 </option>
               ))}
             </Select>
           </label>
 
           <label className="grid gap-1.5 text-sm">
-            <span className="font-medium">Additional details (optional)</span>
+            <span className="font-medium">{t("docDialogs.aiReport.details")}</span>
             <Textarea
               value={details}
               onChange={(event) => setDetails(event.target.value)}
               maxLength={1000}
-              placeholder="Tell us what was wrong with this response."
-              aria-label="Additional report details"
+              placeholder={t("docDialogs.aiReport.detailsPlaceholder")}
+              aria-label={t("docDialogs.aiReport.detailsAria")}
             />
           </label>
         </div>
@@ -128,10 +131,10 @@ export function AiReportDialog({
             onClick={() => onOpenChange(false)}
             disabled={submitting}
           >
-            Cancel
+            {t("dialogs.cancel")}
           </Button>
           <Button onClick={() => void submit()} disabled={submitting}>
-            {submitting ? "Opening email..." : "Continue to email"}
+            {submitting ? t("docDialogs.aiReport.opening") : t("docDialogs.aiReport.continue")}
           </Button>
         </DialogFooter>
       </DialogContent>

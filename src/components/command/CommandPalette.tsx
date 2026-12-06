@@ -55,7 +55,7 @@ import type { LucideIcon } from "lucide-react";
 import { toast } from "sonner";
 import { shallowEqual, useAppSelector } from "../../store";
 import { makeStamp, STAMPS } from "../../lib/stamps";
-import { cn } from "../../lib/utils";
+import { cn, foldSearchText } from "../../lib/utils";
 import type { Screen, ToolKind } from "../../types";
 import {
   CommandDialog,
@@ -106,6 +106,8 @@ const EDITOR_TOOLS: Array<{
   icon: LucideIcon;
   shortcut?: string;
   aliases?: string[];
+  /** Palette label key when it differs from `toolbar.tools.<key>.name`. */
+  labelKey?: string;
 }> = [
   {
     key: "read",
@@ -254,6 +256,7 @@ const EDITOR_TOOLS: Array<{
   },
   {
     key: "measuredist",
+    labelKey: "commands.editorTools.measuredist",
     label: "Measure distance",
     description: "Click two points (or drag) to measure a distance.",
     icon: Ruler,
@@ -261,6 +264,7 @@ const EDITOR_TOOLS: Array<{
   },
   {
     key: "measureperim",
+    labelKey: "commands.editorTools.measureperim",
     label: "Measure perimeter",
     description: "Click points along a path to measure its length.",
     icon: Route,
@@ -268,6 +272,7 @@ const EDITOR_TOOLS: Array<{
   },
   {
     key: "measurearea",
+    labelKey: "commands.editorTools.measurearea",
     label: "Measure area",
     description: "Click corners of a region to measure its area.",
     icon: LandPlot,
@@ -312,7 +317,7 @@ function documentScreens(t: TFunction) {
 }
 
 function normalizeSearch(value: string): string {
-  return value.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  return foldSearchText(value);
 }
 
 function acronym(value: string): string {
@@ -361,6 +366,7 @@ function CommandRow({
   command: PaletteCommand;
   onRun: (command: PaletteCommand) => void;
 }) {
+  const { t } = useTranslation();
   const Icon = command.icon;
   const disabled = !!command.disabledReason;
 
@@ -388,7 +394,7 @@ function CommandRow({
   );
 
   return command.disabledReason ? (
-    <Tip label="Unavailable" desc={command.disabledReason} side="right">
+    <Tip label={t("commands.unavailable")} desc={command.disabledReason} side="right">
       {item}
     </Tip>
   ) : (
@@ -452,8 +458,8 @@ export function CommandPalette() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  const hasPdfReason = app.pdf ? undefined : "Open a PDF first";
-  const permissionReason = "Unlock document permissions";
+  const hasPdfReason = app.pdf ? undefined : t("commands.reasons.openPdfFirst");
+  const permissionReason = t("commands.reasons.unlockPermissions");
 
   const toolReason = (tool: ToolKind): string | undefined => {
     if (!app.pdf) return hasPdfReason;
@@ -529,41 +535,49 @@ export function CommandPalette() {
   };
 
   const commands = useMemo<PaletteCommand[]>(() => {
+    // Label in the UI language; the English label stays searchable as an alias.
+    const labelled = (
+      key: string,
+      aliases: string[] = [],
+      options?: Record<string, unknown>,
+    ) => {
+      const label = t(key, { ...options });
+      const english = t(key, { ...options, lng: "en" });
+      return { label, aliases: english === label ? aliases : [...aliases, english] };
+    };
+
     const globalCommands: PaletteCommand[] = [
       {
         id: "open-pdf",
         group: "global",
-        label: "Open PDF",
-        description: "Choose one or more PDFs to open.",
+        ...labelled("commands.global.openPdf.label", ["file", "import"]),
+        description: t("commands.global.openPdf.description"),
         icon: FolderOpen,
         shortcut: "Ctrl O",
-        aliases: ["file", "import"],
         action: app.requestOpen,
       },
       {
         id: "new-template",
         group: "global",
-        label: "New from template",
-        description: "Create a blank PDF or start from a template.",
+        ...labelled("screens.templates", ["blank", "create"]),
+        description: t("commands.global.newTemplate.description"),
         icon: FilePlus2,
-        aliases: ["blank", "create"],
         action: () => goToScreen("templates"),
       },
       {
         id: "open-folder",
         group: "global",
-        label: "Open folder of PDFs",
-        description: "Browse a local folder from the sidebar.",
+        ...labelled("commands.global.openFolder.label", ["sidebar folder"]),
+        description: t("commands.global.openFolder.description"),
         icon: FolderOpen,
-        disabledReason: app.folderBusy ? "Opening folder..." : undefined,
-        aliases: ["sidebar folder"],
+        disabledReason: app.folderBusy ? t("commands.reasons.openingFolder") : undefined,
         action: app.openFolder,
       },
       {
         id: "save",
         group: "global",
-        label: "Save",
-        description: "Save the active document.",
+        ...labelled("commands.global.save.label"),
+        description: t("commands.global.save.description"),
         icon: Save,
         shortcut: "Ctrl S",
         disabledReason: hasPdfReason,
@@ -572,36 +586,34 @@ export function CommandPalette() {
       {
         id: "download-copy",
         group: "global",
-        label: "Download a copy",
-        description: "Export the active PDF as a downloaded file.",
+        ...labelled("commands.global.downloadCopy.label", ["export copy"]),
+        description: t("commands.global.downloadCopy.description"),
         icon: Download,
         disabledReason: hasPdfReason,
-        aliases: ["export copy"],
         action: app.downloadCurrent,
       },
       {
         id: "print",
         group: "global",
-        label: "Print",
-        description: "Open print options for the active PDF.",
+        ...labelled("commands.global.print.label"),
+        description: t("commands.global.print.description"),
         icon: Printer,
         shortcut: "Ctrl P",
         disabledReason:
           hasPdfReason ??
           (app.docPermissions.restricted && !app.docPermissions.print
-            ? "Printing is not allowed"
+            ? t("commands.reasons.printingNotAllowed")
             : undefined),
         action: app.printCurrent,
       },
       {
         id: "document-search",
         group: "global",
-        label: "Search document",
-        description: "Focus the document search box.",
+        ...labelled("commands.global.search.label", ["find"]),
+        description: t("commands.global.search.description"),
         icon: Search,
         shortcut: "Ctrl F",
         disabledReason: hasPdfReason,
-        aliases: ["find"],
         action: () => {
           app.setScreen("viewer");
           window.dispatchEvent(new CustomEvent("pdfwb:focus-document-search"));
@@ -610,12 +622,11 @@ export function CommandPalette() {
       {
         id: "find-replace",
         group: "global",
-        label: "Find and replace",
-        description: "Open replace controls for document search.",
+        ...labelled("commands.global.findReplace.label", ["replace"]),
+        description: t("commands.global.findReplace.description"),
         icon: CaseSensitive,
         shortcut: "Ctrl H",
         disabledReason: hasPdfReason,
-        aliases: ["replace"],
         action: () => {
           app.setScreen("viewer");
           window.dispatchEvent(new CustomEvent("pdfwb:open-replace"));
@@ -624,40 +635,50 @@ export function CommandPalette() {
       {
         id: "document-properties",
         group: "global",
-        label: "Document properties",
-        description: "View PDF metadata and page information.",
+        ...labelled("commands.global.properties.label", ["metadata"]),
+        description: t("commands.global.properties.description"),
         icon: Info,
         disabledReason: hasPdfReason,
-        aliases: ["metadata"],
         action: () => window.dispatchEvent(new CustomEvent("pdfwb:open-properties")),
       },
       {
         id: "document-security",
         group: "global",
-        label: app.activeProtected ? "Document security" : "Protect document",
-        description: "Review permissions or protect this PDF.",
+        ...labelled(
+          app.activeProtected
+            ? "commands.global.security.label"
+            : "commands.global.security.protectLabel",
+          ["password", "permissions", "lock"],
+        ),
+        description: t("commands.global.security.description"),
         icon: app.activeProtected ? LockOpen : Lock,
         disabledReason: hasPdfReason,
-        aliases: ["password", "permissions", "lock"],
         action: () => app.setSecurityModalOpen(true),
       },
       {
         id: "sign-with-certificate",
         group: "global",
-        label: "Sign with certificate",
-        description: "Digitally sign this PDF with a .p12/.pfx certificate.",
+        ...labelled("commands.global.signCertificate.label", [
+          "digital signature",
+          "certificate",
+          "pkcs",
+          "p12",
+          "pfx",
+        ]),
+        description: t("commands.global.signCertificate.description"),
         icon: FileSignature,
         disabledReason: hasPdfReason,
-        aliases: ["digital signature", "certificate", "pkcs", "p12", "pfx"],
         action: () => app.setSignModalOpen(true),
       },
       {
         id: "toggle-ai",
         group: "global",
-        label: app.aiOpen ? "Hide AI assistant" : "Show AI assistant",
-        description: "Toggle the AI assistant panel.",
+        ...labelled(app.aiOpen ? "commands.global.ai.hide" : "commands.global.ai.show", [
+          "assistant",
+          "chat",
+        ]),
+        description: t("commands.global.ai.description"),
         icon: Bot,
-        aliases: ["assistant", "chat"],
         action: () => {
           const next = !app.aiOpen;
           app.setAiOpen(next);
@@ -667,18 +688,17 @@ export function CommandPalette() {
       {
         id: "settings",
         group: "global",
-        label: "Settings",
-        description: "Open app settings.",
+        ...labelled("screens.settings"),
+        description: t("commands.global.settings.description"),
         icon: Settings,
         action: () => goToScreen("settings"),
       },
       {
         id: "about",
         group: "global",
-        label: "About PickPDF",
-        description: "View app information.",
+        ...labelled("dialogs.about.label", ["version"]),
+        description: t("commands.global.about.description"),
         icon: Info,
-        aliases: ["version"],
         action: () => window.dispatchEvent(new CustomEvent("pdfwb:open-about")),
       },
     ];
@@ -697,33 +717,31 @@ export function CommandPalette() {
       {
         id: "ocr",
         group: "document",
-        label: "Make searchable (OCR)",
-        description: "Add a searchable text layer to scanned pages.",
+        ...labelled("commands.document.ocr.label", ["scan", "searchable"]),
+        description: t("commands.document.ocr.description"),
         icon: ScanText,
-        disabledReason: hasPdfReason ?? (app.ocrBusy ? "OCR is already running" : undefined),
-        aliases: ["scan", "searchable"],
+        disabledReason:
+          hasPdfReason ?? (app.ocrBusy ? t("commands.reasons.ocrRunning") : undefined),
         action: app.runOcrText,
       },
       {
         id: "flatten",
         group: "document",
-        label: "Flatten document",
-        description: "Bake annotations and form fields into page content.",
+        ...labelled("commands.document.flatten.label", ["bake"]),
+        description: t("commands.document.flatten.description"),
         icon: Layers2,
         disabledReason: modifyReason(),
-        aliases: ["bake"],
         action: async () => {
           const ok = await app.requestConfirm({
-            title: "Flatten the document?",
-            message:
-              "All annotations and form fields are baked permanently into the page content and stop being editable or fillable. This cannot be undone after saving.",
-            confirmLabel: "Flatten",
+            title: t("commands.document.flatten.confirmTitle"),
+            message: t("commands.document.flatten.confirmMessage"),
+            confirmLabel: t("commands.document.flatten.confirmLabel"),
           });
           if (!ok) return;
           return app.applyBytesOp(async (bytes) => {
             const { flattenPdf } = await import("../../lib/pdfium");
             return flattenPdf(bytes);
-          }, "Document flattened");
+          }, t("commands.document.flatten.done"));
         },
       },
     ];
@@ -732,10 +750,11 @@ export function CommandPalette() {
       {
         id: "toggle-sidebar",
         group: "sidebar",
-        label: app.sidebarOpen ? "Hide sidebar" : "Show sidebar",
-        description: "Toggle the left sidebar.",
+        ...labelled(app.sidebarOpen ? "sidebar.hideSidebar" : "sidebar.showSidebar", [
+          "panel",
+        ]),
+        description: t("commands.sidebar.toggleDescription"),
         icon: PanelLeft,
-        aliases: ["panel"],
         action: () => {
           const next = !app.sidebarOpen;
           app.setSidebarOpen(next);
@@ -745,81 +764,73 @@ export function CommandPalette() {
       {
         id: "pages-panel",
         group: "sidebar",
-        label: "Pages panel",
-        description: "Show page thumbnails.",
+        ...labelled("commands.sidebar.pages.label", ["thumbnails"]),
+        description: t("commands.sidebar.pages.description"),
         icon: Layers2,
         disabledReason: hasPdfReason,
-        aliases: ["thumbnails"],
         action: () => openSidebarPanel("pages"),
       },
       {
         id: "outline-panel",
         group: "sidebar",
-        label: "Outline panel",
-        description: "Show or edit PDF outline entries.",
+        ...labelled("commands.sidebar.outline.label", ["bookmarks"]),
+        description: t("commands.sidebar.outline.description"),
         icon: BookOpen,
         disabledReason: hasPdfReason,
-        aliases: ["bookmarks"],
         action: () => openSidebarPanel("outline"),
       },
       {
         id: "comments-panel",
         group: "sidebar",
-        label: "Comments panel",
-        description: "Browse sticky note comments.",
+        ...labelled("commands.sidebar.comments.label", ["notes"]),
+        description: t("commands.sidebar.comments.description"),
         icon: MessageSquare,
         disabledReason: hasPdfReason,
-        aliases: ["notes"],
         action: () => openSidebarPanel("comments"),
       },
       {
         id: "attachments-panel",
         group: "sidebar",
-        label: "Attachments panel",
-        description: "View embedded files in the PDF.",
+        ...labelled("commands.sidebar.attachments.label", ["files"]),
+        description: t("commands.sidebar.attachments.description"),
         icon: Paperclip,
         disabledReason: hasPdfReason,
-        aliases: ["files"],
         action: () => openSidebarPanel("attachments"),
       },
       {
         id: "signatures-panel",
         group: "sidebar",
-        label: "Signatures panel",
-        description: "Verify digital signatures and their validity.",
+        ...labelled("commands.sidebar.signatures.label", ["digital signatures", "verify", "certificate"]),
+        description: t("commands.sidebar.signatures.description"),
         icon: FileSignature,
         disabledReason: hasPdfReason,
-        aliases: ["digital signatures", "verify", "certificate"],
         action: () => openSidebarPanel("signatures"),
       },
       {
         id: "objects-panel",
         group: "sidebar",
-        label: "Objects panel",
-        description: "Select and lock added page objects.",
+        ...labelled("commands.sidebar.objects.label", ["elements", "lock objects", "object list"]),
+        description: t("commands.sidebar.objects.description"),
         icon: Boxes,
         disabledReason: hasPdfReason,
-        aliases: ["elements", "lock objects", "object list"],
         action: () => openSidebarPanel("objects"),
       },
       {
         id: "layers-panel",
         group: "sidebar",
-        label: "Layers panel",
-        description: "Show or hide optional content layers (OCG).",
+        ...labelled("commands.sidebar.layers.label", ["ocg", "optional content", "layer visibility"]),
+        description: t("commands.sidebar.layers.description"),
         icon: Layers,
         disabledReason: hasPdfReason,
-        aliases: ["ocg", "optional content", "layer visibility"],
         action: () => openSidebarPanel("layers"),
       },
       {
         id: "form-builder-panel",
         group: "sidebar",
-        label: "Form builder panel",
-        description: "Open the fillable form field palette.",
+        ...labelled("commands.sidebar.formBuilder.label", ["forms", "fields"]),
+        description: t("commands.sidebar.formBuilder.description"),
         icon: FormInput,
         disabledReason: formReason(),
-        aliases: ["forms", "fields"],
         action: () => openSidebarPanel("form"),
       },
     ];
@@ -827,11 +838,15 @@ export function CommandPalette() {
     const editorCommands: PaletteCommand[] = EDITOR_TOOLS.map((tool) => ({
       id: `tool-${tool.key}`,
       group: "editor",
-      label: tool.label,
-      description: tool.description,
+      ...labelled(tool.labelKey ?? `toolbar.tools.${tool.key}.name`, [
+        ...(tool.aliases ?? []),
+        tool.label,
+      ]),
+      description: t(`toolbar.tools.${tool.key}.description`, {
+        defaultValue: tool.description,
+      }),
       icon: tool.icon,
       shortcut: tool.shortcut,
-      aliases: tool.aliases,
       disabledReason: toolReason(tool.key),
       action: () => activateTool(tool.key),
     }));
@@ -840,21 +855,24 @@ export function CommandPalette() {
       {
         id: "insert-image",
         group: "insert",
-        label: "Insert image",
-        description: "Choose a PNG or JPEG and place it on the page.",
+        ...labelled("commands.insert.image.label", ["photo", "picture"]),
+        description: t("commands.insert.image.description"),
         icon: ImageIcon,
         disabledReason: annotationReason(),
-        aliases: ["photo", "picture"],
         action: pickImage,
       },
       {
         id: "insert-form-builder",
         group: "insert",
-        label: app.formBuilder ? "Close form builder" : "Form builder",
-        description: "Design fillable text, checkbox, dropdown, date, and signature fields.",
+        ...labelled(
+          app.formBuilder
+            ? "commands.insert.formBuilder.closeLabel"
+            : "commands.insert.formBuilder.label",
+          ["forms", "fields"],
+        ),
+        description: t("commands.insert.formBuilder.description"),
         icon: FormInput,
         disabledReason: formReason(),
-        aliases: ["forms", "fields"],
         action: () => {
           app.setScreen("viewer");
           app.setFormBuilder(!app.formBuilder);
@@ -863,13 +881,15 @@ export function CommandPalette() {
       ...STAMPS.map((stamp) => ({
         id: `stamp-${stamp.label.toLowerCase().replace(/\s+/g, "-")}`,
         group: "insert" as const,
-        label: `${stamp.label} stamp`,
+        // The stamp word itself is drawn into the PDF, so it stays English.
+        ...labelled("commands.insert.stamp.label", ["rubber stamp", stamp.label], {
+          label: stamp.label,
+        }),
         description: stamp.withDate
-          ? "Place this stamp with today's date."
-          : "Place this stamp on the page.",
+          ? t("commands.insert.stamp.descriptionDated")
+          : t("commands.insert.stamp.description"),
         icon: Stamp,
         disabledReason: annotationReason(),
-        aliases: ["rubber stamp", stamp.label],
         action: () => {
           const { dataUrl, aspect } = makeStamp(stamp);
           app.setScreen("viewer");
@@ -880,11 +900,10 @@ export function CommandPalette() {
       {
         id: "signature",
         group: "insert",
-        label: "Signature",
-        description: "Draw, type, upload, or reuse a saved signature.",
+        ...labelled("commands.insert.signature.label", ["sign"]),
+        description: t("commands.insert.signature.description"),
         icon: Signature,
         disabledReason: annotationReason(),
-        aliases: ["sign"],
         action: () => {
           app.setScreen("viewer");
           app.setSignatureModalOpen(true);
@@ -909,11 +928,12 @@ export function CommandPalette() {
     () =>
       GROUPS.map((group) => ({
         ...group,
+        heading: t(`commands.groups.${group.id}`, { defaultValue: group.heading }),
         items: commands.filter(
           (command) => command.group === group.id && !command.disabledReason,
         ),
       })).filter((group) => group.items.length > 0),
-    [commands],
+    [commands, t],
   );
 
   const runCommand = (command: PaletteCommand) => {
@@ -921,7 +941,9 @@ export function CommandPalette() {
     setOpen(false);
     Promise.resolve(command.action()).catch((err) => {
       toast.error(
-        `Command failed: ${err instanceof Error ? err.message : "unknown error"}`,
+        t("commands.commandFailed", {
+          message: err instanceof Error ? err.message : t("commands.unknownError"),
+        }),
       );
     });
   };
@@ -948,9 +970,9 @@ export function CommandPalette() {
   return (
     <>
       <CommandDialog open={open} onOpenChange={setOpen} filter={commandFilter}>
-        <CommandInput placeholder="Search tools, panels, and actions..." />
+        <CommandInput placeholder={t("commands.searchPlaceholder")} />
         <CommandList className="max-h-[min(70vh,34rem)]">
-          <CommandEmpty>No available command.</CommandEmpty>
+          <CommandEmpty>{t("commands.empty")}</CommandEmpty>
           {visibleCommandGroups.map((group, index) => {
             return (
               <div key={group.id}>
@@ -969,11 +991,11 @@ export function CommandPalette() {
           })}
         </CommandList>
         <div className="flex h-8 items-center justify-center gap-2 border-t px-3 text-[11px] text-muted-foreground">
-          <span>Toolbar</span>
+          <span>{t("commands.footer.toolbar")}</span>
           <span className="h-1 w-1 rounded-full bg-muted-foreground/50" />
-          <span>Sidebar</span>
+          <span>{t("commands.footer.sidebar")}</span>
           <span className="h-1 w-1 rounded-full bg-muted-foreground/50" />
-          <span>Tools menu</span>
+          <span>{t("commands.footer.toolsMenu")}</span>
         </div>
       </CommandDialog>
       <input

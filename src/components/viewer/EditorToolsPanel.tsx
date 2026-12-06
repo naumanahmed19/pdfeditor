@@ -13,6 +13,7 @@ import { cn } from "../../lib/utils";
 import { shallowEqual, useAppSelector } from "../../store";
 import type { ToolKind } from "../../types";
 import { Input } from "../ui/input";
+import { useTranslation } from "../../i18n";
 import {
   EDITOR_TOOL_GROUPS,
   EDITOR_TOOLS,
@@ -132,6 +133,7 @@ function ToolGroup({
 }
 
 export function EditorToolsPanel() {
+  const { t } = useTranslation();
   const imageRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
   const [openGroups, setOpenGroups] = useState(DEFAULT_OPEN_GROUPS);
@@ -176,18 +178,18 @@ export function EditorToolsPanel() {
     () => [
       {
         id: "image",
-        name: "Image",
-        description: "Place a PNG or JPEG on the page",
+        name: t("editor.toolsPanel.image.name"),
+        description: t("editor.toolsPanel.image.description"),
         icon: ImageIcon,
-        aliases: ["photo", "picture"],
+        aliases: ["photo", "picture", "Image", "Place a PNG or JPEG on the page"],
         onSelect: () => imageRef.current?.click(),
       },
       {
         id: "form",
-        name: "Form builder",
-        description: "Design fillable fields and tab order",
+        name: t("editor.toolsPanel.form.name"),
+        description: t("editor.toolsPanel.form.description"),
         icon: FormInput,
-        aliases: ["fields"],
+        aliases: ["fields", "Form builder", "Design fillable fields and tab order"],
         active: app.formBuilder,
         onSelect: () => {
           app.setScreen("viewer");
@@ -197,10 +199,10 @@ export function EditorToolsPanel() {
       },
       {
         id: "signature",
-        name: "Signature",
-        description: "Draw, type, upload, or reuse a signature",
+        name: t("editor.toolsPanel.signature.name"),
+        description: t("editor.toolsPanel.signature.description"),
         icon: Signature,
-        aliases: ["sign"],
+        aliases: ["sign", "Signature", "Draw, type, upload, or reuse a signature"],
         onSelect: () => {
           app.setSignatureModalOpen(true);
           closeOnMobile();
@@ -208,12 +210,17 @@ export function EditorToolsPanel() {
       },
       ...STAMPS.map((stamp) => ({
         id: `stamp-${stamp.label}`,
-        name: `${stamp.label} stamp`,
+        // The stamp word itself is drawn into the PDF, so it stays as-is.
+        name: t("editor.toolsPanel.stamp.name", { label: stamp.label }),
         description: stamp.withDate
-          ? "Place this stamp with today's date"
-          : "Place this stamp on the page",
+          ? t("editor.toolsPanel.stamp.withDate")
+          : t("editor.toolsPanel.stamp.description"),
         icon: Stamp,
-        aliases: ["rubber stamp"],
+        aliases: [
+          "rubber stamp",
+          `${stamp.label} stamp`,
+          stamp.withDate ? "Place this stamp with today's date" : "Place this stamp on the page",
+        ],
         active: false,
         onSelect: () => {
           const { dataUrl, aspect } = makeStamp(stamp);
@@ -224,12 +231,22 @@ export function EditorToolsPanel() {
         },
       })),
     ],
-    [app.formBuilder, app.isMobile],
+    [app.formBuilder, app.isMobile, t],
   );
 
+  // Translated names/descriptions, with the English ones kept searchable.
+  const tools = EDITOR_TOOLS.map((tool) => ({
+    ...tool,
+    name: t(`toolbar.tools.${tool.key}.name`, { defaultValue: tool.name }),
+    description: t(`toolbar.tools.${tool.key}.description`, {
+      defaultValue: tool.description,
+    }),
+    aliases: [...(tool.aliases ?? []), tool.name, tool.description],
+  }));
   const visibleGroups = EDITOR_TOOL_GROUPS.map((group) => ({
     ...group,
-    tools: EDITOR_TOOLS.filter(
+    label: t(`editor.toolsPanel.groups.${group.id}`, { defaultValue: group.label }),
+    tools: tools.filter(
       (tool) => tool.group === group.id && matchesSearch(tool, normalizedQuery),
     ),
   }));
@@ -248,8 +265,8 @@ export function EditorToolsPanel() {
           <Input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search editor tools"
-            aria-label="Search editor tools"
+            placeholder={t("editor.toolsPanel.search")}
+            aria-label={t("editor.toolsPanel.search")}
             className="h-8 bg-background pl-8 text-xs"
           />
         </div>
@@ -258,7 +275,7 @@ export function EditorToolsPanel() {
       <div className="scrollbar-soft min-h-0 flex-1 overflow-y-auto pb-3">
         {resultCount === 0 ? (
           <p className="px-4 py-8 text-center text-xs text-muted-foreground">
-            No editor tools match “{query.trim()}”.
+            {t("editor.toolsPanel.noResults", { query: query.trim() })}
           </p>
         ) : (
           <>
@@ -292,7 +309,7 @@ export function EditorToolsPanel() {
               );
             })}
             <ToolGroup
-              label="Insert"
+              label={t("editor.toolsPanel.groups.insert")}
               count={visibleInsertActions.length}
               open={normalizedQuery ? visibleInsertActions.length > 0 : openGroups.insert}
               onToggle={() =>

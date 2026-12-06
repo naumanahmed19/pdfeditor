@@ -1,0 +1,94 @@
+{
+  "groups": {
+    "global": "Général",
+    "document": "Outils de document",
+    "sidebar": "Panneau latéral et volets",
+    "editor": "Outils d'édition",
+    "insert": "Insertion et signature"
+  },
+  "searchPlaceholder": "Rechercher des outils, des volets et des actions…",
+  "empty": "Aucune commande disponible.",
+  "unavailable": "Indisponible",
+  "commandFailed": "Échec de la commande : {{message}}",
+  "unknownError": "erreur inconnue",
+  "footer": {
+    "toolbar": "Barre d'outils",
+    "sidebar": "Panneau latéral",
+    "toolsMenu": "Menu Outils"
+  },
+  "reasons": {
+    "openPdfFirst": "Ouvrez d'abord un PDF",
+    "unlockPermissions": "Déverrouillez les autorisations du document",
+    "openingFolder": "Ouverture du dossier…",
+    "printingNotAllowed": "L'impression n'est pas autorisée",
+    "ocrRunning": "L'OCR est déjà en cours"
+  },
+  "global": {
+    "openPdf": { "label": "Ouvrir un PDF", "description": "Choisir un ou plusieurs PDF à ouvrir." },
+    "newTemplate": { "description": "Créer un PDF vierge ou partir d'un modèle." },
+    "openFolder": { "label": "Ouvrir un dossier de PDF", "description": "Parcourir un dossier local depuis le panneau latéral." },
+    "save": { "label": "Enregistrer", "description": "Enregistrer le document actif." },
+    "downloadCopy": { "label": "Télécharger une copie", "description": "Exporter le PDF actif sous forme de fichier téléchargé." },
+    "print": { "label": "Imprimer", "description": "Ouvrir les options d'impression du PDF actif." },
+    "search": { "label": "Rechercher dans le document", "description": "Placer le curseur dans la zone de recherche du document." },
+    "findReplace": { "label": "Rechercher et remplacer", "description": "Ouvrir les options de remplacement de la recherche." },
+    "properties": { "label": "Propriétés du document", "description": "Afficher les métadonnées du PDF et les informations sur les pages." },
+    "security": {
+      "label": "Sécurité du document",
+      "protectLabel": "Protéger le document",
+      "description": "Vérifier les autorisations ou protéger ce PDF."
+    },
+    "signCertificate": {
+      "label": "Signer avec un certificat",
+      "description": "Signer numériquement ce PDF avec un certificat .p12/.pfx."
+    },
+    "ai": {
+      "show": "Afficher l'assistant IA",
+      "hide": "Masquer l'assistant IA",
+      "description": "Afficher ou masquer le volet de l'assistant IA."
+    },
+    "settings": { "description": "Ouvrir les paramètres de l'application." },
+    "about": { "description": "Afficher les informations sur l'application." }
+  },
+  "document": {
+    "ocr": { "label": "Rendre interrogeable (OCR)", "description": "Ajouter une couche de texte interrogeable aux pages numérisées." },
+    "flatten": {
+      "label": "Aplatir le document",
+      "description": "Intégrer les annotations et les champs de formulaire au contenu des pages.",
+      "confirmTitle": "Aplatir le document ?",
+      "confirmMessage": "Toutes les annotations et tous les champs de formulaire sont intégrés définitivement au contenu des pages et ne sont plus modifiables ni remplissables. Cette opération est irréversible après l'enregistrement.",
+      "confirmLabel": "Aplatir",
+      "done": "Document aplati"
+    }
+  },
+  "sidebar": {
+    "toggleDescription": "Afficher ou masquer le panneau latéral gauche.",
+    "pages": { "label": "Volet Pages", "description": "Afficher les miniatures des pages." },
+    "outline": { "label": "Volet Signets", "description": "Afficher ou modifier les signets du PDF." },
+    "comments": { "label": "Volet Commentaires", "description": "Parcourir les commentaires sous forme de notes." },
+    "attachments": { "label": "Volet Pièces jointes", "description": "Afficher les fichiers incorporés dans le PDF." },
+    "signatures": { "label": "Volet Signatures", "description": "Vérifier les signatures numériques et leur validité." },
+    "objects": { "label": "Volet Objets", "description": "Sélectionner et verrouiller les objets ajoutés aux pages." },
+    "layers": { "label": "Volet Calques", "description": "Afficher ou masquer les calques de contenu facultatif (OCG)." },
+    "formBuilder": { "label": "Volet Création de formulaires", "description": "Ouvrir la palette des champs de formulaire à remplir." }
+  },
+  "editorTools": {
+    "measuredist": "Mesurer une distance",
+    "measureperim": "Mesurer un périmètre",
+    "measurearea": "Mesurer une surface"
+  },
+  "insert": {
+    "image": { "label": "Insérer une image", "description": "Choisir une image PNG ou JPEG et la placer sur la page." },
+    "formBuilder": {
+      "label": "Création de formulaires",
+      "closeLabel": "Fermer la création de formulaires",
+      "description": "Concevoir des champs à remplir : texte, case à cocher, liste déroulante, date et signature."
+    },
+    "stamp": {
+      "label": "Tampon {{label}}",
+      "description": "Placer ce tampon sur la page.",
+      "descriptionDated": "Placer ce tampon avec la date du jour."
+    },
+    "signature": { "label": "Signature", "description": "Dessiner, saisir, importer ou réutiliser une signature enregistrée." }
+  }
+}

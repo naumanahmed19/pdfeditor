@@ -1,0 +1,28 @@
+{
+  "close": "Schließen",
+  "commandPalette": "Befehlspalette",
+  "color": {
+    "valueLabel": "{{label}}: {{value}}",
+    "none": "keine",
+    "noColor": "Keine Farbe",
+    "custom": "Benutzerdefiniert",
+    "customColor": "Benutzerdefinierte Farbe",
+    "pick": "Farbe auswählen"
+  },
+  "combobox": {
+    "placeholder": "Auswählen…",
+    "searchPlaceholder": "Suchen…",
+    "empty": "Keine Optionen gefunden.",
+    "useCustom": "Eigenen Wert verwenden"
+  },
+  "window": {
+    "minimize": "Minimieren",
+    "maximize": "Maximieren",
+    "restore": "Wiederherstellen"
+  },
+  "errorBoundary": {
+    "title": "Etwas ist schiefgelaufen",
+    "reload": "App neu laden",
+    "continue": "Trotzdem fortfahren"
+  }
+}

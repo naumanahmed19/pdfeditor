@@ -1,0 +1,59 @@
+{
+  "whiteoutWarning": {
+    "title": "El corrector oculta el texto, no lo elimina",
+    "description": "El texto cubierto sigue dentro del PDF guardado y se puede seleccionar o extraer. No uses el corrector para censurar información confidencial."
+  },
+  "link": {
+    "unset": "Enlace — haz clic para definir un destino",
+    "page": "Ir a la página {{page}}",
+    "email": "Enviar correo a {{email}}",
+    "phone": "Llamar a {{phone}}"
+  },
+  "layer": {
+    "setLength": "{{length}} — define la longitud…"
+  },
+  "note": {
+    "markerColor": "Color del marcador",
+    "delete": "Eliminar comentario",
+    "placeholder": "Escribe un comentario…"
+  },
+  "item": {
+    "stampAlt": "sello",
+    "discardMessage": "Los cambios en este cuadro de texto no se han guardado.",
+    "startTyping": "Empieza a escribir aquí…",
+    "done": "Listo",
+    "cancelEditing": "Cancelar edición de texto",
+    "overlaps": "Se superpone al contenido de la página",
+    "resizeEdge": {
+      "n": "Redimensionar borde superior del texto",
+      "e": "Redimensionar borde derecho del texto",
+      "s": "Redimensionar borde inferior del texto",
+      "w": "Redimensionar borde izquierdo del texto"
+    },
+    "dragToRotate": "Arrastra para girar",
+    "rotateSnap": "Mayús ajusta a 15°"
+  },
+  "lock": {
+    "allowChanges": "Permitir cambios de nuevo",
+    "preventChanges": "Evitar cambios accidentales"
+  },
+  "reader": {
+    "fit": "Ajustar"
+  },
+  "pageView": {
+    "wordSpaces": "espacios entre palabras",
+    "readTextFailed": "No se pudo leer el texto de esta página para editarlo.",
+    "undrawable": "No se puede guardar este texto: a la fuente del PDF le faltan los caracteres nuevos y ninguna fuente de sustitución puede dibujar el resto de la línea. Usa un cuadro de texto.",
+    "cannotReflow": "Estos saltos de línea no se pueden reajustar entre estilos de párrafo mixtos ni al cambiar la fuente o el tamaño en la misma edición.",
+    "pastBottom": "Esta edición empujaría el párrafo más allá del final de la página.",
+    "overlapTitle": "El texto ajustado se superpone al contenido",
+    "overlapMessage": "El texto ajustado se superpondría al contenido existente de la página. ¿Mantener la superposición, o cancelar y acortar o redimensionar el texto?",
+    "keepOverlap": "Mantener superposición",
+    "keepEditing": "Seguir editando",
+    "substituteFont": "Se usó una fuente parecida porque «{{font}}» no contiene {{chars}}.",
+    "editFailed": "No se pudo editar este texto en su sitio — usa la herramienta Texto para superponer una corrección.",
+    "discardTitle": "¿Descartar los cambios de texto?",
+    "discardMessage": "Los cambios en este texto no se han guardado.",
+    "discard": "Descartar"
+  }
+}

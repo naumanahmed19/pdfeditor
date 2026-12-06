@@ -79,5 +79,10 @@
     "title": "Word o texto a PDF",
     "menuLabel": "Word o texto a PDF…",
     "description": "Convierte un archivo .docx o de texto sin formato en PDF."
+  },
+  "bulkfill": {
+    "title": "Rellenar desde hoja de cálculo",
+    "menuLabel": "Rellenar desde hoja de cálculo…",
+    "description": "Rellena un formulario muchas veces: un PDF por cada fila de la hoja de cálculo."
   }
 }

@@ -1,0 +1,127 @@
+{
+  "style": {
+    "presets": "プリセット",
+    "presetsFor": "{{label}}のプリセット",
+    "fontFamily": "フォント",
+    "fontSize": "フォントサイズ",
+    "bold": "太字",
+    "italic": "斜体",
+    "underline": "下線",
+    "strikethrough": "取り消し線",
+    "alignLeft": "左揃え",
+    "alignCenter": "中央揃え",
+    "alignRight": "右揃え",
+    "spacing": "行間と文字間隔",
+    "lineHeight": "行間",
+    "letterSpacing": "文字間隔",
+    "none": "なし",
+    "textColor": "文字の色",
+    "paragraphFormat": "段落の書式",
+    "normal": "標準",
+    "heading": "見出し {{level}}",
+    "bulletList": "箇条書き",
+    "numberedList": "番号付きリスト",
+    "decreaseIndent": "インデントを減らす",
+    "increaseIndent": "インデントを増やす",
+    "colorValue": "色 {{color}}",
+    "customColor": "カスタムの色",
+    "strokeSize": "線 {{size}}",
+    "strokeWidth": "線の太さ",
+    "noBorder": "枠線なし",
+    "fill": "塗りつぶし",
+    "fillColor": "塗りつぶしの色"
+  },
+  "inline": {
+    "newCharsMayFallback_other": "新しい文字「{{chars}}」は、保存時に {{font}} が使われる場合があります。",
+    "originalCantDraw": "元のフォントでは「{{chars}}」を描画できません。保存時は {{font}} が使われます。",
+    "hintMultiline": "Enter で改行 · Ctrl+Enter で保存 · Esc でキャンセル",
+    "hintSingleLine": "Enter で保存 · Esc でキャンセル",
+    "committedPreview": "確定したPDFテキストのプレビュー",
+    "editPdfText": "PDFのテキストを編集",
+    "done": "完了",
+    "resizeWidth": "テキストの幅を変更",
+    "widthPt": "幅 {{width}} pt",
+    "overlaps": "ページの内容と重なっています"
+  },
+  "align": {
+    "left": "左端揃え",
+    "centerH": "左右中央揃え",
+    "right": "右端揃え",
+    "top": "上端揃え",
+    "centerV": "上下中央揃え",
+    "bottom": "下端揃え",
+    "distributeH": "左右に均等配置",
+    "distributeV": "上下に均等配置"
+  },
+  "link": {
+    "properties": "リンクのプロパティ",
+    "delete": "リンクを削除",
+    "goToPage": "{{page}}ページへ移動",
+    "targets": {
+      "url": "外部URLへのリンク",
+      "email": "メールアドレスへのリンク",
+      "phone": "電話番号へのリンク",
+      "page": "文書内のページへのリンク"
+    }
+  },
+  "object": {
+    "changeColor": "色を変更",
+    "kinds": {
+      "text": "テキスト",
+      "image": "画像",
+      "path": "図形"
+    },
+    "stroke": "線",
+    "width": "太さ",
+    "replaceImage": "画像を置換",
+    "replaceImageDescription": "位置とサイズは維持されます",
+    "delete": "オブジェクトを削除",
+    "deleteFailed": "オブジェクトを削除できませんでした。",
+    "moveFailed": "オブジェクトを移動できませんでした。",
+    "editFailed": "オブジェクトを編集できませんでした。",
+    "restyleFailed": "オブジェクトのスタイルを変更できませんでした。",
+    "imageReplaced": "画像を置換しました"
+  },
+  "toolsPanel": {
+    "search": "エディターツールを検索",
+    "noResults": "「{{query}}」に一致するエディターツールはありません。",
+    "groups": {
+      "basic": "基本",
+      "text": "テキスト",
+      "markup": "マークアップ",
+      "shapes": "図形",
+      "measure": "計測",
+      "cleanup": "クリーンアップ",
+      "insert": "挿入"
+    },
+    "image": {
+      "name": "画像",
+      "description": "PNG または JPEG をページに配置"
+    },
+    "form": {
+      "name": "フォームビルダー",
+      "description": "入力可能なフィールドとタブ順序をデザイン"
+    },
+    "signature": {
+      "name": "署名",
+      "description": "署名を手書き、入力、アップロード、または再利用"
+    },
+    "stamp": {
+      "name": "{{label}} スタンプ",
+      "withDate": "今日の日付付きでこのスタンプを配置",
+      "description": "このスタンプをページに配置"
+    }
+  },
+  "calibrate": {
+    "enterLength": "描画した線の実際の長さを入力してください。",
+    "noLength": "較正用の線に長さがありません — もう一度描画してください。",
+    "done": "較正しました: 1 pt = {{scale}} {{unit}}。新規および既存の計測値は {{unit}} で表示されます。",
+    "title": "計測の較正",
+    "description": "描画した線はページ上で {{length}} です。実際の長さを入力して、文書の縮尺を設定します。",
+    "lineIs": "この線の長さ",
+    "lengthPlaceholder": "長さ",
+    "knownLength": "既知の長さ",
+    "unit": "単位",
+    "setScale": "縮尺を設定"
+  }
+}

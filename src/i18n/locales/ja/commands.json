@@ -1,0 +1,94 @@
+{
+  "groups": {
+    "global": "全般",
+    "document": "文書ツール",
+    "sidebar": "サイドバーとパネル",
+    "editor": "エディターツール",
+    "insert": "挿入と署名"
+  },
+  "searchPlaceholder": "ツール、パネル、操作を検索...",
+  "empty": "使用できるコマンドはありません。",
+  "unavailable": "使用不可",
+  "commandFailed": "コマンドが失敗しました: {{message}}",
+  "unknownError": "不明なエラー",
+  "footer": {
+    "toolbar": "ツールバー",
+    "sidebar": "サイドバー",
+    "toolsMenu": "ツールメニュー"
+  },
+  "reasons": {
+    "openPdfFirst": "先にPDFを開いてください",
+    "unlockPermissions": "文書の権限のロックを解除してください",
+    "openingFolder": "フォルダーを開いています...",
+    "printingNotAllowed": "印刷は許可されていません",
+    "ocrRunning": "OCR はすでに実行中です"
+  },
+  "global": {
+    "openPdf": { "label": "PDFを開く", "description": "開くPDFを1つ以上選択します。" },
+    "newTemplate": { "description": "空白のPDFを作成するか、テンプレートから始めます。" },
+    "openFolder": { "label": "PDFのフォルダーを開く", "description": "ローカルのフォルダーをサイドバーで参照します。" },
+    "save": { "label": "保存", "description": "アクティブな文書を保存します。" },
+    "downloadCopy": { "label": "コピーをダウンロード", "description": "アクティブなPDFをファイルとしてダウンロードします。" },
+    "print": { "label": "印刷", "description": "アクティブなPDFの印刷オプションを開きます。" },
+    "search": { "label": "文書を検索", "description": "文書の検索ボックスにフォーカスします。" },
+    "findReplace": { "label": "検索と置換", "description": "文書検索の置換コントロールを開きます。" },
+    "properties": { "label": "文書のプロパティ", "description": "PDFのメタデータとページ情報を表示します。" },
+    "security": {
+      "label": "文書のセキュリティ",
+      "protectLabel": "文書を保護",
+      "description": "権限を確認するか、このPDFを保護します。"
+    },
+    "signCertificate": {
+      "label": "証明書で署名",
+      "description": ".p12/.pfx 証明書でこのPDFにデジタル署名します。"
+    },
+    "ai": {
+      "show": "AIアシスタントを表示",
+      "hide": "AIアシスタントを隠す",
+      "description": "AIアシスタントのパネルの表示を切り替えます。"
+    },
+    "settings": { "description": "アプリの設定を開きます。" },
+    "about": { "description": "アプリの情報を表示します。" }
+  },
+  "document": {
+    "ocr": { "label": "検索可能にする (OCR)", "description": "スキャンしたページに検索可能なテキストレイヤーを追加します。" },
+    "flatten": {
+      "label": "文書をフラット化",
+      "description": "注釈とフォームフィールドをページの内容に統合します。",
+      "confirmTitle": "文書をフラット化しますか？",
+      "confirmMessage": "すべての注釈とフォームフィールドがページの内容に恒久的に統合され、編集や入力ができなくなります。保存後は元に戻せません。",
+      "confirmLabel": "フラット化",
+      "done": "文書をフラット化しました"
+    }
+  },
+  "sidebar": {
+    "toggleDescription": "左サイドバーの表示を切り替えます。",
+    "pages": { "label": "ページパネル", "description": "ページのサムネールを表示します。" },
+    "outline": { "label": "しおりパネル", "description": "PDFのしおりを表示または編集します。" },
+    "comments": { "label": "コメントパネル", "description": "付箋のコメントを参照します。" },
+    "attachments": { "label": "添付ファイルパネル", "description": "PDFに埋め込まれたファイルを表示します。" },
+    "signatures": { "label": "署名パネル", "description": "デジタル署名とその有効性を検証します。" },
+    "objects": { "label": "オブジェクトパネル", "description": "追加したページオブジェクトを選択・ロックします。" },
+    "layers": { "label": "レイヤーパネル", "description": "オプションコンテンツのレイヤー (OCG) を表示または非表示にします。" },
+    "formBuilder": { "label": "フォームビルダーパネル", "description": "入力可能なフォームフィールドのパレットを開きます。" }
+  },
+  "editorTools": {
+    "measuredist": "距離を計測",
+    "measureperim": "周囲長を計測",
+    "measurearea": "面積を計測"
+  },
+  "insert": {
+    "image": { "label": "画像を挿入", "description": "PNG または JPEG を選んでページに配置します。" },
+    "formBuilder": {
+      "label": "フォームビルダー",
+      "closeLabel": "フォームビルダーを閉じる",
+      "description": "入力可能なテキスト、チェックボックス、ドロップダウン、日付、署名のフィールドをデザインします。"
+    },
+    "stamp": {
+      "label": "{{label}} スタンプ",
+      "description": "このスタンプをページに配置します。",
+      "descriptionDated": "今日の日付付きでこのスタンプを配置します。"
+    },
+    "signature": { "label": "署名", "description": "署名を手書き、入力、アップロード、または保存済みの署名を再利用します。" }
+  }
+}

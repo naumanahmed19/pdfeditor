@@ -2,12 +2,14 @@ import { useEffect, useState } from "react";
 import { Minus, Square, Copy, X } from "lucide-react";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { Tip } from "../ui/tooltip";
+import { useTranslation } from "../../i18n";
 
 /**
  * Custom min/maximize/close buttons for the frameless (decorations: false)
  * Tauri window. Only rendered inside the desktop shell — see isTauri.
  */
 export function WindowControls() {
+  const { t } = useTranslation();
   const [maximized, setMaximized] = useState(false);
 
   useEffect(() => {
@@ -26,11 +28,11 @@ export function WindowControls() {
 
   return (
     <div className="flex h-full items-center">
-      <WinButton title="Minimize" onClick={() => void win().minimize()}>
+      <WinButton title={t("ui.window.minimize")} onClick={() => void win().minimize()}>
         <Minus className="h-4 w-4" strokeWidth={2} />
       </WinButton>
       <WinButton
-        title={maximized ? "Restore" : "Maximize"}
+        title={maximized ? t("ui.window.restore") : t("ui.window.maximize")}
         onClick={() => void win().toggleMaximize()}
       >
         {maximized ? (
@@ -39,7 +41,7 @@ export function WindowControls() {
           <Square className="h-3 w-3" strokeWidth={2} />
         )}
       </WinButton>
-      <WinButton title="Close" danger onClick={() => void win().close()}>
+      <WinButton title={t("ui.close")} danger onClick={() => void win().close()}>
         <X className="h-4 w-4" strokeWidth={2} />
       </WinButton>
     </div>

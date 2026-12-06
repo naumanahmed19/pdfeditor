@@ -1,0 +1,149 @@
+{
+  "unknownError": "errore sconosciuto",
+  "error": "errore",
+  "password": {
+    "required": "Password richiesta",
+    "wrongRetry": "Password errata: riprova.",
+    "lockedTitle": "Bloccato da PickPDF",
+    "lockedMessage": "«{{name}}» è bloccato da PickPDF. Inserisci la password per aprirlo.",
+    "tooManyAttempts": "Troppi tentativi con password errata"
+  },
+  "history": {
+    "discardFailed": "Impossibile scartare: {{error}}"
+  },
+  "autosave": {
+    "tooLarge": "Questo documento supera i {{size}} MB: salvataggio automatico e ripristino dopo un arresto anomalo sono disattivati.",
+    "tooLargeDescription": "Le modifiche funzionano normalmente; salva per conservarle."
+  },
+  "open": {
+    "annotationsImported_one": "{{count}} annotazione importata per la modifica",
+    "annotationsImported_many": "{{count}} annotazioni importate per la modifica",
+    "annotationsImported_other": "{{count}} annotazioni importate per la modifica",
+    "annotationsImportedDescription": "Evidenziazioni, commenti e forme del documento sono ora oggetti modificabili. Al salvataggio vengono riscritti come annotazioni vere e proprie.",
+    "recovered": "Modifiche non salvate recuperate in {{name}}",
+    "recoveredDescription": "Non sono ancora nel file su disco: salva per conservarle.",
+    "lockedOpened": "Aperto un documento bloccato da PickPDF",
+    "lockedOpenedDescription": "Il salvataggio lo manterrà bloccato da PickPDF.",
+    "restricted": "Documento protetto: alcune azioni sono limitate",
+    "restrictedDescription": "Non consentito: {{actions}}. Sblocca con la password per le autorizzazioni da File → Sicurezza documento.",
+    "unlock": "Sblocca",
+    "encrypted": "Questo documento è crittografato",
+    "encryptedFullAccessKept": "Disponi di tutte le autorizzazioni. Il salvataggio lo mantiene protetto da password.",
+    "encryptedFullAccess": "Disponi di tutte le autorizzazioni.",
+    "scanned": "Sembra un PDF scansionato",
+    "scannedDescription": "Esegui l'OCR per rendere il testo ricercabile, selezionabile e leggibile dall'IA.",
+    "failed": "Impossibile aprire il PDF: {{error}}",
+    "restoreTitle": "Ripristinare le modifiche non salvate?",
+    "restoreMessage": "PickPDF ha conservato modifiche a «{{name}}» mai salvate nel file. Ripristinarle o aprire il file così com'è su disco? Aprendo da disco le modifiche conservate andranno perse.",
+    "restoreConfirm": "Ripristina modifiche",
+    "openFromDisk": "Apri da disco",
+    "folderFailed": "Impossibile aprire la cartella: {{error}}",
+    "fileFailed": "Impossibile aprire {{name}}: {{error}}",
+    "pickerPdfDocuments": "Documenti PDF",
+    "fileUnavailable": "Il file non è più disponibile"
+  },
+  "recent": {
+    "removeFailed": "Impossibile rimuovere l'elemento recente",
+    "clearFailed": "Impossibile cancellare gli elementi recenti"
+  },
+  "close": {
+    "unsavedTitle": "Modifiche non salvate",
+    "unsavedMessage": "«{{name}}» contiene modifiche non salvate. Chiuderlo comunque?",
+    "closeAnyway": "Chiudi comunque",
+    "unsavedAllMessage_one": "{{count}} documento contiene modifiche non salvate. Chiudere comunque tutti i documenti?",
+    "unsavedAllMessage_many": "{{count}} documenti contengono modifiche non salvate. Chiudere comunque tutti i documenti?",
+    "unsavedAllMessage_other": "{{count}} documenti contengono modifiche non salvate. Chiudere comunque tutti i documenti?",
+    "closeAll": "Chiudi tutto"
+  },
+  "permissions": {
+    "noPrint": "Le autorizzazioni di questo documento non consentono la stampa.",
+    "noFillForms": "Le autorizzazioni di questo documento non consentono la compilazione dei campi modulo. Sblocca con la password per le autorizzazioni (File → Sicurezza documento).",
+    "noChangePages": "Le autorizzazioni di questo documento non consentono di modificarne le pagine. Sblocca con la password per le autorizzazioni (File → Sicurezza documento).",
+    "noTool": "Le autorizzazioni di questo documento non consentono questa operazione. Sblocca con la password per le autorizzazioni (File → Sicurezza documento).",
+    "noAddFields": "Le autorizzazioni di questo documento non consentono di aggiungere campi modulo. Sblocca con la password per le autorizzazioni (File → Sicurezza documento).",
+    "safeCopyFailed": "Impossibile creare una copia di modifica sicura: {{error}}",
+    "unlocked": "Autorizzazioni sbloccate: accesso completo concesso",
+    "wrongPassword": "Password per le autorizzazioni errata"
+  },
+  "pages": {
+    "pendingBaked": "Le modifiche in sospeso sono state prima salvate nel documento.",
+    "opFailed": "{{label}} non riuscito: {{error}}"
+  },
+  "edit": {
+    "finishFailed": "Impossibile completare la modifica del PDF: {{error}}"
+  },
+  "redact": {
+    "noBoxes": "Disegna prima uno o più riquadri di oscuramento.",
+    "confirmTitle_one": "Applicare {{count}} riquadro di oscuramento?",
+    "confirmTitle_many": "Applicare {{count}} riquadri di oscuramento?",
+    "confirmTitle_other": "Applicare {{count}} riquadri di oscuramento?",
+    "confirmMessage": "Eliminati definitivamente dal documento: il testo sotto ogni riquadro (incluso il testo dei campi modulo), qualsiasi immagine toccata da un riquadro (viene rimossa l'intera immagine) e la grafica vettoriale interamente contenuta in un riquadro. Su ogni area viene disegnato un riquadro nero e il risultato viene verificato prima di essere mantenuto.\n\nNon rimossi: commenti/annotazioni e metadati del documento; controllali separatamente se possono contenere informazioni sensibili.",
+    "confirm": "Applica oscuramenti",
+    "done_one": "{{count}} area oscurata: verificato, nelle aree oscurate non resta testo o immagine estraibile",
+    "done_many": "{{count}} aree oscurate: verificato, nelle aree oscurate non resta testo o immagine estraibile",
+    "done_other": "{{count}} aree oscurate: verificato, nelle aree oscurate non resta testo o immagine estraibile",
+    "failedUnknown": "Oscuramento non riuscito: errore sconosciuto",
+    "failed": "{{error}}. Il documento NON è stato modificato e i riquadri di oscuramento sono stati mantenuti."
+  },
+  "save": {
+    "reprotectFailedTitle": "Impossibile riapplicare la protezione",
+    "reprotectFailedMessage": "«{{name}}» è protetto da password, ma non è stato possibile riapplicare la protezione ({{error}}). Salvare invece una copia NON PROTETTA?",
+    "saveUnprotected": "Salva senza protezione",
+    "removesProtectionTitle": "Il salvataggio rimuove la protezione",
+    "removesProtectionMessage": "«{{name}}» era protetto da password quando è stato aperto e PickPDF non può riapplicare quella protezione. Salvando ora la protezione verrà rimossa dal file salvato. Continuare?",
+    "breaksSignatureTitle_one": "Il salvataggio invalida la firma",
+    "breaksSignatureTitle_many": "Il salvataggio invalida le firme",
+    "breaksSignatureTitle_other": "Il salvataggio invalida le firme",
+    "breaksSignatureMessage_one": "«{{name}}» contiene {{count}} firma digitale che le tue modifiche invalideranno. Gli altri visualizzatori PDF la mostreranno come non valida nel file salvato. Continuare?",
+    "breaksSignatureMessage_many": "«{{name}}» contiene {{count}} firme digitali che le tue modifiche invalideranno. Gli altri visualizzatori PDF le mostreranno come non valide nel file salvato. Continuare?",
+    "breaksSignatureMessage_other": "«{{name}}» contiene {{count}} firme digitali che le tue modifiche invalideranno. Gli altri visualizzatori PDF le mostreranno come non valide nel file salvato. Continuare?",
+    "saveAnyway": "Salva comunque",
+    "downloadCancelled": "Download annullato: nessun file è stato scritto.",
+    "protectedDownloaded": "PDF protetto scaricato",
+    "downloaded": "PDF scaricato",
+    "renamedOnDisk": "Rinominato in {{name}} in PickPDF: il file su disco mantiene il nome originale",
+    "renamed": "Rinominato in {{name}}: le copie salvate useranno questo nome",
+    "cancelled": "Salvataggio annullato: nessun file è stato scritto.",
+    "protectedSuffix": " (protetto)",
+    "savedMobile": "PDF salvato{{suffix}}",
+    "savedTo": "Salvato in {{name}}{{suffix}}",
+    "pickerPdfDocument": "Documento PDF",
+    "copyDownloaded": "Copia del PDF scaricata{{suffix}}",
+    "copyDownloadedDescription": "Il browser non può confermare che il file sia stato scritto, quindi questo documento resta non salvato.",
+    "failed": "Salvataggio non riuscito: {{error}}. Viene scaricata una copia."
+  },
+  "protect": {
+    "breaksSignatureTitle": "La protezione invalida la firma",
+    "breaksSignatureMessage": "«{{name}}» è firmato digitalmente. L'aggiunta della protezione riscrive il file, quindi gli altri visualizzatori PDF mostreranno la firma come non valida. Continuare?",
+    "protectAnyway": "Proteggi comunque",
+    "addedOnDisk": "Protezione aggiunta: {{name}} su disco ora richiede la password. La copia aperta resta modificabile.",
+    "failed": "Protezione non riuscita: {{error}}",
+    "removed": "Protezione rimossa: salva per scrivere il file sbloccato",
+    "removeTitle": "Rimuovi protezione",
+    "removeNeedsOwner": "Inserisci la password per le autorizzazioni (proprietario) per rimuovere la protezione di questo documento.",
+    "removeEnterPassword": "Inserisci la password del documento.",
+    "passwordNotAccepted": "La password non è stata accettata: riprova.",
+    "removeFailed": "Rimozione della protezione non riuscita: {{error}}"
+  },
+  "ocr": {
+    "confirmTitle": "Rendi ricercabile (OCR)",
+    "confirmMessage": "Riconosce il testo di questo documento per abilitare ricerca, copia e IA. La prima esecuzione per ogni lingua scarica un modello di riconoscimento; il riconoscimento vero e proprio avviene sul tuo dispositivo. Le scritture da destra a sinistra e verticali (ad es. arabo, ebraico, giapponese) potrebbero risultare meno precise.",
+    "run": "Esegui OCR",
+    "language": "Lingua del documento",
+    "preparingFirstRun": "Preparazione dell'OCR… (la prima esecuzione scarica un modello)",
+    "preparing": "Preparazione dell'OCR…",
+    "recognizing": "Riconoscimento del testo: pagina {{page}} di {{total}}…",
+    "noText": "Non è stato possibile riconoscere alcun testo in questo documento.",
+    "complete_one": "OCR completato: {{count, number}} parola. Ricerca, copia e IA ora funzionano su questo documento.",
+    "complete_many": "OCR completato: {{count, number}} parole. Ricerca, copia e IA ora funzionano su questo documento.",
+    "complete_other": "OCR completato: {{count, number}} parole. Ricerca, copia e IA ora funzionano su questo documento.",
+    "failed": "OCR non riuscito: {{error}}"
+  },
+  "search": {
+    "noReplacements": "Nessuna sostituzione effettuata ({{skipped}} ignorate).",
+    "replaced": "Sostituite: {{n}}.",
+    "replacedSkipped": "Sostituite: {{n}} ({{skipped}} ignorate).",
+    "replaceFailed": "Sostituzione non riuscita: {{error}}",
+    "replaceAllFailed": "Sostituisci tutto non riuscito: {{error}}"
+  }
+}

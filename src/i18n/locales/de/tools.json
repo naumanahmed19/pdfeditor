@@ -79,5 +79,10 @@
     "title": "Word oder Text in PDF",
     "menuLabel": "Word oder Text in PDF…",
     "description": "Eine .docx- oder Textdatei in eine PDF umwandeln."
+  },
+  "bulkfill": {
+    "title": "Aus Tabelle ausfüllen",
+    "menuLabel": "Aus Tabelle ausfüllen…",
+    "description": "Ein Formular mehrfach ausfüllen: eine PDF pro Tabellenzeile."
   }
 }

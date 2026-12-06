@@ -1,0 +1,59 @@
+{
+  "whiteoutWarning": {
+    "title": "Il bianchetto nasconde il testo, non lo rimuove",
+    "description": "Il testo coperto resta nel PDF salvato e può essere selezionato o estratto. Non usare il bianchetto per oscurare informazioni riservate."
+  },
+  "link": {
+    "unset": "Collegamento: fai clic per impostare una destinazione",
+    "page": "Vai a pagina {{page}}",
+    "email": "Scrivi a {{email}}",
+    "phone": "Chiama {{phone}}"
+  },
+  "layer": {
+    "setLength": "{{length}}: imposta lunghezza…"
+  },
+  "note": {
+    "markerColor": "Colore indicatore",
+    "delete": "Elimina commento",
+    "placeholder": "Scrivi un commento…"
+  },
+  "item": {
+    "stampAlt": "timbro",
+    "discardMessage": "Le modifiche a questa casella di testo non sono state salvate.",
+    "startTyping": "Inizia a scrivere qui…",
+    "done": "Fine",
+    "cancelEditing": "Annulla la modifica del testo",
+    "overlaps": "Si sovrappone al contenuto della pagina",
+    "resizeEdge": {
+      "n": "Ridimensiona il bordo superiore del testo",
+      "e": "Ridimensiona il bordo destro del testo",
+      "s": "Ridimensiona il bordo inferiore del testo",
+      "w": "Ridimensiona il bordo sinistro del testo"
+    },
+    "dragToRotate": "Trascina per ruotare",
+    "rotateSnap": "Maiusc blocca a scatti di 15°"
+  },
+  "lock": {
+    "allowChanges": "Consenti di nuovo le modifiche",
+    "preventChanges": "Impedisci modifiche accidentali"
+  },
+  "reader": {
+    "fit": "Adatta"
+  },
+  "pageView": {
+    "wordSpaces": "spazi tra le parole",
+    "readTextFailed": "Impossibile leggere il testo di questa pagina per la modifica.",
+    "undrawable": "Impossibile salvare questo testo: nel carattere del PDF mancano i nuovi caratteri e nessun carattere sostitutivo può rappresentare il resto della riga. Usa invece una casella di testo.",
+    "cannotReflow": "Queste interruzioni di riga non possono essere ridistribuite tra paragrafi con stili diversi o mentre si cambiano carattere o dimensione nella stessa modifica.",
+    "pastBottom": "Questa modifica spingerebbe il paragrafo oltre il fondo della pagina.",
+    "overlapTitle": "Il testo a capo si sovrappone al contenuto della pagina",
+    "overlapMessage": "Il testo mandato a capo si sovrapporrebbe al contenuto esistente della pagina. Mantenere la sovrapposizione, oppure annullare e accorciare o ridimensionare il testo?",
+    "keepOverlap": "Mantieni sovrapposizione",
+    "keepEditing": "Continua a modificare",
+    "substituteFont": "È stato usato un carattere simile perché «{{font}}» non contiene {{chars}}.",
+    "editFailed": "Impossibile modificare questo testo sul posto: usa lo strumento Testo per sovrapporre una correzione.",
+    "discardTitle": "Scartare le modifiche al testo?",
+    "discardMessage": "Le modifiche a questo testo non sono state salvate.",
+    "discard": "Scarta"
+  }
+}

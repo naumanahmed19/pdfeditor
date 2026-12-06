@@ -1,0 +1,129 @@
+{
+  "style": {
+    "presets": "Stili predefiniti",
+    "presetsFor": "Stili predefiniti: {{label}}",
+    "fontFamily": "Tipo di carattere",
+    "fontSize": "Dimensione carattere",
+    "bold": "Grassetto",
+    "italic": "Corsivo",
+    "underline": "Sottolineato",
+    "strikethrough": "Barrato",
+    "alignLeft": "Allinea a sinistra",
+    "alignCenter": "Allinea al centro",
+    "alignRight": "Allinea a destra",
+    "spacing": "Interlinea e spaziatura caratteri",
+    "lineHeight": "Interlinea",
+    "letterSpacing": "Spaziatura caratteri",
+    "none": "Nessuno",
+    "textColor": "Colore testo",
+    "paragraphFormat": "Formato paragrafo",
+    "normal": "Normale",
+    "heading": "Titolo {{level}}",
+    "bulletList": "Elenco puntato",
+    "numberedList": "Elenco numerato",
+    "decreaseIndent": "Riduci rientro",
+    "increaseIndent": "Aumenta rientro",
+    "colorValue": "Colore {{color}}",
+    "customColor": "Colore personalizzato",
+    "strokeSize": "Contorno {{size}}",
+    "strokeWidth": "Spessore contorno",
+    "noBorder": "Nessun bordo",
+    "fill": "Riempimento",
+    "fillColor": "Colore riempimento"
+  },
+  "inline": {
+    "newCharsMayFallback_one": "Il nuovo carattere «{{chars}}» potrebbe usare {{font}} al salvataggio.",
+    "newCharsMayFallback_many": "I nuovi caratteri «{{chars}}» potrebbero usare {{font}} al salvataggio.",
+    "newCharsMayFallback_other": "I nuovi caratteri «{{chars}}» potrebbero usare {{font}} al salvataggio.",
+    "originalCantDraw": "Il carattere originale non può rappresentare «{{chars}}»; al salvataggio verrà usato {{font}}.",
+    "hintMultiline": "Invio aggiunge una riga · Ctrl+Invio salva · Esc annulla",
+    "hintSingleLine": "Invio salva · Esc annulla",
+    "committedPreview": "Anteprima del testo PDF confermato",
+    "editPdfText": "Modifica testo PDF",
+    "done": "Fine",
+    "resizeWidth": "Ridimensiona la larghezza del testo",
+    "widthPt": "Larghezza {{width}} pt",
+    "overlaps": "Si sovrappone al contenuto della pagina"
+  },
+  "align": {
+    "left": "Allinea bordi sinistri",
+    "centerH": "Allinea centri orizzontali",
+    "right": "Allinea bordi destri",
+    "top": "Allinea bordi superiori",
+    "centerV": "Allinea centri verticali",
+    "bottom": "Allinea bordi inferiori",
+    "distributeH": "Distribuisci orizzontalmente",
+    "distributeV": "Distribuisci verticalmente"
+  },
+  "link": {
+    "properties": "Proprietà collegamento",
+    "delete": "Elimina collegamento",
+    "goToPage": "Vai a pagina {{page}}",
+    "targets": {
+      "url": "Collegamento a URL esterno",
+      "email": "Collegamento a indirizzo email",
+      "phone": "Collegamento a numero di telefono",
+      "page": "Collegamento a pagina interna"
+    }
+  },
+  "object": {
+    "changeColor": "Cambia colore",
+    "kinds": {
+      "text": "Testo",
+      "image": "Immagine",
+      "path": "Forma"
+    },
+    "stroke": "Contorno",
+    "width": "Spessore",
+    "replaceImage": "Sostituisci immagine",
+    "replaceImageDescription": "Mantiene posizione e dimensioni",
+    "delete": "Elimina oggetto",
+    "deleteFailed": "Impossibile eliminare l'oggetto.",
+    "moveFailed": "Impossibile spostare l'oggetto.",
+    "editFailed": "Impossibile modificare l'oggetto.",
+    "restyleFailed": "Impossibile cambiare lo stile dell'oggetto.",
+    "imageReplaced": "Immagine sostituita"
+  },
+  "toolsPanel": {
+    "search": "Cerca strumenti di modifica",
+    "noResults": "Nessuno strumento di modifica corrisponde a «{{query}}».",
+    "groups": {
+      "basic": "Di base",
+      "text": "Testo",
+      "markup": "Marcatura",
+      "shapes": "Forme",
+      "measure": "Misura",
+      "cleanup": "Pulizia",
+      "insert": "Inserisci"
+    },
+    "image": {
+      "name": "Immagine",
+      "description": "Inserisci un PNG o JPEG nella pagina"
+    },
+    "form": {
+      "name": "Generatore di moduli",
+      "description": "Progetta campi compilabili e ordine di tabulazione"
+    },
+    "signature": {
+      "name": "Firma",
+      "description": "Disegna, digita, carica o riutilizza una firma"
+    },
+    "stamp": {
+      "name": "Timbro {{label}}",
+      "withDate": "Inserisci questo timbro con la data di oggi",
+      "description": "Inserisci questo timbro nella pagina"
+    }
+  },
+  "calibrate": {
+    "enterLength": "Inserisci la lunghezza reale della linea tracciata.",
+    "noLength": "La linea di calibrazione ha lunghezza zero: tracciala di nuovo.",
+    "done": "Calibrato: 1 pt = {{scale}} {{unit}}. Le misure nuove ed esistenti sono ora espresse in {{unit}}.",
+    "title": "Calibra misure",
+    "description": "La linea tracciata misura {{length}} sulla pagina. Inserisci la sua lunghezza reale per impostare la scala del documento.",
+    "lineIs": "Questa linea misura",
+    "lengthPlaceholder": "lunghezza",
+    "knownLength": "Lunghezza nota",
+    "unit": "Unità",
+    "setScale": "Imposta scala"
+  }
+}

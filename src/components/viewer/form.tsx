@@ -23,6 +23,7 @@ import { ToggleGroup, ToggleGroupItem } from "../ui/toggle-group";
 import { Tip } from "../ui/tooltip";
 import { canMoveExistingFormField } from "../../lib/selectionPolicy";
 import { isDoublePress, type PressPoint } from "../../lib/doublePress";
+import { useTranslation } from "../../i18n";
 
 interface FormFieldSpec {
   key: string;
@@ -425,11 +426,12 @@ function FormatTextField({
   style?: React.CSSProperties;
   onChange: (v: string) => void;
 }) {
+  const { t } = useTranslation();
   const [focused, setFocused] = useState(false);
   const error = fieldValueError(format, value);
   const display = focused ? value : formatFieldValue(format, value);
   return (
-    <Tip label="Invalid value" desc={error} disabled={!error}>
+    <Tip label={t("forms.field.invalidValue")} desc={error} disabled={!error}>
       <input
         type="text"
         value={display}
@@ -619,6 +621,7 @@ function FieldDesigner({
   scale: number;
 }) {
   const app = useApp();
+  const { t } = useTranslation();
   const key = fieldOpKey(field, pageIndex);
   const base = {
     key,
@@ -652,7 +655,7 @@ function FieldDesigner({
     targetPage = pageIndex,
   ) => {
     if (source.spec.radioButton) {
-      toast.info("Radio-group duplication is not supported yet.");
+      toast.info(t("forms.field.radioDuplicateUnsupported"));
       return false;
     }
     const copy = existingFieldToFormField(
@@ -787,14 +790,14 @@ function FieldDesigner({
           rect: rectRef.current,
           spec: existingFieldSpec(field),
         };
-        toast.success("Form field copied - Ctrl+V to paste");
+        toast.success(t("forms.field.copied"));
         return;
       }
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "v") {
         if (!existingFieldClipboard) return;
         e.preventDefault();
         e.stopImmediatePropagation();
-        if (addFieldCopy(existingFieldClipboard)) toast.success("Form field pasted");
+        if (addFieldCopy(existingFieldClipboard)) toast.success(t("forms.field.pasted"));
         return;
       }
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "d") {
@@ -805,7 +808,7 @@ function FieldDesigner({
           rect: rectRef.current,
           spec: existingFieldSpec(field),
         };
-        if (addFieldCopy(source)) toast.success("Form field duplicated");
+        if (addFieldCopy(source)) toast.success(t("forms.field.duplicated"));
         return;
       }
       if (e.key === "Escape") {
@@ -858,7 +861,7 @@ function FieldDesigner({
         e.preventDefault();
         app.setFormBuilder(true);
       }}
-      aria-label={`Form field ${displayName}. Drag to move; double-click to open field properties.`}
+      aria-label={t("forms.field.designerAria", { name: displayName })}
     >
       <div
         className={cn(
@@ -875,14 +878,14 @@ function FieldDesigner({
           )}
         >
           {displayName}
-          {op?.newName && op.newName !== field.name ? " (renamed)" : ""}
+          {op?.newName && op.newName !== field.name ? ` ${t("forms.field.renamed")}` : ""}
         </span>
       </div>
       {isSelected && canPromote && (
-        <Tip label="Edit this field">
+        <Tip label={t("forms.field.editThis")}>
           <button
             type="button"
-            aria-label="Edit this field"
+            aria-label={t("forms.field.editThis")}
             onPointerDown={(e) => e.stopPropagation()}
             onClick={promote}
             className="absolute -right-1.5 -top-1.5 flex h-4 w-4 items-center justify-center rounded-sm border border-white bg-blue-500 text-white shadow-sm hover:bg-blue-600"
@@ -959,6 +962,7 @@ export function FieldPreviewInput({
   scale: number;
 }) {
   const app = useApp();
+  const { t } = useTranslation();
   const name = ann.fieldName;
   const stored = app.previewValues[name];
   const fontSize = Math.min(
@@ -1093,7 +1097,7 @@ export function FieldPreviewInput({
           onPointerDown={stop}
         >
           <PenLine className="h-3 w-3" />
-          signed after saving
+          {t("forms.field.signedAfterSaving")}
         </div>
       );
     case "button":
@@ -1152,7 +1156,7 @@ export function FieldPreviewInput({
       const fmtError = fmt && fmt !== "none" ? fieldValueError(fmt, value) : null;
       const displayValue = fmt && fmt !== "none" && !focused ? formatFieldValue(fmt, value) : value;
       return (
-        <Tip label="Invalid value" desc={fmtError} disabled={!fmtError}>
+        <Tip label={t("forms.field.invalidValue")} desc={fmtError} disabled={!fmtError}>
           <input
             {...common}
             type={ann.fieldType === "text" && ann.password ? "password" : "text"}
@@ -1171,12 +1175,13 @@ export function FieldPreviewInput({
 /** Alignment / distribution tools shown when several fields are selected. */
 export function MultiFieldTools({ page }: { page: number }) {
   const app = useApp();
+  const { t } = useTranslation();
   const ms = app.multiSelected;
   if (!ms || ms.ids.length < 2) return null;
 
   return (
     <>
-      <div className="text-[11px] font-semibold">{ms.ids.length} fields selected</div>
+      <div className="text-[11px] font-semibold">{t("forms.multi.selected", { count: ms.ids.length })}</div>
       <AlignmentButtons page={page} />
       <div className="flex gap-1.5 border-t pt-2">
         <Button
@@ -1185,7 +1190,7 @@ export function MultiFieldTools({ page }: { page: number }) {
           className="h-7 flex-1 text-xs"
           onClick={() => app.duplicateSelectedAnnotation()}
         >
-          Duplicate
+          {t("forms.multi.duplicate")}
         </Button>
         <Button
           variant="outline"
@@ -1193,12 +1198,11 @@ export function MultiFieldTools({ page }: { page: number }) {
           className="h-7 flex-1 text-xs text-destructive hover:bg-destructive/10 hover:text-destructive"
           onClick={() => app.removeAnnotations(page, ms.ids)}
         >
-          Delete
+          {t("forms.multi.delete")}
         </Button>
       </div>
       <p className="text-[10px] leading-snug text-muted-foreground">
-        Drag any selected field to move them together; Shift-click adds or
-        removes fields; arrow keys nudge.
+        {t("forms.multi.hint")}
       </p>
     </>
   );
@@ -1224,15 +1228,18 @@ export function FieldProperties({
   const isCheck = ann.fieldType === "checkbox";
   const isBtn = ann.fieldType === "button";
   const isSig = ann.fieldType === "signature";
+  const { t } = useTranslation();
   const sm = "h-7 text-xs px-2";
   const lbl = "text-[10px] font-medium text-muted-foreground";
 
   return (
     <>
-      <div className="text-[11px] font-semibold">{FIELD_TYPE_LABEL[ann.fieldType]} field</div>
+      <div className="text-[11px] font-semibold">{t(`forms.properties.heading.${ann.fieldType}`, {
+          defaultValue: `${FIELD_TYPE_LABEL[ann.fieldType]} field`,
+        })}</div>
 
       <div className="space-y-0.5">
-        <div className={lbl}>Name</div>
+        <div className={lbl}>{t("forms.properties.name")}</div>
         <Input
           key={`name-${ann.id}`}
           className={sm}
@@ -1243,19 +1250,19 @@ export function FieldProperties({
       </div>
 
       <div className="space-y-0.5">
-        <div className={lbl}>Tooltip</div>
+        <div className={lbl}>{t("forms.properties.tooltip")}</div>
         <Input
           key={`tip-${ann.id}`}
           className={sm}
           defaultValue={ann.tooltip ?? ""}
-          placeholder="shown on hover"
+          placeholder={t("forms.properties.tooltipPlaceholder")}
           onBlur={(e) => onPatch({ tooltip: e.target.value || undefined })}
         />
       </div>
 
       {!isCheck && !isBtn && !isSig && (
         <div className="space-y-0.5">
-          <div className={lbl}>{isChoice ? "Default value" : "Default text"}</div>
+          <div className={lbl}>{isChoice ? t("forms.properties.defaultValue") : t("forms.properties.defaultText")}</div>
           <Input
             key={`def-${ann.id}`}
             className={sm}
@@ -1269,7 +1276,7 @@ export function FieldProperties({
       {isBtn && (
         <>
           <div className="space-y-0.5">
-            <div className={lbl}>Caption</div>
+            <div className={lbl}>{t("forms.properties.caption")}</div>
             <Input
               key={`cap-${ann.id}`}
               className={sm}
@@ -1279,7 +1286,7 @@ export function FieldProperties({
             />
           </div>
           <div className="space-y-0.5">
-            <div className={lbl}>Action</div>
+            <div className={lbl}>{t("forms.properties.action")}</div>
             <Select
               className={sm}
               value={ann.buttonAction ?? "none"}
@@ -1289,14 +1296,14 @@ export function FieldProperties({
                 })
               }
             >
-              <option value="none">None</option>
-              <option value="reset">Reset form</option>
-              <option value="submit">Submit form</option>
+              <option value="none">{t("forms.properties.actions.none")}</option>
+              <option value="reset">{t("forms.properties.actions.reset")}</option>
+              <option value="submit">{t("forms.properties.actions.submit")}</option>
             </Select>
           </div>
           {ann.buttonAction === "submit" && (
             <div className="space-y-0.5">
-              <div className={lbl}>Submit URL</div>
+              <div className={lbl}>{t("forms.properties.submitUrl")}</div>
               <Input
                 key={`url-${ann.id}`}
                 className={sm}
@@ -1316,14 +1323,14 @@ export function FieldProperties({
               checked={!!ann.required}
               onCheckedChange={(v: boolean) => onPatch({ required: v })}
             />
-            Required
+            {t("forms.properties.required")}
           </label>
           <label className="flex items-center gap-1.5 text-[11px]">
             <Checkbox
               checked={!!ann.readOnly}
               onCheckedChange={(v: boolean) => onPatch({ readOnly: v })}
             />
-            Read-only
+            {t("forms.properties.readOnly")}
           </label>
         </div>
       )}
@@ -1334,14 +1341,14 @@ export function FieldProperties({
             checked={ann.defaultValue === "true"}
             onCheckedChange={(v: boolean) => onPatch({ defaultValue: v ? "true" : undefined })}
           />
-          Checked by default
+          {t("forms.properties.checkedByDefault")}
         </label>
       )}
 
       {isCheck && (
         <div className="space-y-0.5">
-          <div className={lbl}>Export value</div>
-          <Tip label="Export value" desc="The value submitted when the box is checked">
+          <div className={lbl}>{t("forms.properties.exportValue")}</div>
+          <Tip label={t("forms.properties.exportValue")} desc={t("forms.properties.exportValueDescription")}>
             <Input
               key={`exp-${ann.id}`}
               className={sm}
@@ -1354,7 +1361,7 @@ export function FieldProperties({
 
       {isDate && (
         <div className="space-y-0.5">
-          <div className={lbl}>Date format</div>
+          <div className={lbl}>{t("forms.properties.dateFormat")}</div>
           <Select
             className={sm}
             value={ann.dateFormat ?? DATE_FORMATS[0]}
@@ -1376,7 +1383,7 @@ export function FieldProperties({
               checked={!!ann.listBox}
               onCheckedChange={(v: boolean) => onPatch({ listBox: v })}
             />
-            Show as list box
+            {t("forms.properties.listBox")}
           </label>
           {ann.listBox ? (
             <label className="flex items-center gap-1.5 text-[11px]">
@@ -1384,7 +1391,7 @@ export function FieldProperties({
                 checked={!!ann.multiSelect}
                 onCheckedChange={(v: boolean) => onPatch({ multiSelect: v })}
               />
-              Multi-select
+              {t("forms.properties.multiSelect")}
             </label>
           ) : (
             <label className="flex items-center gap-1.5 text-[11px]">
@@ -1392,7 +1399,7 @@ export function FieldProperties({
                 checked={!!ann.editable}
                 onCheckedChange={(v: boolean) => onPatch({ editable: v })}
               />
-              Allow custom text
+              {t("forms.properties.allowCustomText")}
             </label>
           )}
         </div>
@@ -1402,13 +1409,13 @@ export function FieldProperties({
         <div className="space-y-1.5">
           <div className="flex items-end gap-2">
             <div className="min-w-0 flex-1 space-y-0.5">
-              <div className={lbl}>Font size</div>
+              <div className={lbl}>{t("forms.properties.fontSize")}</div>
               <Select
                 className={sm}
                 value={String(ann.fontSize ?? 0)}
                 onChange={(e) => onPatch({ fontSize: Number(e.target.value) })}
               >
-                <option value="0">Auto</option>
+                <option value="0">{t("forms.properties.auto")}</option>
                 {[8, 9, 10, 11, 12, 14, 16, 18].map((s) => (
                   <option key={s} value={s}>
                     {s}pt
@@ -1418,7 +1425,7 @@ export function FieldProperties({
             </div>
             {(isTexty || isChoice) && (
               <div className="space-y-0.5">
-                <div className={lbl}>Color</div>
+                <div className={lbl}>{t("forms.properties.color")}</div>
                 <ColorSwatch
                   value={ann.textColor ?? "#000000"}
                   onChange={(v) => onPatch({ textColor: v })}
@@ -1427,16 +1434,16 @@ export function FieldProperties({
             )}
           </div>
           <div className="space-y-0.5">
-            <div className={lbl}>Align</div>
+            <div className={lbl}>{t("forms.properties.align")}</div>
             <ToggleGroup
               value={[ann.align ?? "left"]}
               onValueChange={(v: string[]) => v[0] && onPatch({ align: v[0] as FormFieldAnnotation["align"] })}
-              aria-label="Text alignment"
+              aria-label={t("forms.properties.alignAria")}
             >
               {(["left", "center", "right"] as const).map((a) => (
-                <Tip key={a} label={`${a[0].toUpperCase()}${a.slice(1)} align`}>
+                <Tip key={a} label={t(`forms.properties.alignments.${a}`)}>
                   <ToggleGroupItem value={a} className="text-[11px] capitalize">
-                    {a[0].toUpperCase()}
+                    {t(`forms.properties.alignShort.${a}`)}
                   </ToggleGroupItem>
                 </Tip>
               ))}
@@ -1448,7 +1455,7 @@ export function FieldProperties({
       {isText && (
         <div className="space-y-1.5">
           <div className="space-y-0.5">
-            <div className={lbl}>Max length</div>
+            <div className={lbl}>{t("forms.properties.maxLength")}</div>
             <Input
               key={`max-${ann.id}`}
               type="number"
@@ -1467,29 +1474,29 @@ export function FieldProperties({
                 checked={!!ann.multiline}
                 onCheckedChange={(v: boolean) => onPatch({ multiline: v, comb: false })}
               />
-              Multiline
+              {t("forms.properties.multiline")}
             </label>
             {!ann.multiline && (
               <>
-                <Tip label="Comb" desc="Fixed character cells; requires a max length">
+                <Tip label={t("forms.properties.comb")} desc={t("forms.properties.combDescription")}>
                   <label className="flex items-center gap-1.5 text-[11px]">
                     <Checkbox
                       checked={!!ann.comb}
                       onCheckedChange={(v: boolean) => onPatch({ comb: v, password: v ? false : ann.password })}
                     />
-                    Comb (fixed cells)
+                    {t("forms.properties.combLabel")}
                     {ann.comb && !ann.maxLength && (
-                      <span className="text-[10px] text-amber-600">needs max length</span>
+                      <span className="text-[10px] text-amber-600">{t("forms.properties.needsMaxLength")}</span>
                     )}
                   </label>
                 </Tip>
-                <Tip label="Password" desc="Masks the value with dots">
+                <Tip label={t("forms.properties.password")} desc={t("forms.properties.passwordDescription")}>
                   <label className="flex items-center gap-1.5 text-[11px]">
                     <Checkbox
                       checked={!!ann.password}
                       onCheckedChange={(v: boolean) => onPatch({ password: v, comb: v ? false : ann.comb })}
                     />
-                    Password
+                    {t("forms.properties.password")}
                   </label>
                 </Tip>
               </>
@@ -1500,20 +1507,17 @@ export function FieldProperties({
 
       {isText && !ann.multiline && !ann.comb && !ann.password && (
         <div className="space-y-0.5">
-          <div className={lbl}>Format</div>
+          <div className={lbl}>{t("forms.properties.format")}</div>
           <Select
             className={sm}
             value={ann.format ?? "none"}
             onChange={(e) => onPatch({ format: e.target.value as FormFieldAnnotation["format"] })}
           >
-            <option value="none">None</option>
-            <option value="number">Number</option>
-            <option value="currency">Currency ($)</option>
-            <option value="percent">Percentage</option>
-            <option value="phone">Phone</option>
-            <option value="ssn">SSN</option>
-            <option value="zip">ZIP code</option>
-            <option value="email">Email</option>
+            {(["none", "number", "currency", "percent", "phone", "ssn", "zip", "email"] as const).map((f) => (
+              <option key={f} value={f}>
+                {t(`forms.properties.formats.${f}`)}
+              </option>
+            ))}
           </Select>
         </div>
       )}
@@ -1521,7 +1525,7 @@ export function FieldProperties({
       {isChoice && (
         <div className="space-y-0.5">
           <div className={lbl}>
-            {ann.fieldType === "radio" ? "This option's value" : "Options (one per line)"}
+            {ann.fieldType === "radio" ? t("forms.properties.optionValue") : t("forms.properties.options")}
           </div>
           {ann.fieldType === "dropdown" ? (
             <Textarea
@@ -1548,12 +1552,12 @@ export function FieldProperties({
       {/* Appearance */}
       <div className="space-y-1.5 border-t pt-2">
         <div className="flex items-center justify-between gap-2">
-          <span className={lbl}>Border</span>
+          <span className={lbl}>{t("forms.properties.border")}</span>
           <div className="flex items-center gap-1">
             <ColorSwatch
               value={ann.borderColor ?? "#9ca8c8"}
               onChange={(v) => onPatch({ borderColor: v })}
-              title="Border color"
+              title={t("forms.properties.borderColor")}
             />
             <Select
               className="h-7 w-[4.5rem] px-2 text-xs"
@@ -1577,18 +1581,18 @@ export function FieldProperties({
         >
           {BORDER_STYLES.map((s) => (
             <option key={s.v} value={s.v}>
-              {s.label}
+              {t(`forms.properties.borderStyles.${s.v}`, { defaultValue: s.label })}
             </option>
           ))}
         </Select>
         <div className="flex items-center justify-between gap-2">
-          <span className={lbl}>Background</span>
+          <span className={lbl}>{t("forms.properties.background")}</span>
           {ann.backgroundColor ? (
             <div className="flex items-center gap-1">
               <ColorSwatch
                 value={ann.backgroundColor}
                 onChange={(v) => onPatch({ backgroundColor: v })}
-                title="Background color"
+                title={t("forms.properties.backgroundColor")}
               />
               <Button
                 variant="ghost"
@@ -1596,7 +1600,7 @@ export function FieldProperties({
                 className="h-7 px-2 text-[11px]"
                 onClick={() => onPatch({ backgroundColor: undefined })}
               >
-                None
+                {t("forms.properties.none")}
               </Button>
             </div>
           ) : (
@@ -1606,7 +1610,7 @@ export function FieldProperties({
               className="h-7 px-2 text-[11px]"
               onClick={() => onPatch({ backgroundColor: "#eef2fb" })}
             >
-              Add fill
+              {t("forms.properties.addFill")}
             </Button>
           )}
         </div>

@@ -1,0 +1,135 @@
+{
+  "unknownError": "不明なエラー",
+  "error": "エラー",
+  "password": {
+    "required": "パスワードが必要です",
+    "wrongRetry": "パスワードが違います — もう一度お試しください。",
+    "lockedTitle": "PickPDF でロック済み",
+    "lockedMessage": "「{{name}}」は PickPDF でロックされています。開くにはパスワードを入力してください。",
+    "tooManyAttempts": "パスワードの入力ミスが多すぎます"
+  },
+  "history": {
+    "discardFailed": "破棄に失敗しました: {{error}}"
+  },
+  "autosave": {
+    "tooLarge": "この文書は {{size}} MB を超えているため、自動保存とクラッシュからの復元は無効になっています。",
+    "tooLargeDescription": "編集は通常どおり行えます。変更を残すには保存してください。"
+  },
+  "open": {
+    "annotationsImported_other": "{{count}} 件の注釈を編集用に読み込みました",
+    "annotationsImportedDescription": "文書のハイライト、コメント、図形が編集可能なオブジェクトになりました。保存すると本来の注釈として書き戻されます。",
+    "recovered": "{{name}} の未保存の変更を復元しました",
+    "recoveredDescription": "まだディスク上のファイルには反映されていません。変更を残すには保存してください。",
+    "lockedOpened": "PickPDF でロックされた文書を開きました",
+    "lockedOpenedDescription": "保存しても PickPDF のロックは維持されます。",
+    "restricted": "保護された文書 — 一部の操作が制限されています",
+    "restrictedDescription": "許可されていない操作: {{actions}}。「ファイル → 文書のセキュリティ」から権限パスワードでロックを解除できます。",
+    "unlock": "ロック解除",
+    "encrypted": "この文書は暗号化されています",
+    "encryptedFullAccessKept": "すべての権限があります。保存してもパスワード保護は維持されます。",
+    "encryptedFullAccess": "すべての権限があります。",
+    "scanned": "スキャンしたPDFのようです",
+    "scannedDescription": "OCR を実行すると、テキストの検索、選択、AIでの読み取りができるようになります。",
+    "failed": "PDFを開けませんでした: {{error}}",
+    "restoreTitle": "未保存の変更を復元しますか？",
+    "restoreMessage": "PickPDF には、ファイルに保存されていない「{{name}}」への変更が残っています。変更を復元しますか？ それともディスク上のファイルをそのまま開きますか？ ディスクから開くと、残っていた変更は破棄されます。",
+    "restoreConfirm": "変更を復元",
+    "openFromDisk": "ディスクから開く",
+    "folderFailed": "フォルダーを開けませんでした: {{error}}",
+    "fileFailed": "{{name}} を開けませんでした: {{error}}",
+    "pickerPdfDocuments": "PDF文書",
+    "fileUnavailable": "ファイルは利用できなくなりました"
+  },
+  "recent": {
+    "removeFailed": "最近使用した項目を削除できませんでした",
+    "clearFailed": "最近使用した項目をクリアできませんでした"
+  },
+  "close": {
+    "unsavedTitle": "未保存の編集",
+    "unsavedMessage": "「{{name}}」には未保存の編集があります。閉じてもよろしいですか？",
+    "closeAnyway": "閉じる",
+    "unsavedAllMessage_other": "{{count}} 件の文書に未保存の編集があります。すべての文書を閉じてもよろしいですか？",
+    "closeAll": "すべて閉じる"
+  },
+  "permissions": {
+    "noPrint": "この文書の権限では印刷が許可されていません。",
+    "noFillForms": "この文書の権限ではフォームフィールドへの入力が許可されていません。権限パスワードでロックを解除してください (ファイル → 文書のセキュリティ)。",
+    "noChangePages": "この文書の権限ではページの変更が許可されていません。権限パスワードでロックを解除してください (ファイル → 文書のセキュリティ)。",
+    "noTool": "この文書の権限ではその操作は許可されていません。権限パスワードでロックを解除してください (ファイル → 文書のセキュリティ)。",
+    "noAddFields": "この文書の権限ではフォームフィールドの追加が許可されていません。権限パスワードでロックを解除してください (ファイル → 文書のセキュリティ)。",
+    "safeCopyFailed": "編集用の安全なコピーを作成できませんでした: {{error}}",
+    "unlocked": "権限のロックを解除しました — フルアクセスが許可されています",
+    "wrongPassword": "権限パスワードが違います"
+  },
+  "pages": {
+    "pendingBaked": "保留中の編集を先に文書に保存しました。",
+    "opFailed": "{{label}}に失敗しました: {{error}}"
+  },
+  "edit": {
+    "finishFailed": "PDFの編集を完了できませんでした: {{error}}"
+  },
+  "redact": {
+    "noBoxes": "先に墨消しボックスを1つ以上描画してください。",
+    "confirmTitle_other": "墨消しボックス {{count}} 件を適用しますか？",
+    "confirmMessage": "文書から完全に削除されるもの: 各ボックスの下のテキスト (フォームフィールドのテキストを含む)、ボックスが触れている画像 (画像全体が削除されます)、ボックス内に完全に収まるベクターグラフィック。各領域は黒いボックスで塗りつぶされ、結果は確定前に検証されます。\n\n削除されないもの: コメント/注釈と文書のメタデータ — 機密情報が含まれる可能性がある場合は個別に確認してください。",
+    "confirm": "墨消しを適用",
+    "done_other": "{{count}} 箇所を墨消ししました — 検証済み: 墨消し領域に抽出可能なテキストや画像は残っていません",
+    "failedUnknown": "墨消しに失敗しました: 不明なエラー",
+    "failed": "{{error}}。文書は変更されておらず、墨消しボックスはそのまま残っています。"
+  },
+  "save": {
+    "reprotectFailedTitle": "保護を再適用できません",
+    "reprotectFailedMessage": "「{{name}}」はパスワードで保護されていますが、保護の再適用に失敗しました ({{error}})。代わりに保護なしのコピーを保存しますか？",
+    "saveUnprotected": "保護なしで保存",
+    "removesProtectionTitle": "保存すると保護が解除されます",
+    "removesProtectionMessage": "「{{name}}」は開いたときにパスワードで保護されていましたが、PickPDF ではその保護を再適用できません。このまま保存すると、保存したファイルから保護が解除されます。続行しますか？",
+    "breaksSignatureTitle_other": "保存すると署名が無効になります",
+    "breaksSignatureMessage_other": "「{{name}}」には {{count}} 件のデジタル署名があり、変更によって無効になります。保存したファイルは、他のPDFビューアーで署名が無効と表示されます。続行しますか？",
+    "saveAnyway": "保存する",
+    "downloadCancelled": "ダウンロードをキャンセルしました — ファイルは書き込まれていません。",
+    "protectedDownloaded": "保護されたPDFをダウンロードしました",
+    "downloaded": "PDFをダウンロードしました",
+    "renamedOnDisk": "PickPDF 内で {{name}} に名前を変更しました — ディスク上のファイルは元の名前のままです",
+    "renamed": "{{name}} に名前を変更しました — 保存するコピーにはこの名前が使われます",
+    "cancelled": "保存をキャンセルしました — ファイルは書き込まれていません。",
+    "protectedSuffix": " (保護済み)",
+    "savedMobile": "PDFを保存しました{{suffix}}",
+    "savedTo": "{{name}} に保存しました{{suffix}}",
+    "pickerPdfDocument": "PDF文書",
+    "copyDownloaded": "PDFのコピーをダウンロードしました{{suffix}}",
+    "copyDownloadedDescription": "ブラウザーではファイルが書き込まれたことを確認できないため、この文書は未保存のままになります。",
+    "failed": "保存に失敗しました: {{error}} — 代わりにコピーをダウンロードします。"
+  },
+  "protect": {
+    "breaksSignatureTitle": "保護すると署名が無効になります",
+    "breaksSignatureMessage": "「{{name}}」にはデジタル署名があります。保護を追加するとファイルが書き換えられるため、他のPDFビューアーでは署名が無効と表示されます。続行しますか？",
+    "protectAnyway": "保護する",
+    "addedOnDisk": "保護を追加しました — ディスク上の {{name}} を開くにはパスワードが必要です。開いているコピーは引き続き編集できます。",
+    "failed": "保護に失敗しました: {{error}}",
+    "removed": "保護を解除しました — 保存してロック解除したファイルを書き込んでください",
+    "removeTitle": "保護を解除",
+    "removeNeedsOwner": "この文書の保護を解除するには、権限 (所有者) パスワードを入力してください。",
+    "removeEnterPassword": "文書のパスワードを入力してください。",
+    "passwordNotAccepted": "そのパスワードは受け付けられませんでした — もう一度お試しください。",
+    "removeFailed": "保護の解除に失敗しました: {{error}}"
+  },
+  "ocr": {
+    "confirmTitle": "検索可能にする (OCR)",
+    "confirmMessage": "この文書のテキストを認識し、検索、コピー、AIで扱えるようにします。各言語の初回実行時に認識モデルがダウンロードされますが、認識自体はデバイス上で実行されます。右から左に書く文字や縦書きの文字 (アラビア語、ヘブライ語、日本語など) は精度が下がる場合があります。",
+    "run": "OCR を実行",
+    "language": "文書の言語",
+    "preparingFirstRun": "OCR を準備中… (初回はモデルをダウンロードします)",
+    "preparing": "OCR を準備中…",
+    "recognizing": "テキストを認識中 — {{total}} ページ中 {{page}} ページ目…",
+    "noText": "この文書ではテキストを認識できませんでした。",
+    "complete_other": "OCR が完了しました — {{count, number}} 語。この文書で検索、コピー、AIが使えるようになりました。",
+    "failed": "OCR に失敗しました: {{error}}"
+  },
+  "search": {
+    "noReplacements": "置換は行われませんでした ({{skipped}} 件スキップ)。",
+    "replaced": "{{n}} 件を置換しました。",
+    "replacedSkipped": "{{n}} 件を置換しました ({{skipped}} 件スキップ)。",
+    "replaceFailed": "置換に失敗しました: {{error}}",
+    "replaceAllFailed": "すべて置換に失敗しました: {{error}}"
+  }
+}

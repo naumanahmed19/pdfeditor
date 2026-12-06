@@ -1,0 +1,142 @@
+{
+  "unknownError": "unknown error",
+  "error": "error",
+  "password": {
+    "required": "Password required",
+    "wrongRetry": "Wrong password — try again.",
+    "lockedTitle": "Locked to PickPDF",
+    "lockedMessage": "“{{name}}” is locked to PickPDF. Enter its password to open it.",
+    "tooManyAttempts": "Too many wrong password attempts"
+  },
+  "history": {
+    "discardFailed": "Discard failed: {{error}}"
+  },
+  "autosave": {
+    "tooLarge": "This document is larger than {{size}} MB — autosave and crash recovery are disabled for it.",
+    "tooLargeDescription": "Your edits still work normally; save to keep them."
+  },
+  "open": {
+    "annotationsImported_one": "{{count}} annotation imported for editing",
+    "annotationsImported_other": "{{count}} annotations imported for editing",
+    "annotationsImportedDescription": "The document's highlights, comments and shapes are now editable objects. Saving writes them back as real annotations.",
+    "recovered": "Recovered unsaved changes in {{name}}",
+    "recoveredDescription": "They are not in the file on disk yet — save to keep them.",
+    "lockedOpened": "PickPDF-locked document opened",
+    "lockedOpenedDescription": "Saving will keep it locked to PickPDF.",
+    "restricted": "Protected document — some actions are restricted",
+    "restrictedDescription": "Not allowed: {{actions}}. Unlock with the permissions password via File → Document security.",
+    "unlock": "Unlock",
+    "encrypted": "This document is encrypted",
+    "encryptedFullAccessKept": "You hold full permissions on it. Saving keeps it password-protected.",
+    "encryptedFullAccess": "You hold full permissions on it.",
+    "scanned": "This looks like a scanned PDF",
+    "scannedDescription": "Run OCR to make its text searchable, selectable and AI-readable.",
+    "failed": "Could not open PDF: {{error}}",
+    "restoreTitle": "Restore unsaved changes?",
+    "restoreMessage": "PickPDF kept changes to “{{name}}” that were never saved to the file. Restore them, or open the file as it is on disk? Opening from disk drops the kept changes.",
+    "restoreConfirm": "Restore changes",
+    "openFromDisk": "Open from disk",
+    "folderFailed": "Could not open folder: {{error}}",
+    "fileFailed": "Could not open {{name}}: {{error}}",
+    "pickerPdfDocuments": "PDF documents",
+    "fileUnavailable": "File is no longer available"
+  },
+  "recent": {
+    "removeFailed": "Could not remove the recent item",
+    "clearFailed": "Could not clear recent items"
+  },
+  "close": {
+    "unsavedTitle": "Unsaved edits",
+    "unsavedMessage": "“{{name}}” has unsaved edits. Close it anyway?",
+    "closeAnyway": "Close anyway",
+    "unsavedAllMessage_one": "{{count}} document has unsaved edits. Close all documents anyway?",
+    "unsavedAllMessage_other": "{{count}} documents have unsaved edits. Close all documents anyway?",
+    "closeAll": "Close all"
+  },
+  "permissions": {
+    "noPrint": "This document's permissions don't allow printing.",
+    "noFillForms": "This document's permissions don't allow filling form fields. Unlock with the permissions password (File → Document security).",
+    "noChangePages": "This document's permissions don't allow changing its pages. Unlock with the permissions password (File → Document security).",
+    "noTool": "This document's permissions don't allow that. Unlock with the permissions password (File → Document security).",
+    "noAddFields": "This document's permissions don't allow adding form fields. Unlock with the permissions password (File → Document security).",
+    "safeCopyFailed": "Could not create a safe editing copy: {{error}}",
+    "unlocked": "Permissions unlocked — full access granted",
+    "wrongPassword": "Wrong permissions password"
+  },
+  "pages": {
+    "pendingBaked": "Pending edits were saved into the document first.",
+    "opFailed": "{{label}} failed: {{error}}"
+  },
+  "edit": {
+    "finishFailed": "Couldn't finish the PDF edit: {{error}}"
+  },
+  "redact": {
+    "noBoxes": "Draw one or more redaction boxes first.",
+    "confirmTitle_one": "Apply {{count}} redaction box?",
+    "confirmTitle_other": "Apply {{count}} redaction boxes?",
+    "confirmMessage": "Permanently deleted from the document: text under each box (including form-field text), any image a box touches (the whole image is removed), and vector graphics fully inside a box. A black box is painted over each area, and the result is verified before it is kept.\n\nNot removed: comments/annotations and document metadata — review those separately if they may contain sensitive content.",
+    "confirm": "Apply redactions",
+    "done_one": "Redacted {{count}} region — verified: no extractable text or images remain in the redacted areas",
+    "done_other": "Redacted {{count}} regions — verified: no extractable text or images remain in the redacted areas",
+    "failedUnknown": "Redaction failed: unknown error",
+    "failed": "{{error}}. The document was NOT changed and your redaction boxes were kept."
+  },
+  "save": {
+    "reprotectFailedTitle": "Protection can't be re-applied",
+    "reprotectFailedMessage": "“{{name}}” is password-protected, but re-applying its protection failed ({{error}}). Save an UNPROTECTED copy instead?",
+    "saveUnprotected": "Save unprotected",
+    "removesProtectionTitle": "Saving removes protection",
+    "removesProtectionMessage": "“{{name}}” was password-protected when it was opened, and PickPDF can't re-apply that protection. Saving now will remove the protection from the saved file. Continue?",
+    "breaksSignatureTitle_one": "Saving breaks the signature",
+    "breaksSignatureTitle_other": "Saving breaks the signatures",
+    "breaksSignatureMessage_one": "“{{name}}” carries {{count}} digital signature that your changes will invalidate. Other PDF viewers will show it as invalid in the saved file. Continue?",
+    "breaksSignatureMessage_other": "“{{name}}” carries {{count}} digital signatures that your changes will invalidate. Other PDF viewers will show them as invalid in the saved file. Continue?",
+    "saveAnyway": "Save anyway",
+    "downloadCancelled": "Download cancelled — no file was written.",
+    "protectedDownloaded": "Protected PDF downloaded",
+    "downloaded": "PDF downloaded",
+    "renamedOnDisk": "Renamed to {{name}} in PickPDF — the file on disk keeps its original name",
+    "renamed": "Renamed to {{name}} — saved copies will use this name",
+    "cancelled": "Save cancelled — no file was written.",
+    "protectedSuffix": " (protected)",
+    "savedMobile": "PDF saved{{suffix}}",
+    "savedTo": "Saved to {{name}}{{suffix}}",
+    "pickerPdfDocument": "PDF document",
+    "copyDownloaded": "PDF copy downloaded{{suffix}}",
+    "copyDownloadedDescription": "The browser cannot confirm that the file was written, so this document remains unsaved.",
+    "failed": "Save failed: {{error}} — downloading a copy instead."
+  },
+  "protect": {
+    "breaksSignatureTitle": "Protecting breaks the signature",
+    "breaksSignatureMessage": "“{{name}}” is digitally signed. Adding protection rewrites the file, so other PDF viewers will show the signature as invalid. Continue?",
+    "protectAnyway": "Protect anyway",
+    "addedOnDisk": "Protection added — {{name}} on disk now requires the password. The open copy stays editable.",
+    "failed": "Protect failed: {{error}}",
+    "removed": "Protection removed — save to write the unlocked file",
+    "removeTitle": "Remove protection",
+    "removeNeedsOwner": "Enter the permissions (owner) password to remove this document's protection.",
+    "removeEnterPassword": "Enter the document's password.",
+    "passwordNotAccepted": "That password wasn't accepted — try again.",
+    "removeFailed": "Remove protection failed: {{error}}"
+  },
+  "ocr": {
+    "confirmTitle": "Make searchable (OCR)",
+    "confirmMessage": "Recognizes the text in this document so search, copy and AI work on it. The first run per language downloads a recognition model; the recognition itself runs on your device. Right-to-left and vertical scripts (e.g. Arabic, Hebrew, Japanese) may come out less accurate.",
+    "run": "Run OCR",
+    "language": "Document language",
+    "preparingFirstRun": "Preparing OCR… (first run downloads a model)",
+    "preparing": "Preparing OCR…",
+    "recognizing": "Recognizing text — page {{page}} of {{total}}…",
+    "noText": "No text could be recognized in this document.",
+    "complete_one": "OCR complete — {{count, number}} word. Search, copy and AI now work on this document.",
+    "complete_other": "OCR complete — {{count, number}} words. Search, copy and AI now work on this document.",
+    "failed": "OCR failed: {{error}}"
+  },
+  "search": {
+    "noReplacements": "No replacements made ({{skipped}} skipped).",
+    "replaced": "Replaced {{n}}.",
+    "replacedSkipped": "Replaced {{n}} ({{skipped}} skipped).",
+    "replaceFailed": "Replace failed: {{error}}",
+    "replaceAllFailed": "Replace all failed: {{error}}"
+  }
+}

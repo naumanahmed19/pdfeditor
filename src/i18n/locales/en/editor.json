@@ -1,0 +1,128 @@
+{
+  "style": {
+    "presets": "Presets",
+    "presetsFor": "{{label}} presets",
+    "fontFamily": "Font family",
+    "fontSize": "Font size",
+    "bold": "Bold",
+    "italic": "Italic",
+    "underline": "Underline",
+    "strikethrough": "Strikethrough",
+    "alignLeft": "Align left",
+    "alignCenter": "Align center",
+    "alignRight": "Align right",
+    "spacing": "Line & letter spacing",
+    "lineHeight": "Line height",
+    "letterSpacing": "Letter spacing",
+    "none": "None",
+    "textColor": "Text color",
+    "paragraphFormat": "Paragraph format",
+    "normal": "Normal",
+    "heading": "Heading {{level}}",
+    "bulletList": "Bullet list",
+    "numberedList": "Numbered list",
+    "decreaseIndent": "Decrease indent",
+    "increaseIndent": "Increase indent",
+    "colorValue": "Color {{color}}",
+    "customColor": "Custom color",
+    "strokeSize": "Stroke {{size}}",
+    "strokeWidth": "Stroke width",
+    "noBorder": "No border",
+    "fill": "Fill",
+    "fillColor": "Fill color"
+  },
+  "inline": {
+    "newCharsMayFallback_one": "New character “{{chars}}” may use {{font}} when saved.",
+    "newCharsMayFallback_other": "New characters “{{chars}}” may use {{font}} when saved.",
+    "originalCantDraw": "Original font can’t draw “{{chars}}”; saving will use {{font}}.",
+    "hintMultiline": "Enter adds a line · Ctrl+Enter saves · Esc cancels",
+    "hintSingleLine": "Enter saves · Esc cancels",
+    "committedPreview": "Committed PDF text preview",
+    "editPdfText": "Edit PDF text",
+    "done": "Done",
+    "resizeWidth": "Resize text width",
+    "widthPt": "{{width}} pt wide",
+    "overlaps": "Overlaps page content"
+  },
+  "align": {
+    "left": "Align left edges",
+    "centerH": "Align horizontal centers",
+    "right": "Align right edges",
+    "top": "Align top edges",
+    "centerV": "Align vertical centers",
+    "bottom": "Align bottom edges",
+    "distributeH": "Distribute horizontally",
+    "distributeV": "Distribute vertically"
+  },
+  "link": {
+    "properties": "Link properties",
+    "delete": "Delete link",
+    "goToPage": "Go to page {{page}}",
+    "targets": {
+      "url": "Link to external URL",
+      "email": "Link to email address",
+      "phone": "Link to phone number",
+      "page": "Link to internal page"
+    }
+  },
+  "object": {
+    "changeColor": "Change color",
+    "kinds": {
+      "text": "Text",
+      "image": "Image",
+      "path": "Shape"
+    },
+    "stroke": "Stroke",
+    "width": "Width",
+    "replaceImage": "Replace image",
+    "replaceImageDescription": "Keeps its position and size",
+    "delete": "Delete object",
+    "deleteFailed": "Couldn't delete that object.",
+    "moveFailed": "Couldn't move that object.",
+    "editFailed": "Couldn't edit that object.",
+    "restyleFailed": "Couldn't restyle that object.",
+    "imageReplaced": "Image replaced"
+  },
+  "toolsPanel": {
+    "search": "Search editor tools",
+    "noResults": "No editor tools match “{{query}}”.",
+    "groups": {
+      "basic": "Basic",
+      "text": "Text",
+      "markup": "Markup",
+      "shapes": "Shapes",
+      "measure": "Measure",
+      "cleanup": "Cleanup",
+      "insert": "Insert"
+    },
+    "image": {
+      "name": "Image",
+      "description": "Place a PNG or JPEG on the page"
+    },
+    "form": {
+      "name": "Form builder",
+      "description": "Design fillable fields and tab order"
+    },
+    "signature": {
+      "name": "Signature",
+      "description": "Draw, type, upload, or reuse a signature"
+    },
+    "stamp": {
+      "name": "{{label}} stamp",
+      "withDate": "Place this stamp with today's date",
+      "description": "Place this stamp on the page"
+    }
+  },
+  "calibrate": {
+    "enterLength": "Enter the real-world length of the drawn line.",
+    "noLength": "The calibration line has no length — draw it again.",
+    "done": "Calibrated: 1 pt = {{scale}} {{unit}}. New and existing measurements now read in {{unit}}.",
+    "title": "Calibrate measurements",
+    "description": "The line you drew is {{length}} on the page. Enter its real-world length to set the document's scale.",
+    "lineIs": "This line is",
+    "lengthPlaceholder": "length",
+    "knownLength": "Known length",
+    "unit": "Unit",
+    "setScale": "Set scale"
+  }
+}

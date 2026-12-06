@@ -79,5 +79,10 @@
     "title": "Word 或文本转 PDF",
     "menuLabel": "Word 或文本转 PDF…",
     "description": "将 .docx 或纯文本文件转换为 PDF。"
+  },
+  "bulkfill": {
+    "title": "从电子表格填写",
+    "menuLabel": "从电子表格填写…",
+    "description": "将同一份表单填写多次：电子表格每一行生成一份 PDF。"
   }
 }

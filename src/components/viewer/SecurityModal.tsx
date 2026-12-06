@@ -5,6 +5,7 @@ import { Button } from "../ui/button";
 import { Checkbox } from "../ui/checkbox";
 import { Input } from "../ui/input";
 import { PDF_PERMISSIONS } from "../../lib/pdfium";
+import { Trans, useTranslation } from "../../i18n";
 
 interface Props {
   open: boolean;
@@ -58,6 +59,7 @@ const PERMISSION_GROUPS = [
  * permissions password, or remove protection (owner rights required).
  */
 export function SecurityModal({ open, onClose }: Props) {
+  const { t } = useTranslation();
   const app = useApp();
   // Protect form state
   const [useOpenPw, setUseOpenPw] = useState(true);
@@ -147,9 +149,15 @@ export function SecurityModal({ open, onClose }: Props) {
         <div className="flex items-center justify-between pb-3">
           <h2 className="flex items-center gap-2 text-sm font-semibold">
             <ShieldCheck className="h-4 w-4 text-muted-foreground" />
-            Document security
+            {t("docDialogs.security.title")}
           </h2>
-          <Button variant="ghost" size="icon" className="h-7 w-7" onClick={close}>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-7 w-7"
+            onClick={close}
+            aria-label={t("docDialogs.close")}
+          >
             <X className="h-4 w-4" />
           </Button>
         </div>
@@ -161,44 +169,40 @@ export function SecurityModal({ open, onClose }: Props) {
               {app.activeWrapped ? (
                 <p className="flex items-center gap-2 text-muted-foreground">
                   <Lock className="h-3.5 w-3.5" />
-                  Locked to PickPDF — other viewers show a notice page; the
-                  content is AES-256-GCM encrypted inside. Saving keeps the
-                  lock.
+                  {t("docDialogs.security.statusLocked")}
                 </p>
               ) : app.activeEncrypted ? (
                 <p className="flex items-center gap-2 text-muted-foreground">
                   <Lock className="h-3.5 w-3.5" />
-                  This document is encrypted
                   {app.pdf && app.docPermissions.restricted
-                    ? " and restricts what you may do:"
-                    : ". You hold full permissions."}
+                    ? t("docDialogs.security.statusEncryptedRestricted")
+                    : t("docDialogs.security.statusEncryptedFull")}
                 </p>
               ) : (
                 <p className="flex items-center gap-2 text-muted-foreground">
                   <Lock className="h-3.5 w-3.5" />
-                  Password-protected — the open copy stays editable, and saving
-                  writes the encrypted file (AES-256) to disk.
+                  {t("docDialogs.security.statusProtected")}
                 </p>
               )}
               {perms.restricted && (
                 <ul className="ml-1 flex flex-col gap-1 text-xs">
-                  <PermRow ok={perms.print} label="Printing" />
-                  <PermRow ok={perms.copy} label="Copying text & images" />
-                  <PermRow ok={perms.modify || perms.annotate} label="Editing & annotating" />
-                  <PermRow ok={perms.fillForms} label="Filling form fields" />
+                  <PermRow ok={perms.print} label={t("docDialogs.security.perm.print")} />
+                  <PermRow ok={perms.copy} label={t("docDialogs.security.perm.copy")} />
+                  <PermRow ok={perms.modify || perms.annotate} label={t("docDialogs.security.perm.edit")} />
+                  <PermRow ok={perms.fillForms} label={t("docDialogs.security.perm.forms")} />
                 </ul>
               )}
               {perms.restricted && (
                 <div className="pt-1">
                   <p className="pb-1 text-xs font-medium text-muted-foreground">
-                    Unlock full access with the permissions password
+                    {t("docDialogs.security.unlockFullAccess")}
                   </p>
                   <div className="flex gap-2">
                     <Input
                       type="password"
                       value={unlockPw}
                       onChange={(e) => setUnlockPw(e.target.value)}
-                      placeholder="Permissions password"
+                      placeholder={t("docDialogs.security.permissionsPassword")}
                       onKeyDown={(e) => {
                         if (e.key !== "Enter") return;
                         void app.unlockPermissions(unlockPw).then((ok) => {
@@ -215,24 +219,22 @@ export function SecurityModal({ open, onClose }: Props) {
                         });
                       }}
                     >
-                      Unlock
+                      {t("dialogs.unlock")}
                     </Button>
                   </div>
                 </div>
               )}
               <p className="pt-1 text-xs text-muted-foreground">
-                Removing protection decrypts the open copy (owner rights
-                required) — use <b>Save</b> afterwards to write the unlocked
-                file to disk.
+                <Trans i18nKey="docDialogs.security.removeHint" components={{ b: <b /> }} />
               </p>
             </div>
             <div className="flex justify-end gap-2 pt-4">
               <Button variant="outline" size="sm" onClick={close}>
-                Cancel
+                {t("dialogs.cancel")}
               </Button>
               <Button size="sm" disabled={busy} onClick={() => void removeProtection()}>
                 <LockOpen className="h-3.5 w-3.5" />
-                Remove protection
+                {t("docDialogs.security.removeProtection")}
               </Button>
             </div>
           </>
@@ -252,7 +254,7 @@ export function SecurityModal({ open, onClose }: Props) {
                       if (!v) setPickpdfOnly(false);
                     }}
                   />
-                  Require a password to open
+                  {t("docDialogs.security.requireOpen")}
                 </label>
                 {useOpenPw && (
                   <div className="flex flex-col gap-1.5 pt-2">
@@ -260,20 +262,20 @@ export function SecurityModal({ open, onClose }: Props) {
                       type="password"
                       value={openPw}
                       onChange={(e) => setOpenPw(e.target.value)}
-                      placeholder="Open password"
+                      placeholder={t("docDialogs.security.openPassword")}
                       autoFocus
                     />
                     <Input
                       type="password"
                       value={openPw2}
                       onChange={(e) => setOpenPw2(e.target.value)}
-                      placeholder="Confirm open password"
+                      placeholder={t("docDialogs.security.confirmOpenPassword")}
                     />
                     {openMismatch && (
-                      <p className="text-xs text-destructive">Passwords don't match.</p>
+                      <p className="text-xs text-destructive">{t("docDialogs.security.mismatch")}</p>
                     )}
                     <p className="text-xs text-muted-foreground">
-                      AES-256 encrypted — the file cannot be opened without it.
+                      {t("docDialogs.security.openHint")}
                     </p>
                     <label className="mt-1 flex cursor-pointer items-start gap-2 text-sm">
                       <Checkbox
@@ -282,12 +284,9 @@ export function SecurityModal({ open, onClose }: Props) {
                         onCheckedChange={(v) => setPickpdfOnly(!!v)}
                       />
                       <span>
-                        Lock to PickPDF
+                        {t("docDialogs.security.lockToPickpdf")}
                         <span className="block text-xs font-normal text-muted-foreground">
-                          Other PDF viewers show a professional notice page
-                          instead of a password prompt — the content itself
-                          travels encrypted inside and is unreadable anywhere
-                          but PickPDF.
+                          {t("docDialogs.security.lockToPickpdfHint")}
                         </span>
                       </span>
                     </label>
@@ -299,9 +298,7 @@ export function SecurityModal({ open, onClose }: Props) {
                   wrapper already makes the content unreadable elsewhere). */}
               {pickpdfOnly ? (
                 <p className="rounded-lg border border-dashed p-3 text-xs text-muted-foreground">
-                  Locked to PickPDF — the content is already unreadable in other
-                  viewers, so per-viewer print/copy/edit restrictions aren't
-                  needed.
+                  {t("docDialogs.security.lockedNoRestrict")}
                 </p>
               ) : (
               <div className="rounded-lg border p-3">
@@ -310,7 +307,7 @@ export function SecurityModal({ open, onClose }: Props) {
                     checked={useRestrict}
                     onCheckedChange={(v) => setUseRestrict(!!v)}
                   />
-                  Restrict what others may do
+                  {t("docDialogs.security.restrict")}
                 </label>
                 {useRestrict && (
                   <div className="flex flex-col gap-1.5 pt-2">
@@ -325,7 +322,7 @@ export function SecurityModal({ open, onClose }: Props) {
                             setAllowed((a) => ({ ...a, [g.key]: !!v }))
                           }
                         />
-                        {g.label}
+                        {t(`docDialogs.security.allow.${g.key}`, { defaultValue: g.label })}
                       </label>
                     ))}
                     <Input
@@ -333,27 +330,24 @@ export function SecurityModal({ open, onClose }: Props) {
                       className="mt-1"
                       value={ownerPw}
                       onChange={(e) => setOwnerPw(e.target.value)}
-                      placeholder="Permissions password"
+                      placeholder={t("docDialogs.security.permissionsPassword")}
                     />
                     <Input
                       type="password"
                       value={ownerPw2}
                       onChange={(e) => setOwnerPw2(e.target.value)}
-                      placeholder="Confirm permissions password"
+                      placeholder={t("docDialogs.security.confirmPermissionsPassword")}
                     />
                     {ownerMismatch && (
-                      <p className="text-xs text-destructive">Passwords don't match.</p>
+                      <p className="text-xs text-destructive">{t("docDialogs.security.mismatch")}</p>
                     )}
                     {samePw && (
                       <p className="text-xs text-destructive">
-                        The permissions password must differ from the open
-                        password — otherwise anyone who opens the file can lift
-                        the restrictions.
+                        {t("docDialogs.security.samePassword")}
                       </p>
                     )}
                     <p className="text-xs text-muted-foreground">
-                      Enforced by compliant viewers (including this one) for
-                      anyone without this password. Keep it to yourself.
+                      {t("docDialogs.security.restrictHint")}
                     </p>
                   </div>
                 )}
@@ -362,18 +356,20 @@ export function SecurityModal({ open, onClose }: Props) {
 
               <p className="text-xs text-muted-foreground">
                 {app.activeHasHandle
-                  ? "The protected file is written to disk; the copy open here stays unlocked until you close it."
-                  : "A protected copy will be downloaded."}
+                  ? t("docDialogs.security.writeHint")
+                  : t("docDialogs.security.downloadHint")}
               </p>
             </div>
 
             <div className="flex justify-end gap-2 pt-4">
               <Button variant="outline" size="sm" onClick={close}>
-                Cancel
+                {t("dialogs.cancel")}
               </Button>
               <Button size="sm" disabled={!canProtect} onClick={() => void protect()}>
                 <Lock className="h-3.5 w-3.5" />
-                Protect{app.activeHasHandle ? " & save" : " & download"}
+                {app.activeHasHandle
+                  ? t("docDialogs.security.protectSave")
+                  : t("docDialogs.security.protectDownload")}
               </Button>
             </div>
           </>
@@ -384,13 +380,14 @@ export function SecurityModal({ open, onClose }: Props) {
 }
 
 function PermRow({ ok, label }: { ok: boolean; label: string }) {
+  const { t } = useTranslation();
   return (
     <li className="flex items-center gap-2">
       <span className={ok ? "text-green-600" : "text-destructive"}>
         {ok ? "✓" : "✕"}
       </span>
       {label}
-      {!ok && <span className="text-muted-foreground">(not allowed)</span>}
+      {!ok && <span className="text-muted-foreground">{t("docDialogs.security.notAllowed")}</span>}
     </li>
   );
 }

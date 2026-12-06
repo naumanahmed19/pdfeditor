@@ -79,5 +79,10 @@
     "title": "Word or text to PDF",
     "menuLabel": "Word or text to PDF…",
     "description": "Convert a .docx or plain-text file into a PDF."
+  },
+  "bulkfill": {
+    "title": "Fill from spreadsheet",
+    "menuLabel": "Fill from spreadsheet…",
+    "description": "Fill one form many times: one PDF per spreadsheet row."
   }
 }

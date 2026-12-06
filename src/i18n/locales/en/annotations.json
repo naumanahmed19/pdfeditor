@@ -1,0 +1,59 @@
+{
+  "whiteoutWarning": {
+    "title": "Whiteout hides text, it doesn't remove it",
+    "description": "The covered text still exists inside the saved PDF and can be selected or extracted. Don't use whiteout to redact confidential information."
+  },
+  "link": {
+    "unset": "Link — click to set a target",
+    "page": "Go to page {{page}}",
+    "email": "Email {{email}}",
+    "phone": "Call {{phone}}"
+  },
+  "layer": {
+    "setLength": "{{length}} — set length…"
+  },
+  "note": {
+    "markerColor": "Marker color",
+    "delete": "Delete comment",
+    "placeholder": "Write a comment…"
+  },
+  "item": {
+    "stampAlt": "stamp",
+    "discardMessage": "Your changes to this text box haven't been saved.",
+    "startTyping": "Start typing here…",
+    "done": "Done",
+    "cancelEditing": "Cancel text editing",
+    "overlaps": "Overlaps page content",
+    "resizeEdge": {
+      "n": "Resize text n edge",
+      "e": "Resize text e edge",
+      "s": "Resize text s edge",
+      "w": "Resize text w edge"
+    },
+    "dragToRotate": "Drag to rotate",
+    "rotateSnap": "Shift snaps to 15°"
+  },
+  "lock": {
+    "allowChanges": "Allow changes again",
+    "preventChanges": "Prevent accidental changes"
+  },
+  "reader": {
+    "fit": "Fit"
+  },
+  "pageView": {
+    "wordSpaces": "word spaces",
+    "readTextFailed": "Couldn't read this page's text for editing.",
+    "undrawable": "This text can't be saved: the PDF's font is missing the new characters and no replacement font can draw the rest of the line. Use a text box instead.",
+    "cannotReflow": "These line breaks can't reflow across mixed paragraph styles or while changing the font or size in the same edit.",
+    "pastBottom": "This edit would push the paragraph past the bottom of the page.",
+    "overlapTitle": "Wrapped text overlaps page content",
+    "overlapMessage": "The wrapped text would overlap existing page content. Keep the overlap, or cancel and shorten the text or resize it?",
+    "keepOverlap": "Keep overlap",
+    "keepEditing": "Keep editing",
+    "substituteFont": "Used a close matching font because \"{{font}}\" doesn't contain {{chars}}.",
+    "editFailed": "Couldn't edit this text in place — use the Text tool to overlay a correction instead.",
+    "discardTitle": "Discard text changes?",
+    "discardMessage": "Your changes to this text haven't been saved.",
+    "discard": "Discard"
+  }
+}

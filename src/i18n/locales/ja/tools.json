@@ -79,5 +79,10 @@
     "title": "Word またはテキストからPDF",
     "menuLabel": "Word またはテキストからPDF…",
     "description": ".docx またはプレーンテキストのファイルをPDFに変換します。"
+  },
+  "bulkfill": {
+    "title": "スプレッドシートから入力",
+    "menuLabel": "スプレッドシートから入力…",
+    "description": "1つのフォームに繰り返し入力します。スプレッドシートの1行につき1つのPDFを作成します。"
   }
 }

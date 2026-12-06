@@ -1,0 +1,94 @@
+{
+  "groups": {
+    "global": "Generale",
+    "document": "Strumenti documento",
+    "sidebar": "Barra laterale e pannelli",
+    "editor": "Strumenti di modifica",
+    "insert": "Inserisci e firma"
+  },
+  "searchPlaceholder": "Cerca strumenti, pannelli e azioni...",
+  "empty": "Nessun comando disponibile.",
+  "unavailable": "Non disponibile",
+  "commandFailed": "Comando non riuscito: {{message}}",
+  "unknownError": "errore sconosciuto",
+  "footer": {
+    "toolbar": "Barra degli strumenti",
+    "sidebar": "Barra laterale",
+    "toolsMenu": "Menu Strumenti"
+  },
+  "reasons": {
+    "openPdfFirst": "Apri prima un PDF",
+    "unlockPermissions": "Sblocca le autorizzazioni del documento",
+    "openingFolder": "Apertura della cartella...",
+    "printingNotAllowed": "La stampa non è consentita",
+    "ocrRunning": "L'OCR è già in esecuzione"
+  },
+  "global": {
+    "openPdf": { "label": "Apri PDF", "description": "Scegli uno o più PDF da aprire." },
+    "newTemplate": { "description": "Crea un PDF vuoto o parti da un modello." },
+    "openFolder": { "label": "Apri una cartella di PDF", "description": "Sfoglia una cartella locale dalla barra laterale." },
+    "save": { "label": "Salva", "description": "Salva il documento attivo." },
+    "downloadCopy": { "label": "Scarica una copia", "description": "Esporta il PDF attivo come file scaricato." },
+    "print": { "label": "Stampa", "description": "Apri le opzioni di stampa per il PDF attivo." },
+    "search": { "label": "Cerca nel documento", "description": "Sposta lo stato attivo sulla casella di ricerca del documento." },
+    "findReplace": { "label": "Trova e sostituisci", "description": "Apri i controlli di sostituzione della ricerca nel documento." },
+    "properties": { "label": "Proprietà documento", "description": "Visualizza i metadati del PDF e le informazioni sulle pagine." },
+    "security": {
+      "label": "Sicurezza documento",
+      "protectLabel": "Proteggi documento",
+      "description": "Controlla le autorizzazioni o proteggi questo PDF."
+    },
+    "signCertificate": {
+      "label": "Firma con certificato",
+      "description": "Firma digitalmente questo PDF con un certificato .p12/.pfx."
+    },
+    "ai": {
+      "show": "Mostra assistente IA",
+      "hide": "Nascondi assistente IA",
+      "description": "Mostra o nascondi il pannello dell'assistente IA."
+    },
+    "settings": { "description": "Apri le impostazioni dell'app." },
+    "about": { "description": "Visualizza le informazioni sull'app." }
+  },
+  "document": {
+    "ocr": { "label": "Rendi ricercabile (OCR)", "description": "Aggiungi un livello di testo ricercabile alle pagine scansionate." },
+    "flatten": {
+      "label": "Appiattisci documento",
+      "description": "Incorpora annotazioni e campi modulo nel contenuto della pagina.",
+      "confirmTitle": "Appiattire il documento?",
+      "confirmMessage": "Tutte le annotazioni e i campi modulo vengono incorporati in modo permanente nel contenuto della pagina e non saranno più modificabili o compilabili. Dopo il salvataggio l'operazione non può essere annullata.",
+      "confirmLabel": "Appiattisci",
+      "done": "Documento appiattito"
+    }
+  },
+  "sidebar": {
+    "toggleDescription": "Mostra o nascondi la barra laterale sinistra.",
+    "pages": { "label": "Pannello Pagine", "description": "Mostra le miniature delle pagine." },
+    "outline": { "label": "Pannello Segnalibri", "description": "Mostra o modifica i segnalibri del PDF." },
+    "comments": { "label": "Pannello Commenti", "description": "Sfoglia i commenti delle note adesive." },
+    "attachments": { "label": "Pannello Allegati", "description": "Visualizza i file incorporati nel PDF." },
+    "signatures": { "label": "Pannello Firme", "description": "Verifica le firme digitali e la loro validità." },
+    "objects": { "label": "Pannello Oggetti", "description": "Seleziona e blocca gli oggetti aggiunti alla pagina." },
+    "layers": { "label": "Pannello Livelli", "description": "Mostra o nascondi i livelli di contenuto facoltativi (OCG)." },
+    "formBuilder": { "label": "Pannello Generatore di moduli", "description": "Apri la tavolozza dei campi modulo compilabili." }
+  },
+  "editorTools": {
+    "measuredist": "Misura distanza",
+    "measureperim": "Misura perimetro",
+    "measurearea": "Misura area"
+  },
+  "insert": {
+    "image": { "label": "Inserisci immagine", "description": "Scegli un PNG o JPEG e inseriscilo nella pagina." },
+    "formBuilder": {
+      "label": "Generatore di moduli",
+      "closeLabel": "Chiudi generatore di moduli",
+      "description": "Progetta campi compilabili di testo, casella di controllo, elenco a discesa, data e firma."
+    },
+    "stamp": {
+      "label": "Timbro {{label}}",
+      "description": "Inserisci questo timbro nella pagina.",
+      "descriptionDated": "Inserisci questo timbro con la data di oggi."
+    },
+    "signature": { "label": "Firma", "description": "Disegna, digita, carica o riutilizza una firma salvata." }
+  }
+}

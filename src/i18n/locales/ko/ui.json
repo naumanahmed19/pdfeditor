@@ -1,0 +1,28 @@
+{
+  "close": "닫기",
+  "commandPalette": "명령 팔레트",
+  "color": {
+    "valueLabel": "{{label}}: {{value}}",
+    "none": "없음",
+    "noColor": "색 없음",
+    "custom": "사용자 지정",
+    "customColor": "사용자 지정 색",
+    "pick": "색 선택"
+  },
+  "combobox": {
+    "placeholder": "선택...",
+    "searchPlaceholder": "검색...",
+    "empty": "옵션이 없습니다.",
+    "useCustom": "사용자 지정 값 사용"
+  },
+  "window": {
+    "minimize": "최소화",
+    "maximize": "최대화",
+    "restore": "이전 크기로 복원"
+  },
+  "errorBoundary": {
+    "title": "문제가 발생했습니다",
+    "reload": "앱 다시 로드",
+    "continue": "계속 시도"
+  }
+}

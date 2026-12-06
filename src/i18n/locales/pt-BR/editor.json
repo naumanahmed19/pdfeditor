@@ -1,0 +1,129 @@
+{
+  "style": {
+    "presets": "Predefinições",
+    "presetsFor": "Predefinições de {{label}}",
+    "fontFamily": "Família da fonte",
+    "fontSize": "Tamanho da fonte",
+    "bold": "Negrito",
+    "italic": "Itálico",
+    "underline": "Sublinhado",
+    "strikethrough": "Tachado",
+    "alignLeft": "Alinhar à esquerda",
+    "alignCenter": "Centralizar",
+    "alignRight": "Alinhar à direita",
+    "spacing": "Espaçamento de linhas e caracteres",
+    "lineHeight": "Altura da linha",
+    "letterSpacing": "Espaçamento entre caracteres",
+    "none": "Nenhum",
+    "textColor": "Cor do texto",
+    "paragraphFormat": "Formato do parágrafo",
+    "normal": "Normal",
+    "heading": "Título {{level}}",
+    "bulletList": "Lista com marcadores",
+    "numberedList": "Lista numerada",
+    "decreaseIndent": "Diminuir recuo",
+    "increaseIndent": "Aumentar recuo",
+    "colorValue": "Cor {{color}}",
+    "customColor": "Cor personalizada",
+    "strokeSize": "Traço {{size}}",
+    "strokeWidth": "Espessura do traço",
+    "noBorder": "Sem borda",
+    "fill": "Preenchimento",
+    "fillColor": "Cor de preenchimento"
+  },
+  "inline": {
+    "newCharsMayFallback_one": "O novo caractere “{{chars}}” pode usar {{font}} ao salvar.",
+    "newCharsMayFallback_many": "Os novos caracteres “{{chars}}” podem usar {{font}} ao salvar.",
+    "newCharsMayFallback_other": "Os novos caracteres “{{chars}}” podem usar {{font}} ao salvar.",
+    "originalCantDraw": "A fonte original não consegue desenhar “{{chars}}”; ao salvar, será usada {{font}}.",
+    "hintMultiline": "Enter adiciona uma linha · Ctrl+Enter salva · Esc cancela",
+    "hintSingleLine": "Enter salva · Esc cancela",
+    "committedPreview": "Visualização do texto do PDF confirmado",
+    "editPdfText": "Editar texto do PDF",
+    "done": "Concluído",
+    "resizeWidth": "Redimensionar largura do texto",
+    "widthPt": "{{width}} pt de largura",
+    "overlaps": "Sobrepõe o conteúdo da página"
+  },
+  "align": {
+    "left": "Alinhar bordas esquerdas",
+    "centerH": "Alinhar centros horizontais",
+    "right": "Alinhar bordas direitas",
+    "top": "Alinhar bordas superiores",
+    "centerV": "Alinhar centros verticais",
+    "bottom": "Alinhar bordas inferiores",
+    "distributeH": "Distribuir horizontalmente",
+    "distributeV": "Distribuir verticalmente"
+  },
+  "link": {
+    "properties": "Propriedades do link",
+    "delete": "Excluir link",
+    "goToPage": "Ir para a página {{page}}",
+    "targets": {
+      "url": "Link para URL externa",
+      "email": "Link para endereço de e-mail",
+      "phone": "Link para número de telefone",
+      "page": "Link para página interna"
+    }
+  },
+  "object": {
+    "changeColor": "Alterar cor",
+    "kinds": {
+      "text": "Texto",
+      "image": "Imagem",
+      "path": "Forma"
+    },
+    "stroke": "Traço",
+    "width": "Espessura",
+    "replaceImage": "Substituir imagem",
+    "replaceImageDescription": "Mantém a posição e o tamanho",
+    "delete": "Excluir objeto",
+    "deleteFailed": "Não foi possível excluir esse objeto.",
+    "moveFailed": "Não foi possível mover esse objeto.",
+    "editFailed": "Não foi possível editar esse objeto.",
+    "restyleFailed": "Não foi possível alterar o estilo desse objeto.",
+    "imageReplaced": "Imagem substituída"
+  },
+  "toolsPanel": {
+    "search": "Pesquisar ferramentas do editor",
+    "noResults": "Nenhuma ferramenta do editor corresponde a “{{query}}”.",
+    "groups": {
+      "basic": "Básico",
+      "text": "Texto",
+      "markup": "Marcação",
+      "shapes": "Formas",
+      "measure": "Medição",
+      "cleanup": "Limpeza",
+      "insert": "Inserir"
+    },
+    "image": {
+      "name": "Imagem",
+      "description": "Colocar um PNG ou JPEG na página"
+    },
+    "form": {
+      "name": "Criador de formulários",
+      "description": "Criar campos preenchíveis e a ordem de tabulação"
+    },
+    "signature": {
+      "name": "Assinatura",
+      "description": "Desenhar, digitar, carregar ou reutilizar uma assinatura"
+    },
+    "stamp": {
+      "name": "Carimbo {{label}}",
+      "withDate": "Colocar este carimbo com a data de hoje",
+      "description": "Colocar este carimbo na página"
+    }
+  },
+  "calibrate": {
+    "enterLength": "Insira o comprimento real da linha desenhada.",
+    "noLength": "A linha de calibração não tem comprimento — desenhe-a novamente.",
+    "done": "Calibrado: 1 pt = {{scale}} {{unit}}. As medições novas e existentes agora são exibidas em {{unit}}.",
+    "title": "Calibrar medições",
+    "description": "A linha que você desenhou mede {{length}} na página. Insira o comprimento real dela para definir a escala do documento.",
+    "lineIs": "Esta linha mede",
+    "lengthPlaceholder": "comprimento",
+    "knownLength": "Comprimento conhecido",
+    "unit": "Unidade",
+    "setScale": "Definir escala"
+  }
+}
