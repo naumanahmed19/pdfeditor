@@ -4,6 +4,7 @@ import { hexToRgb01 } from "../../lib/utils";
 import { Popover, PopoverContent, PopoverTrigger } from "./popover";
 import { ColorSwatch } from "./color-swatch";
 import { Tip } from "./tooltip";
+import { useTranslation } from "../../i18n";
 
 /** Shared editor palette (dark → bright → white). */
 export const SWATCHES = [
@@ -43,11 +44,12 @@ export function ColorPopover({
   /** Show a "none" cell that clears the color. */
   allowNone?: boolean;
 }) {
+  const { t } = useTranslation();
   return (
     <Popover>
       <Tip label={label}>
         <PopoverTrigger
-          aria-label={`${label}: ${value ?? "none"}`}
+          aria-label={t("ui.color.valueLabel", { label, value: value ?? t("ui.color.none") })}
           className="flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent"
         >
           {value ? (
@@ -77,7 +79,7 @@ export function ColorPopover({
           {allowNone && (
             <button
               type="button"
-              aria-label="No color"
+              aria-label={t("ui.color.noColor")}
               // Keep focus (and the text selection) where it is.
               onPointerDown={(e) => e.preventDefault()}
               onClick={() => onChange(null)}
@@ -108,11 +110,11 @@ export function ColorPopover({
           })}
         </div>
         <div className="mt-2 flex items-center gap-1.5 px-0.5">
-          <span className="text-xs text-muted-foreground">Custom</span>
+          <span className="text-xs text-muted-foreground">{t("ui.color.custom")}</span>
           <ColorSwatch
             value={value ?? "#111111"}
             onChange={(c) => onChange(c)}
-            title="Custom color"
+            title={t("ui.color.customColor")}
             className="h-5 w-5"
           />
         </div>

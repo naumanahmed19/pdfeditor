@@ -6,6 +6,7 @@ import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { Tip } from "../ui/tooltip";
 import { formatBytes } from "../../lib/utils";
+import { useTranslation } from "../../i18n";
 
 interface Props {
   open: boolean;
@@ -22,6 +23,7 @@ interface DocInfo {
 }
 
 export function PropertiesModal({ open, onClose }: Props) {
+  const { t } = useTranslation();
   const app = useApp();
   const [info, setInfo] = useState<DocInfo | null>(null);
   const [title, setTitle] = useState("");
@@ -65,7 +67,7 @@ export function PropertiesModal({ open, onClose }: Props) {
       doc.setTitle(title);
       doc.setAuthor(author);
       return doc.save();
-    }, "Metadata updated");
+    }, t("docDialogs.properties.metadataUpdated"));
     onClose();
   };
 
@@ -79,27 +81,33 @@ export function PropertiesModal({ open, onClose }: Props) {
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between pb-3">
-          <h2 className="text-sm font-semibold">Document properties</h2>
-          <Button variant="ghost" size="icon" className="h-7 w-7" onClick={onClose}>
+          <h2 className="text-sm font-semibold">{t("docDialogs.properties.title")}</h2>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-7 w-7"
+            onClick={onClose}
+            aria-label={t("docDialogs.close")}
+          >
             <X className="h-4 w-4" />
           </Button>
         </div>
 
         <div className="flex flex-col gap-2 text-sm">
-          <PropRow label="File" value={app.docName ?? ""} />
-          <PropRow label="Pages" value={String(app.numPages)} />
+          <PropRow label={t("docDialogs.properties.file")} value={app.docName ?? ""} />
+          <PropRow label={t("docDialogs.properties.pages")} value={String(app.numPages)} />
           <PropRow
-            label="Size"
+            label={t("docDialogs.properties.size")}
             value={app.docBytes ? formatBytes(app.docBytes.length) : ""}
           />
           {info && (
             <>
-              <PropRow label="Page size" value={info.pageSize} />
-              {info.subject && <PropRow label="Subject" value={info.subject} />}
-              {info.producer && <PropRow label="Producer" value={info.producer} />}
+              <PropRow label={t("docDialogs.properties.pageSize")} value={info.pageSize} />
+              {info.subject && <PropRow label={t("docDialogs.properties.subject")} value={info.subject} />}
+              {info.producer && <PropRow label={t("docDialogs.properties.producer")} value={info.producer} />}
               {info.created && (
                 <PropRow
-                  label="Created"
+                  label={t("docDialogs.properties.created")}
                   value={`${info.created.slice(0, 4)}-${info.created.slice(4, 6)}-${info.created.slice(6, 8)}`}
                 />
               )}
@@ -107,21 +115,21 @@ export function PropertiesModal({ open, onClose }: Props) {
           )}
 
           <div className="pt-2">
-            <p className="pb-1 text-xs font-medium text-muted-foreground">Title</p>
-            <Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Untitled" />
+            <p className="pb-1 text-xs font-medium text-muted-foreground">{t("docDialogs.properties.titleField")}</p>
+            <Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder={t("docDialogs.properties.untitled")} />
           </div>
           <div>
-            <p className="pb-1 text-xs font-medium text-muted-foreground">Author</p>
-            <Input value={author} onChange={(e) => setAuthor(e.target.value)} placeholder="Unknown" />
+            <p className="pb-1 text-xs font-medium text-muted-foreground">{t("docDialogs.properties.author")}</p>
+            <Input value={author} onChange={(e) => setAuthor(e.target.value)} placeholder={t("docDialogs.properties.unknown")} />
           </div>
         </div>
 
         <div className="flex justify-end gap-2 pt-4">
           <Button variant="outline" size="sm" onClick={onClose}>
-            Close
+            {t("docDialogs.close")}
           </Button>
           <Button size="sm" disabled={!metaChanged} onClick={applyMeta}>
-            Apply metadata
+            {t("docDialogs.properties.applyMetadata")}
           </Button>
         </div>
       </div>

@@ -28,6 +28,7 @@ import { Separator } from "../ui/separator";
 import { Tip } from "../ui/tooltip";
 import { ToggleGroupItem } from "../ui/toggle-group";
 import { cn, hexToRgb01 } from "../../lib/utils";
+import { useTranslation } from "../../i18n";
 import type { FontFamilyKind } from "../../types";
 
 /** Perceived-luminance check so overlay icons stay readable on any color. */
@@ -91,6 +92,7 @@ export function NumberComboField({
   /** Width utility for the input (defaults to w-[4.5rem]). */
   fieldClassName?: string;
 }) {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState(fmtNum(value, decimals));
   // Follow the external value (selection change, preset pick, arrow keys).
@@ -145,9 +147,9 @@ export function NumberComboField({
         </span>
       )}
       <Popover open={open} onOpenChange={setOpen}>
-        <Tip label="Presets">
+        <Tip label={t("editor.style.presets")}>
           <PopoverTrigger
-            aria-label={`${ariaLabel} presets`}
+            aria-label={t("editor.style.presetsFor", { label: ariaLabel })}
             className="absolute right-0 flex h-8 w-6 items-center justify-center rounded-r-md text-muted-foreground transition-colors hover:text-foreground"
           >
             <ChevronDown className="h-3.5 w-3.5" />
@@ -234,9 +236,9 @@ export function StyleToggle({
 }
 
 const ALIGN_OPTIONS = [
-  { v: "left", label: "Align left", icon: AlignLeft },
-  { v: "center", label: "Align center", icon: AlignCenter },
-  { v: "right", label: "Align right", icon: AlignRight },
+  { v: "left", labelKey: "editor.style.alignLeft", icon: AlignLeft },
+  { v: "center", labelKey: "editor.style.alignCenter", icon: AlignCenter },
+  { v: "right", labelKey: "editor.style.alignRight", icon: AlignRight },
 ] as const;
 
 /** Canonical text styling row: family · size | B I U S | align | color. */
@@ -247,12 +249,13 @@ export function TextStyleControls({
   value: TextStyleValue;
   onPatch: (p: Partial<TextStyleValue>) => void;
 }) {
+  const { t } = useTranslation();
   return (
     <>
       <Select
         value={value.fontFamily}
         onChange={(e) => onPatch({ fontFamily: e.target.value as FontFamilyKind })}
-        aria-label="Font family"
+        aria-label={t("editor.style.fontFamily")}
         className="h-8 w-24 px-2 text-xs"
       >
         {FONT_OPTIONS.map((f) => (
@@ -269,29 +272,29 @@ export function TextStyleControls({
         max={MAX_FONT_SIZE}
         step={1}
         suffix="pt"
-        ariaLabel="Font size"
+        ariaLabel={t("editor.style.fontSize")}
       />
       <Separator orientation="vertical" className="mx-0.5 h-6" />
       <StyleToggle
-        label="Bold"
+        label={t("editor.style.bold")}
         icon={Bold}
         pressed={value.bold}
         onPressedChange={(p) => onPatch({ bold: p })}
       />
       <StyleToggle
-        label="Italic"
+        label={t("editor.style.italic")}
         icon={Italic}
         pressed={value.italic}
         onPressedChange={(p) => onPatch({ italic: p })}
       />
       <StyleToggle
-        label="Underline"
+        label={t("editor.style.underline")}
         icon={Underline}
         pressed={value.underline}
         onPressedChange={(p) => onPatch({ underline: p })}
       />
       <StyleToggle
-        label="Strikethrough"
+        label={t("editor.style.strikethrough")}
         icon={Strikethrough}
         pressed={value.strike}
         onPressedChange={(p) => onPatch({ strike: p })}
@@ -300,7 +303,7 @@ export function TextStyleControls({
       {ALIGN_OPTIONS.map((a) => (
         <StyleToggle
           key={a.v}
-          label={a.label}
+          label={t(a.labelKey)}
           icon={a.icon}
           pressed={value.align === a.v}
           onPressedChange={() => onPatch({ align: a.v })}
@@ -308,9 +311,9 @@ export function TextStyleControls({
       ))}
       <Separator orientation="vertical" className="mx-0.5 h-6" />
       <Popover>
-        <Tip label="Line & letter spacing">
+        <Tip label={t("editor.style.spacing")}>
           <PopoverTrigger
-            aria-label="Line & letter spacing"
+            aria-label={t("editor.style.spacing")}
             className="flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent data-[popup-open]:bg-accent"
           >
             <Baseline className="h-4 w-4" />
@@ -321,7 +324,7 @@ export function TextStyleControls({
         <PopoverContent data-ann-controls align="start" className="w-56 p-3">
           <div className="flex flex-col gap-3">
             <div className="flex items-center justify-between gap-2 text-xs font-medium">
-              <span className="text-muted-foreground">Line height</span>
+              <span className="text-muted-foreground">{t("editor.style.lineHeight")}</span>
               <NumberComboField
                 value={value.lineHeight}
                 onChange={(lineHeight) => onPatch({ lineHeight })}
@@ -331,11 +334,11 @@ export function TextStyleControls({
                 step={0.05}
                 decimals={2}
                 suffix="×"
-                ariaLabel="Line height"
+                ariaLabel={t("editor.style.lineHeight")}
               />
             </div>
             <div className="flex items-center justify-between gap-2 text-xs font-medium">
-              <span className="text-muted-foreground">Letter spacing</span>
+              <span className="text-muted-foreground">{t("editor.style.letterSpacing")}</span>
               <NumberComboField
                 value={value.letterSpacing}
                 onChange={(letterSpacing) => onPatch({ letterSpacing })}
@@ -345,8 +348,8 @@ export function TextStyleControls({
                 step={0.5}
                 decimals={1}
                 suffix="pt"
-                formatOption={(n) => (n === 0 ? "None" : `${fmtNum(n, 1)}pt`)}
-                ariaLabel="Letter spacing"
+                formatOption={(n) => (n === 0 ? t("editor.style.none") : `${fmtNum(n, 1)}pt`)}
+                ariaLabel={t("editor.style.letterSpacing")}
               />
             </div>
           </div>
@@ -354,7 +357,7 @@ export function TextStyleControls({
       </Popover>
       <Separator orientation="vertical" className="mx-0.5 h-6" />
       <ColorPopover
-        label="Text color"
+        label={t("editor.style.textColor")}
         value={value.color}
         onChange={(c) => c && onPatch({ color: c })}
       />
@@ -377,6 +380,7 @@ export function BlockFormatControls({
   indent: () => void;
   outdent: () => void;
 }) {
+  const { t } = useTranslation();
   const kindVal =
     state.kind === "h1" || state.kind === "h2" || state.kind === "h3" ? state.kind : "p";
   return (
@@ -384,28 +388,28 @@ export function BlockFormatControls({
       <Select
         value={kindVal}
         onChange={(e) => setKind(e.target.value as "p" | "h1" | "h2" | "h3")}
-        aria-label="Paragraph format"
+        aria-label={t("editor.style.paragraphFormat")}
         className="h-8 w-[6.5rem] px-2 text-xs"
       >
-        <option value="p">Normal</option>
-        <option value="h1">Heading 1</option>
-        <option value="h2">Heading 2</option>
-        <option value="h3">Heading 3</option>
+        <option value="p">{t("editor.style.normal")}</option>
+        <option value="h1">{t("editor.style.heading", { level: 1 })}</option>
+        <option value="h2">{t("editor.style.heading", { level: 2 })}</option>
+        <option value="h3">{t("editor.style.heading", { level: 3 })}</option>
       </Select>
       <StyleToggle
-        label="Bullet list"
+        label={t("editor.style.bulletList")}
         icon={List}
         pressed={state.list === "bullet"}
         onPressedChange={() => toggleList("bullet")}
       />
       <StyleToggle
-        label="Numbered list"
+        label={t("editor.style.numberedList")}
         icon={ListOrdered}
         pressed={state.list === "numbered"}
         onPressedChange={() => toggleList("numbered")}
       />
-      <StyleToggle label="Decrease indent" icon={IndentDecrease} pressed={false} onPressedChange={outdent} />
-      <StyleToggle label="Increase indent" icon={IndentIncrease} pressed={false} onPressedChange={indent} />
+      <StyleToggle label={t("editor.style.decreaseIndent")} icon={IndentDecrease} pressed={false} onPressedChange={outdent} />
+      <StyleToggle label={t("editor.style.increaseIndent")} icon={IndentIncrease} pressed={false} onPressedChange={indent} />
     </>
   );
 }
@@ -440,12 +444,13 @@ export function ColorPresets({
   value: string;
   onChange: (c: string) => void;
 }) {
+  const { t } = useTranslation();
   return (
     <div className="flex items-center gap-1">
       {colors.map((c) => (
         <Tip key={c} label={c}>
           <button
-            aria-label={`Color ${c}`}
+            aria-label={t("editor.style.colorValue", { color: c })}
             aria-pressed={value.toLowerCase() === c.toLowerCase()}
             onClick={() => onChange(c)}
             className={
@@ -459,7 +464,7 @@ export function ColorPresets({
         </Tip>
       ))}
       <span className="relative inline-flex">
-        <ColorSwatch value={value} onChange={onChange} title="Custom color" className="h-5 w-5" />
+        <ColorSwatch value={value} onChange={onChange} title={t("editor.style.customColor")} className="h-5 w-5" />
         <Plus
           className={
             "pointer-events-none absolute inset-0 m-auto h-3 w-3 " +
@@ -484,12 +489,13 @@ export function SizePresets({
   value: number;
   onChange: (w: number) => void;
 }) {
+  const { t } = useTranslation();
   return (
     <div className="flex items-center gap-0.5 rounded-md bg-muted p-0.5">
       {sizes.map((s) => (
         <Tip key={s} label={`${s}px`}>
           <button
-            aria-label={`Stroke ${s}px`}
+            aria-label={t("editor.style.strokeSize", { size: `${s}px` })}
             aria-pressed={value === s}
             onClick={() => onChange(s)}
             className={
@@ -518,16 +524,17 @@ export function StrokeWidthSelect({
   value: number;
   onChange: (w: number) => void;
 }) {
+  const { t } = useTranslation();
   return (
     <Select
       value={String(value)}
       onChange={(e) => onChange(Number(e.target.value))}
-      aria-label="Stroke width"
+      aria-label={t("editor.style.strokeWidth")}
       className="h-7 w-[4.75rem] px-2 text-xs"
     >
       {[0, 1, 2, 3, 4, 6, 8].map((w) => (
         <option key={w} value={w}>
-          {w === 0 ? "No border" : `${w}px`}
+          {w === 0 ? t("editor.style.noBorder") : `${w}px`}
         </option>
       ))}
     </Select>
@@ -542,10 +549,11 @@ export function FillControl({
   value: string | null;
   onChange: (color: string | null) => void;
 }) {
+  const { t } = useTranslation();
   return (
     <div className="flex items-center gap-1">
-      <span className="text-xs font-medium text-muted-foreground">Fill</span>
-      <ColorPopover label="Fill color" value={value} onChange={onChange} allowNone />
+      <span className="text-xs font-medium text-muted-foreground">{t("editor.style.fill")}</span>
+      <ColorPopover label={t("editor.style.fillColor")} value={value} onChange={onChange} allowNone />
     </div>
   );
 }

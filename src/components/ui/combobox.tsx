@@ -3,6 +3,7 @@ import { Check, ChevronsUpDown, Search } from "lucide-react";
 import { Input } from "./input";
 import { Popover, PopoverContent, PopoverTrigger } from "./popover";
 import { cn } from "../../lib/utils";
+import { useTranslation } from "../../i18n";
 
 export interface ComboboxOption {
   value: string;
@@ -32,15 +33,16 @@ export function Combobox({
   value,
   options,
   onValueChange,
-  placeholder = "Select...",
-  searchPlaceholder = "Search...",
-  emptyText = "No options found.",
+  placeholder,
+  searchPlaceholder,
+  emptyText,
   allowCustom = false,
   showLabel = false,
   className,
   contentClassName,
   "aria-label": ariaLabel,
 }: ComboboxProps) {
+  const { t } = useTranslation();
   const [open, setOpen] = React.useState(false);
   const [query, setQuery] = React.useState("");
   const selected = options.find((option) => option.value === value);
@@ -76,7 +78,7 @@ export function Combobox({
         )}
       >
         <span className={cn("min-w-0 truncate text-left", !displayValue && "text-muted-foreground")}>
-          {displayValue || placeholder}
+          {displayValue || (placeholder ?? t("ui.combobox.placeholder"))}
         </span>
         <ChevronsUpDown className="h-4 w-4 shrink-0 opacity-50" />
       </PopoverTrigger>
@@ -100,7 +102,7 @@ export function Combobox({
                 commit(customValue);
               }
             }}
-            placeholder={searchPlaceholder}
+            placeholder={searchPlaceholder ?? t("ui.combobox.searchPlaceholder")}
             autoFocus
             className="h-10 border-0 px-0 shadow-none focus-visible:ring-0"
           />
@@ -137,14 +139,14 @@ export function Combobox({
             >
               <span className="h-4 w-4 shrink-0" />
               <span className="min-w-0 flex-1">
-                <span className="block text-xs font-medium">Use custom value</span>
+                <span className="block text-xs font-medium">{t("ui.combobox.useCustom")}</span>
                 <span className="block truncate text-muted-foreground">{customValue}</span>
               </span>
             </button>
           )}
           {filtered.length === 0 && !canUseCustom && (
             <p className="px-2 py-6 text-center text-sm text-muted-foreground">
-              {emptyText}
+              {emptyText ?? t("ui.combobox.empty")}
             </p>
           )}
         </div>

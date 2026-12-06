@@ -18,6 +18,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import type { TFunction } from "i18next";
+import { foldSearchText } from "../../lib/utils";
 import { type Screen } from "../../types";
 
 export type ToolCategory = "current" | "general";
@@ -254,9 +255,9 @@ export function matchesToolSearch(
   query: string,
   fields: ReadonlyArray<string | undefined>,
 ): boolean {
-  const normalizedQuery = query.trim().toLowerCase();
+  const normalizedQuery = foldSearchText(query);
   if (!normalizedQuery) return true;
-  return fields.some((field) => field?.toLowerCase().includes(normalizedQuery));
+  return fields.some((field) => !!field && foldSearchText(field).includes(normalizedQuery));
 }
 
 export interface LocalizedToolText {

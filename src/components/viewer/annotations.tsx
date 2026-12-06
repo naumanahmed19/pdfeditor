@@ -71,7 +71,6 @@ import {
 import {
   followLinkTarget,
   hasLinkTarget,
-  linkTitle,
 } from "../../lib/linktarget";
 import { LinkProperties } from "./LinkProperties";
 import { Button } from "../ui/button";
@@ -79,16 +78,27 @@ import { ColorSwatch } from "../ui/color-swatch";
 import { Popover, PopoverContent } from "../ui/popover";
 import { Textarea } from "../ui/textarea";
 import { Tip } from "../ui/tooltip";
+import i18n, { useTranslation } from "../../i18n";
 
 let warnedWhiteout = false;
 function warnWhiteoutOnce() {
   if (warnedWhiteout) return;
   warnedWhiteout = true;
-  toast.warning("Whiteout hides text, it doesn't remove it", {
-    description:
-      "The covered text still exists inside the saved PDF and can be selected or extracted. Don't use whiteout to redact confidential information.",
+  toast.warning(i18n.t("annotations.whiteoutWarning.title"), {
+    description: i18n.t("annotations.whiteoutWarning.description"),
     duration: 9000,
   });
+}
+
+type TFunction = ReturnType<typeof useTranslation>["t"];
+
+/** Translated tooltip/label for a link target (mirrors lib `linkTitle`). */
+function linkTitle(t: TFunction, target: LinkTarget): string {
+  if (!target.value.trim()) return t("annotations.link.unset");
+  if (target.targetType === "page") return t("annotations.link.page", { page: target.value });
+  if (target.targetType === "email") return t("annotations.link.email", { email: target.value });
+  if (target.targetType === "phone") return t("annotations.link.phone", { phone: target.value });
+  return target.value;
 }
 
 /** CSS style for a text box's line spacing / tracking, shared by the editor,
@@ -169,6 +179,7 @@ export function AnnotationLayer({
   scale: number;
   baseDims: PageDims;
 }) {
+  const { t } = useTranslation();
   const app = useApp();
   const layerRef = useRef<HTMLDivElement>(null);
   const [draft, setDraft] = useState<DraftShape | null>(null);
@@ -864,7 +875,9 @@ export function AnnotationLayer({
           // A calibration line always reads in raw PDF points — its real
           // length is exactly what the upcoming dialog asks for.
           const label = app.measureCalibrating
-            ? `${formatMeasure(polylineLength(draftPts), "pt")} — set length…`
+            ? t("annotations.layer.setLength", {
+                length: formatMeasure(polylineLength(draftPts), "pt"),
+              })
             : measureLabel(
                 measureMode,
                 draftPts,
@@ -914,22 +927,23 @@ function NoteEditor({
   onPatch: (p: Partial<Annotation>) => void;
   onDelete: () => void;
 }) {
+  const { t } = useTranslation();
   const [text, setText] = useState(ann.text);
 
   return (
     <div className="flex w-60 flex-col gap-2">
       <div className="flex items-center justify-between">
         <span className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
-          Comment
+          {t("toolbar.kinds.note")}
         </span>
         <div className="flex items-center gap-1">
           <ColorSwatch
             value={ann.color}
             onChange={(v) => onPatch({ color: v } as Partial<Annotation>)}
-            title="Marker color"
+            title={t("annotations.note.markerColor")}
           />
-          <Tip label="Delete comment">
-            <Button variant="ghost" size="icon" className="h-6 w-6 text-destructive hover:bg-destructive/10 hover:text-destructive" aria-label="Delete comment" onClick={onDelete}>
+          <Tip label={t("annotations.note.delete")}>
+            <Button variant="ghost" size="icon" className="h-6 w-6 text-destructive hover:bg-destructive/10 hover:text-destructive" aria-label={t("annotations.note.delete")} onClick={onDelete}>
               <Trash2 className="h-3.5 w-3.5" />
             </Button>
           </Tip>
@@ -939,7 +953,7 @@ function NoteEditor({
         autoFocus={!ann.text}
         rows={3}
         value={text}
-        placeholder="Write a comment…"
+        placeholder={t("annotations.note.placeholder")}
         className="min-h-16 text-xs"
         onChange={(e) => {
           setText(e.target.value);
@@ -968,6 +982,7 @@ function AnnotationItem({
   scale: number;
   baseDims: PageDims;
 }) {
+  const { t } = useTranslation();
   const app = useApp();
   const isSelected =
     app.selected?.page === pageIndex && app.selected?.id === ann.id;
@@ -1508,7 +1523,7 @@ function AnnotationItem({
   switch (ann.kind) {
     case "note":
       body = (
-        <Tip label={ann.text || "Comment"}>
+        <Tip label={ann.text || t("toolbar.kinds.note")}>
           <div className="flex h-full w-full items-center justify-center">
             <MessageSquare
               className="h-full w-full drop-shadow-sm"
@@ -1799,7 +1814,7 @@ function AnnotationItem({
       body = (
         <img
           src={ann.dataUrl}
-          alt="stamp"
+          alt={t("annotations.item.stampAlt")}
           className="h-full w-full select-none object-contain"
           draggable={false}
         />
@@ -1811,7 +1826,7 @@ function AnnotationItem({
       // link is an invisible hotspot with just a hover tint.
       body =
         app.tool === "link" ? (
-          <Tip label={linkTitle(ann)}>
+          <Tip label={linkTitle(t, ann)}>
             <div
               className="relative h-full w-full rounded-[2px] border border-dashed border-blue-500/70"
               style={{ background: "rgba(59,130,246,0.12)" }}
@@ -1820,7 +1835,7 @@ function AnnotationItem({
             </div>
           </Tip>
         ) : (
-          <Tip label={linkTitle(ann)}>
+          <Tip label={linkTitle(t, ann)}>
             <div className="h-full w-full rounded-sm hover:bg-blue-500/10 hover:ring-1 hover:ring-blue-400/50" />
           </Tip>
         );
@@ -1968,10 +1983,10 @@ function AnnotationItem({
           onCancel={cancelTextEditing}
           confirmDiscard={() =>
             app.requestConfirm({
-              title: "Discard text changes?",
-              message: "Your changes to this text box haven't been saved.",
-              confirmLabel: "Discard",
-              cancelLabel: "Keep editing",
+              title: t("annotations.pageView.discardTitle"),
+              message: t("annotations.item.discardMessage"),
+              confirmLabel: t("annotations.pageView.discard"),
+              cancelLabel: t("annotations.pageView.keepEditing"),
               tone: "danger",
               initialFocus: "cancel",
             })
@@ -2082,7 +2097,7 @@ function AnnotationItem({
                 .join(" ") || "none",
           }}
         >
-          Start typing here…
+          {t("annotations.item.startTyping")}
         </div>
       )}
       {body}
@@ -2145,11 +2160,11 @@ function AnnotationItem({
                 onClick={() => blockEditorRef.current?.commit(null)}
               >
                 <Check className="h-3.5 w-3.5" />
-                Done
+                {t("annotations.item.done")}
               </button>
               <button
                 type="button"
-                aria-label="Cancel text editing"
+                aria-label={t("annotations.item.cancelEditing")}
                 className="flex h-6 w-6 items-center justify-center rounded hover:bg-muted"
                 onClick={() => blockEditorRef.current?.cancel()}
               >
@@ -2162,7 +2177,7 @@ function AnnotationItem({
           </div>
           {textCollision && (
             <div className="pointer-events-none absolute -bottom-6 left-0 rounded bg-red-600 px-1.5 py-0.5 text-[9px] font-medium text-white">
-              Overlaps page content
+              {t("annotations.item.overlaps")}
             </div>
           )}
         </>
@@ -2171,7 +2186,7 @@ function AnnotationItem({
         // Corner badge marking a text box that's been turned into a link.
         <div
           className="pointer-events-none absolute -right-1 -top-1 rounded-sm bg-background/80 p-px shadow-sm"
-          aria-label={linkTitle(ann.link)}
+          aria-label={linkTitle(t, ann.link)}
         >
           <Link2 className="h-3 w-3 text-blue-600/90" />
         </div>
@@ -2200,7 +2215,7 @@ function AnnotationItem({
           {(["n", "e", "s", "w"] as const).map((edge) => (
             <div
               key={edge}
-              aria-label={`Resize text ${edge} edge`}
+              aria-label={t(`annotations.item.resizeEdge.${edge}`)}
               className={cn(
                 "absolute rounded-full border border-white bg-blue-500 shadow-sm",
                 edge === "n" &&
@@ -2222,9 +2237,9 @@ function AnnotationItem({
         <>
           {/* stem + grab-knob above the top edge; rotates with the element */}
           <div className="pointer-events-none absolute -top-5 left-1/2 h-5 w-px -translate-x-1/2 bg-blue-400/80" />
-          <Tip label="Drag to rotate" desc="Shift snaps to 15°">
+          <Tip label={t("annotations.item.dragToRotate")} desc={t("annotations.item.rotateSnap")}>
             <div
-              aria-label="Drag to rotate"
+              aria-label={t("annotations.item.dragToRotate")}
               className="absolute -top-6 left-1/2 h-3.5 w-3.5 -translate-x-1/2 cursor-grab rounded-full border border-white bg-blue-500 active:cursor-grabbing"
               style={{ touchAction: "none" }}
               onPointerDown={beginRotate}
@@ -2395,15 +2410,16 @@ export function CanvasLockControl({
   visible: boolean;
   onToggle: () => void;
 }) {
+  const { t } = useTranslation();
   return (
     <Tip
-      label={locked ? "Unlock object" : "Lock object"}
-      desc={locked ? "Allow changes again" : "Prevent accidental changes"}
+      label={locked ? t("toolbar.unlockObject") : t("toolbar.lockObject")}
+      desc={locked ? t("annotations.lock.allowChanges") : t("annotations.lock.preventChanges")}
     >
       <button
         type="button"
         data-ann-controls
-        aria-label={locked ? "Unlock object" : "Lock object"}
+        aria-label={locked ? t("toolbar.unlockObject") : t("toolbar.lockObject")}
         aria-pressed={locked}
         className={cn(
           "absolute -top-8 left-0 z-20 flex h-7 w-7 items-center justify-center rounded-md border border-border bg-background text-muted-foreground opacity-0 shadow-md transition-[color,background-color,opacity] hover:bg-muted hover:text-foreground focus-visible:opacity-100 group-hover/annotation:opacity-100",

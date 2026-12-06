@@ -13,6 +13,7 @@ import {
 import { useSyncExternalStoreWithSelector } from "use-sync-external-store/with-selector";
 import type { PdfDoc } from "./lib/pdf";
 import { toast } from "sonner";
+import i18n from "./i18n";
 import type {
   Annotation,
   AnnotationMap,
@@ -1375,9 +1376,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     setPasswordPrompter(({ message, isRetry }) =>
       requestPassword({
-        title: "Password required",
+        title: i18n.t("notifications.password.required"),
         message,
-        error: isRetry ? "Wrong password — try again." : undefined,
+        error: isRetry ? i18n.t("notifications.password.wrongRetry") : undefined,
       }),
     );
   }, [requestPassword]);
@@ -1735,7 +1736,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
       }
     } catch (error) {
       toast.error(
-        `Discard failed: ${error instanceof Error ? error.message : "unknown error"}`,
+        i18n.t("notifications.history.discardFailed", {
+          error: error instanceof Error ? error.message : i18n.t("notifications.unknownError"),
+        }),
       );
       throw error;
     }
@@ -1910,9 +1913,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
       if (result !== "too-large" || autosaveLimitNotified.current.has(id)) return;
       autosaveLimitNotified.current.add(id);
       toast.info(
-        `This document is larger than ${Math.round(MAX_PERSIST_BYTES / (1024 * 1024))} MB — autosave and crash recovery are disabled for it.`,
+        i18n.t("notifications.autosave.tooLarge", {
+          size: Math.round(MAX_PERSIST_BYTES / (1024 * 1024)),
+        }),
         {
-          description: "Your edits still work normally; save to keep them.",
+          description: i18n.t("notifications.autosave.tooLargeDescription"),
           duration: 8000,
         },
       );
@@ -2152,9 +2157,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
           if (isProtectedPayload(payload)) {
             for (let attempt = 0; ; attempt++) {
               const input = await requestPassword({
-                title: "Locked to PickPDF",
-                message: `“${name}” is locked to PickPDF. Enter its password to open it.`,
-                error: attempt > 0 ? "Wrong password — try again." : undefined,
+                title: i18n.t("notifications.password.lockedTitle"),
+                message: i18n.t("notifications.password.lockedMessage", { name }),
+                error: attempt > 0 ? i18n.t("notifications.password.wrongRetry") : undefined,
               });
               if (input === null) {
                 await pdfDoc.destroy();
@@ -2172,7 +2177,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
               } catch {
                 if (attempt >= 3) {
                   await pdfDoc.destroy();
-                  toast.error("Too many wrong password attempts");
+                  toast.error(i18n.t("notifications.password.tooManyAttempts"));
                   if (id) void markDocClosed(id).then(refreshRecent);
                   return null;
                 }
@@ -2236,10 +2241,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
               realBytes = imported.cleanedBytes;
               pdfDoc = await loadPdf(realBytes);
               toast.info(
-                `${imported.count} ${imported.count === 1 ? "annotation" : "annotations"} imported for editing`,
+                i18n.t("notifications.open.annotationsImported", { count: imported.count }),
                 {
-                  description:
-                    "The document's highlights, comments and shapes are now editable objects. Saving writes them back as real annotations.",
+                  description: i18n.t("notifications.open.annotationsImportedDescription"),
                   duration: 6000,
                 },
               );
@@ -2276,8 +2280,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
         };
         if (recovered) {
           recoveredIds.current.add(doc.id);
-          toast.info(`Recovered unsaved changes in ${name}`, {
-            description: "They are not in the file on disk yet — save to keep them.",
+          toast.info(i18n.t("notifications.open.recovered", { name }), {
+            description: i18n.t("notifications.open.recoveredDescription"),
             duration: 8000,
           });
         } else {
@@ -2289,8 +2293,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
             password: wrapperPw,
           });
           markProtected(doc.id, true);
-          toast.success("PickPDF-locked document opened", {
-            description: "Saving will keep it locked to PickPDF.",
+          toast.success(i18n.t("notifications.open.lockedOpened"), {
+            description: i18n.t("notifications.open.lockedOpenedDescription"),
             duration: 6000,
           });
         }
@@ -2345,19 +2349,21 @@ export function AppProvider({ children }: { children: ReactNode }) {
         if (openedStandardEncryption) {
           const denied = summarizeRestrictions(permissionsOf(pdfDoc));
           if (!openedStandardEncryption.ownerUnlocked) {
-            toast.warning("Protected document — some actions are restricted", {
-              description: `Not allowed: ${denied.join(", ")}. Unlock with the permissions password via File → Document security.`,
+            toast.warning(i18n.t("notifications.open.restricted"), {
+              description: i18n.t("notifications.open.restrictedDescription", {
+                actions: denied.join(", "),
+              }),
               action: {
-                label: "Unlock",
+                label: i18n.t("notifications.open.unlock"),
                 onClick: () => setSecurityModalOpen(true),
               },
               duration: 10000,
             });
           } else {
-            toast.info("This document is encrypted", {
+            toast.info(i18n.t("notifications.open.encrypted"), {
               description: protectionInfo.current.has(doc.id)
-                ? "You hold full permissions on it. Saving keeps it password-protected."
-                : "You hold full permissions on it.",
+                ? i18n.t("notifications.open.encryptedFullAccessKept")
+                : i18n.t("notifications.open.encryptedFullAccess"),
               duration: 5000,
             });
           }
@@ -2395,11 +2401,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
             const chars = textPages.reduce((n, p) => n + p.full.trim().length, 0);
             if (chars >= pdfDoc.numPages * 10) return;
             if (!(await hasRasterImages(pdfDoc))) return;
-            toast("This looks like a scanned PDF", {
-              description:
-                "Run OCR to make its text searchable, selectable and AI-readable.",
+            toast(i18n.t("notifications.open.scanned"), {
+              description: i18n.t("notifications.open.scannedDescription"),
               action: {
-                label: "Run OCR",
+                label: i18n.t("notifications.ocr.run"),
                 onClick: () => void runOcrRef.current?.(),
               },
               duration: 12000,
@@ -2414,7 +2419,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
           if (id) void markDocClosed(id).then(refreshRecent);
         } else {
           toast.error(
-            `Could not open PDF: ${err instanceof Error ? err.message : "unknown error"}`,
+            i18n.t("notifications.open.failed", {
+              error: err instanceof Error ? err.message : i18n.t("notifications.unknownError"),
+            }),
           );
         }
         return null;
@@ -2484,10 +2491,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
         const stored = await getStoredDoc(closedMatch.id);
         if (stored) {
           const restore = await requestConfirm({
-            title: "Restore unsaved changes?",
-            message: `PickPDF kept changes to “${file.name}” that were never saved to the file. Restore them, or open the file as it is on disk? Opening from disk drops the kept changes.`,
-            confirmLabel: "Restore changes",
-            cancelLabel: "Open from disk",
+            title: i18n.t("notifications.open.restoreTitle"),
+            message: i18n.t("notifications.open.restoreMessage", { name: file.name }),
+            confirmLabel: i18n.t("notifications.open.restoreConfirm"),
+            cancelLabel: i18n.t("notifications.open.openFromDisk"),
           });
           if (restore) {
             if (handle) linkFile(stored.id, handle);
@@ -2538,7 +2545,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
       if (root) setFolderRoot(root);
     } catch (err) {
       toast.error(
-        `Could not open folder: ${err instanceof Error ? err.message : "error"}`,
+        i18n.t("notifications.open.folderFailed", {
+          error: err instanceof Error ? err.message : i18n.t("notifications.error"),
+        }),
       );
     } finally {
       setFolderBusy(false);
@@ -2559,7 +2568,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
         await openFile(file, handle);
       } catch (err) {
         toast.error(
-          `Could not open ${node.name}: ${err instanceof Error ? err.message : "error"}`,
+          i18n.t("notifications.open.fileFailed", {
+            name: node.name,
+            error: err instanceof Error ? err.message : i18n.t("notifications.error"),
+          }),
         );
       }
     },
@@ -2576,7 +2588,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
       const handles = await picker.call(window, {
         multiple: true,
         types: [
-          { description: "PDF documents", accept: { "application/pdf": [".pdf"] } },
+          {
+            description: i18n.t("notifications.open.pickerPdfDocuments"),
+            accept: { "application/pdf": [".pdf"] },
+          },
         ],
       });
       for (const handle of handles) {
@@ -2680,7 +2695,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       }
       const stored = await getStoredDoc(id);
       if (!stored) {
-        toast.error("File is no longer available");
+        toast.error(i18n.t("notifications.open.fileUnavailable"));
         void refreshRecent();
         return;
       }
@@ -2716,7 +2731,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         .map((doc) => doc.id);
       const removed = await removeStoredDocs(ids.length ? ids : [id]);
       if (!removed) {
-        toast.error("Could not remove the recent item");
+        toast.error(i18n.t("notifications.recent.removeFailed"));
         await refreshRecent();
       }
     },
@@ -2731,7 +2746,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       stored.filter((doc) => !doc.open).map((doc) => doc.id),
     );
     if (!removed) {
-      toast.error("Could not clear recent items");
+      toast.error(i18n.t("notifications.recent.clearFailed"));
       await refreshRecent();
     }
   }, [recentFiles, refreshRecent]);
@@ -2784,9 +2799,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
       }
       if (docHasEdits(doc)) {
         const ok = await requestConfirm({
-          title: "Unsaved edits",
-          message: `“${doc.name}” has unsaved edits. Close it anyway?`,
-          confirmLabel: "Close anyway",
+          title: i18n.t("notifications.close.unsavedTitle"),
+          message: i18n.t("notifications.close.unsavedMessage", { name: doc.name }),
+          confirmLabel: i18n.t("notifications.close.closeAnyway"),
           tone: "danger",
         });
         if (!ok) return;
@@ -2842,11 +2857,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
     const editedDocs = docs.filter(docHasEdits);
     if (editedDocs.length > 0) {
-      const label = editedDocs.length === 1 ? "document has" : "documents have";
       const ok = await requestConfirm({
-        title: "Unsaved edits",
-        message: `${editedDocs.length} ${label} unsaved edits. Close all documents anyway?`,
-        confirmLabel: "Close all",
+        title: i18n.t("notifications.close.unsavedTitle"),
+        message: i18n.t("notifications.close.unsavedAllMessage", {
+          count: editedDocs.length,
+        }),
+        confirmLabel: i18n.t("notifications.close.closeAll"),
         tone: "danger",
       });
       if (!ok) return;
@@ -2966,7 +2982,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       const d = docs.find((x) => x.id === docId);
       if (!d) return;
       if (!permissionsOf(d.pdf).print) {
-        toast.error("This document's permissions don't allow printing.");
+        toast.error(i18n.t("notifications.permissions.noPrint"));
         return;
       }
       let bytes = d.bytes;
@@ -3009,9 +3025,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       // bind, not just grey out the form-designer tools.
       const perms = docPermissionsRef.current;
       if (perms.restricted && !perms.fillForms) {
-        toast.error(
-          "This document's permissions don't allow filling form fields. Unlock with the permissions password (File → Document security).",
-        );
+        toast.error(i18n.t("notifications.permissions.noFillForms"));
         return;
       }
       updateDoc(activeTabId, (d) => ({
@@ -3096,9 +3110,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       // and require a verified plaintext working copy for protected files.
       // Honor the modify permission like the edit tools.
       if (docPermissionsRef.current.restricted && !docPermissionsRef.current.modify) {
-        toast.error(
-          "This document's permissions don't allow changing its pages. Unlock with the permissions password (File → Document security).",
-        );
+        toast.error(i18n.t("notifications.permissions.noChangePages"));
         return;
       }
       try {
@@ -3113,7 +3125,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
             current.formValues,
             current.fieldOps,
           );
-          toast.info("Pending edits were saved into the document first.");
+          toast.info(i18n.t("notifications.pages.pendingBaked"));
         }
         const nextBytes = await op(base);
         const nextPdf = await loadPdf(nextBytes);
@@ -3137,7 +3149,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
         toast.success(label);
       } catch (err) {
         toast.error(
-          `${label} failed: ${err instanceof Error ? err.message : "unknown error"}`,
+          i18n.t("notifications.pages.opFailed", {
+            label,
+            error: err instanceof Error ? err.message : i18n.t("notifications.unknownError"),
+          }),
         );
       }
     },
@@ -3256,7 +3271,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
             }
           }
           state.reject(error);
-          toast.error(`Couldn't finish the PDF edit: ${error.message}`);
+          toast.error(i18n.t("notifications.edit.finishFailed", { error: error.message }));
         }
       })();
       return state.promise;
@@ -3347,15 +3362,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
       .flat()
       .filter((a) => a.kind === "redact");
     if (!boxes.length) {
-      toast.info("Draw one or more redaction boxes first.");
+      toast.info(i18n.t("notifications.redact.noBoxes"));
       return;
     }
     const ok = await requestConfirm({
-      title: `Apply ${boxes.length} redaction ${boxes.length === 1 ? "box" : "boxes"}?`,
-      message:
-        "Permanently deleted from the document: text under each box (including form-field text), any image a box touches (the whole image is removed), and vector graphics fully inside a box. A black box is painted over each area, and the result is verified before it is kept.\n\n" +
-        "Not removed: comments/annotations and document metadata — review those separately if they may contain sensitive content.",
-      confirmLabel: "Apply redactions",
+      title: i18n.t("notifications.redact.confirmTitle", { count: boxes.length }),
+      message: i18n.t("notifications.redact.confirmMessage"),
+      confirmLabel: i18n.t("notifications.redact.confirm"),
       tone: "danger",
     });
     if (!ok) return;
@@ -3376,12 +3389,17 @@ export function AppProvider({ children }: { children: ReactNode }) {
       setSelected(null);
       persistWorking(id, active.name, nextBytes);
       toast.success(
-        `Redacted ${boxes.length} ${boxes.length === 1 ? "region" : "regions"} — verified: no extractable text or images remain in the redacted areas`,
+        i18n.t("notifications.redact.done", { count: boxes.length }),
       );
     } catch (err) {
       // Fail closed: the document was not changed and the boxes stay pending.
       toast.error(
-        `${err instanceof Error ? err.message : "Redaction failed: unknown error"}. The document was NOT changed and your redaction boxes were kept.`,
+        i18n.t("notifications.redact.failed", {
+          error:
+            err instanceof Error
+              ? err.message
+              : i18n.t("notifications.redact.failedUnknown"),
+        }),
       );
     }
   }, [active, updateDoc, persistWorking, requestConfirm]);
@@ -3530,11 +3548,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
           // Re-encryption failed — never fall through to plain bytes quietly;
           // that would strip the document's protection behind the user's back.
           const ok = await requestConfirm({
-            title: "Protection can't be re-applied",
-            message: `“${name}” is password-protected, but re-applying its protection failed (${
-              err instanceof Error ? err.message : "unknown error"
-            }). Save an UNPROTECTED copy instead?`,
-            confirmLabel: "Save unprotected",
+            title: i18n.t("notifications.save.reprotectFailedTitle"),
+            message: i18n.t("notifications.save.reprotectFailedMessage", {
+              name,
+              error: err instanceof Error ? err.message : i18n.t("notifications.unknownError"),
+            }),
+            confirmLabel: i18n.t("notifications.save.saveUnprotected"),
             tone: "danger",
           });
           if (!ok) throw new ProtectionDeclinedError();
@@ -3551,9 +3570,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
       // bytes would silently strip that protection: ask first.
       if (encryptedAtOpen.current.has(docId)) {
         const ok = await requestConfirm({
-          title: "Saving removes protection",
-          message: `“${name}” was password-protected when it was opened, and PickPDF can't re-apply that protection. Saving now will remove the protection from the saved file. Continue?`,
-          confirmLabel: "Save unprotected",
+          title: i18n.t("notifications.save.removesProtectionTitle"),
+          message: i18n.t("notifications.save.removesProtectionMessage", { name }),
+          confirmLabel: i18n.t("notifications.save.saveUnprotected"),
           tone: "danger",
         });
         if (!ok) throw new ProtectionDeclinedError();
@@ -3577,13 +3596,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
       );
       if (broken === 0) return true;
       return requestConfirm({
-        title: broken > 1 ? "Saving breaks the signatures" : "Saving breaks the signature",
-        message: `“${doc.name}” carries ${broken} digital signature${
-          broken > 1 ? "s" : ""
-        } that your changes will invalidate. Other PDF viewers will show ${
-          broken > 1 ? "them" : "it"
-        } as invalid in the saved file. Continue?`,
-        confirmLabel: "Save anyway",
+        title: i18n.t("notifications.save.breaksSignatureTitle", { count: broken }),
+        message: i18n.t("notifications.save.breaksSignatureMessage", {
+          name: doc.name,
+          count: broken,
+        }),
+        confirmLabel: i18n.t("notifications.save.saveAnyway"),
         tone: "danger",
         initialFocus: "cancel",
       });
@@ -3597,7 +3615,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     const current = docsRef.current.find((doc) => doc.id === active.id);
     if (!current) return;
     if (!(await confirmSignedRewrite(current, bytes))) {
-      toast.info("Download cancelled — no file was written.");
+      toast.info(i18n.t("notifications.save.downloadCancelled"));
       return;
     }
     const base = current.name.replace(/\.pdf$/i, "");
@@ -3611,7 +3629,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         : await protectForDisk(current.id, bytes, current.name);
     } catch (err) {
       if (err instanceof ProtectionDeclinedError) {
-        toast.info("Download cancelled — no file was written.");
+        toast.info(i18n.t("notifications.save.downloadCancelled"));
         return;
       }
       throw err;
@@ -3619,8 +3637,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
     downloadBytes(out, `${base}-edited.pdf`);
     toast.success(
       out !== bytes || stillEncrypted
-        ? "Protected PDF downloaded"
-        : "PDF downloaded",
+        ? i18n.t("notifications.save.protectedDownloaded")
+        : i18n.t("notifications.save.downloaded"),
     );
   }, [bakeToBytes, active, protectForDisk, confirmSignedRewrite]);
 
@@ -3664,8 +3682,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
       // what the rename actually affects.
       toast.success(
         docHandles.current.get(active.id)
-          ? `Renamed to ${next} in PickPDF — the file on disk keeps its original name`
-          : `Renamed to ${next} — saved copies will use this name`,
+          ? i18n.t("notifications.save.renamedOnDisk", { name: next })
+          : i18n.t("notifications.save.renamed", { name: next }),
       );
     },
     [active, updateDoc, refreshRecent, noteAutosaveSkipped],
@@ -3689,7 +3707,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       const current = docsRef.current.find((doc) => doc.id === active.id);
       if (!current) return;
       if (!(await confirmSignedRewrite(current, baked))) {
-        toast.info("Save cancelled — no file was written.");
+        toast.info(i18n.t("notifications.save.cancelled"));
         return;
       }
       // Protected docs go to disk re-protected; the in-app copy commits to the
@@ -3701,7 +3719,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
       const out = stillEncrypted
         ? baked
         : await protectForDisk(current.id, baked, current.name);
-      const locked = out !== baked || stillEncrypted ? " (protected)" : "";
+      const locked =
+        out !== baked || stillEncrypted ? i18n.t("notifications.save.protectedSuffix") : "";
       // A handle remembered from an earlier session needs its write
       // permission confirmed again. If that is refused or the file is gone,
       // fall through and ask where to save instead of failing the save.
@@ -3718,7 +3737,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
         const writable = await handle.createWritable();
         await writable.write(out as unknown as BufferSource);
         await writable.close();
-        toast.success(isTauriMobile ? `PDF saved${locked}` : `Saved to ${current.name}${locked}`);
+        toast.success(
+          isTauriMobile
+            ? i18n.t("notifications.save.savedMobile", { suffix: locked })
+            : i18n.t("notifications.save.savedTo", { name: current.name, suffix: locked }),
+        );
       } else {
         // No handle yet — prefer acquiring one via the save-file picker so the
         // write can be AWAITED before the doc is marked saved (and so future
@@ -3742,7 +3765,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
               suggestedName: current.name,
               types: [
                 {
-                  description: "PDF document",
+                  description: i18n.t("notifications.save.pickerPdfDocument"),
                   accept: { "application/pdf": [".pdf"] },
                 },
               ],
@@ -3760,16 +3783,22 @@ export function AppProvider({ children }: { children: ReactNode }) {
           await writable.close();
           linkFile(active.id, newHandle);
           writtenHandle = newHandle;
-          toast.success(isTauriMobile ? `PDF saved${locked}` : `Saved to ${newHandle.name || current.name}${locked}`);
+          toast.success(
+            isTauriMobile
+              ? i18n.t("notifications.save.savedMobile", { suffix: locked })
+              : i18n.t("notifications.save.savedTo", {
+                  name: newHandle.name || current.name,
+                  suffix: locked,
+                }),
+          );
         } else {
           // Anchor-download fallback (no File System Access API): the browser
           // gives NO completion signal for an <a download> click, so there is
           // no successful write result. The downloaded copy is useful, but
           // the open document must remain dirty.
           downloadBytes(out, `${current.name.replace(/\.pdf$/i, "")}-edited.pdf`);
-          toast.info(`PDF copy downloaded${locked}`, {
-            description:
-              "The browser cannot confirm that the file was written, so this document remains unsaved.",
+          toast.info(i18n.t("notifications.save.copyDownloaded", { suffix: locked }), {
+            description: i18n.t("notifications.save.copyDownloadedDescription"),
           });
           return;
         }
@@ -3885,11 +3914,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
       // The user declined writing an unprotected copy — abort quietly, and
       // certainly don't "fall back" to downloading the same stripped bytes.
       if (err instanceof ProtectionDeclinedError) {
-        toast.info("Save cancelled — no file was written.");
+        toast.info(i18n.t("notifications.save.cancelled"));
         return;
       }
       toast.error(
-        `Save failed: ${err instanceof Error ? err.message : "error"} — downloading a copy instead.`,
+        i18n.t("notifications.save.failed", {
+          error: err instanceof Error ? err.message : i18n.t("notifications.error"),
+        }),
       );
       await downloadCurrent();
     }
@@ -3947,9 +3978,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
         const { countIntactSignatures } = await import("./lib/signatures");
         if ((await countIntactSignatures(baked)) > 0) {
           const ok = await requestConfirm({
-            title: "Protecting breaks the signature",
-            message: `“${current.name}” is digitally signed. Adding protection rewrites the file, so other PDF viewers will show the signature as invalid. Continue?`,
-            confirmLabel: "Protect anyway",
+            title: i18n.t("notifications.protect.breaksSignatureTitle"),
+            message: i18n.t("notifications.protect.breaksSignatureMessage", {
+              name: current.name,
+            }),
+            confirmLabel: i18n.t("notifications.protect.protectAnyway"),
             tone: "danger",
             initialFocus: "cancel",
           });
@@ -3992,14 +4025,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
           await writable.write(protectedBytes as unknown as BufferSource);
           await writable.close();
           toast.success(
-            `Protection added — ${active.name} on disk now requires the password. The open copy stays editable.`,
+            i18n.t("notifications.protect.addedOnDisk", { name: active.name }),
           );
         } else {
           downloadBytes(
             protectedBytes,
             `${active.name.replace(/\.pdf$/i, "")}-protected.pdf`,
           );
-          toast.success("Protected PDF downloaded");
+          toast.success(i18n.t("notifications.save.protectedDownloaded"));
         }
 
         protectionInfo.current.set(id, recipe);
@@ -4043,7 +4076,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
         setEditModeState(false);
       } catch (err) {
         toast.error(
-          `Protect failed: ${err instanceof Error ? err.message : "unknown error"}`,
+          i18n.t("notifications.protect.failed", {
+            error: err instanceof Error ? err.message : i18n.t("notifications.unknownError"),
+          }),
         );
       }
     },
@@ -4070,7 +4105,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       // longer need the "was encrypted at open" consent gate.
       encryptedAtOpen.current.delete(id);
       markProtected(id, false);
-      toast.success("Protection removed — save to write the unlocked file");
+      toast.success(i18n.t("notifications.protect.removed"));
       return;
     }
     // Opened from disk still-encrypted: decrypt in place. Requires OWNER
@@ -4094,11 +4129,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
           const wrongPw = err instanceof Error && err.message === "Wrong password";
           if ((!needsOwner && !wrongPw) || attempt >= 3) throw err;
           const input = await requestPassword({
-            title: "Remove protection",
+            title: i18n.t("notifications.protect.removeTitle"),
             message: needsOwner
-              ? "Enter the permissions (owner) password to remove this document's protection."
-              : "Enter the document's password.",
-            error: attempt > 0 || wrongPw ? "That password wasn't accepted — try again." : undefined,
+              ? i18n.t("notifications.protect.removeNeedsOwner")
+              : i18n.t("notifications.protect.removeEnterPassword"),
+            error:
+              attempt > 0 || wrongPw
+                ? i18n.t("notifications.protect.passwordNotAccepted")
+                : undefined,
           });
           if (input === null) return;
           password = input;
@@ -4107,10 +4145,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
       protectionInfo.current.delete(id);
       encryptedAtOpen.current.delete(id);
       markProtected(id, false);
-      toast.success("Protection removed — save to write the unlocked file");
+      toast.success(i18n.t("notifications.protect.removed"));
     } catch (err) {
       toast.error(
-        `Remove protection failed: ${err instanceof Error ? err.message : "unknown error"}`,
+        i18n.t("notifications.protect.removeFailed", {
+          error: err instanceof Error ? err.message : i18n.t("notifications.unknownError"),
+        }),
       );
     }
   }, [active, markProtected, persistWorking, requestPassword, updateDoc]);
@@ -4177,14 +4217,16 @@ export function AppProvider({ children }: { children: ReactNode }) {
           setDocVersion((v) => v + 1);
         } catch (err) {
           toast.error(
-            `Could not create a safe editing copy: ${err instanceof Error ? err.message : "unknown error"}`,
+            i18n.t("notifications.permissions.safeCopyFailed", {
+              error: err instanceof Error ? err.message : i18n.t("notifications.unknownError"),
+            }),
           );
           return false;
         }
         setPermTick((t) => t + 1);
-        toast.success("Permissions unlocked — full access granted");
+        toast.success(i18n.t("notifications.permissions.unlocked"));
       } else {
-        toast.error("Wrong permissions password");
+        toast.error(i18n.t("notifications.permissions.wrongPassword"));
       }
       return ok;
     },
@@ -4213,9 +4255,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const guardedSetTool = useCallback(
     (t: ToolKind) => {
       if (!toolAllowed(t)) {
-        toast.error(
-          "This document's permissions don't allow that. Unlock with the permissions password (File → Document security).",
-        );
+        toast.error(i18n.t("notifications.permissions.noTool"));
         return;
       }
       setTool(t);
@@ -4234,9 +4274,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const setFormBuilder = useCallback(
     (v: boolean) => {
       if (v && !toolAllowed("formtext")) {
-        toast.error(
-          "This document's permissions don't allow adding form fields. Unlock with the permissions password (File → Document security).",
-        );
+        toast.error(i18n.t("notifications.permissions.noAddFields"));
         return;
       }
       setFormBuilderState(v);
@@ -4260,14 +4298,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
     const id = active.id;
     // Language is picked at the moment of use (and remembered in Settings).
     const proceed = await requestConfirm({
-      title: "Make searchable (OCR)",
-      message:
-        "Recognizes the text in this document so search, copy and AI work on it. " +
-        "The first run per language downloads a recognition model; the recognition itself runs on your device. " +
-        "Right-to-left and vertical scripts (e.g. Arabic, Hebrew, Japanese) may come out less accurate.",
-      confirmLabel: "Run OCR",
+      title: i18n.t("notifications.ocr.confirmTitle"),
+      message: i18n.t("notifications.ocr.confirmMessage"),
+      confirmLabel: i18n.t("notifications.ocr.run"),
       select: {
-        label: "Document language",
+        label: i18n.t("notifications.ocr.language"),
         value: ocrLanguageRef.current,
         options: OCR_LANGUAGE_OPTIONS,
         onChange: setOcrLanguage,
@@ -4276,20 +4311,23 @@ export function AppProvider({ children }: { children: ReactNode }) {
     if (!proceed) return;
     const lang = ocrLanguageRef.current;
     setOcrBusy(true);
-    const toastId = toast.loading("Preparing OCR… (first run downloads a model)");
+    const toastId = toast.loading(i18n.t("notifications.ocr.preparingFirstRun"));
     try {
       const { runOcr } = await import("./lib/ocr");
       const ocr = await runOcr(active.pdf, lang, (page, total, phase) => {
         toast.loading(
           phase === "prepare"
-            ? "Preparing OCR…"
-            : `Recognizing text — page ${Math.min(page + 1, total)} of ${total}…`,
+            ? i18n.t("notifications.ocr.preparing")
+            : i18n.t("notifications.ocr.recognizing", {
+                page: Math.min(page + 1, total),
+                total,
+              }),
           { id: toastId },
         );
       });
       const wordCount = ocr.reduce((n, p) => n + p.words.length, 0);
       if (!wordCount) {
-        toast.error("No text could be recognized in this document.", { id: toastId });
+        toast.error(i18n.t("notifications.ocr.noText"), { id: toastId });
         return;
       }
       // Bake any pending overlay edits first, then add the invisible OCR text
@@ -4322,12 +4360,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
       setSelected(null);
       persistWorking(id, active.name, next);
       toast.success(
-        `OCR complete — ${wordCount.toLocaleString()} words. Search, copy and AI now work on this document.`,
+        i18n.t("notifications.ocr.complete", { count: wordCount }),
         { id: toastId },
       );
     } catch (err) {
       const msg = err instanceof Error ? err.message : "error";
-      if (msg !== "OCR cancelled") toast.error(`OCR failed: ${msg}`, { id: toastId });
+      if (msg !== "OCR cancelled")
+        toast.error(i18n.t("notifications.ocr.failed", { error: msg }), { id: toastId });
       else toast.dismiss(toastId);
     } finally {
       setOcrBusy(false);
@@ -4364,7 +4403,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   /** Open the print dialog (page range + scale). */
   const printCurrent = useCallback(async () => {
     if (active && !permissionsOf(active.pdf).print) {
-      toast.error("This document's permissions don't allow printing.");
+      toast.error(i18n.t("notifications.permissions.noPrint"));
       return;
     }
     if (!active) return;
@@ -4378,7 +4417,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const printWith = useCallback(
     async (pageIndexes: number[] | null, scale: number) => {
       if (active && !permissionsOf(active.pdf).print) {
-        toast.error("This document's permissions don't allow printing.");
+        toast.error(i18n.t("notifications.permissions.noPrint"));
         return;
       }
       const baked = await bakeToBytes();
@@ -4612,7 +4651,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       }
 
       if (!replaced && skipped) {
-        toast.info(`No replacements made (${skipped} skipped).`);
+        toast.info(i18n.t("notifications.search.noReplacements", { skipped }));
         return;
       }
 
@@ -4637,7 +4676,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
         persistWorking(active.id, active.name, nextBytes);
       }
       toast.success(
-        `Replaced ${replaced}${skipped ? ` (${skipped} skipped)` : ""}.`,
+        skipped
+          ? i18n.t("notifications.search.replacedSkipped", { n: replaced, skipped })
+          : i18n.t("notifications.search.replaced", { n: replaced }),
       );
       const searchDoc: OpenDoc = {
         ...active,
@@ -4674,7 +4715,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
         await applySearchReplacements([match], replacement);
       } catch (err) {
         toast.error(
-          `Replace failed: ${err instanceof Error ? err.message : "unknown error"}`,
+          i18n.t("notifications.search.replaceFailed", {
+            error: err instanceof Error ? err.message : i18n.t("notifications.unknownError"),
+          }),
         );
       }
     },
@@ -4688,7 +4731,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
         await applySearchReplacements(searchMatches, replacement);
       } catch (err) {
         toast.error(
-          `Replace all failed: ${err instanceof Error ? err.message : "unknown error"}`,
+          i18n.t("notifications.search.replaceAllFailed", {
+            error: err instanceof Error ? err.message : i18n.t("notifications.unknownError"),
+          }),
         );
       }
     },

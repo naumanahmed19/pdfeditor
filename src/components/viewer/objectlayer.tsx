@@ -9,6 +9,7 @@ import { Button } from "../ui/button";
 import { Popover, PopoverContent } from "../ui/popover";
 import { Select } from "../ui/select";
 import { Tip } from "../ui/tooltip";
+import i18n, { useTranslation } from "../../i18n";
 
 interface ScreenObj {
   index: number;
@@ -39,6 +40,7 @@ function ColorChip({
   onPreview: (hex: string) => void;
   onPick: (hex: string) => void;
 }) {
+  const { t } = useTranslation();
   const ref = useRef<HTMLInputElement>(null);
   const [preview, setPreview] = useState(hex);
   useEffect(() => setPreview(hex), [hex]);
@@ -55,7 +57,7 @@ function ColorChip({
       onPointerDown={(e) => e.stopPropagation()}
     >
       <span className="text-[10px] font-medium text-muted-foreground">{label}</span>
-      <Tip label="Change color">
+      <Tip label={t("editor.object.changeColor")}>
         <label
           className="relative block h-5 w-5 cursor-pointer overflow-hidden rounded-full border border-black/15 shadow-sm dark:border-white/20"
           style={{ backgroundColor: preview }}
@@ -65,7 +67,7 @@ function ColorChip({
             type="color"
             defaultValue={hex}
             disabled={disabled}
-            aria-label="Change color"
+            aria-label={t("editor.object.changeColor")}
             className="absolute -inset-2 cursor-pointer opacity-0"
             onInput={(e) => {
               setPreview(e.currentTarget.value);
@@ -112,10 +114,11 @@ function ObjectProperties({
   /** Swap the bitmap of an existing image object (same box, new pixels). */
   onReplaceImage: (data: Uint8Array, png: boolean) => void;
 }) {
+  const { t } = useTranslation();
   const replaceRef = useRef<HTMLInputElement>(null);
   const wPt = Math.round(obj.pdf.right - obj.pdf.left);
   const hPt = Math.round(obj.pdf.top - obj.pdf.bottom);
-  const kindLabel = obj.kind === "text" ? "Text" : obj.kind === "image" ? "Image" : "Shape";
+  const kindLabel = t(`editor.object.kinds.${obj.kind}`);
   const hasStroke = obj.kind === "path" && !!obj.stroke && obj.strokeWidth > 0;
   const widths = [...new Set([0.5, 1, 1.5, 2, 3, 4, 6, obj.strokeWidth].filter((w) => w > 0))].sort(
     (a, b) => a - b,
@@ -128,7 +131,7 @@ function ObjectProperties({
       </span>
       {obj.fill && (
         <ColorChip
-          label={obj.kind === "text" ? "Text" : "Fill"}
+          label={obj.kind === "text" ? t("editor.object.kinds.text") : t("editor.style.fill")}
           hex={toHex(obj.fill)}
           disabled={busy}
           onPreview={(h) => {
@@ -142,7 +145,7 @@ function ObjectProperties({
       )}
       {hasStroke && (
         <ColorChip
-          label="Stroke"
+          label={t("editor.object.stroke")}
           hex={toHex(obj.stroke!)}
           disabled={busy}
           onPreview={() => {}}
@@ -151,7 +154,7 @@ function ObjectProperties({
       )}
       {hasStroke && (
         <label className="flex items-center gap-1 text-[10px] font-medium text-muted-foreground">
-          Width
+          {t("editor.object.width")}
           <Select
             className="h-6 w-14 px-1.5 text-xs"
             value={String(obj.strokeWidth || 1)}
@@ -172,8 +175,8 @@ function ObjectProperties({
       <div className="h-4 w-px bg-border" />
       {obj.kind === "image" && (
         <>
-          <Tip label="Replace image" desc="Keeps its position and size">
-            <Button variant="ghost" size="icon" className="h-6 w-6 text-muted-foreground hover:text-foreground" aria-label="Replace image" disabled={busy} onClick={() => replaceRef.current?.click()}>
+          <Tip label={t("editor.object.replaceImage")} desc={t("editor.object.replaceImageDescription")}>
+            <Button variant="ghost" size="icon" className="h-6 w-6 text-muted-foreground hover:text-foreground" aria-label={t("editor.object.replaceImage")} disabled={busy} onClick={() => replaceRef.current?.click()}>
               <ImageUp className="h-3.5 w-3.5" />
             </Button>
           </Tip>
@@ -193,8 +196,8 @@ function ObjectProperties({
           />
         </>
       )}
-      <Tip label="Delete object">
-        <Button variant="ghost" size="icon" className="h-6 w-6 text-muted-foreground hover:bg-destructive/10 hover:text-destructive" aria-label="Delete object" disabled={busy} onClick={onDelete}>
+      <Tip label={t("editor.object.delete")}>
+        <Button variant="ghost" size="icon" className="h-6 w-6 text-muted-foreground hover:bg-destructive/10 hover:text-destructive" aria-label={t("editor.object.delete")} disabled={busy} onClick={onDelete}>
           <Trash2 className="h-3.5 w-3.5" />
         </Button>
       </Tip>
@@ -366,7 +369,7 @@ export function ObjectLayer({
         const indexes = [...selectedIndexes].sort((a, b) => b - a);
         clearSelection();
         Promise.all(indexes.map((idx) => app.removeObjectAt(pageIndex, idx)))
-          .catch(() => toast.error("Couldn't delete that object."))
+          .catch(() => toast.error(i18n.t("editor.object.deleteFailed")))
           .finally(() => setBusy(false));
         return;
       }
@@ -420,7 +423,7 @@ export function ObjectLayer({
             }),
           ),
         )
-          .catch(() => toast.error("Couldn't move that object."))
+          .catch(() => toast.error(i18n.t("editor.object.moveFailed")))
           .finally(() => setBusy(false));
       }
     };
@@ -782,7 +785,7 @@ export function ObjectLayer({
           });
         }
       } catch {
-        toast.error("Couldn't edit that object.");
+        toast.error(i18n.t("editor.object.editFailed"));
       } finally {
         // Keep the optimistic ghost visible while the worker regenerates a
         // complex page; the real canvas replaces it when the commit resolves.
@@ -927,7 +930,7 @@ export function ObjectLayer({
                 setBusy(true);
                 app
                   .applyObjectStyle(pageIndex, selObj.index, patch)
-                  .catch(() => toast.error("Couldn't restyle that object."))
+                  .catch(() => toast.error(i18n.t("editor.object.restyleFailed")))
                   .finally(() => setBusy(false));
               }}
               onDelete={() => {
@@ -936,7 +939,7 @@ export function ObjectLayer({
                 setBusy(true);
                 app
                   .removeObjectAt(pageIndex, idx)
-                  .catch(() => toast.error("Couldn't delete that object."))
+                  .catch(() => toast.error(i18n.t("editor.object.deleteFailed")))
                   .finally(() => setBusy(false));
               }}
               onReplaceImage={(data, png) => {
@@ -947,7 +950,7 @@ export function ObjectLayer({
                   .applyBytesOp(async (bytes) => {
                     const { replaceImageObject } = await import("../../lib/pdfium");
                     return replaceImageObject(bytes, pageIndex, idx, data, png);
-                  }, "Image replaced")
+                  }, i18n.t("editor.object.imageReplaced"))
                   .finally(() => setBusy(false));
               }}
             />

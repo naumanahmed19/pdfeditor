@@ -6,10 +6,12 @@ import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { Select } from "../ui/select";
 import { MEASURE_UNITS, formatMeasure, formatScale } from "../../lib/measure";
+import { useTranslation } from "../../i18n";
 
 /** "This line is ___ units" dialog, opened after the calibration reference
  *  line is drawn. Sets the document's measure scale to entered / drawn-pt. */
 export function CalibrateModal() {
+  const { t } = useTranslation();
   const app = useApp();
   const req = app.calibrateRequest;
   const [value, setValue] = useState("");
@@ -33,11 +35,11 @@ export function CalibrateModal() {
   const apply = () => {
     const entered = Number(value);
     if (!Number.isFinite(entered) || entered <= 0) {
-      toast.error("Enter the real-world length of the drawn line.");
+      toast.error(t("editor.calibrate.enterLength"));
       return;
     }
     if (req.ptLength <= 0) {
-      toast.error("The calibration line has no length — draw it again.");
+      toast.error(t("editor.calibrate.noLength"));
       close();
       return;
     }
@@ -45,7 +47,7 @@ export function CalibrateModal() {
     app.setMeasureScale(unit === "pt" && scale === 1 ? null : { scale, unit });
     close();
     toast.success(
-      `Calibrated: 1 pt = ${formatScale(scale)} ${unit}. New and existing measurements now read in ${unit}.`,
+      t("editor.calibrate.done", { scale: formatScale(scale), unit }),
     );
   };
 
@@ -61,7 +63,7 @@ export function CalibrateModal() {
         <div className="flex items-center justify-between pb-3">
           <h2 className="flex items-center gap-2 text-sm font-semibold">
             <Ruler className="h-4 w-4" />
-            Calibrate measurements
+            {t("editor.calibrate.title")}
           </h2>
           <Button variant="ghost" size="icon" className="h-7 w-7" onClick={close}>
             <X className="h-4 w-4" />
@@ -69,13 +71,12 @@ export function CalibrateModal() {
         </div>
 
         <p className="pb-3 text-xs text-muted-foreground">
-          The line you drew is {formatMeasure(req.ptLength, "pt")} on the page.
-          Enter its real-world length to set the document&apos;s scale.
+          {t("editor.calibrate.description", { length: formatMeasure(req.ptLength, "pt") })}
         </p>
 
         <div className="flex items-center gap-2">
           <span className="shrink-0 text-sm text-muted-foreground">
-            This line is
+            {t("editor.calibrate.lineIs")}
           </span>
           <Input
             autoFocus
@@ -86,14 +87,14 @@ export function CalibrateModal() {
             value={value}
             onChange={(e) => setValue(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && apply()}
-            placeholder="length"
-            aria-label="Known length"
+            placeholder={t("editor.calibrate.lengthPlaceholder")}
+            aria-label={t("editor.calibrate.knownLength")}
             className="h-9 w-24"
           />
           <Select
             value={unit}
             onChange={(e) => setUnit(e.target.value)}
-            aria-label="Unit"
+            aria-label={t("editor.calibrate.unit")}
             className="h-9 w-20 min-w-20"
           >
             {MEASURE_UNITS.map((u) => (
@@ -106,10 +107,10 @@ export function CalibrateModal() {
 
         <div className="flex justify-end gap-2 pt-4">
           <Button variant="outline" size="sm" onClick={close}>
-            Cancel
+            {t("dialogs.cancel")}
           </Button>
           <Button size="sm" onClick={apply}>
-            Set scale
+            {t("editor.calibrate.setScale")}
           </Button>
         </div>
       </div>

@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { type InlineEdit, FONT_CSS } from "./textedit";
 import { activeInlineEdit } from "../../lib/activeInlineEdit";
 import { missingGlyphs, newCharacters } from "../../lib/fontcoverage";
+import { useTranslation } from "../../i18n";
 
 /** Unique @font-face family per inline-edit session (embedded-font preview). */
 let inlineFaceSeq = 0;
@@ -52,6 +53,7 @@ export function InlineTextEditor({
   passive?: boolean;
   initialFamily?: string;
 }) {
+  const { t } = useTranslation();
   const ref = useRef<HTMLTextAreaElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
   const [value, setValue] = useState(edit.original);
@@ -117,7 +119,7 @@ export function InlineTextEditor({
     const timer = window.setTimeout(() => {
       if (!edit.embeddedFont) {
         setFontNotice(
-          `New character${fresh.length > 1 ? "s" : ""} “${shown}” may use ${fallback} when saved.`,
+          t("editor.inline.newCharsMayFallback", { count: fresh.length, chars: shown, font: fallback }),
         );
         return;
       }
@@ -125,9 +127,9 @@ export function InlineTextEditor({
         if (cancelled) return;
         setFontNotice(
           missing?.length
-            ? `Original font can’t draw “${missing.slice(0, 4).join("")}”; saving will use ${fallback}.`
+            ? t("editor.inline.originalCantDraw", { chars: missing.slice(0, 4).join(""), font: fallback })
             : missing === null
-              ? `New character${fresh.length > 1 ? "s" : ""} “${shown}” may use ${fallback} when saved.`
+              ? t("editor.inline.newCharsMayFallback", { count: fresh.length, chars: shown, font: fallback })
               : null,
         );
       });
@@ -136,19 +138,19 @@ export function InlineTextEditor({
       cancelled = true;
       window.clearTimeout(timer);
     };
-  }, [edit.embeddedFont, edit.fallbackFamily, edit.original, family, passive, value]);
+  }, [edit.embeddedFont, edit.fallbackFamily, edit.original, family, passive, t, value]);
 
   const lineCount = edit.original.split("\n").length;
 
   useEffect(() => {
     if (passive) return;
     window.getSelection()?.removeAllRanges();
-    const t = ref.current;
-    if (t) {
-      t.focus({ preventScroll: true });
+    const el = ref.current;
+    if (el) {
+      el.focus({ preventScroll: true });
       // Start where the user clicked. Selecting the whole run made a normal
       // keystroke unexpectedly replace a title or paragraph.
-      t.setSelectionRange(edit.caretOffset, edit.caretOffset);
+      el.setSelectionRange(edit.caretOffset, edit.caretOffset);
     }
   }, [edit.caretOffset, passive]);
 
@@ -168,8 +170,8 @@ export function InlineTextEditor({
       // (or clicking away) saves. Only a scope that cannot take a line break
       // at all lets plain Enter save.
       commitHint: edit.reflow
-        ? "Enter adds a line · Ctrl+Enter saves · Esc cancels"
-        : "Enter saves · Esc cancels",
+        ? t("editor.inline.hintMultiline")
+        : t("editor.inline.hintSingleLine"),
       setColorHex,
       setSizePt,
       setFamily,
@@ -186,6 +188,7 @@ export function InlineTextEditor({
     edit.fontName,
     edit.reflow,
     passive,
+    t,
   ]);
   useEffect(() => {
     if (passive) return;
@@ -401,7 +404,7 @@ export function InlineTextEditor({
         value={value}
         readOnly={saving || passive}
         aria-busy={saving}
-        aria-label={passive ? "Committed PDF text preview" : "Edit PDF text"}
+        aria-label={passive ? t("editor.inline.committedPreview") : t("editor.inline.editPdfText")}
         aria-hidden={passive || undefined}
         wrap={edit.reflow ? "soft" : "off"}
         spellCheck={false}
@@ -508,20 +511,20 @@ export function InlineTextEditor({
             className="h-6 rounded px-2 text-[11px] font-medium hover:bg-muted"
             onClick={finish}
           >
-            Done
+            {t("editor.inline.done")}
           </button>
           <button
             type="button"
             className="h-6 rounded px-2 text-[11px] text-muted-foreground hover:bg-muted"
             onClick={cancel}
           >
-            Cancel
+            {t("dialogs.cancel")}
           </button>
         </div>
       )}
       {!saving && !passive && edit.reflow && (
         <div
-          aria-label="Resize text width"
+          aria-label={t("editor.inline.resizeWidth")}
           className="absolute -right-2 top-0 flex h-full w-4 cursor-ew-resize items-center justify-center"
           style={{ touchAction: "none" }}
           onPointerDown={beginWidthResize}
@@ -531,12 +534,12 @@ export function InlineTextEditor({
       )}
       {!passive && edit.reflow && (
         <div className="pointer-events-none absolute -bottom-6 right-0 rounded bg-slate-900/80 px-1.5 py-0.5 text-[9px] tabular-nums text-white">
-          {Math.round(box.width / pxPerPt)} pt wide
+          {t("editor.inline.widthPt", { width: Math.round(box.width / pxPerPt) })}
         </div>
       )}
       {textCollision && !passive && (
         <div className="pointer-events-none absolute -bottom-6 left-0 rounded bg-red-600 px-1.5 py-0.5 text-[9px] font-medium text-white">
-          Overlaps page content
+          {t("editor.inline.overlaps")}
         </div>
       )}
       {fontNotice && !passive && (

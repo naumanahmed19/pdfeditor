@@ -24,6 +24,7 @@ import { ProBadge } from "../ui/pro-badge";
 import { Select } from "../ui/select";
 import { Textarea } from "../ui/textarea";
 import { ToolPageContainer, ToolPageHeader } from "./ToolPageHeader";
+import i18n, { useTranslation } from "../../i18n";
 
 const DOWNLOAD_URL = "https://pickpdf.app/download";
 
@@ -45,7 +46,7 @@ interface FormSource {
 type OutputMode = "zip" | "merged";
 
 function describe(error: unknown): string {
-  return error instanceof Error ? error.message : "unknown error";
+  return error instanceof Error ? error.message : i18n.t("bulkFill.unknownError");
 }
 
 function Section({
@@ -77,6 +78,7 @@ function Section({
  */
 export function BulkFillScreen() {
   const app = useApp();
+  const { t } = useTranslation();
   const proSource = useProSource();
   const pro = proSource !== null;
 
@@ -103,9 +105,7 @@ export function BulkFillScreen() {
       const { fields, signed } = await readFormFields(bytes);
       if (!fields.length) {
         setForm(null);
-        setFormError(
-          `${name} has no fillable fields. Add fields with the form tools in the editor, save it, then choose it here.`,
-        );
+        setFormError(t("bulkFill.form.noFields", { name }));
         return;
       }
       setForm({ name, bytes, fields, signed });
@@ -114,8 +114,8 @@ export function BulkFillScreen() {
       setForm(null);
       setFormError(
         /encrypt/i.test(describe(error))
-          ? `${name} is password-protected. Unlock it first, then choose it here.`
-          : `Couldn't read ${name}: ${describe(error)}`,
+          ? t("bulkFill.form.passwordProtected", { name })
+          : t("bulkFill.form.readFailed", { name, error: describe(error) }),
       );
     }
   };
@@ -139,11 +139,11 @@ export function BulkFillScreen() {
   const useData = (text: string, name: string) => {
     const next = parseDelimited(text);
     if (!next.columns.length || !next.rows.length) {
-      toast.error("That data needs a header row and at least one more row");
+      toast.error(t("bulkFill.data.needsHeader"));
       return;
     }
     if (next.rows.length > MAX_ROWS) {
-      toast.error(`That is ${next.rows.length} rows; the limit is ${MAX_ROWS} at a time`);
+      toast.error(t("bulkFill.data.tooManyRows", { count: next.rows.length, max: MAX_ROWS }));
       return;
     }
     setTable(next);
@@ -166,9 +166,9 @@ export function BulkFillScreen() {
     try {
       const bytes = await fillForm(form.bytes, preview.values, { flatten });
       await app.openBytes(bytes, outputName(pattern, table.columns, row, rowIndex));
-      toast.success(`Row ${rowIndex + 1} opened`);
+      toast.success(t("bulkFill.match.rowOpened", { row: rowIndex + 1 }));
     } catch (error) {
-      toast.error(`Could not fill row ${rowIndex + 1}: ${describe(error)}`);
+      toast.error(t("bulkFill.match.rowFailed", { row: rowIndex + 1, error: describe(error) }));
     } finally {
       setBusy(false);
     }
@@ -186,22 +186,22 @@ export function BulkFillScreen() {
     let done = 0;
     const fillRow = async (index: number): Promise<Uint8Array | null> => {
       const { values, issues } = rowValues(form.fields, mapping, table.rows[index]);
-      for (const issue of issues) problems.push(`Row ${index + 1}: ${issue}`);
+      for (const issue of issues) problems.push(t("bulkFill.create.rowIssue", { row: index + 1, issue }));
       try {
         const bytes = await fillForm(form.bytes, values, { flatten: flattenOutput });
         done += 1;
         return bytes;
       } catch (error) {
-        problems.push(`Row ${index + 1}: not created (${describe(error)})`);
+        problems.push(t("bulkFill.create.rowNotCreated", { row: index + 1, error: describe(error) }));
         return null;
       } finally {
-        setProgress(`Filling ${index + 1}/${total}`);
+        setProgress(t("bulkFill.create.filling", { done: index + 1, total }));
       }
     };
 
     setBusy(true);
     setReport(null);
-    setProgress(`Filling 0/${total}`);
+    setProgress(t("bulkFill.create.filling", { done: 0, total }));
     try {
       if (output === "merged") {
         const parts: Uint8Array[] = [];
@@ -210,7 +210,7 @@ export function BulkFillScreen() {
           if (bytes) parts.push(bytes);
         }
         if (parts.length) {
-          setProgress("Merging…");
+          setProgress(t("bulkFill.create.merging"));
           downloadBytes(await mergePdfs(parts), `${base}-filled.pdf`);
         }
       } else {
@@ -221,17 +221,17 @@ export function BulkFillScreen() {
               const bytes = await fillRow(index);
               if (bytes) addFile(names[index], bytes);
             }
-            setProgress("Creating ZIP…");
+            setProgress(t("bulkFill.create.creatingZip"));
           },
-          (percent) => setProgress(`Creating ZIP ${Math.round(percent)}%`),
+          (percent) => setProgress(t("bulkFill.create.creatingZipPercent", { percent: Math.round(percent) })),
         );
       }
       setReport(problems);
-      if (done === 0) toast.error("No documents were created");
-      else if (problems.length) toast.warning(`Created ${done} of ${total}; some rows need a look`);
-      else toast.success(`Created ${done} filled document${done === 1 ? "" : "s"}`);
+      if (done === 0) toast.error(t("bulkFill.create.noneCreated"));
+      else if (problems.length) toast.warning(t("bulkFill.create.partial", { done, total }));
+      else toast.success(t("bulkFill.create.created", { count: done }));
     } catch (error) {
-      toast.error(`Could not finish: ${describe(error)}`);
+      toast.error(t("bulkFill.create.failed", { error: describe(error) }));
     } finally {
       setBusy(false);
       setProgress("");
@@ -242,8 +242,8 @@ export function BulkFillScreen() {
     <div className="scrollbar-soft h-full overflow-y-auto p-6">
       <ToolPageContainer>
         <ToolPageHeader
-          title="Fill from spreadsheet"
-          description="Fill one form many times: each row of a spreadsheet becomes its own filled PDF. Everything happens on this computer."
+          title={t("bulkFill.title")}
+          description={t("bulkFill.description")}
         />
 
         {!pro && (
@@ -254,35 +254,33 @@ export function BulkFillScreen() {
             <Lock className="h-4 w-4 shrink-0 text-amber-700 dark:text-amber-400" />
             <div className="min-w-48 flex-1 text-sm">
               <p className="flex items-center gap-2 font-medium">
-                Filling every row is a Pro feature <ProBadge />
+                {t("bulkFill.pro.title")} <ProBadge />
               </p>
               <p className="pt-0.5 text-xs text-muted-foreground">
-                Match your columns and open single rows here for free. Creating the whole set in
-                one go is included with the PickPDF desktop app from the Mac App Store and
-                Microsoft Store.
+                {t("bulkFill.pro.body")}
               </p>
             </div>
             <Button size="sm" onClick={() => void openExternal(DOWNLOAD_URL)}>
-              Get the desktop app
+              {t("bulkFill.pro.getDesktopApp")}
             </Button>
             {canPreviewPro && (
               <Button size="sm" variant="outline" onClick={() => setDevProPreview(true)}>
-                Preview as Pro (dev only)
+                {t("bulkFill.pro.previewAsPro")}
               </Button>
             )}
           </div>
         )}
         {proSource === "dev-preview" && (
           <div className="mb-4 flex flex-wrap items-center gap-3 rounded-xl border border-dashed p-3 text-xs text-muted-foreground">
-            <span className="flex-1">Pro is unlocked by the development preview switch.</span>
+            <span className="flex-1">{t("bulkFill.pro.devUnlocked")}</span>
             <Button size="sm" variant="outline" onClick={() => setDevProPreview(false)}>
-              Lock again
+              {t("bulkFill.pro.lockAgain")}
             </Button>
           </div>
         )}
 
         <div className="space-y-4">
-          <Section step={1} title="Form">
+          <Section step={1} title={t("bulkFill.form.title")}>
             <div className="flex flex-wrap items-center gap-3">
               <FileText className="h-4 w-4 shrink-0 text-muted-foreground" />
               <div className="min-w-40 flex-1 text-sm" data-testid="bulkfill-form">
@@ -291,11 +289,11 @@ export function BulkFillScreen() {
                     <span className="font-medium">{form.name}</span>
                     <span className="text-muted-foreground">
                       {" "}
-                      · {form.fields.length} field{form.fields.length === 1 ? "" : "s"}
+                      · {t("bulkFill.form.fields", { count: form.fields.length })}
                     </span>
                   </>
                 ) : (
-                  <span className="text-muted-foreground">Choose a PDF with fillable fields.</span>
+                  <span className="text-muted-foreground">{t("bulkFill.form.choosePrompt")}</span>
                 )}
               </div>
               <Button
@@ -304,7 +302,7 @@ export function BulkFillScreen() {
                 disabled={busy}
                 onClick={() => pdfInputRef.current?.click()}
               >
-                {form ? "Change PDF" : "Choose PDF"}
+                {form ? t("bulkFill.form.changePdf") : t("bulkFill.form.choosePdf")}
               </Button>
             </div>
             {formError && (
@@ -314,14 +312,12 @@ export function BulkFillScreen() {
             )}
             {form?.signed && (
               <p className="pt-3 text-xs text-amber-700 dark:text-amber-400">
-                This form is digitally signed. The filled copies will no longer carry a valid
-                signature.
+                {t("bulkFill.form.signed")}
               </p>
             )}
             {form && app.docBytes === form.bytes && (
               <p className="pt-3 text-xs text-muted-foreground">
-                Using the open document as it was last saved. Save first if you have just added
-                or changed fields.
+                {t("bulkFill.form.usingOpenDoc")}
               </p>
             )}
             <input
@@ -342,7 +338,7 @@ export function BulkFillScreen() {
             />
           </Section>
 
-          <Section step={2} title="Data">
+          <Section step={2} title={t("bulkFill.data.title")}>
             <div className="flex flex-wrap items-center gap-3">
               <FileSpreadsheet className="h-4 w-4 shrink-0 text-muted-foreground" />
               <div className="min-w-40 flex-1 text-sm" data-testid="bulkfill-data">
@@ -351,14 +347,13 @@ export function BulkFillScreen() {
                     <span className="font-medium">{dataName}</span>
                     <span className="text-muted-foreground">
                       {" "}
-                      · {table.rows.length} row{table.rows.length === 1 ? "" : "s"},{" "}
-                      {table.columns.length} column{table.columns.length === 1 ? "" : "s"}
+                      · {t("bulkFill.data.rows", { count: table.rows.length })},{" "}
+                      {t("bulkFill.data.columns", { count: table.columns.length })}
                     </span>
                   </>
                 ) : (
                   <span className="text-muted-foreground">
-                    Choose a CSV file, or paste cells copied from Excel or Google Sheets. The
-                    first row must be the column names.
+                    {t("bulkFill.data.choosePrompt")}
                   </span>
                 )}
               </div>
@@ -368,13 +363,13 @@ export function BulkFillScreen() {
                 disabled={busy}
                 onClick={() => dataInputRef.current?.click()}
               >
-                {table ? "Change file" : "Choose CSV"}
+                {table ? t("bulkFill.data.changeFile") : t("bulkFill.data.chooseCsv")}
               </Button>
             </div>
             <div className="flex flex-wrap items-end gap-2 pt-3">
               <Textarea
-                aria-label="Paste spreadsheet cells"
-                placeholder="…or paste cells here"
+                aria-label={t("bulkFill.data.pasteAria")}
+                placeholder={t("bulkFill.data.pastePlaceholder")}
                 rows={2}
                 className="min-w-48 flex-1 font-mono text-xs"
                 value={pasted}
@@ -384,9 +379,9 @@ export function BulkFillScreen() {
                 variant="outline"
                 size="sm"
                 disabled={busy || !pasted.trim()}
-                onClick={() => useData(pasted, "Pasted data")}
+                onClick={() => useData(pasted, t("bulkFill.data.pastedName"))}
               >
-                Use pasted data
+                {t("bulkFill.data.usePasted")}
               </Button>
             </div>
             <input
@@ -404,20 +399,19 @@ export function BulkFillScreen() {
           </Section>
 
           {form && table && (
-            <Section step={3} title="Match columns to fields">
+            <Section step={3} title={t("bulkFill.match.title")}>
               <div className="flex flex-wrap items-center gap-2 pb-3 text-xs text-muted-foreground">
                 <span className="flex-1">
-                  {mappedCount} of {form.fields.length} fields matched. Unmatched fields are left
-                  as they are in the form.
+                  {t("bulkFill.match.matched", { mapped: mappedCount, total: form.fields.length })}
                 </span>
                 <span className="tabular-nums">
-                  Showing row {rowIndex + 1} of {table.rows.length}
+                  {t("bulkFill.match.showingRow", { row: rowIndex + 1, total: table.rows.length })}
                 </span>
                 <Button
                   variant="ghost"
                   size="icon"
                   className="h-7 w-7"
-                  aria-label="Previous row"
+                  aria-label={t("bulkFill.match.previousRow")}
                   disabled={rowIndex === 0}
                   onClick={() => setRowIndex((i) => Math.max(0, i - 1))}
                 >
@@ -427,7 +421,7 @@ export function BulkFillScreen() {
                   variant="ghost"
                   size="icon"
                   className="h-7 w-7"
-                  aria-label="Next row"
+                  aria-label={t("bulkFill.match.nextRow")}
                   disabled={rowIndex >= table.rows.length - 1}
                   onClick={() => setRowIndex((i) => Math.min(table.rows.length - 1, i + 1))}
                 >
@@ -438,9 +432,9 @@ export function BulkFillScreen() {
                 <table className="w-full text-sm" data-testid="bulkfill-mapping">
                   <thead className="sticky top-0 bg-muted text-left text-xs text-muted-foreground">
                     <tr>
-                      <th className="px-3 py-2 font-medium">Field</th>
-                      <th className="px-3 py-2 font-medium">Column</th>
-                      <th className="px-3 py-2 font-medium">Value in this row</th>
+                      <th className="px-3 py-2 font-medium">{t("bulkFill.match.field")}</th>
+                      <th className="px-3 py-2 font-medium">{t("bulkFill.match.column")}</th>
+                      <th className="px-3 py-2 font-medium">{t("bulkFill.match.value")}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -451,12 +445,12 @@ export function BulkFillScreen() {
                           <td className="px-3 py-1.5">
                             <span className="font-medium">{field.name}</span>
                             <span className="pl-2 text-xs text-muted-foreground">
-                              {TYPE_LABEL[field.type]}
+                              {t(`bulkFill.types.${field.type}`, { defaultValue: TYPE_LABEL[field.type] })}
                             </span>
                           </td>
                           <td className="px-3 py-1.5">
                             <Select
-                              aria-label={`Column for ${field.name}`}
+                              aria-label={t("bulkFill.match.columnFor", { name: field.name })}
                               className="h-8 w-48"
                               value={String(column)}
                               disabled={busy}
@@ -467,7 +461,7 @@ export function BulkFillScreen() {
                                 }))
                               }
                             >
-                              <option value="-1">Leave as is</option>
+                              <option value="-1">{t("bulkFill.match.leaveAsIs")}</option>
                               {table.columns.map((name, index) => (
                                 <option key={index} value={String(index)}>
                                   {name}
@@ -498,32 +492,32 @@ export function BulkFillScreen() {
                   disabled={busy || !ready}
                   onClick={() => void openRow()}
                 >
-                  Open this row in the editor
+                  {t("bulkFill.match.openRow")}
                 </Button>
               </div>
             </Section>
           )}
 
           {form && table && (
-            <Section step={4} title="Create the documents">
+            <Section step={4} title={t("bulkFill.create.title")}>
               <div className="grid gap-3 sm:grid-cols-2">
                 <label className="space-y-1 text-xs font-medium">
-                  <span>Save as</span>
+                  <span>{t("bulkFill.create.saveAs")}</span>
                   <Select
-                    aria-label="Save as"
+                    aria-label={t("bulkFill.create.saveAs")}
                     className="h-9 w-full"
                     value={output}
                     disabled={busy}
                     onChange={(event) => setOutput(event.target.value as OutputMode)}
                   >
-                    <option value="zip">Separate PDFs (zip)</option>
-                    <option value="merged">One combined PDF</option>
+                    <option value="zip">{t("bulkFill.create.separate")}</option>
+                    <option value="merged">{t("bulkFill.create.combined")}</option>
                   </Select>
                 </label>
                 <label className="space-y-1 text-xs font-medium">
-                  <span>File names</span>
+                  <span>{t("bulkFill.create.fileNames")}</span>
                   <Input
-                    aria-label="File names"
+                    aria-label={t("bulkFill.create.fileNames")}
                     className="h-9"
                     value={pattern}
                     disabled={busy || output === "merged"}
@@ -532,8 +526,7 @@ export function BulkFillScreen() {
                 </label>
               </div>
               <p className="pt-1.5 text-xs text-muted-foreground">
-                Use {"{row}"} for the row number or a column name in braces, for example{" "}
-                {`{${table.columns[0]}}`}.
+                {t("bulkFill.create.patternHint", { example: `{${table.columns[0]}}` })}
               </p>
               <label className="flex items-center gap-2 pt-3 text-sm">
                 <Checkbox
@@ -541,12 +534,11 @@ export function BulkFillScreen() {
                   disabled={busy || output === "merged"}
                   onCheckedChange={(checked) => setFlatten(checked === true)}
                 />
-                Lock the values (the copies can no longer be filled in)
+                {t("bulkFill.create.lockValues")}
               </label>
               {output === "merged" && (
                 <p className="pt-1.5 text-xs text-muted-foreground">
-                  A combined PDF always has its values locked, because every copy uses the same
-                  field names.
+                  {t("bulkFill.create.combinedLocked")}
                 </p>
               )}
               <div className="flex flex-wrap items-center gap-3 pt-4">
@@ -557,26 +549,26 @@ export function BulkFillScreen() {
                   data-testid="bulkfill-generate"
                 >
                   {pro ? <Download className="h-4 w-4" /> : <Lock className="h-4 w-4" />}
-                  Create {table.rows.length} document{table.rows.length === 1 ? "" : "s"}
-                  {!pro && " (Pro)"}
+                  {t("bulkFill.create.createDocuments", { count: table.rows.length })}
+                  {!pro && t("bulkFill.create.proSuffix")}
                 </Button>
                 {busy && progress && (
                   <span className="text-xs tabular-nums text-muted-foreground">{progress}</span>
                 )}
                 {!busy && !mappedCount && (
                   <span className="text-xs text-muted-foreground">
-                    Match at least one column first.
+                    {t("bulkFill.create.matchFirst")}
                   </span>
                 )}
               </div>
               {report && (
                 <div className="pt-4 text-xs" data-testid="bulkfill-report">
                   {report.length === 0 ? (
-                    <p className="text-muted-foreground">Every row was filled without problems.</p>
+                    <p className="text-muted-foreground">{t("bulkFill.create.noProblems")}</p>
                   ) : (
                     <>
                       <p className="font-medium">
-                        {report.length} thing{report.length === 1 ? "" : "s"} to check:
+                        {t("bulkFill.create.toCheck", { count: report.length })}
                       </p>
                       <ul className="scrollbar-soft max-h-40 list-disc space-y-0.5 overflow-y-auto pl-5 pt-1 text-muted-foreground">
                         {report.slice(0, 200).map((line, index) => (

@@ -6,6 +6,7 @@ import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { Tip } from "../ui/tooltip";
 import type { CertIdentity } from "../../lib/signatures";
+import { Trans, useTranslation } from "../../i18n";
 
 interface Props {
   open: boolean;
@@ -20,6 +21,7 @@ interface Props {
  * writes them unchanged.
  */
 export function SignModal({ open, onClose }: Props) {
+  const { t } = useTranslation();
   const app = useApp();
   const fileRef = useRef<HTMLInputElement>(null);
   const [certFile, setCertFile] = useState<{ name: string; bytes: Uint8Array } | null>(null);
@@ -57,7 +59,7 @@ export function SignModal({ open, onClose }: Props) {
     setIdentityErr(null);
     if (!certFile || !password) return;
     let alive = true;
-    const t = setTimeout(() => {
+    const timer = setTimeout(() => {
       void import("../../lib/signatures")
         .then((m) => m.readP12Identity(certFile.bytes, password))
         .then((id) => {
@@ -65,15 +67,17 @@ export function SignModal({ open, onClose }: Props) {
         })
         .catch((err) => {
           if (alive) {
-            setIdentityErr(err instanceof Error ? err.message : "Could not read the certificate.");
+            setIdentityErr(
+              err instanceof Error ? err.message : t("docDialogs.sign.readError"),
+            );
           }
         });
     }, 350);
     return () => {
       alive = false;
-      clearTimeout(t);
+      clearTimeout(timer);
     };
-  }, [certFile, password]);
+  }, [certFile, password, t]);
 
   if (!open || !app.pdf) return null;
 
@@ -96,11 +100,9 @@ export function SignModal({ open, onClose }: Props) {
     if (!certFile || !identity) return;
     if (existingSigs > 0) {
       const ok = await app.requestConfirm({
-        title: "Existing signatures will break",
-        message:
-          `This document already carries ${existingSigs} digital signature${existingSigs > 1 ? "s" : ""}. ` +
-          "Signing rewrites the file, so the existing signatures will show as invalid afterwards. Continue?",
-        confirmLabel: "Sign anyway",
+        title: t("docDialogs.sign.existingTitle"),
+        message: t("docDialogs.sign.existingMessage", { count: existingSigs }),
+        confirmLabel: t("docDialogs.sign.signAnyway"),
         tone: "danger",
       });
       if (!ok) return;
@@ -117,8 +119,8 @@ export function SignModal({ open, onClose }: Props) {
       await app.applyBytesOp(async (b) => {
         const { signPdf } = await import("../../lib/signatures");
         return signPdf(b, opts);
-      }, "Document signed");
-      toast.info("Use Save to write the signed file to disk. Further edits invalidate the signature.");
+      }, t("docDialogs.sign.signed"));
+      toast.info(t("docDialogs.sign.saveHint"));
       window.dispatchEvent(
         new CustomEvent("pdfwb:open-sidebar-panel", { detail: { panel: "signatures" } }),
       );
@@ -142,23 +144,27 @@ export function SignModal({ open, onClose }: Props) {
         <div className="flex items-center justify-between pb-3">
           <h2 className="flex items-center gap-2 text-sm font-semibold">
             <FileSignature className="h-4 w-4 text-muted-foreground" />
-            Sign with certificate
+            {t("docDialogs.sign.title")}
           </h2>
-          <Button variant="ghost" size="icon" className="h-7 w-7" onClick={close}>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-7 w-7"
+            onClick={close}
+            aria-label={t("docDialogs.close")}
+          >
             <X className="h-4 w-4" />
           </Button>
         </div>
 
         {app.activeProtected ? (
           <p className="rounded-lg border border-dashed p-3 text-xs text-muted-foreground">
-            This document is password-protected. Saving re-encrypts the file,
-            which would break a digital signature — remove the protection first
-            (File → Document security), sign, then protect a copy if needed.
+            {t("docDialogs.sign.protected")}
           </p>
         ) : (
           <div className="flex flex-col gap-3">
             <div className="rounded-lg border p-3">
-              <p className="pb-2 text-sm font-medium">Certificate file (.p12 / .pfx)</p>
+              <p className="pb-2 text-sm font-medium">{t("docDialogs.sign.certFile")}</p>
               <div className="flex items-center gap-2">
                 <Button
                   variant="outline"
@@ -166,7 +172,7 @@ export function SignModal({ open, onClose }: Props) {
                   onClick={() => fileRef.current?.click()}
                 >
                   <FileKey2 className="h-3.5 w-3.5" />
-                  {certFile ? "Change file" : "Choose file"}
+                  {certFile ? t("docDialogs.sign.changeFile") : t("docDialogs.sign.chooseFile")}
                 </Button>
                 {certFile && (
                   <Tip label={certFile.name}>
@@ -193,7 +199,7 @@ export function SignModal({ open, onClose }: Props) {
                     type="password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    placeholder="Certificate password"
+                    placeholder={t("docDialogs.sign.password")}
                     autoFocus
                   />
                   {identityErr && password && (
@@ -203,12 +209,17 @@ export function SignModal({ open, onClose }: Props) {
                     <p className="flex items-start gap-1.5 text-xs text-muted-foreground">
                       <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-green-600" />
                       <span>
-                        Sign as <b>{identity.commonName ?? "(no name)"}</b>
+                        <Trans
+                          i18nKey="docDialogs.sign.signAs"
+                          components={{
+                            name: <b>{identity.commonName ?? t("docDialogs.sign.noName")}</b>,
+                          }}
+                        />
                         {identity.organization ? ` — ${identity.organization}` : ""}
                         {identity.selfSigned
-                          ? ". Self-signed certificate: other viewers will show the identity as unverified."
+                          ? t("docDialogs.sign.selfSigned")
                           : identity.issuer
-                            ? `, issued by ${identity.issuer}.`
+                            ? t("docDialogs.sign.issuedBy", { issuer: identity.issuer })
                             : "."}
                       </span>
                     </p>
@@ -218,27 +229,27 @@ export function SignModal({ open, onClose }: Props) {
             </div>
 
             <div className="rounded-lg border p-3">
-              <p className="pb-2 text-sm font-medium">Details (optional)</p>
+              <p className="pb-2 text-sm font-medium">{t("docDialogs.sign.details")}</p>
               <div className="flex flex-col gap-1.5">
                 <Input
                   value={reason}
                   onChange={(e) => setReason(e.target.value)}
-                  placeholder="Reason — e.g. I approve this document"
+                  placeholder={t("docDialogs.sign.reason")}
                 />
                 <Input
                   value={location}
                   onChange={(e) => setLocation(e.target.value)}
-                  placeholder="Location — e.g. Berlin"
+                  placeholder={t("docDialogs.sign.location")}
                 />
                 {emptyFields.length > 0 && (
                   <label className="flex flex-col gap-1 pt-1 text-xs text-muted-foreground">
-                    Signature field
+                    {t("docDialogs.sign.field")}
                     <select
                       className="h-8 rounded-md border bg-background px-2 text-sm text-foreground"
                       value={targetField}
                       onChange={(e) => setTargetField(e.target.value)}
                     >
-                      <option value="">Invisible signature (no field)</option>
+                      <option value="">{t("docDialogs.sign.invisible")}</option>
                       {emptyFields.map((f) => (
                         <option key={f} value={f}>
                           {f}
@@ -251,21 +262,19 @@ export function SignModal({ open, onClose }: Props) {
             </div>
 
             <p className="text-xs text-muted-foreground">
-              Pending edits are saved into the document first, then the whole
-              file is signed (PKCS#7). Anything you change afterwards
-              invalidates the signature until you sign again.
+              {t("docDialogs.sign.footnote")}
             </p>
           </div>
         )}
 
         <div className="flex justify-end gap-2 pt-4">
           <Button variant="outline" size="sm" onClick={close}>
-            Cancel
+            {t("dialogs.cancel")}
           </Button>
           {!app.activeProtected && (
             <Button size="sm" disabled={!canSign} onClick={() => void sign()}>
               <FileSignature className="h-3.5 w-3.5" />
-              Sign document
+              {t("docDialogs.sign.signDocument")}
             </Button>
           )}
         </div>

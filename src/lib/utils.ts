@@ -59,6 +59,23 @@ export function downloadBlob(blob: Blob, filename: string) {
 }
 
 /** Parse a page-range expression like "1-3, 5, 8-10" into 0-based page indexes. */
+/**
+ * Text folded for search in any UI language: lower-cased, Latin accents removed
+ * ("Configuración" → "configuracion"), and anything that is not a letter or
+ * digit in any script turned into single spaces. CJK, Cyrillic etc. survive.
+ */
+export function foldSearchText(value: string): string {
+  return value
+    .normalize("NFD")
+    // Only Latin accents are dropped: in other scripts a mark changes the
+    // letter (Russian й, Japanese ジ), so those recompose unchanged.
+    .replace(/(\p{Script=Latin})\p{M}+/gu, "$1")
+    .normalize("NFC")
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
+}
+
 export function parsePageRanges(input: string, pageCount: number): number[] {
   const out: number[] = [];
   for (const part of input.split(",")) {

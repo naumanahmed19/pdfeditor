@@ -1,0 +1,129 @@
+{
+  "style": {
+    "presets": "Valores predefinidos",
+    "presetsFor": "Valores predefinidos de {{label}}",
+    "fontFamily": "Fuente",
+    "fontSize": "Tamaño de fuente",
+    "bold": "Negrita",
+    "italic": "Cursiva",
+    "underline": "Subrayado",
+    "strikethrough": "Tachado",
+    "alignLeft": "Alinear a la izquierda",
+    "alignCenter": "Centrar",
+    "alignRight": "Alinear a la derecha",
+    "spacing": "Interlineado y espaciado",
+    "lineHeight": "Interlineado",
+    "letterSpacing": "Espaciado entre letras",
+    "none": "Ninguno",
+    "textColor": "Color del texto",
+    "paragraphFormat": "Formato de párrafo",
+    "normal": "Normal",
+    "heading": "Título {{level}}",
+    "bulletList": "Lista con viñetas",
+    "numberedList": "Lista numerada",
+    "decreaseIndent": "Reducir sangría",
+    "increaseIndent": "Aumentar sangría",
+    "colorValue": "Color {{color}}",
+    "customColor": "Color personalizado",
+    "strokeSize": "Trazo de {{size}}",
+    "strokeWidth": "Grosor del trazo",
+    "noBorder": "Sin borde",
+    "fill": "Relleno",
+    "fillColor": "Color de relleno"
+  },
+  "inline": {
+    "newCharsMayFallback_one": "El carácter nuevo «{{chars}}» puede usar {{font}} al guardar.",
+    "newCharsMayFallback_many": "Los caracteres nuevos «{{chars}}» pueden usar {{font}} al guardar.",
+    "newCharsMayFallback_other": "Los caracteres nuevos «{{chars}}» pueden usar {{font}} al guardar.",
+    "originalCantDraw": "La fuente original no puede dibujar «{{chars}}»; al guardar se usará {{font}}.",
+    "hintMultiline": "Intro añade una línea · Ctrl+Intro guarda · Esc cancela",
+    "hintSingleLine": "Intro guarda · Esc cancela",
+    "committedPreview": "Vista previa del texto PDF confirmado",
+    "editPdfText": "Editar texto PDF",
+    "done": "Listo",
+    "resizeWidth": "Cambiar el ancho del texto",
+    "widthPt": "{{width}} pt de ancho",
+    "overlaps": "Se superpone al contenido de la página"
+  },
+  "align": {
+    "left": "Alinear bordes izquierdos",
+    "centerH": "Alinear centros horizontales",
+    "right": "Alinear bordes derechos",
+    "top": "Alinear bordes superiores",
+    "centerV": "Alinear centros verticales",
+    "bottom": "Alinear bordes inferiores",
+    "distributeH": "Distribuir horizontalmente",
+    "distributeV": "Distribuir verticalmente"
+  },
+  "link": {
+    "properties": "Propiedades del enlace",
+    "delete": "Eliminar enlace",
+    "goToPage": "Ir a la página {{page}}",
+    "targets": {
+      "url": "Enlace a una URL externa",
+      "email": "Enlace a una dirección de correo",
+      "phone": "Enlace a un número de teléfono",
+      "page": "Enlace a una página interna"
+    }
+  },
+  "object": {
+    "changeColor": "Cambiar color",
+    "kinds": {
+      "text": "Texto",
+      "image": "Imagen",
+      "path": "Forma"
+    },
+    "stroke": "Trazo",
+    "width": "Grosor",
+    "replaceImage": "Reemplazar imagen",
+    "replaceImageDescription": "Conserva su posición y tamaño",
+    "delete": "Eliminar objeto",
+    "deleteFailed": "No se pudo eliminar ese objeto.",
+    "moveFailed": "No se pudo mover ese objeto.",
+    "editFailed": "No se pudo editar ese objeto.",
+    "restyleFailed": "No se pudo cambiar el estilo de ese objeto.",
+    "imageReplaced": "Imagen reemplazada"
+  },
+  "toolsPanel": {
+    "search": "Buscar herramientas de edición",
+    "noResults": "Ninguna herramienta de edición coincide con «{{query}}».",
+    "groups": {
+      "basic": "Básicas",
+      "text": "Texto",
+      "markup": "Marcado",
+      "shapes": "Formas",
+      "measure": "Medición",
+      "cleanup": "Limpieza",
+      "insert": "Insertar"
+    },
+    "image": {
+      "name": "Imagen",
+      "description": "Coloca un PNG o JPEG en la página"
+    },
+    "form": {
+      "name": "Diseñador de formularios",
+      "description": "Diseña campos rellenables y el orden de tabulación"
+    },
+    "signature": {
+      "name": "Firma",
+      "description": "Dibuja, escribe, sube o reutiliza una firma"
+    },
+    "stamp": {
+      "name": "Sello {{label}}",
+      "withDate": "Coloca este sello con la fecha de hoy",
+      "description": "Coloca este sello en la página"
+    }
+  },
+  "calibrate": {
+    "enterLength": "Introduce la longitud real de la línea dibujada.",
+    "noLength": "La línea de calibración no tiene longitud; dibújala de nuevo.",
+    "done": "Calibrado: 1 pt = {{scale}} {{unit}}. Las mediciones nuevas y existentes ahora se muestran en {{unit}}.",
+    "title": "Calibrar mediciones",
+    "description": "La línea que dibujaste mide {{length}} en la página. Introduce su longitud real para fijar la escala del documento.",
+    "lineIs": "Esta línea mide",
+    "lengthPlaceholder": "longitud",
+    "knownLength": "Longitud conocida",
+    "unit": "Unidad",
+    "setScale": "Fijar escala"
+  }
+}

@@ -44,6 +44,7 @@ import { Input } from "../ui/input";
 import { Select } from "../ui/select";
 import { Textarea } from "../ui/textarea";
 import { Tip } from "../ui/tooltip";
+import { useTranslation } from "../../i18n";
 
 export const TYPE_ICON: Record<FormFieldType, LucideIcon> = {
   text: TextCursorInput,
@@ -59,6 +60,7 @@ export const TYPE_ICON: Record<FormFieldType, LucideIcon> = {
  *  (tab order), existing-field list and live validation. */
 export function FormBuilderSidebar() {
   const app = useApp();
+  const { t } = useTranslation();
   const [radioDialog, setRadioDialog] = useState(false);
 
   const issues = useMemo(() => validateForm(app.annotations), [app.annotations]);
@@ -67,28 +69,29 @@ export function FormBuilderSidebar() {
     <div className="scrollbar-soft flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-3 py-3">
       {/* Mode header */}
       <div className="flex items-center gap-1.5">
-        <Tip label="Preview" desc="Try the form without leaving the builder">
+        <Tip label={t("forms.builder.preview")} desc={t("forms.builder.previewDescription")}>
           <Button size="sm" variant={app.formPreview ? "default" : "outline"} className="h-7 flex-1 gap-1.5 text-xs" onClick={() => app.setFormPreview(!app.formPreview)}>
             <Eye className="h-3.5 w-3.5" />
-            {app.formPreview ? "Previewing — click to design" : "Preview"}
+            {app.formPreview ? t("forms.builder.previewing") : t("forms.builder.preview")}
           </Button>
         </Tip>
-        <Tip label="Done" desc="Leave the form builder">
+        <Tip label={t("forms.builder.done")} desc={t("forms.builder.doneDescription")}>
           <Button size="sm" variant="outline" className="h-7 gap-1 text-xs" onClick={() => app.setFormBuilder(false)}>
-            <X className="h-3.5 w-3.5" /> Done
+            <X className="h-3.5 w-3.5" /> {t("forms.builder.done")}
           </Button>
         </Tip>
       </div>
 
       {/* Palette */}
       <section>
-        <PanelHeading>Add fields</PanelHeading>
+        <PanelHeading>{t("forms.builder.addFields")}</PanelHeading>
         <div className="grid grid-cols-2 gap-1">
           {FIELD_TYPES.map((m) => {
             const Icon = TYPE_ICON[m.type];
             const armed = app.tool === TOOL_FOR_FIELD[m.type];
+            const label = t(`forms.palette.${m.type}`, { defaultValue: m.label });
             return (
-              <Tip key={m.type} label={m.label} desc={`Drag onto the page, or click then click/drag to place${m.small ? " (stays armed)" : ""}`}>
+              <Tip key={m.type} label={label} desc={t(m.small ? "forms.builder.placeDescriptionArmed" : "forms.builder.placeDescription")}>
                 <button
                 draggable
                 onDragStart={(e) => {
@@ -110,14 +113,14 @@ export function FormBuilderSidebar() {
                 )}
               >
                 <Icon className="h-3.5 w-3.5 shrink-0" />
-                {m.label}
+                {label}
                 </button>
               </Tip>
             );
           })}
-          <Tip label="Radio group" desc="Create a labeled option group at once">
+          <Tip label={t("forms.builder.radioGroup")} desc={t("forms.builder.radioGroupDescription")}>
             <button onClick={() => setRadioDialog(true)} className="col-span-2 flex items-center gap-2 rounded-md border border-dashed px-2 py-1.5 text-left text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">
-              <Plus className="h-3.5 w-3.5 shrink-0" /> Radio group…
+              <Plus className="h-3.5 w-3.5 shrink-0" /> {t("forms.builder.radioGroupButton")}
             </button>
           </Tip>
         </div>
@@ -125,16 +128,16 @@ export function FormBuilderSidebar() {
 
       {/* Placement aids */}
       <section>
-        <PanelHeading>Placement</PanelHeading>
+        <PanelHeading>{t("forms.builder.placement")}</PanelHeading>
         <div className="space-y-1.5 text-[11px]">
           <label className="flex items-center gap-1.5">
             <Checkbox checked={app.snapEnabled} onCheckedChange={app.setSnapEnabled} />
-            Snap to other fields
+            {t("forms.builder.snap")}
           </label>
           <div className="flex items-center justify-between gap-2">
             <label className="flex items-center gap-1.5">
               <Checkbox checked={app.gridEnabled} onCheckedChange={app.setGridEnabled} />
-              Grid
+              {t("forms.builder.grid")}
             </label>
             <Select
               className="h-6 w-20 px-1.5 text-[11px]"
@@ -155,7 +158,7 @@ export function FormBuilderSidebar() {
       {/* Validation */}
       <section>
         <PanelHeading>
-          Checks
+          {t("forms.builder.checks")}
           {issues.length > 0 && (
             <span
               className={cn(
@@ -172,7 +175,7 @@ export function FormBuilderSidebar() {
         {issues.length === 0 ? (
           <p className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
             <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
-            No problems found
+            {t("forms.builder.noProblems")}
           </p>
         ) : (
           <ul className="space-y-1">
@@ -223,14 +226,15 @@ function PanelHeading({ children }: { children: React.ReactNode }) {
 /** New (unsaved) fields in tab order, grouped by page, with reorder/delete. */
 function FieldOutline() {
   const app = useApp();
+  const { t } = useTranslation();
   const fields = allFormFields(app.annotations);
 
   if (!fields.length) {
     return (
       <section>
-        <PanelHeading>Fields</PanelHeading>
+        <PanelHeading>{t("forms.builder.fields")}</PanelHeading>
         <p className="text-[11px] text-muted-foreground">
-          No new fields yet — pick a type above, then click on the page.
+          {t("forms.builder.noFields")}
         </p>
       </section>
     );
@@ -239,7 +243,7 @@ function FieldOutline() {
   let lastPage = -1;
   return (
     <section>
-      <PanelHeading>Fields · tab order</PanelHeading>
+      <PanelHeading>{t("forms.builder.fieldsTabOrder")}</PanelHeading>
       <ul>
         {fields.map(({ page, ann }, idx) => {
           const pageHeader = page !== lastPage;
@@ -255,7 +259,7 @@ function FieldOutline() {
             <li key={ann.id}>
               {pageHeader && (
                 <div className="mt-1.5 px-1 pb-0.5 text-[10px] font-medium text-muted-foreground/70 first:mt-0">
-                  Page {page + 1}
+                  {t("forms.builder.page", { page: page + 1 })}
                 </div>
               )}
               <div
@@ -266,7 +270,7 @@ function FieldOutline() {
               >
                 <Tip
                   label={ann.fieldName}
-                  desc={`Click to select; Shift-click to multi-select. #${idx + 1} in tab order.`}
+                  desc={t("forms.builder.fieldTip", { position: idx + 1 })}
                 >
                   <button
                     className="flex min-w-0 flex-1 items-center gap-1.5 text-left"
@@ -287,21 +291,21 @@ function FieldOutline() {
                 </Tip>
                 <span className="hidden shrink-0 items-center group-hover:flex">
                   <IconBtn
-                    title="Earlier in tab order"
+                    title={t("forms.builder.earlier")}
                     disabled={posOnPage === 0}
                     onClick={() => app.reorderFormField(page, ann.id, -1)}
                   >
                     <ArrowUp className="h-3 w-3" />
                   </IconBtn>
                   <IconBtn
-                    title="Later in tab order"
+                    title={t("forms.builder.later")}
                     disabled={posOnPage === samePage.length - 1}
                     onClick={() => app.reorderFormField(page, ann.id, 1)}
                   >
                     <ArrowDown className="h-3 w-3" />
                   </IconBtn>
                   <IconBtn
-                    title="Delete field"
+                    title={t("forms.builder.deleteField")}
                     onClick={() => app.removeAnnotations(page, [ann.id])}
                     danger
                   >
@@ -360,6 +364,7 @@ interface ExistingWidget {
 /** Fields already present in the document's AcroForm (from the loaded PDF). */
 function ExistingFields() {
   const app = useApp();
+  const { t } = useTranslation();
   const [widgets, setWidgets] = useState<ExistingWidget[]>([]);
 
   useEffect(() => {
@@ -424,7 +429,7 @@ function ExistingFields() {
   const promote = (w: ExistingWidget) => {
     const ann = existingFieldToFormField(app.annotations, w.name, w.rect, w.spec);
     if (!ann) {
-      toast.error("Radio groups and signature fields can't be converted to editable fields yet.");
+      toast.error(t("forms.builder.cantConvert"));
       return;
     }
     app.upsertFieldOp(
@@ -441,7 +446,7 @@ function ExistingFields() {
 
   return (
     <section>
-      <PanelHeading>Existing fields</PanelHeading>
+      <PanelHeading>{t("forms.builder.existingFields")}</PanelHeading>
       <ul>
         {widgets.map((w) => {
           const op = app.fieldOps[w.key];
@@ -455,7 +460,7 @@ function ExistingFields() {
                   op?.deleted && "opacity-45",
                 )}
               >
-                <Tip label={op?.newName ?? w.name} desc={`Page ${w.page + 1}`}>
+                <Tip label={op?.newName ?? w.name} desc={t("forms.builder.page", { page: w.page + 1 })}>
                   <button
                     className="flex min-w-0 flex-1 items-center gap-1.5 text-left"
                     onClick={() => {
@@ -474,19 +479,19 @@ function ExistingFields() {
                       {op?.newName ?? w.name}
                     </span>
                     <span className="ml-auto shrink-0 pl-1 text-[10px] text-muted-foreground/70">
-                      p.{w.page + 1}
+                      {t("forms.builder.pageShort", { page: w.page + 1 })}
                     </span>
                   </button>
                 </Tip>
                 <span className="hidden shrink-0 group-hover:flex">
                   {!op?.deleted && !w.spec.radioButton && (
-                    <IconBtn title="Edit field (convert to editable)" onClick={() => promote(w)}>
+                    <IconBtn title={t("forms.builder.editExisting")} onClick={() => promote(w)}>
                       <Pencil className="h-3 w-3" />
                     </IconBtn>
                   )}
                   {op?.deleted ? (
                     <IconBtn
-                      title="Restore field"
+                      title={t("forms.builder.restoreField")}
                       onClick={() =>
                         app.upsertFieldOp(
                           {
@@ -503,7 +508,7 @@ function ExistingFields() {
                     </IconBtn>
                   ) : (
                     <IconBtn
-                      title="Delete field"
+                      title={t("forms.builder.deleteField")}
                       danger
                       onClick={() =>
                         app.upsertFieldOp(
@@ -533,6 +538,7 @@ function ExistingFields() {
 /** Create a labeled radio group in one go (N options, stacked or in a row). */
 function RadioGroupDialog({ onClose }: { onClose: () => void }) {
   const app = useApp();
+  const { t } = useTranslation();
   const [name, setName] = useState(() => nextFieldName(app.annotations, "radio"));
   const [optionsText, setOptionsText] = useState("Option 1\nOption 2\nOption 3");
   const [layout, setLayout] = useState<"vertical" | "horizontal">("vertical");
@@ -606,14 +612,14 @@ function RadioGroupDialog({ onClose }: { onClose: () => void }) {
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between">
-          <h2 className="text-sm font-semibold">New radio group</h2>
+          <h2 className="text-sm font-semibold">{t("forms.radioDialog.title")}</h2>
           <Button variant="ghost" size="icon" className="-mr-1 h-7 w-7" onClick={onClose}>
             <X className="h-4 w-4" />
           </Button>
         </div>
 
         <div className="space-y-0.5">
-          <div className="text-[10px] font-medium text-muted-foreground">Group name</div>
+          <div className="text-[10px] font-medium text-muted-foreground">{t("forms.radioDialog.groupName")}</div>
           <Input
             className="h-7 px-2 text-xs"
             value={name}
@@ -623,7 +629,7 @@ function RadioGroupDialog({ onClose }: { onClose: () => void }) {
 
         <div className="space-y-0.5">
           <div className="text-[10px] font-medium text-muted-foreground">
-            Options (one per line)
+            {t("forms.radioDialog.options")}
           </div>
           <Textarea
             className="min-h-20 px-2 py-1 text-xs"
@@ -635,25 +641,26 @@ function RadioGroupDialog({ onClose }: { onClose: () => void }) {
         <div className="flex items-center justify-between text-[11px]">
           <label className="flex items-center gap-1.5">
             <Checkbox checked={withLabels} onCheckedChange={setWithLabels} />
-            Add text labels
+            {t("forms.radioDialog.addLabels")}
           </label>
           <Select
             className="h-6 w-24 px-1.5 text-[11px]"
             value={layout}
             onChange={(e) => setLayout(e.target.value as "vertical" | "horizontal")}
           >
-            <option value="vertical">Stacked</option>
-            <option value="horizontal">In a row</option>
+            <option value="vertical">{t("forms.radioDialog.stacked")}</option>
+            <option value="horizontal">{t("forms.radioDialog.inARow")}</option>
           </Select>
         </div>
 
         <p className="text-[10px] leading-snug text-muted-foreground">
-          Placed on page {app.currentPage + 1} — drag the options into position
-          afterwards.
+          {t("forms.radioDialog.placedOn", { page: app.currentPage + 1 })}
         </p>
 
         <Button size="sm" className="h-7 w-full text-xs" onClick={create}>
-          Create {optionsText.split("\n").filter((s) => s.trim()).length} options
+          {t("forms.radioDialog.create", {
+            count: optionsText.split("\n").filter((s) => s.trim()).length,
+          })}
         </Button>
       </div>
     </div>

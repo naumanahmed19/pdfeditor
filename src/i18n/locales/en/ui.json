@@ -1,0 +1,28 @@
+{
+  "close": "Close",
+  "commandPalette": "Command palette",
+  "color": {
+    "valueLabel": "{{label}}: {{value}}",
+    "none": "none",
+    "noColor": "No color",
+    "custom": "Custom",
+    "customColor": "Custom color",
+    "pick": "Pick color"
+  },
+  "combobox": {
+    "placeholder": "Select...",
+    "searchPlaceholder": "Search...",
+    "empty": "No options found.",
+    "useCustom": "Use custom value"
+  },
+  "window": {
+    "minimize": "Minimize",
+    "maximize": "Maximize",
+    "restore": "Restore"
+  },
+  "errorBoundary": {
+    "title": "Something went wrong",
+    "reload": "Reload app",
+    "continue": "Try to continue"
+  }
+}

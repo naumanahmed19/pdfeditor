@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import type { PdfDoc } from "../../lib/pdf";
 import { useApp } from "../../store";
 import { Tip } from "../ui/tooltip";
+import { useTranslation } from "../../i18n";
 
 interface LinkRect {
   left: number;
@@ -24,6 +25,7 @@ export function LinkLayer({
   scale: number;
   visible: boolean;
 }) {
+  const { t } = useTranslation();
   const app = useApp();
   const [links, setLinks] = useState<LinkRect[]>([]);
 
@@ -68,12 +70,12 @@ export function LinkLayer({
   return (
     <div className="absolute inset-0" style={{ pointerEvents: "none" }}>
       {links.map((l, i) => (
-        <Tip key={i} label={l.url ?? `Go to page ${(l.destPage ?? 0) + 1}`}>
+        <Tip key={i} label={l.url ?? t("editor.link.goToPage", { page: (l.destPage ?? 0) + 1 })}>
           <a
             href={l.url ?? "#"}
             target={l.url ? "_blank" : undefined}
             rel={l.url ? "noopener noreferrer" : undefined}
-            aria-label={l.url ?? `Go to page ${(l.destPage ?? 0) + 1}`}
+            aria-label={l.url ?? t("editor.link.goToPage", { page: (l.destPage ?? 0) + 1 })}
             onClick={(e) => {
               if (l.destPage !== undefined) {
                 e.preventDefault();

@@ -6,6 +6,7 @@ import { Search } from "lucide-react";
 
 import { cn } from "../../lib/utils";
 import { Dialog, DialogContent } from "./dialog";
+import { useTranslation } from "../../i18n";
 
 const Command = React.forwardRef<
   React.ElementRef<typeof CommandPrimitive>,
@@ -35,10 +36,11 @@ const CommandDialog = ({
   filter,
   ...props
 }: CommandDialogProps) => {
+  const { t } = useTranslation();
   return (
     <Dialog {...props}>
       <DialogContent
-        aria-label="Command palette"
+        aria-label={t("ui.commandPalette")}
         showCloseButton={false}
         className="overflow-hidden p-0"
       >

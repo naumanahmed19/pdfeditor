@@ -1,0 +1,94 @@
+{
+  "groups": {
+    "global": "Global",
+    "document": "Document Tools",
+    "sidebar": "Sidebar & Panels",
+    "editor": "Editor Tools",
+    "insert": "Insert & Sign"
+  },
+  "searchPlaceholder": "Search tools, panels, and actions...",
+  "empty": "No available command.",
+  "unavailable": "Unavailable",
+  "commandFailed": "Command failed: {{message}}",
+  "unknownError": "unknown error",
+  "footer": {
+    "toolbar": "Toolbar",
+    "sidebar": "Sidebar",
+    "toolsMenu": "Tools menu"
+  },
+  "reasons": {
+    "openPdfFirst": "Open a PDF first",
+    "unlockPermissions": "Unlock document permissions",
+    "openingFolder": "Opening folder...",
+    "printingNotAllowed": "Printing is not allowed",
+    "ocrRunning": "OCR is already running"
+  },
+  "global": {
+    "openPdf": { "label": "Open PDF", "description": "Choose one or more PDFs to open." },
+    "newTemplate": { "description": "Create a blank PDF or start from a template." },
+    "openFolder": { "label": "Open folder of PDFs", "description": "Browse a local folder from the sidebar." },
+    "save": { "label": "Save", "description": "Save the active document." },
+    "downloadCopy": { "label": "Download a copy", "description": "Export the active PDF as a downloaded file." },
+    "print": { "label": "Print", "description": "Open print options for the active PDF." },
+    "search": { "label": "Search document", "description": "Focus the document search box." },
+    "findReplace": { "label": "Find and replace", "description": "Open replace controls for document search." },
+    "properties": { "label": "Document properties", "description": "View PDF metadata and page information." },
+    "security": {
+      "label": "Document security",
+      "protectLabel": "Protect document",
+      "description": "Review permissions or protect this PDF."
+    },
+    "signCertificate": {
+      "label": "Sign with certificate",
+      "description": "Digitally sign this PDF with a .p12/.pfx certificate."
+    },
+    "ai": {
+      "show": "Show AI assistant",
+      "hide": "Hide AI assistant",
+      "description": "Toggle the AI assistant panel."
+    },
+    "settings": { "description": "Open app settings." },
+    "about": { "description": "View app information." }
+  },
+  "document": {
+    "ocr": { "label": "Make searchable (OCR)", "description": "Add a searchable text layer to scanned pages." },
+    "flatten": {
+      "label": "Flatten document",
+      "description": "Bake annotations and form fields into page content.",
+      "confirmTitle": "Flatten the document?",
+      "confirmMessage": "All annotations and form fields are baked permanently into the page content and stop being editable or fillable. This cannot be undone after saving.",
+      "confirmLabel": "Flatten",
+      "done": "Document flattened"
+    }
+  },
+  "sidebar": {
+    "toggleDescription": "Toggle the left sidebar.",
+    "pages": { "label": "Pages panel", "description": "Show page thumbnails." },
+    "outline": { "label": "Outline panel", "description": "Show or edit PDF outline entries." },
+    "comments": { "label": "Comments panel", "description": "Browse sticky note comments." },
+    "attachments": { "label": "Attachments panel", "description": "View embedded files in the PDF." },
+    "signatures": { "label": "Signatures panel", "description": "Verify digital signatures and their validity." },
+    "objects": { "label": "Objects panel", "description": "Select and lock added page objects." },
+    "layers": { "label": "Layers panel", "description": "Show or hide optional content layers (OCG)." },
+    "formBuilder": { "label": "Form builder panel", "description": "Open the fillable form field palette." }
+  },
+  "editorTools": {
+    "measuredist": "Measure distance",
+    "measureperim": "Measure perimeter",
+    "measurearea": "Measure area"
+  },
+  "insert": {
+    "image": { "label": "Insert image", "description": "Choose a PNG or JPEG and place it on the page." },
+    "formBuilder": {
+      "label": "Form builder",
+      "closeLabel": "Close form builder",
+      "description": "Design fillable text, checkbox, dropdown, date, and signature fields."
+    },
+    "stamp": {
+      "label": "{{label}} stamp",
+      "description": "Place this stamp on the page.",
+      "descriptionDated": "Place this stamp with today's date."
+    },
+    "signature": { "label": "Signature", "description": "Draw, type, upload, or reuse a saved signature." }
+  }
+}

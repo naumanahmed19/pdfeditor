@@ -12,6 +12,7 @@ import { useApp } from "../../store";
 import { type AlignMode, alignRects, distributeRects } from "../../lib/snap";
 import type { Annotation } from "../../types";
 import { Tip } from "../ui/tooltip";
+import { useTranslation } from "../../i18n";
 
 const btn =
   "flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground";
@@ -23,6 +24,7 @@ const btn =
  * annotation selection bar.
  */
 export function AlignmentButtons({ page }: { page: number }) {
+  const { t } = useTranslation();
   const app = useApp();
   const ms = app.multiSelected;
   const anns = (app.annotations[page] ?? []).filter((a) =>
@@ -41,16 +43,16 @@ export function AlignmentButtons({ page }: { page: number }) {
 
   return (
     <div className="flex flex-wrap gap-0.5">
-      <AlignAction label="Align left edges" onClick={() => align("left")}><AlignStartVertical className="h-4 w-4" /></AlignAction>
-      <AlignAction label="Align horizontal centers" onClick={() => align("center-h")}><AlignCenterVertical className="h-4 w-4" /></AlignAction>
-      <AlignAction label="Align right edges" onClick={() => align("right")}><AlignEndVertical className="h-4 w-4" /></AlignAction>
-      <AlignAction label="Align top edges" onClick={() => align("top")}><AlignStartHorizontal className="h-4 w-4" /></AlignAction>
-      <AlignAction label="Align vertical centers" onClick={() => align("center-v")}><AlignCenterHorizontal className="h-4 w-4" /></AlignAction>
-      <AlignAction label="Align bottom edges" onClick={() => align("bottom")}><AlignEndHorizontal className="h-4 w-4" /></AlignAction>
+      <AlignAction label={t("editor.align.left")} onClick={() => align("left")}><AlignStartVertical className="h-4 w-4" /></AlignAction>
+      <AlignAction label={t("editor.align.centerH")} onClick={() => align("center-h")}><AlignCenterVertical className="h-4 w-4" /></AlignAction>
+      <AlignAction label={t("editor.align.right")} onClick={() => align("right")}><AlignEndVertical className="h-4 w-4" /></AlignAction>
+      <AlignAction label={t("editor.align.top")} onClick={() => align("top")}><AlignStartHorizontal className="h-4 w-4" /></AlignAction>
+      <AlignAction label={t("editor.align.centerV")} onClick={() => align("center-v")}><AlignCenterHorizontal className="h-4 w-4" /></AlignAction>
+      <AlignAction label={t("editor.align.bottom")} onClick={() => align("bottom")}><AlignEndHorizontal className="h-4 w-4" /></AlignAction>
       {anns.length > 2 && (
         <>
-          <AlignAction label="Distribute horizontally" onClick={() => distribute("x")}><AlignHorizontalSpaceAround className="h-4 w-4" /></AlignAction>
-          <AlignAction label="Distribute vertically" onClick={() => distribute("y")}><AlignVerticalSpaceAround className="h-4 w-4" /></AlignAction>
+          <AlignAction label={t("editor.align.distributeH")} onClick={() => distribute("x")}><AlignHorizontalSpaceAround className="h-4 w-4" /></AlignAction>
+          <AlignAction label={t("editor.align.distributeV")} onClick={() => distribute("y")}><AlignVerticalSpaceAround className="h-4 w-4" /></AlignAction>
         </>
       )}
     </div>

@@ -4,6 +4,7 @@ import { LINK_TARGETS } from "../../lib/linktarget";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { Radio, RadioGroup } from "../ui/radio";
+import { useTranslation } from "../../i18n";
 
 /**
  * The "Link properties" picker: choose a target kind (URL / email / phone /
@@ -15,7 +16,7 @@ export function LinkProperties({
   onChange,
   onClose,
   onDelete,
-  deleteLabel = "Delete link",
+  deleteLabel,
 }: {
   target: LinkTarget;
   onChange: (t: LinkTarget) => void;
@@ -23,13 +24,14 @@ export function LinkProperties({
   onDelete?: () => void;
   deleteLabel?: string;
 }) {
+  const { t: tr } = useTranslation();
   return (
     <div className="space-y-2.5">
       <div className="flex items-center justify-between">
-        <span className="text-sm font-medium">Link properties</span>
+        <span className="text-sm font-medium">{tr("editor.link.properties")}</span>
         <button
           type="button"
-          aria-label="Close"
+          aria-label={tr("ui.close")}
           onClick={onClose}
           className="rounded p-0.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
         >
@@ -46,7 +48,7 @@ export function LinkProperties({
       >
         {LINK_TARGETS.map((t) => (
           <div key={t.v} className="space-y-1">
-            <Radio value={t.v}>{t.label}</Radio>
+            <Radio value={t.v}>{tr(`editor.link.targets.${t.v}`, { defaultValue: t.label })}</Radio>
             {target.targetType === t.v && (
               <Input
                 autoFocus
@@ -70,13 +72,13 @@ export function LinkProperties({
             className="flex items-center gap-1 text-sm font-medium text-destructive transition-colors hover:text-destructive/80"
           >
             <Trash2 className="h-3.5 w-3.5" />
-            {deleteLabel}
+            {deleteLabel ?? tr("editor.link.delete")}
           </button>
         ) : (
           <span />
         )}
         <Button size="sm" variant="ghost" className="h-7 text-primary" onClick={onClose}>
-          Close
+          {tr("ui.close")}
         </Button>
       </div>
     </div>

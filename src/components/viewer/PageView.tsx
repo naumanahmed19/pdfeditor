@@ -41,12 +41,13 @@ import { ObjectLayer } from "./objectlayer";
 import { LinkLayer } from "./LinkLayer";
 import { FormLayer } from "./form";
 import { AnnotationLayer } from "./annotations";
+import i18n from "../../i18n";
 
 /** Missing characters for a notice: quoted glyphs, with a space named. */
 function describeChars(chars: string[]): string {
   const unique = [...new Set(chars)];
   const named = unique.filter((c) => c !== " ").map((c) => `"${c}"`);
-  if (unique.includes(" ")) named.push("word spaces");
+  if (unique.includes(" ")) named.push(i18n.t("annotations.pageView.wordSpaces"));
   return named.join(" ");
 }
 
@@ -301,7 +302,7 @@ export function PageView({
       viewport = page.getViewport({ scale });
       objs = await app.getPageTextObjects(pageIndex);
     } catch {
-      toast.error("Couldn't read this page's text for editing.");
+      toast.error(i18n.t("annotations.pageView.readTextFailed"));
       return;
     }
     // Click point in PDF page coordinates (handles rotation + crop origin).
@@ -780,7 +781,7 @@ export function PageView({
   };
   const refuseUndrawable = () =>
     toast.error(
-      "This text can't be saved: the PDF's font is missing the new characters and no replacement font can draw the rest of the line. Use a text box instead.",
+      i18n.t("annotations.pageView.undrawable"),
     );
 
   /** Leave committed text visually in place while a structural/font worker
@@ -964,7 +965,7 @@ export function PageView({
     // line-break edit combined with a size/face change. The editor stays open.
     if (!plan && committed.split("\n").length !== oldLines.length) {
       toast.info(
-        "These line breaks can't reflow across mixed paragraph styles or while changing the font or size in the same edit.",
+        i18n.t("annotations.pageView.cannotReflow"),
       );
       return false;
     }
@@ -1016,7 +1017,7 @@ export function PageView({
           originY: lastY - meta.leading * (k + 1),
         }));
         if (extras.some((e) => e.originY < 0)) {
-          toast.info("This edit would push the paragraph past the bottom of the page.");
+          toast.info(i18n.t("annotations.pageView.pastBottom"));
           return false;
         }
         if (plan.length && wrapMeasure) {
@@ -1046,11 +1047,10 @@ export function PageView({
             );
             if (reflowWouldOverlap(plannedBoxes, edit.fontSize, wrapMeasure, obstacles)) {
               const proceed = await app.requestConfirm({
-                title: "Wrapped text overlaps page content",
-                message:
-                  "The wrapped text would overlap existing page content. Keep the overlap, or cancel and shorten the text or resize it?",
-                confirmLabel: "Keep overlap",
-                cancelLabel: "Keep editing",
+                title: i18n.t("annotations.pageView.overlapTitle"),
+                message: i18n.t("annotations.pageView.overlapMessage"),
+                confirmLabel: i18n.t("annotations.pageView.keepOverlap"),
+                cancelLabel: i18n.t("annotations.pageView.keepEditing"),
               });
               if (!proceed) return false;
             }
@@ -1110,7 +1110,10 @@ export function PageView({
               }
               const chars = describeChars(bad);
               toast.info(
-                `Used a close matching font because "${face.replace(/^[A-Z]{6}\+/, "")}" doesn't contain ${chars}.`,
+                i18n.t("annotations.pageView.substituteFont", {
+                  font: face.replace(/^[A-Z]{6}\+/, ""),
+                  chars,
+                }),
               );
             }
             // Face replacement recreates every line — explicit text throughout.
@@ -1299,7 +1302,7 @@ export function PageView({
           return false;
         }
         toast.info(
-          `Used a close matching font because "${badFace}" doesn't contain ${chars}.`,
+          i18n.t("annotations.pageView.substituteFont", { font: badFace, chars }),
         );
         if (!result.previewed) {
           holdCommittedPreview(
@@ -1343,7 +1346,7 @@ export function PageView({
       return true;
     } catch {
       toast.error(
-        "Couldn't edit this text in place — use the Text tool to overlay a correction instead.",
+        i18n.t("annotations.pageView.editFailed"),
       );
       setInlineEdit(null);
       return true;
@@ -1491,10 +1494,10 @@ export function PageView({
           onCancel={() => setInlineEdit(null)}
           confirmDiscard={() =>
             app.requestConfirm({
-              title: "Discard text changes?",
-              message: "Your changes to this text haven't been saved.",
-              confirmLabel: "Discard",
-              cancelLabel: "Keep editing",
+              title: i18n.t("annotations.pageView.discardTitle"),
+              message: i18n.t("annotations.pageView.discardMessage"),
+              confirmLabel: i18n.t("annotations.pageView.discard"),
+              cancelLabel: i18n.t("annotations.pageView.keepEditing"),
               tone: "danger",
               initialFocus: "cancel",
             })
