@@ -8,12 +8,11 @@
 import { MAC_APP_STORE_URL } from "../components/layout/AboutModal";
 
 export const DONATE_URL = "https://buymeacoffee.com/sohail.ahm";
-export const DOWNLOAD_PAGE_URL = "https://pickpdf.app/download/";
-export const WINDOWS_DOWNLOAD_URL =
-  "https://github.com/naumanahmed19/pdfeditor/releases/latest";
-export const LINUX_DOWNLOAD_URL =
-  "https://github.com/naumanahmed19/pdfeditor/releases/latest";
-export const CHROME_EXTENSION_URL = "https://pickpdf.app/download/#get";
+/** Send people to the download page, never to the GitHub releases. */
+export const DOWNLOAD_PAGE_URL = "https://pickpdf.app/download#get";
+export const WINDOWS_DOWNLOAD_URL = DOWNLOAD_PAGE_URL;
+export const LINUX_DOWNLOAD_URL = DOWNLOAD_PAGE_URL;
+export const CHROME_EXTENSION_URL = DOWNLOAD_PAGE_URL;
 export { MAC_APP_STORE_URL };
 
 /** True inside the packaged Chrome extension (not the website). */
