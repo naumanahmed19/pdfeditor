@@ -1,0 +1,186 @@
+{
+  "compare": {
+    "openFirst": "Open a PDF first to compare it with another.",
+    "openFirstHint": "Open a PDF first (title bar → Open PDF), then pick a second file to compare.",
+    "intro": "Compare <name/> with a second PDF — word-level text changes and a rendered pixel diff, page by page.",
+    "onlyInComparison": "This page exists only in the comparison PDF.",
+    "choose": "Choose the PDF to compare against",
+    "staysLocal": "It stays on your device — nothing is uploaded.",
+    "comparing": "Comparing {{name}} ({{pagesA, number}} pages) with {{pagesB, number}} pages",
+    "change": "Change",
+    "textDiff": "Text diff",
+    "pixelDiff": "Pixel diff",
+    "pageOf": "Page {{page, number}} of {{total, number}}",
+    "onlyInB": "Only in B",
+    "onlyInA": "Only in A",
+    "textDiffers": "Text differs on this page",
+    "noTextChanges": "No text changes on this page",
+    "removed": "removed",
+    "added": "added",
+    "noText": "No extractable text on this page.",
+    "pixelLegend": "Red = changed pixels; faded gray = unchanged.",
+    "percentChanged": "{{percent}}% changed",
+    "working": "Working…",
+    "acceptsPdf": "Compare accepts PDF files",
+    "oneAtATime": "Compare uses one dropped PDF at a time; using the first file",
+    "loadedDropSecond": "{{name}} loaded; drop a second PDF to compare",
+    "diffFailed": "Diff failed: {{error}}",
+    "comparingAgainst": "Comparing against {{name}}",
+    "openFailed": "Couldn't open that PDF: {{error}}",
+    "error": "error"
+  },
+  "pdfa": {
+    "openFirst": "Open a PDF first (title bar → Open PDF) to run the PDF/A check.",
+    "errorCount_one": "{{count}} error",
+    "errorCount_other": "{{count}} errors",
+    "warningCount_one": "{{count}} warning",
+    "warningCount_other": "{{count}} warnings",
+    "infoCount_one": "{{count}} info",
+    "infoCount_other": "{{count}} info",
+    "validatedWith": "Validated locally with veraPDF",
+    "checking": "Checking…",
+    "errors": "Errors",
+    "warnings": "Warnings",
+    "review": "Review",
+    "passed": "Passed checks",
+    "veraInactive": "veraPDF is not active",
+    "veraInstallHint": "After installing veraPDF, add its launcher to PATH or set the <code>VERAPDF_EXECUTABLE</code> environment variable, then restart PickPDF.",
+    "veraUnavailable": "{{detail}} Showing PickPDF's built-in preflight instead.",
+    "veraFailed": "veraPDF validation failed: {{detail}} Showing the built-in preflight instead.",
+    "unknownValidationError": "Unknown validation error",
+    "checkFailed": "Check failed: {{error}}",
+    "error": "error",
+    "veraTitle": "Standards validation by veraPDF",
+    "veraBody": "The document was checked locally against {{profile}}. No file was uploaded. A compliant result is a validator finding, not a legal certification.",
+    "preflightTitle": "This is a preflight check, not certification.",
+    "preflightBody": "It inspects the document's structure against a PDF/A-2b-oriented baseline (encryption, font embedding, transparency, JavaScript, attachments, XFA, XMP metadata, OutputIntent, annotation rules). It does not validate content streams, color spaces against the OutputIntent, or XMP schema conformance",
+    "preflightBodyEnd": ".",
+    "preflightBodyEndWeb": " — use the desktop app with veraPDF for full validation.",
+    "acceptsPdf": "PDF/A check accepts PDF files",
+    "oneAtATime": "PDF/A check works with one PDF at a time; using the first file",
+    "introWithName": "Check <name/> against PDF/A-2b for archival readiness. Runs locally — nothing is uploaded.",
+    "intro": "Check the open document against PDF/A-2b for archival readiness."
+  },
+  "createPdf": {
+    "createdPages_one": "Created a {{count}}-page PDF",
+    "createdPages_other": "Created a {{count}}-page PDF",
+    "downloaded": "PDF downloaded",
+    "createFailed": "Could not create the PDF: {{error}}",
+    "error": "error",
+    "converted": "Converted {{name}}",
+    "convertFailed": "Could not convert {{name}}: {{error}}",
+    "unreadableFile": "unreadable file",
+    "imagesAccept": "Images to PDF accepts PNG and JPEG files",
+    "docAccepts": "Word or text to PDF accepts .docx, .txt, and .md files",
+    "noImages": "No images yet. Add or drop PNG and JPEG files to begin.",
+    "addImages": "Add images",
+    "imagesDescription": "Build a new PDF from PNG or JPEG images. Everything is converted locally — files never leave this device.",
+    "docDescription": "Convert a Word document or plain text into a PDF. Everything is converted locally — files never leave this device.",
+    "pageSize": "Page size",
+    "fitToImage": "Fit to image",
+    "a4Portrait": "A4 portrait",
+    "letterPortrait": "Letter portrait",
+    "download": "Download",
+    "creating": "Creating…",
+    "createAndOpen": "Create & open",
+    "dropImages": "Drop images here",
+    "dropImagesDescription": "Add multiple PNG or JPEG files. Each image becomes one PDF page.",
+    "chooseImages": "Choose images",
+    "addMoreImages": "Add more images",
+    "docCardTitle": "Word or text document to PDF",
+    "docCardBody": "Basic conversion for .docx and .txt files: headings, paragraphs, bold/italic and lists are kept. Complex layout — tables, images, columns, fonts — is not preserved. Drop a file anywhere on this screen or use the button below.",
+    "converting": "Converting…",
+    "chooseDoc": "Choose .docx or .txt file"
+  },
+  "templates": {
+    "blankCreated_one": "Blank PDF created — {{count}} page.",
+    "blankCreated_other": "Blank PDF created — {{count}} pages.",
+    "blankFailed": "Couldn't create blank PDF: {{error}}",
+    "error": "error",
+    "formOpened": "{{name}} opened — fill the fields, then Save.",
+    "opened": "{{name}} opened.",
+    "createFailed": "Couldn't create {{name}}: {{error}}",
+    "formsLabel": "Fillable forms",
+    "formsHint": "Real form fields, ready to fill in the editor.",
+    "documentsLabel": "Documents",
+    "documentsHint": "Blank starting points to write on.",
+    "title": "New document",
+    "intro": "Start blank with a chosen page size, or from a ready-made layout. Forms open with fillable fields; save writes your entries into the PDF.",
+    "blankTitle": "Blank PDF",
+    "blankDescription": "An empty document to start from scratch.",
+    "pageSize": "Page size",
+    "orientation": "Orientation",
+    "portrait": "Portrait",
+    "landscape": "Landscape",
+    "pages": "Pages",
+    "createBlank": "Create blank",
+    "sizes": {
+      "letter": "Letter",
+      "legal": "Legal",
+      "tabloid": "Tabloid"
+    },
+    "items": {
+      "invoice": {
+        "name": "Invoice",
+        "description": "Billing invoice with line items and totals."
+      },
+      "job-application": {
+        "name": "Job Application",
+        "description": "Applicant details, availability and experience."
+      },
+      "feedback": {
+        "name": "Feedback Survey",
+        "description": "1–5 ratings and comments."
+      },
+      "nda": {
+        "name": "Non-Disclosure Agreement",
+        "description": "Mutual NDA with signature lines."
+      },
+      "timesheet": {
+        "name": "Weekly Timesheet",
+        "description": "Daily time in/out and total hours."
+      },
+      "letter": {
+        "name": "Business Letter",
+        "description": "Letterhead and body lines to write on."
+      },
+      "meeting-notes": {
+        "name": "Meeting Notes",
+        "description": "Agenda, discussion and action items."
+      },
+      "resume": {
+        "name": "Résumé",
+        "description": "Clean single-page résumé layout."
+      }
+    }
+  },
+  "fileSidebar": {
+    "files": "Files",
+    "select": "Select {{name}}",
+    "fileActions": "File actions for {{name}}",
+    "moveEarlier": "Move earlier",
+    "moveLater": "Move later",
+    "duplicate": "Duplicate",
+    "rotateClockwise": "Rotate clockwise",
+    "remove": "Remove"
+  },
+  "fileCollection": {
+    "moveEarlier": "Move {{name}} earlier",
+    "moveLater": "Move {{name}} later",
+    "duplicate": "Duplicate {{name}}",
+    "rotate": "Rotate {{name}} clockwise",
+    "remove": "Remove {{name}}",
+    "count_one": "{{count}} file · drag to reorder",
+    "count_other": "{{count}} files · drag to reorder",
+    "select": "Select {{name}}",
+    "noPreview": "No preview",
+    "dropOrBrowse": "Drop or browse"
+  },
+  "pagePreview": {
+    "pageOf": "Page {{page, number}} / {{total, number}}"
+  },
+  "pageGrid": {
+    "page": "Page {{page, number}}",
+    "selectPage": "Select page {{page, number}}"
+  }
+}

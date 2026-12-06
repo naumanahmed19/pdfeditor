@@ -3,6 +3,7 @@ import { Download, ImagePlus, Plus, Trash2, Upload } from "lucide-react";
 import { PDFDocument } from "pdf-lib";
 import { toast } from "sonner";
 import { useApp } from "../../../store";
+import i18n, { Trans, useTranslation } from "../../../i18n";
 import {
   MAX_DETAILS,
   MAX_LETTERHEAD_BYTES,
@@ -59,14 +60,14 @@ function readFile(file: File, as: "dataUrl" | "text"): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => resolve(String(reader.result));
-    reader.onerror = () => reject(reader.error ?? new Error("Could not read the file"));
+    reader.onerror = () => reject(reader.error ?? new Error(i18n.t("branding.kit.couldNotRead")));
     if (as === "dataUrl") reader.readAsDataURL(file);
     else reader.readAsText(file);
   });
 }
 
 function save(patch: Partial<BrandKit>) {
-  if (!updateBrandKit(patch)) toast.error("Could not save the brand kit on this device");
+  if (!updateBrandKit(patch)) toast.error(i18n.t("branding.kit.couldNotSave"));
 }
 
 const FONTS: ReadonlyArray<{ id: BrandFont; label: string; hint: string }> = [
@@ -83,6 +84,7 @@ async function blankPage(): Promise<Uint8Array> {
 // ---------------------------------------------------------------------------
 
 export function BrandKitPanel({ active, pro }: PanelProps) {
+  const { t } = useTranslation();
   const kit = useBrandKit();
   const logoInput = useRef<HTMLInputElement>(null);
   const importInput = useRef<HTMLInputElement>(null);
@@ -93,12 +95,12 @@ export function BrandKitPanel({ active, pro }: PanelProps) {
   const chooseLogo = async (file: File | undefined) => {
     if (!file) return;
     if (file.size > MAX_LOGO_BYTES) {
-      toast.error(`Use a logo under ${formatBytes(MAX_LOGO_BYTES)}`);
+      toast.error(t("branding.kit.logoTooLarge", { size: formatBytes(MAX_LOGO_BYTES) }));
       return;
     }
     const dataUrl = await readFile(file, "dataUrl");
     if (!isSupportedLogo(dataUrl)) {
-      toast.error("Use a PNG or JPEG logo");
+      toast.error(t("branding.kit.logoType"));
       return;
     }
     save({ logoDataUrl: dataUrl });
@@ -107,19 +109,19 @@ export function BrandKitPanel({ active, pro }: PanelProps) {
   const chooseLetterhead = async (file: File | undefined) => {
     if (!file) return;
     if (file.size > MAX_LETTERHEAD_BYTES) {
-      toast.error(`Use a letterhead file under ${formatBytes(MAX_LETTERHEAD_BYTES)}`);
+      toast.error(t("branding.kit.letterheadTooLarge", { size: formatBytes(MAX_LETTERHEAD_BYTES) }));
       return;
     }
     const dataUrl = await readFile(file, "dataUrl");
     if (!isSupportedLetterhead(dataUrl)) {
-      toast.error("Use a PDF, PNG or JPEG letterhead");
+      toast.error(t("branding.kit.letterheadType"));
       return;
     }
     if (dataUrl.startsWith("data:application/pdf")) {
       try {
         await PDFDocument.load(dataUrlToBytes(dataUrl));
       } catch {
-        toast.error("This PDF could not be read. If it has a password, remove it first.");
+        toast.error(t("branding.kit.letterheadUnreadable"));
         return;
       }
     }
@@ -133,10 +135,10 @@ export function BrandKitPanel({ active, pro }: PanelProps) {
     if (!file) return;
     try {
       const imported = parseBrandKitFile(await readFile(file, "text"));
-      if (!setBrandKit(imported)) toast.error("Could not save the brand kit on this device");
-      else toast.success("Brand kit imported");
+      if (!setBrandKit(imported)) toast.error(t("branding.kit.couldNotSave"));
+      else toast.success(t("branding.kit.imported"));
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Could not import the brand kit");
+      toast.error(error instanceof Error ? error.message : t("branding.kit.couldNotImport"));
     }
   };
 
@@ -160,10 +162,10 @@ export function BrandKitPanel({ active, pro }: PanelProps) {
       }
     >
       <Card
-        title="Your firm"
-        hint="Set this once. Every branding tool uses it, and it stays on this device."
+        title={t("branding.kit.firm.title")}
+        hint={t("branding.kit.firm.hint")}
       >
-        <Field label="Firm name">
+        <Field label={t("branding.common.firmName")}>
           <Input
             value={kit.firmName}
             onChange={(e) => save({ firmName: e.target.value })}
@@ -171,7 +173,7 @@ export function BrandKitPanel({ active, pro }: PanelProps) {
             className={inputClass}
           />
         </Field>
-        <Field label="Tagline">
+        <Field label={t("branding.kit.firm.tagline")}>
           <Input
             value={kit.tagline}
             onChange={(e) => save({ tagline: e.target.value })}
@@ -179,7 +181,7 @@ export function BrandKitPanel({ active, pro }: PanelProps) {
             className={inputClass}
           />
         </Field>
-        <Field label="Contact line (page footers)">
+        <Field label={t("branding.kit.firm.contactLine")}>
           <Input
             value={kit.contactLine}
             onChange={(e) => save({ contactLine: e.target.value })}
@@ -188,22 +190,31 @@ export function BrandKitPanel({ active, pro }: PanelProps) {
           />
         </Field>
         <div className="flex flex-wrap items-end gap-4">
-          <Field label="Accent color">
+          <Field label={t("branding.kit.firm.accentColor")}>
             <ColorSwatch
               value={kit.accentColor}
               onChange={(accentColor) => save({ accentColor })}
-              title="Accent color"
+              title={t("branding.kit.firm.accentColor")}
             />
           </Field>
-          <Field label="Typeface">
-            <Choice label="Typeface" value={kit.font} onChange={(font) => save({ font })} options={FONTS} />
+          <Field label={t("branding.kit.firm.typeface")}>
+            <Choice
+              label={t("branding.kit.firm.typeface")}
+              value={kit.font}
+              onChange={(font) => save({ font })}
+              options={FONTS.map((f) => ({
+                id: f.id,
+                label: t(`branding.kit.fonts.${f.id}.label`, { defaultValue: f.label }),
+                hint: t(`branding.kit.fonts.${f.id}.hint`, { defaultValue: f.hint }),
+              }))}
+            />
           </Field>
         </div>
         <div className="flex flex-wrap items-center gap-2 border-t pt-3">
           {kit.logoDataUrl && (
             <img
               src={kit.logoDataUrl}
-              alt="Logo"
+              alt={t("branding.kit.firm.logoAlt")}
               className="h-8 max-w-28 rounded border bg-white object-contain p-0.5"
             />
           )}
@@ -211,7 +222,7 @@ export function BrandKitPanel({ active, pro }: PanelProps) {
             ref={logoInput}
             type="file"
             accept="image/png,image/jpeg"
-            aria-label="Logo file"
+            aria-label={t("branding.kit.firm.logoFile")}
             className="hidden"
             onChange={(e) => {
               void chooseLogo(e.target.files?.[0]);
@@ -220,20 +231,20 @@ export function BrandKitPanel({ active, pro }: PanelProps) {
           />
           <Button size="sm" variant="outline" className="gap-2" onClick={() => logoInput.current?.click()}>
             <ImagePlus className="h-4 w-4" />
-            {kit.logoDataUrl ? "Replace logo" : "Add logo"}
+            {kit.logoDataUrl ? t("branding.kit.firm.replaceLogo") : t("branding.kit.firm.addLogo")}
           </Button>
           {kit.logoDataUrl && (
             <Button size="sm" variant="outline" className="gap-2" onClick={() => save({ logoDataUrl: null })}>
-              <Trash2 className="h-4 w-4" /> Remove
+              <Trash2 className="h-4 w-4" /> {t("branding.common.remove")}
             </Button>
           )}
-          <span className="text-[11px] text-muted-foreground">PNG or JPEG</span>
+          <span className="text-[11px] text-muted-foreground">{t("branding.kit.firm.logoFormats")}</span>
         </div>
       </Card>
 
       <Card
-        title="Registration details"
-        hint="Company number, VAT number, regulator. Printed as a small line at the foot of your letterhead."
+        title={t("branding.kit.details.title")}
+        hint={t("branding.kit.details.hint")}
       >
         {kit.details.map((detail, index) => (
           <div key={index} className="flex items-center gap-2">
@@ -241,21 +252,21 @@ export function BrandKitPanel({ active, pro }: PanelProps) {
               value={detail.label}
               onChange={(e) => setDetail(index, { label: e.target.value })}
               placeholder="VAT no."
-              aria-label={`Detail ${index + 1} label`}
+              aria-label={t("branding.kit.details.label", { n: index + 1 })}
               className={`${inputClass} w-28 shrink-0`}
             />
             <Input
               value={detail.value}
               onChange={(e) => setDetail(index, { value: e.target.value })}
               placeholder="GB 123 4567 89"
-              aria-label={`Detail ${index + 1} value`}
+              aria-label={t("branding.kit.details.value", { n: index + 1 })}
               className={inputClass}
             />
             <Button
               size="icon"
               variant="ghost"
               className="h-7 w-7 shrink-0"
-              aria-label={`Remove detail ${index + 1}`}
+              aria-label={t("branding.kit.details.remove", { n: index + 1 })}
               onClick={() => save({ details: kit.details.filter((_, i) => i !== index) })}
             >
               <Trash2 className="h-4 w-4" />
@@ -269,22 +280,20 @@ export function BrandKitPanel({ active, pro }: PanelProps) {
           disabled={kit.details.length >= MAX_DETAILS}
           onClick={() => save({ details: [...kit.details, { label: "", value: "" }] })}
         >
-          <Plus className="h-4 w-4" /> Add detail
+          <Plus className="h-4 w-4" /> {t("branding.kit.details.add")}
         </Button>
       </Card>
 
       <Card
-        title="Your own letterhead"
-        hint={
-          'Already have a letterhead from your designer? Upload it and pick "Your own" as the layout in Letterhead and Templates. It is placed behind the page, exactly as designed.'
-        }
+        title={t("branding.kit.ownLetterhead.title")}
+        hint={t("branding.kit.ownLetterhead.hint")}
       >
         <div className="flex flex-wrap items-center gap-2">
           <input
             ref={letterheadInput}
             type="file"
             accept="application/pdf,image/png,image/jpeg"
-            aria-label="Letterhead file"
+            aria-label={t("branding.kit.ownLetterhead.file")}
             className="hidden"
             onChange={(e) => {
               void chooseLetterhead(e.target.files?.[0]);
@@ -298,7 +307,9 @@ export function BrandKitPanel({ active, pro }: PanelProps) {
             onClick={() => letterheadInput.current?.click()}
           >
             <Upload className="h-4 w-4" />
-            {kit.ownLetterheadDataUrl ? "Replace letterhead" : "Upload letterhead"}
+            {kit.ownLetterheadDataUrl
+              ? t("branding.kit.ownLetterhead.replace")
+              : t("branding.kit.ownLetterhead.upload")}
           </Button>
           {kit.ownLetterheadDataUrl && (
             <Button
@@ -307,16 +318,18 @@ export function BrandKitPanel({ active, pro }: PanelProps) {
               className="gap-2"
               onClick={() => save({ ownLetterheadDataUrl: null })}
             >
-              <Trash2 className="h-4 w-4" /> Remove
+              <Trash2 className="h-4 w-4" /> {t("branding.common.remove")}
             </Button>
           )}
           <span className="text-[11px] text-muted-foreground">
-            {kit.ownLetterheadDataUrl ? "Letterhead added" : "PDF (first page), PNG or JPEG"}
+            {kit.ownLetterheadDataUrl
+              ? t("branding.kit.ownLetterhead.added")
+              : t("branding.kit.ownLetterhead.formats")}
           </span>
         </div>
         {kit.ownLetterheadDataUrl && (
           <div className="grid grid-cols-2 gap-3">
-            <Field label="Header height (pt)">
+            <Field label={t("branding.kit.ownLetterhead.headerHeight")}>
               <Input
                 type="number"
                 min={0}
@@ -326,7 +339,7 @@ export function BrandKitPanel({ active, pro }: PanelProps) {
                 className={inputClass}
               />
             </Field>
-            <Field label="Footer height (pt)">
+            <Field label={t("branding.kit.ownLetterhead.footerHeight")}>
               <Input
                 type="number"
                 min={0}
@@ -337,16 +350,15 @@ export function BrandKitPanel({ active, pro }: PanelProps) {
               />
             </Field>
             <p className="col-span-2 text-xs text-muted-foreground">
-              How much of the page your design uses at the top and bottom. Templates and "Make room
-              for it" keep text out of these areas. 72 pt is one inch.
+              {t("branding.kit.ownLetterhead.heightsHelp")}
             </p>
           </div>
         )}
       </Card>
 
-      <Card title="Default signatory" hint="Used for signature blocks and letters.">
+      <Card title={t("branding.kit.signatory.title")} hint={t("branding.kit.signatory.hint")}>
         <div className="grid grid-cols-2 gap-3">
-          <Field label="Name">
+          <Field label={t("branding.common.name")}>
             <Input
               value={kit.signerName}
               onChange={(e) => save({ signerName: e.target.value })}
@@ -354,7 +366,7 @@ export function BrandKitPanel({ active, pro }: PanelProps) {
               className={inputClass}
             />
           </Field>
-          <Field label="Title">
+          <Field label={t("branding.common.title")}>
             <Input
               value={kit.signerTitle}
               onChange={(e) => save({ signerTitle: e.target.value })}
@@ -365,7 +377,7 @@ export function BrandKitPanel({ active, pro }: PanelProps) {
         </div>
       </Card>
 
-      <Card title="This app" hint="Make PickPDF itself carry your firm's identity.">
+      <Card title={t("branding.kit.app.title")} hint={t("branding.kit.app.hint")}>
         <label className="flex cursor-pointer items-start gap-2 text-xs text-foreground">
           <Checkbox
             className="mt-0.5"
@@ -375,28 +387,28 @@ export function BrandKitPanel({ active, pro }: PanelProps) {
           />
           <span>
             <span className="flex items-center gap-1.5">
-              Show my logo and firm name in the title bar {!pro && <ProBadge />}
+              {t("branding.kit.app.whiteLabel")} {!pro && <ProBadge />}
             </span>
             <span className="block pt-0.5 text-muted-foreground">
-              Replaces the PickPDF mark at the top of the window on this device.
+              {t("branding.kit.app.whiteLabelHint")}
             </span>
           </span>
         </label>
       </Card>
 
       <Card
-        title="Share with colleagues"
-        hint="Export the kit to a file and import it on another computer so everyone's documents match."
+        title={t("branding.kit.share.title")}
+        hint={t("branding.kit.share.hint")}
       >
         <div className="flex flex-wrap gap-2">
           <Button size="sm" variant="outline" className="gap-2" onClick={exportKit}>
-            <Download className="h-4 w-4" /> Export brand kit
+            <Download className="h-4 w-4" /> {t("branding.kit.share.export")}
           </Button>
           <input
             ref={importInput}
             type="file"
             accept="application/json,.json"
-            aria-label="Brand kit file"
+            aria-label={t("branding.kit.share.file")}
             className="hidden"
             onChange={(e) => {
               void importKit(e.target.files?.[0]);
@@ -404,7 +416,7 @@ export function BrandKitPanel({ active, pro }: PanelProps) {
             }}
           />
           <Button size="sm" variant="outline" className="gap-2" onClick={() => importInput.current?.click()}>
-            <Upload className="h-4 w-4" /> Import brand kit
+            <Upload className="h-4 w-4" /> {t("branding.kit.share.import")}
           </Button>
         </div>
       </Card>
@@ -443,6 +455,7 @@ const DEFAULT_FORM_FIELDS = [
 const areaClass = "min-h-20 px-2 py-1.5 text-xs";
 
 export function TemplatesPanel({ active, pro, createDocument }: PanelProps) {
+  const { t } = useTranslation();
   const kit = useBrandKit();
   const [template, setTemplate] = useState<TemplateId>("letter");
   const [layout, setLayout] = useState<LetterheadLayout>("classic");
@@ -518,54 +531,75 @@ export function TemplatesPanel({ active, pro, createDocument }: PanelProps) {
         />
       }
     >
-      <Card title="Document templates" hint="New documents on your letterhead, ready to edit, sign or send.">
+      <Card title={t("branding.templates.title")} hint={t("branding.templates.hint")}>
         <Choice
-          label="Template"
+          label={t("branding.templates.template")}
           value={template}
           onChange={(next) => {
             setTemplate(next);
             setPage(0);
           }}
-          options={TEMPLATES}
+          options={TEMPLATES.map((tpl) => ({
+            id: tpl.id,
+            label: t(`branding.templates.kinds.${tpl.id}.label`, { defaultValue: tpl.label }),
+            hint: t(`branding.templates.kinds.${tpl.id}.hint`, { defaultValue: tpl.hint }),
+          }))}
         />
         <div className="flex flex-wrap gap-4">
-          <Field label="Letterhead">
-            <Choice label="Letterhead" value={layout} onChange={setLayout} options={LETTERHEAD_LAYOUTS} />
+          <Field label={t("branding.templates.letterhead")}>
+            <Choice
+              label={t("branding.templates.letterhead")}
+              value={layout}
+              onChange={setLayout}
+              options={LETTERHEAD_LAYOUTS.map((l) => ({
+                id: l.id,
+                label: t(`branding.letterheadLayouts.${l.id}.label`, { defaultValue: l.label }),
+                hint: t(`branding.letterheadLayouts.${l.id}.hint`, { defaultValue: l.hint }),
+              }))}
+            />
           </Field>
-          <Field label="Paper">
-            <Choice label="Paper" value={paper} onChange={setPaper} options={PAPERS} />
+          <Field label={t("branding.templates.paper")}>
+            <Choice
+              label={t("branding.templates.paper")}
+              value={paper}
+              onChange={setPaper}
+              options={PAPERS.map((p) => ({
+                id: p.id,
+                label: t(`branding.templates.papers.${p.id}`, { defaultValue: p.label }),
+              }))}
+            />
           </Field>
         </div>
       </Card>
 
       {template === "letter" && (
-        <Card title="Letter">
-          <Field label="Recipient (name and address, one line each)">
+        <Card title={t("branding.templates.letter.title")}>
+          <Field label={t("branding.templates.letter.recipient")}>
             <Textarea value={recipient} onChange={(e) => setRecipient(e.target.value)} className={areaClass} />
           </Field>
-          <Field label="Subject">
+          <Field label={t("branding.common.subject")}>
             <Input value={subject} onChange={(e) => setSubject(e.target.value)} className={inputClass} />
           </Field>
-          <Field label="Body (leave a blank line between paragraphs)">
+          <Field label={t("branding.templates.letter.body")}>
             <Textarea
               value={body}
               onChange={(e) => setBody(e.target.value)}
               className={`${areaClass} min-h-40`}
             />
           </Field>
-          <Field label="Closing">
+          <Field label={t("branding.common.closing")}>
             <Input value={closing} onChange={(e) => setClosing(e.target.value)} className={inputClass} />
           </Field>
         </Card>
       )}
 
       {template === "invoice" && (
-        <Card title="Invoice">
+        <Card title={t("branding.templates.invoice.title")}>
           <div className="grid grid-cols-2 gap-3">
-            <Field label="Invoice number">
+            <Field label={t("branding.templates.invoice.number")}>
               <Input value={number} onChange={(e) => setNumber(e.target.value)} className={inputClass} />
             </Field>
-            <Field label="Due date">
+            <Field label={t("branding.templates.invoice.dueDate")}>
               <Input
                 value={dueDate}
                 onChange={(e) => setDueDate(e.target.value)}
@@ -574,26 +608,26 @@ export function TemplatesPanel({ active, pro, createDocument }: PanelProps) {
               />
             </Field>
           </div>
-          <Field label="Bill to (name and address, one line each)">
+          <Field label={t("branding.templates.invoice.billTo")}>
             <Textarea value={client} onChange={(e) => setClient(e.target.value)} className={areaClass} />
           </Field>
           <div className="flex flex-col gap-1.5">
             <div className="grid grid-cols-[1fr_4rem_5.5rem_2rem] gap-1.5 text-[11px] text-muted-foreground">
-              <span>Description</span>
-              <span>Qty</span>
-              <span>Rate</span>
+              <span>{t("branding.templates.invoice.description")}</span>
+              <span>{t("branding.templates.invoice.qty")}</span>
+              <span>{t("branding.templates.invoice.rate")}</span>
               <span />
             </div>
             {items.map((item, index) => (
               <div key={index} className="grid grid-cols-[1fr_4rem_5.5rem_2rem] gap-1.5">
                 <Input
-                  aria-label={`Line ${index + 1} description`}
+                  aria-label={t("branding.templates.invoice.lineDescription", { n: index + 1 })}
                   value={item.description}
                   onChange={(e) => setItem(index, { description: e.target.value })}
                   className={inputClass}
                 />
                 <Input
-                  aria-label={`Line ${index + 1} quantity`}
+                  aria-label={t("branding.templates.invoice.lineQuantity", { n: index + 1 })}
                   type="number"
                   min={0}
                   step="any"
@@ -602,7 +636,7 @@ export function TemplatesPanel({ active, pro, createDocument }: PanelProps) {
                   className={inputClass}
                 />
                 <Input
-                  aria-label={`Line ${index + 1} rate`}
+                  aria-label={t("branding.templates.invoice.lineRate", { n: index + 1 })}
                   type="number"
                   min={0}
                   step="any"
@@ -613,7 +647,7 @@ export function TemplatesPanel({ active, pro, createDocument }: PanelProps) {
                 <Button
                   size="icon"
                   variant="ghost"
-                  aria-label={`Remove line ${index + 1}`}
+                  aria-label={t("branding.templates.invoice.removeLine", { n: index + 1 })}
                   disabled={items.length === 1}
                   onClick={() => setItems((rows) => rows.filter((_, i) => i !== index))}
                 >
@@ -627,17 +661,17 @@ export function TemplatesPanel({ active, pro, createDocument }: PanelProps) {
               className="w-fit gap-2"
               onClick={() => setItems((rows) => [...rows, { description: "", quantity: 1, rate: 0 }])}
             >
-              <Plus className="h-4 w-4" /> Add line
+              <Plus className="h-4 w-4" /> {t("branding.templates.invoice.addLine")}
             </Button>
           </div>
           <div className="grid grid-cols-3 gap-3">
-            <Field label="Currency">
+            <Field label={t("branding.templates.invoice.currency")}>
               <Input value={currency} onChange={(e) => setCurrency(e.target.value)} className={inputClass} />
             </Field>
-            <Field label="Tax name">
+            <Field label={t("branding.templates.invoice.taxName")}>
               <Input value={taxLabel} onChange={(e) => setTaxLabel(e.target.value)} className={inputClass} />
             </Field>
-            <Field label="Tax rate (%)">
+            <Field label={t("branding.templates.invoice.taxRate")}>
               <Input
                 type="number"
                 min={0}
@@ -648,25 +682,25 @@ export function TemplatesPanel({ active, pro, createDocument }: PanelProps) {
               />
             </Field>
           </div>
-          <Field label="Notes (payment terms, bank details)">
+          <Field label={t("branding.templates.invoice.notes")}>
             <Textarea value={notes} onChange={(e) => setNotes(e.target.value)} className={areaClass} />
           </Field>
           <p className="text-xs text-muted-foreground" data-testid="invoice-total">
-            Total due:{" "}
+            {t("branding.templates.invoice.totalDue")}{" "}
             <b className="text-foreground">{formatMoney(totals.total, currency)}</b>
           </p>
         </Card>
       )}
 
       {template === "form" && (
-        <Card title="Fillable form">
-          <Field label="Title">
+        <Card title={t("branding.templates.form.title")}>
+          <Field label={t("branding.common.title")}>
             <Input value={formTitle} onChange={(e) => setFormTitle(e.target.value)} className={inputClass} />
           </Field>
-          <Field label="Introduction">
+          <Field label={t("branding.templates.form.introduction")}>
             <Textarea value={intro} onChange={(e) => setIntro(e.target.value)} className={areaClass} />
           </Field>
-          <Field label="Fields, one per line">
+          <Field label={t("branding.templates.form.fields")}>
             <Textarea
               value={fields}
               onChange={(e) => setFields(e.target.value)}
@@ -674,13 +708,12 @@ export function TemplatesPanel({ active, pro, createDocument }: PanelProps) {
             />
           </Field>
           <p className="text-[11px] leading-relaxed text-muted-foreground">
-            Start a line with <code># </code> for a section heading or <code>[ ] </code> for a tick
-            box. End a label with <code>+</code> for a tall, multi-line box.
+            <Trans i18nKey="branding.templates.form.help" components={{ code: <code /> }} />
           </p>
         </Card>
       )}
 
-      <ApplyButton pro={pro} label="Create document" onClick={() => createDocument(build, fileName)} />
+      <ApplyButton pro={pro} label={t("branding.templates.create")} onClick={() => createDocument(build, fileName)} />
     </PanelLayout>
   );
 }
@@ -688,6 +721,7 @@ export function TemplatesPanel({ active, pro, createDocument }: PanelProps) {
 // ---------------------------------------------------------------------------
 
 export function PropertiesPanel({ pro, applyToDocument }: PanelProps) {
+  const { t } = useTranslation();
   const kit = useBrandKit();
   const app = useApp();
   const [author, setAuthor] = useState<string | null>(null);
@@ -703,24 +737,24 @@ export function PropertiesPanel({ pro, applyToDocument }: PanelProps) {
   return (
     <div className="flex max-w-xl flex-col gap-3">
       <Card
-        title="Document properties"
-        hint="The author and company a recipient sees under File → Properties. Many firms forget these and send files carrying a personal or previous author's name."
+        title={t("branding.properties.title")}
+        hint={t("branding.properties.hint")}
       >
         <div className="grid grid-cols-2 gap-3">
-          <Field label="Author">
+          <Field label={t("branding.properties.author")}>
             <Input value={authorValue} onChange={(e) => setAuthor(e.target.value)} className={inputClass} />
           </Field>
-          <Field label="Company">
+          <Field label={t("branding.properties.company")}>
             <Input value={companyValue} onChange={(e) => setCompany(e.target.value)} className={inputClass} />
           </Field>
         </div>
-        <Field label="Title">
+        <Field label={t("branding.common.title")}>
           <Input value={title} onChange={(e) => setTitle(e.target.value)} className={inputClass} />
         </Field>
-        <Field label="Subject">
+        <Field label={t("branding.common.subject")}>
           <Input value={subject} onChange={(e) => setSubject(e.target.value)} className={inputClass} />
         </Field>
-        <Field label="Keywords (comma separated)">
+        <Field label={t("branding.properties.keywords")}>
           <Input value={keywords} onChange={(e) => setKeywords(e.target.value)} className={inputClass} />
         </Field>
         <label className="flex cursor-pointer items-start gap-2 border-t pt-3 text-xs text-foreground">
@@ -730,9 +764,9 @@ export function PropertiesPanel({ pro, applyToDocument }: PanelProps) {
             onCheckedChange={(v: boolean) => save({ stampProperties: v })}
           />
           <span>
-            Set author and company automatically
+            {t("branding.properties.auto")}
             <span className="block pt-0.5 text-muted-foreground">
-              Whenever a branding tool is applied or a template is created.
+              {t("branding.properties.autoHint")}
             </span>
           </span>
         </label>
@@ -740,7 +774,7 @@ export function PropertiesPanel({ pro, applyToDocument }: PanelProps) {
       <div>
         <ApplyButton
           pro={pro}
-          label="Apply to document"
+          label={t("branding.properties.apply")}
           disabled={!hasDocument}
           onClick={() =>
             applyToDocument(
@@ -752,7 +786,7 @@ export function PropertiesPanel({ pro, applyToDocument }: PanelProps) {
                   subject,
                   keywords,
                 }),
-              "Document properties updated",
+              t("branding.properties.updated"),
             )
           }
         />

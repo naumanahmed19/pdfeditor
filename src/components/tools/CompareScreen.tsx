@@ -12,6 +12,7 @@ import {
   type ToolFileDropHandlers,
 } from "./useToolFileDrop";
 import { PdfPagePreviewCard } from "./PdfPagePreviewCard";
+import { Trans, useTranslation } from "../../i18n";
 
 type Mode = "text" | "pixel";
 
@@ -21,6 +22,7 @@ type Mode = "text" | "pixel";
  */
 export function CompareScreen() {
   const app = useApp();
+  const { t } = useTranslation();
   const fileRef = useRef<HTMLInputElement>(null);
   const [bytesB, setBytesB] = useState<Uint8Array | null>(null);
   const [nameB, setNameB] = useState("");
@@ -43,11 +45,11 @@ export function CompareScreen() {
       isPdfFile(file) ? [{ file, index }] : [],
     );
     if (!pdfs.length) {
-      toast.error("Compare accepts PDF files");
+      toast.error(t("toolPages.compare.acceptsPdf"));
       return;
     }
     if (files.length > 1) {
-      toast.info("Compare uses one dropped PDF at a time; using the first file");
+      toast.info(t("toolPages.compare.oneAtATime"));
     }
 
     const [{ file, index }] = pdfs;
@@ -61,7 +63,7 @@ export function CompareScreen() {
     const opened = await app.openFile(file, handle?.kind === "file" ? handle : undefined);
     if (opened) {
       app.setScreen("compare");
-      toast.success(`${file.name} loaded; drop a second PDF to compare`);
+      toast.success(t("toolPages.compare.loadedDropSecond", { name: file.name }));
     }
   };
   const { dragOver, dropHandlers } = useToolFileDrop(consumeDroppedFiles);
@@ -86,7 +88,13 @@ export function CompareScreen() {
         ctx.putImageData(img, 0, 0);
         setPixelChanged(diff.changed);
       } catch (err) {
-        if (!cancelled) toast.error(`Diff failed: ${err instanceof Error ? err.message : "error"}`);
+        if (!cancelled) {
+          toast.error(
+            t("toolPages.compare.diffFailed", {
+              error: err instanceof Error ? err.message : t("toolPages.compare.error"),
+            }),
+          );
+        }
       } finally {
         if (!cancelled) setBusy(false);
       }
@@ -94,18 +102,18 @@ export function CompareScreen() {
     return () => {
       cancelled = true;
     };
-  }, [mode, page, bytesA, bytesB]);
+  }, [mode, page, bytesA, bytesB, t]);
 
   if (!app.pdf || !bytesA) {
     return (
       <ToolShellLite
-        title="Compare documents"
-        desc="Open a PDF first to compare it with another."
+        title={t("tools.compare.title")}
+        desc={t("toolPages.compare.openFirst")}
         dragOver={dragOver}
         dropHandlers={dropHandlers}
       >
         <div className="rounded-xl border border-dashed bg-card px-6 py-10 text-center text-sm text-muted-foreground">
-          Open a PDF first (title bar → Open PDF), then pick a second file to compare.
+          {t("toolPages.compare.openFirstHint")}
         </div>
       </ToolShellLite>
     );
@@ -130,9 +138,13 @@ export function CompareScreen() {
       setTextA(ta.map((p) => p.full));
       setTextB(tb.map((p) => p.full));
       setPage(0);
-      toast.success(`Comparing against ${file.name}`);
+      toast.success(t("toolPages.compare.comparingAgainst", { name: file.name }));
     } catch (err) {
-      toast.error(`Couldn't open that PDF: ${err instanceof Error ? err.message : "error"}`);
+      toast.error(
+        t("toolPages.compare.openFailed", {
+          error: err instanceof Error ? err.message : t("toolPages.compare.error"),
+        }),
+      );
     } finally {
       setBusy(false);
     }
@@ -159,11 +171,13 @@ export function CompareScreen() {
       <div className="mx-auto max-w-5xl">
         <div className="flex items-center gap-2">
           <GitCompare className="h-5 w-5 text-primary" />
-          <h1 className="text-lg font-semibold">Compare documents</h1>
+          <h1 className="text-lg font-semibold">{t("tools.compare.title")}</h1>
         </div>
         <p className="pb-5 pt-1 text-sm text-muted-foreground">
-          Compare <span className="font-medium text-foreground">{app.docName}</span> with a second
-          PDF — word-level text changes and a rendered pixel diff, page by page.
+          <Trans
+            i18nKey="toolPages.compare.intro"
+            components={{ name: <span className="font-medium text-foreground">{app.docName}</span> }}
+          />
         </p>
 
         <input
@@ -192,7 +206,7 @@ export function CompareScreen() {
           >
             {!pageA && (
               <div className="absolute inset-0 flex items-center justify-center bg-muted/70 px-8 text-center text-sm font-medium text-muted-foreground">
-                This page exists only in the comparison PDF.
+                {t("toolPages.compare.onlyInComparison")}
               </div>
             )}
           </PdfPagePreviewCard>
@@ -201,14 +215,14 @@ export function CompareScreen() {
             {!bytesB ? (
               <button
                 type="button"
-                aria-label="Choose the PDF to compare against"
+                aria-label={t("toolPages.compare.choose")}
                 className="flex min-h-56 cursor-pointer flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed bg-card px-8 py-10 text-center shadow-shell transition-colors hover:border-primary/50"
                 onClick={() => fileRef.current?.click()}
               >
                 <Upload className="h-8 w-8 text-muted-foreground" />
-                <span className="text-sm font-medium">Choose the PDF to compare against</span>
+                <span className="text-sm font-medium">{t("toolPages.compare.choose")}</span>
                 <span className="text-xs text-muted-foreground">
-                  It stays on your device — nothing is uploaded.
+                  {t("toolPages.compare.staysLocal")}
                 </span>
               </button>
             ) : (
@@ -218,11 +232,11 @@ export function CompareScreen() {
                     <div className="min-w-0">
                       <p className="truncate font-medium">{nameB}</p>
                       <p className="pt-1 text-xs text-muted-foreground">
-                        Comparing {app.docName} ({pagesA} pages) with {pagesB} pages
+                        {t("toolPages.compare.comparing", { name: app.docName, pagesA, pagesB })}
                       </p>
                     </div>
                     <Button variant="outline" size="sm" onClick={() => fileRef.current?.click()}>
-                      Change
+                      {t("toolPages.compare.change")}
                     </Button>
                   </div>
                   <div className="mt-4 grid grid-cols-2 gap-1 rounded-lg bg-muted p-1">
@@ -234,20 +248,20 @@ export function CompareScreen() {
                         className="h-8"
                         onClick={() => setMode(m)}
                       >
-                        {m === "text" ? "Text diff" : "Pixel diff"}
+                        {m === "text" ? t("toolPages.compare.textDiff") : t("toolPages.compare.pixelDiff")}
                       </Button>
                     ))}
                   </div>
                   <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-                    <span>Page {page + 1} of {maxPages}</span>
+                    <span>{t("toolPages.compare.pageOf", { page: page + 1, total: maxPages })}</span>
                     {page >= pagesA && (
                       <span className="rounded bg-emerald-500/15 px-2 py-0.5 text-emerald-600">
-                        Only in B
+                        {t("toolPages.compare.onlyInB")}
                       </span>
                     )}
                     {page >= pagesB && (
                       <span className="rounded bg-rose-500/15 px-2 py-0.5 text-rose-600">
-                        Only in A
+                        {t("toolPages.compare.onlyInA")}
                       </span>
                     )}
                   </div>
@@ -258,20 +272,20 @@ export function CompareScreen() {
                     <div className="flex flex-wrap items-center gap-2 pb-3 text-xs">
                       <FileText className="h-3.5 w-3.5 text-muted-foreground" />
                       <span className="text-muted-foreground">
-                        {changed ? "Text differs on this page" : "No text changes on this page"}
+                        {changed ? t("toolPages.compare.textDiffers") : t("toolPages.compare.noTextChanges")}
                       </span>
                       <span className="ml-auto flex items-center gap-3 text-muted-foreground">
                         <span className="flex items-center gap-1">
-                          <span className="inline-block h-2.5 w-2.5 rounded-sm bg-rose-300" /> removed
+                          <span className="inline-block h-2.5 w-2.5 rounded-sm bg-rose-300" /> {t("toolPages.compare.removed")}
                         </span>
                         <span className="flex items-center gap-1">
-                          <span className="inline-block h-2.5 w-2.5 rounded-sm bg-emerald-300" /> added
+                          <span className="inline-block h-2.5 w-2.5 rounded-sm bg-emerald-300" /> {t("toolPages.compare.added")}
                         </span>
                       </span>
                     </div>
                     <p className="max-h-[380px] overflow-auto whitespace-pre-wrap break-words text-sm leading-relaxed">
                       {parts.length === 0 ? (
-                        <span className="text-muted-foreground">No extractable text on this page.</span>
+                        <span className="text-muted-foreground">{t("toolPages.compare.noText")}</span>
                       ) : (
                         parts.map((part, index) => (
                           <span
@@ -291,10 +305,10 @@ export function CompareScreen() {
                   <div className="rounded-xl border bg-card p-4 shadow-shell">
                     <div className="flex flex-wrap items-center gap-2 pb-3 text-xs text-muted-foreground">
                       <span className="inline-block h-2.5 w-2.5 rounded-sm bg-rose-400" />
-                      <span>Red = changed pixels; faded gray = unchanged.</span>
+                      <span>{t("toolPages.compare.pixelLegend")}</span>
                       {pixelChanged != null && (
                         <span className="ml-auto tabular-nums">
-                          {(pixelChanged * 100).toFixed(2)}% changed
+                          {t("toolPages.compare.percentChanged", { percent: (pixelChanged * 100).toFixed(2) })}
                         </span>
                       )}
                     </div>
@@ -308,7 +322,7 @@ export function CompareScreen() {
                 )}
               </>
             )}
-            {busy && <p className="text-center text-xs text-muted-foreground">Working…</p>}
+            {busy && <p className="text-center text-xs text-muted-foreground">{t("toolPages.compare.working")}</p>}
           </div>
         </div>
       </div>

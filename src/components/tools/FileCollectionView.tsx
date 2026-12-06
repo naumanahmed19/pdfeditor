@@ -12,6 +12,7 @@ import { cn } from "../../lib/utils";
 import { Button } from "../ui/button";
 import { Checkbox } from "../ui/checkbox";
 import { Tip } from "../ui/tooltip";
+import { useTranslation } from "../../i18n";
 
 export interface FileCollectionViewProps<T> {
   items: T[];
@@ -59,6 +60,7 @@ export function FileCollectionView<T>({
   onSelect,
   onToggleSelect,
 }: FileCollectionViewProps<T>) {
+  const { t } = useTranslation();
   const [dragFrom, setDragFrom] = useState<number | null>(null);
   const [dragOver, setDragOver] = useState<number | null>(null);
   const selectItem = (
@@ -98,31 +100,31 @@ export function FileCollectionView<T>({
     return (
       <div className="flex shrink-0 items-center gap-0.5">
         <CollectionButton
-          label={`Move ${name} earlier`}
+          label={t("toolPages.fileCollection.moveEarlier", { name })}
           disabled={index === 0}
           onClick={() => onReorder(index, index - 1)}
         >
           <ArrowUp className="h-3.5 w-3.5" />
         </CollectionButton>
         <CollectionButton
-          label={`Move ${name} later`}
+          label={t("toolPages.fileCollection.moveLater", { name })}
           disabled={index === items.length - 1}
           onClick={() => onReorder(index, index + 1)}
         >
           <ArrowDown className="h-3.5 w-3.5" />
         </CollectionButton>
-        <CollectionButton label={`Duplicate ${name}`} onClick={() => onDuplicate(index)}>
+        <CollectionButton label={t("toolPages.fileCollection.duplicate", { name })} onClick={() => onDuplicate(index)}>
           <Copy className="h-3.5 w-3.5" />
         </CollectionButton>
         {onRotate && (
           <CollectionButton
-            label={`Rotate ${name} clockwise`}
+            label={t("toolPages.fileCollection.rotate", { name })}
             onClick={() => onRotate(index)}
           >
             <RotateCw className="h-3.5 w-3.5" />
           </CollectionButton>
         )}
-        <CollectionButton label={`Remove ${name}`} onClick={() => onRemove(index)} destructive>
+        <CollectionButton label={t("toolPages.fileCollection.remove", { name })} onClick={() => onRemove(index)} destructive>
           <Trash2 className="h-3.5 w-3.5" />
         </CollectionButton>
       </div>
@@ -160,7 +162,7 @@ export function FileCollectionView<T>({
   return (
     <div className="flex flex-col gap-2 pb-3">
       <span className="text-xs font-medium text-muted-foreground">
-        {items.length} file{items.length === 1 ? "" : "s"} · drag to reorder
+        {t("toolPages.fileCollection.count", { count: items.length })}
       </span>
 
       <div
@@ -195,7 +197,7 @@ export function FileCollectionView<T>({
               )}
             >
               <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-lg bg-muted/30 p-3 ring-1 ring-inset ring-border/40">
-                {preview ?? <span className="text-xs text-muted-foreground">No preview</span>}
+                {preview ?? <span className="text-xs text-muted-foreground">{t("toolPages.fileCollection.noPreview")}</span>}
                 <span className="absolute left-2 top-2 rounded-full bg-background/90 px-1.5 py-0.5 text-[10px] font-semibold shadow-sm ring-1 ring-border">
                   {index + 1}
                 </span>
@@ -206,7 +208,7 @@ export function FileCollectionView<T>({
                   >
                     <Checkbox
                       checked={selected}
-                      aria-label={`Select ${name}`}
+                      aria-label={t("toolPages.fileCollection.select", { name })}
                       className="cursor-pointer bg-background/90 shadow-sm"
                       onCheckedChange={(checked: boolean) => onToggleSelect(item, checked)}
                     />
@@ -233,7 +235,7 @@ export function FileCollectionView<T>({
             <FilePlus2 className="h-5 w-5" />
           </span>
           <span className="pt-3 text-sm font-medium">{addMoreLabel}</span>
-          <span className="pt-1 text-xs text-muted-foreground">Drop or browse</span>
+          <span className="pt-1 text-xs text-muted-foreground">{t("toolPages.fileCollection.dropOrBrowse")}</span>
         </button>
       </div>
     </div>

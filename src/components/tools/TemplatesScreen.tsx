@@ -14,9 +14,11 @@ import { cn } from "../../lib/utils";
 import { Input } from "../ui/input";
 import { Select } from "../ui/select";
 import { ToggleGroup, ToggleGroupItem } from "../ui/toggle-group";
+import { useTranslation } from "../../i18n";
 
 export function TemplatesScreen() {
   const app = useApp();
+  const { t } = useTranslation();
   const [busy, setBusy] = useState<string | null>(null);
   const [size, setSize] = useState<PageSizeId>("letter");
   const [orientation, setOrientation] = useState<Orientation>("portrait");
@@ -31,50 +33,61 @@ export function TemplatesScreen() {
       app.setScreen("viewer");
       app.setEditMode(true);
       const count = Math.max(1, Math.min(100, Math.floor(pages)));
-      toast.success(
-        `Blank PDF created — ${count} ${count === 1 ? "page" : "pages"}.`,
-      );
+      toast.success(t("toolPages.templates.blankCreated", { count }));
     } catch (err) {
       toast.error(
-        `Couldn't create blank PDF: ${err instanceof Error ? err.message : "error"}`,
+        t("toolPages.templates.blankFailed", {
+          error: err instanceof Error ? err.message : t("toolPages.templates.error"),
+        }),
       );
     } finally {
       setBusy(null);
     }
   };
 
-  const open = async (t: TemplateDef) => {
+  /** Template names and descriptions are UI text; the PDF's own content stays English. */
+  const templateName = (tpl: TemplateDef) =>
+    t(`toolPages.templates.items.${tpl.id}.name`, { defaultValue: tpl.name });
+  const templateDescription = (tpl: TemplateDef) =>
+    t(`toolPages.templates.items.${tpl.id}.description`, { defaultValue: tpl.description });
+
+  const open = async (tpl: TemplateDef) => {
     if (busy) return;
-    setBusy(t.id);
+    setBusy(tpl.id);
+    const name = templateName(tpl);
     try {
-      const bytes = await t.build();
-      await app.openBytes(bytes, `${t.name}.pdf`);
+      const bytes = await tpl.build();
+      await app.openBytes(bytes, `${tpl.name}.pdf`);
       app.setScreen("viewer");
       app.setEditMode(true);
-      if (t.category === "form") {
-        toast.success(`${t.name} opened — fill the fields, then Save.`);
+      if (tpl.category === "form") {
+        toast.success(t("toolPages.templates.formOpened", { name }));
       } else {
-        toast.success(`${t.name} opened.`);
+        toast.success(t("toolPages.templates.opened", { name }));
       }
     } catch (err) {
-      toast.error(`Couldn't create ${t.name}: ${err instanceof Error ? err.message : "error"}`);
+      toast.error(
+        t("toolPages.templates.createFailed", {
+          name,
+          error: err instanceof Error ? err.message : t("toolPages.templates.error"),
+        }),
+      );
     } finally {
       setBusy(null);
     }
   };
 
   const groups: Array<{ key: TemplateDef["category"]; label: string; hint: string }> = [
-    { key: "form", label: "Fillable forms", hint: "Real form fields, ready to fill in the editor." },
-    { key: "document", label: "Documents", hint: "Blank starting points to write on." },
+    { key: "form", label: t("toolPages.templates.formsLabel"), hint: t("toolPages.templates.formsHint") },
+    { key: "document", label: t("toolPages.templates.documentsLabel"), hint: t("toolPages.templates.documentsHint") },
   ];
 
   return (
     <div className="scrollbar-soft h-full overflow-y-auto p-6">
       <div className="mx-auto max-w-4xl">
-        <h1 className="text-lg font-semibold">New document</h1>
+        <h1 className="text-lg font-semibold">{t("toolPages.templates.title")}</h1>
         <p className="pb-5 pt-1 text-sm text-muted-foreground">
-          Start blank with a chosen page size, or from a ready-made layout.
-          Forms open with fillable fields; save writes your entries into the PDF.
+          {t("toolPages.templates.intro")}
         </p>
 
         {/* Blank document builder */}
@@ -84,33 +97,33 @@ export function TemplatesScreen() {
               <FilePlus2 className="h-4 w-4" />
             </div>
             <div>
-              <div className="text-sm font-medium">Blank PDF</div>
+              <div className="text-sm font-medium">{t("toolPages.templates.blankTitle")}</div>
               <div className="text-xs text-muted-foreground">
-                An empty document to start from scratch.
+                {t("toolPages.templates.blankDescription")}
               </div>
             </div>
           </div>
           <div className="flex flex-wrap items-end gap-4">
             <label className="flex flex-col gap-1.5">
               <span className="text-xs font-medium text-muted-foreground">
-                Page size
+                {t("toolPages.templates.pageSize")}
               </span>
               <Select
-                aria-label="Page size"
+                aria-label={t("toolPages.templates.pageSize")}
                 className="w-44"
                 value={size}
                 onChange={(e) => setSize(e.target.value as PageSizeId)}
               >
                 {PAGE_SIZES.map((s) => (
                   <option key={s.id} value={s.id}>
-                    {s.name} ({s.hint})
+                    {t(`toolPages.templates.sizes.${s.id}`, { defaultValue: s.name })} ({s.hint})
                   </option>
                 ))}
               </Select>
             </label>
             <div className="flex flex-col gap-1.5">
               <span className="text-xs font-medium text-muted-foreground">
-                Orientation
+                {t("toolPages.templates.orientation")}
               </span>
               <ToggleGroup
                 value={[orientation]}
@@ -120,16 +133,16 @@ export function TemplatesScreen() {
                 className="h-9 p-1"
               >
                 <ToggleGroupItem value="portrait" className="h-7 w-auto px-3 text-xs">
-                  Portrait
+                  {t("toolPages.templates.portrait")}
                 </ToggleGroupItem>
                 <ToggleGroupItem value="landscape" className="h-7 w-auto px-3 text-xs">
-                  Landscape
+                  {t("toolPages.templates.landscape")}
                 </ToggleGroupItem>
               </ToggleGroup>
             </div>
             <label className="flex flex-col gap-1.5">
               <span className="text-xs font-medium text-muted-foreground">
-                Pages
+                {t("toolPages.templates.pages")}
               </span>
               <Input
                 type="number"
@@ -156,7 +169,7 @@ export function TemplatesScreen() {
               ) : (
                 <FilePlus2 className="h-4 w-4" />
               )}
-              Create blank
+              {t("toolPages.templates.createBlank")}
             </button>
           </div>
         </div>
@@ -168,14 +181,14 @@ export function TemplatesScreen() {
               <span className="text-xs text-muted-foreground">{g.hint}</span>
             </div>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-              {TEMPLATES.filter((t) => t.category === g.key).map((t) => {
-                const Icon = t.category === "form" ? FormInput : FileText;
-                const loading = busy === t.id;
+              {TEMPLATES.filter((tpl) => tpl.category === g.key).map((tpl) => {
+                const Icon = tpl.category === "form" ? FormInput : FileText;
+                const loading = busy === tpl.id;
                 return (
                   <button
-                    key={t.id}
+                    key={tpl.id}
                     disabled={!!busy}
-                    onClick={() => void open(t)}
+                    onClick={() => void open(tpl)}
                     className={cn(
                       "group flex flex-col items-start gap-2 rounded-xl border bg-card p-4 text-left transition-colors",
                       "hover:border-primary/60 hover:bg-accent disabled:opacity-60",
@@ -188,9 +201,9 @@ export function TemplatesScreen() {
                         <Icon className="h-4 w-4" />
                       )}
                     </div>
-                    <div className="text-sm font-medium">{t.name}</div>
+                    <div className="text-sm font-medium">{templateName(tpl)}</div>
                     <div className="text-xs leading-snug text-muted-foreground">
-                      {t.description}
+                      {templateDescription(tpl)}
                     </div>
                   </button>
                 );

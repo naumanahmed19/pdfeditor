@@ -6,6 +6,7 @@ import { extractSinglePage } from "../../../lib/branding/properties";
 import { cn } from "../../../lib/utils";
 import { Button } from "../../ui/button";
 import { Tip } from "../../ui/tooltip";
+import { useTranslation } from "../../../i18n";
 
 /** What every branding panel receives from the hub. */
 export interface PanelProps {
@@ -112,10 +113,11 @@ export function ApplyButton({
   onClick: () => void;
   disabled?: boolean;
 }) {
+  const { t } = useTranslation();
   if (!pro) {
     return (
       <Button disabled className="gap-2" data-testid="branding-apply-locked">
-        <Lock className="h-4 w-4" /> {label} (Pro)
+        <Lock className="h-4 w-4" /> {t("branding.common.lockedApply", { label })}
       </Button>
     );
   }
@@ -154,6 +156,7 @@ export function LivePreview({
   footer?: ReactNode;
   testId: string;
 }) {
+  const { t } = useTranslation();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [state, setState] = useState<PreviewState>({ status: "loading" });
   const buildRef = useRef(build);
@@ -197,7 +200,9 @@ export function LivePreview({
             ? { status: "hint", message: error.message }
             : {
                 status: "error",
-                message: `Preview unavailable: ${error instanceof Error ? error.message : "unknown error"}`,
+                message: t("branding.common.previewUnavailable", {
+                  error: error instanceof Error ? error.message : t("branding.screen.unknownError"),
+                }),
               },
         );
       } finally {
@@ -208,7 +213,7 @@ export function LivePreview({
       cancelled = true;
       window.clearTimeout(timer);
     };
-  }, [active, revision, page]);
+  }, [active, revision, page, t]);
 
   const blocked = state.status === "hint" || state.status === "error";
   return (
@@ -219,7 +224,7 @@ export function LivePreview({
       <div className="relative">
         <canvas
           ref={canvasRef}
-          aria-label="Preview"
+          aria-label={t("branding.common.preview")}
           className={cn("block max-w-full rounded bg-white shadow-sm", blocked && "opacity-20")}
           width={460}
           height={600}
@@ -227,7 +232,7 @@ export function LivePreview({
         />
         {state.status === "loading" && (
           <span className="absolute right-2 top-2 flex items-center gap-1.5 rounded-full bg-background/90 px-2 py-1 text-[10px] text-muted-foreground shadow-sm">
-            <Loader2 className="h-3 w-3 animate-spin" /> Updating
+            <Loader2 className="h-3 w-3 animate-spin" /> {t("branding.common.updating")}
           </span>
         )}
         {blocked && (
@@ -256,28 +261,29 @@ export function PageNav({
   count: number;
   onChange: (page: number) => void;
 }) {
+  const { t } = useTranslation();
   if (count <= 1) return null;
   return (
     <div className="flex items-center gap-2 text-xs text-muted-foreground">
-      <Tip label="Previous page">
+      <Tip label={t("branding.common.previousPage")}>
         <Button
           size="icon"
           variant="ghost"
           className="h-7 w-7"
-          aria-label="Previous page"
+          aria-label={t("branding.common.previousPage")}
           disabled={page <= 0}
           onClick={() => onChange(page - 1)}
         >
           <ArrowLeft className="h-4 w-4" />
         </Button>
       </Tip>
-      Page {page + 1} / {count}
-      <Tip label="Next page">
+      {t("branding.common.pageOf", { page: page + 1, count })}
+      <Tip label={t("branding.common.nextPage")}>
         <Button
           size="icon"
           variant="ghost"
           className="h-7 w-7"
-          aria-label="Next page"
+          aria-label={t("branding.common.nextPage")}
           disabled={page >= count - 1}
           onClick={() => onChange(page + 1)}
         >
@@ -293,6 +299,7 @@ export function PageNav({
  * same on a 500-page file as on a one-page file.
  */
 export function usePageSource(docBytes: Uint8Array | null, docVersion: number) {
+  const { t } = useTranslation();
   const cache = useRef(new Map<number, Promise<Uint8Array>>());
   const cachedVersion = useRef(docVersion);
   if (cachedVersion.current !== docVersion) {
@@ -300,7 +307,7 @@ export function usePageSource(docBytes: Uint8Array | null, docVersion: number) {
     cache.current = new Map();
   }
   return (pageIndex: number): Promise<Uint8Array> => {
-    if (!docBytes) return Promise.reject(new BrandingError("Open a PDF to see the preview."));
+    if (!docBytes) return Promise.reject(new BrandingError(t("branding.common.openPdfForPreview")));
     let pending = cache.current.get(pageIndex);
     if (!pending) {
       pending = extractSinglePage(docBytes, pageIndex);
@@ -328,9 +335,10 @@ export function useApplied(docVersion: number, deps: readonly unknown[]) {
 }
 
 export function NoDocument({ what }: { what: string }) {
+  const { t } = useTranslation();
   return (
     <div className="flex min-h-40 w-[371px] max-w-full items-center justify-center rounded-xl border border-dashed bg-card px-6 py-10 text-center text-sm text-muted-foreground">
-      Open a PDF (title bar → Open PDF) to preview and {what}.
+      {t("branding.common.noDocument", { what })}
     </div>
   );
 }

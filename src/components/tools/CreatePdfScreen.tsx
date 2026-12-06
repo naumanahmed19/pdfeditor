@@ -15,6 +15,7 @@ import { isJpegFile, isPngFile, useToolFileDrop } from "./useToolFileDrop";
 import { FileCollectionView } from "./FileCollectionView";
 import { ToolPageContainer, ToolPageHeader } from "./ToolPageHeader";
 import { ToolFileSidebar, ToolSidebarPortal } from "./ToolFileSidebar";
+import { useTranslation } from "../../i18n";
 
 interface ImageEntry {
   id: string;
@@ -47,6 +48,7 @@ export function DocToPdfScreen() {
 
 function CreatePdfBase({ mode }: { mode: "images" | "doc" }) {
   const app = useApp();
+  const { t } = useTranslation();
   const [images, setImages] = useState<ImageEntry[]>([]);
   const [selectedImageId, setSelectedImageId] = useState<string | null>(null);
   const [pageSize, setPageSize] = useState<ImagePageSize>("fit");
@@ -135,13 +137,17 @@ function CreatePdfBase({ mode }: { mode: "images" | "doc" }) {
       const bytes = await imagesToPdf(images, pageSize);
       if (openAfter) {
         await app.openBytes(bytes, outputName());
-        toast.success(`Created a ${images.length}-page PDF`);
+        toast.success(t("toolPages.createPdf.createdPages", { count: images.length }));
       } else {
         downloadBytes(bytes, outputName());
-        toast.success("PDF downloaded");
+        toast.success(t("toolPages.createPdf.downloaded"));
       }
     } catch (err) {
-      toast.error(`Could not create the PDF: ${err instanceof Error ? err.message : "error"}`);
+      toast.error(
+        t("toolPages.createPdf.createFailed", {
+          error: err instanceof Error ? err.message : t("toolPages.createPdf.error"),
+        }),
+      );
     } finally {
       setBusy(null);
     }
@@ -154,10 +160,13 @@ function CreatePdfBase({ mode }: { mode: "images" | "doc" }) {
         ? await docxToPdf(await file.arrayBuffer())
         : await textFileToPdf(await file.text());
       await app.openBytes(bytes, file.name.replace(/\.[^.]+$/, "") + ".pdf");
-      toast.success(`Converted ${file.name}`);
+      toast.success(t("toolPages.createPdf.converted", { name: file.name }));
     } catch (err) {
       toast.error(
-        `Could not convert ${file.name}: ${err instanceof Error ? err.message : "unreadable file"}`,
+        t("toolPages.createPdf.convertFailed", {
+          name: file.name,
+          error: err instanceof Error ? err.message : t("toolPages.createPdf.unreadableFile"),
+        }),
       );
     } finally {
       setBusy(null);
@@ -170,12 +179,12 @@ function CreatePdfBase({ mode }: { mode: "images" | "doc" }) {
     if (mode === "images") {
       const imgs = files.filter((f) => isPngFile(f) || isJpegFile(f));
       if (imgs.length) await addImages(imgs);
-      else toast.error("Images to PDF accepts PNG and JPEG files");
+      else toast.error(t("toolPages.createPdf.imagesAccept"));
       return;
     }
     const doc = files.find((f) => isDocxName(f.name) || isTextName(f.name));
     if (doc) await convertDocument(doc);
-    else toast.error("Word or text to PDF accepts .docx, .txt, and .md files");
+    else toast.error(t("toolPages.createPdf.docAccepts"));
   };
   const { dragOver, dropHandlers } = useToolFileDrop(onDrop);
   const getImageMeta = (image: ImageEntry) =>
@@ -195,8 +204,8 @@ function CreatePdfBase({ mode }: { mode: "images" | "doc" }) {
             getName={(image) => image.name}
             getMeta={getImageMeta}
             getFileType={(image) => (image.type === "image/png" ? "png" : "jpeg")}
-            emptyText="No images yet. Add or drop PNG and JPEG files to begin."
-            addLabel="Add images"
+            emptyText={t("toolPages.createPdf.noImages")}
+            addLabel={t("toolPages.createPdf.addImages")}
             onAdd={() => imageInputRef.current?.click()}
             onReorder={reorderImage}
             onDuplicate={duplicateImage}
@@ -208,26 +217,26 @@ function CreatePdfBase({ mode }: { mode: "images" | "doc" }) {
       )}
       <ToolPageContainer width={mode === "images" ? "full" : "standard"}>
         <ToolPageHeader
-          title={mode === "images" ? "Images to PDF" : "Word or text to PDF"}
+          title={mode === "images" ? t("tools.createimages.title") : t("tools.createdoc.title")}
           description={
             mode === "images"
-              ? "Build a new PDF from PNG or JPEG images. Everything is converted locally — files never leave this device."
-              : "Convert a Word document or plain text into a PDF. Everything is converted locally — files never leave this device."
+              ? t("toolPages.createPdf.imagesDescription")
+              : t("toolPages.createPdf.docDescription")
           }
           actions={
             mode === "images" && images.length > 0 ? (
               <>
                 <label className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
-                  Page size
+                  {t("toolPages.createPdf.pageSize")}
                   <Select
                     value={pageSize}
                     onChange={(e) => setPageSize(e.target.value as ImagePageSize)}
-                    aria-label="Page size"
+                    aria-label={t("toolPages.createPdf.pageSize")}
                     className="h-7 w-36 px-2 text-xs"
                   >
-                    <option value="fit">Fit to image</option>
-                    <option value="a4">A4 portrait</option>
-                    <option value="letter">Letter portrait</option>
+                    <option value="fit">{t("toolPages.createPdf.fitToImage")}</option>
+                    <option value="a4">{t("toolPages.createPdf.a4Portrait")}</option>
+                    <option value="letter">{t("toolPages.createPdf.letterPortrait")}</option>
                   </Select>
                 </label>
                 <Button
@@ -237,7 +246,7 @@ function CreatePdfBase({ mode }: { mode: "images" | "doc" }) {
                   className="h-7 gap-1.5"
                   onClick={() => void createFromImages(false)}
                 >
-                  <Download className="h-3.5 w-3.5" /> Download
+                  <Download className="h-3.5 w-3.5" /> {t("toolPages.createPdf.download")}
                 </Button>
                 <Button
                   size="sm"
@@ -246,7 +255,7 @@ function CreatePdfBase({ mode }: { mode: "images" | "doc" }) {
                   onClick={() => void createFromImages(true)}
                 >
                   <FilePlus2 className="h-3.5 w-3.5" />
-                  {busy === "images" ? "Creating…" : "Create & open"}
+                  {busy === "images" ? t("toolPages.createPdf.creating") : t("toolPages.createPdf.createAndOpen")}
                 </Button>
               </>
             ) : undefined
@@ -268,10 +277,10 @@ function CreatePdfBase({ mode }: { mode: "images" | "doc" }) {
                 className="max-h-full max-w-full rounded object-contain"
               />
             )}
-            emptyTitle="Drop images here"
-            emptyDescription="Add multiple PNG or JPEG files. Each image becomes one PDF page."
-            emptyActionLabel="Choose images"
-            addMoreLabel="Add more images"
+            emptyTitle={t("toolPages.createPdf.dropImages")}
+            emptyDescription={t("toolPages.createPdf.dropImagesDescription")}
+            emptyActionLabel={t("toolPages.createPdf.chooseImages")}
+            addMoreLabel={t("toolPages.createPdf.addMoreImages")}
             onEmptyAction={() => imageInputRef.current?.click()}
             onReorder={reorderImage}
             onDuplicate={duplicateImage}
@@ -301,11 +310,9 @@ function CreatePdfBase({ mode }: { mode: "images" | "doc" }) {
             dragOver && "border-blue-500 ring-1 ring-blue-500/50",
           )}
         >
-          <p className="text-sm font-medium">Word or text document to PDF</p>
+          <p className="text-sm font-medium">{t("toolPages.createPdf.docCardTitle")}</p>
           <p className="pb-3 pt-1 text-xs text-muted-foreground">
-            Basic conversion for .docx and .txt files: headings, paragraphs, bold/italic and
-            lists are kept. Complex layout — tables, images, columns, fonts — is not preserved.
-            Drop a file anywhere on this screen or use the button below.
+            {t("toolPages.createPdf.docCardBody")}
           </p>
           <Button
             variant="outline"
@@ -314,7 +321,7 @@ function CreatePdfBase({ mode }: { mode: "images" | "doc" }) {
             onClick={() => docInputRef.current?.click()}
           >
             <FileText className="h-4 w-4" />
-            {busy === "doc" ? "Converting…" : "Choose .docx or .txt file"}
+            {busy === "doc" ? t("toolPages.createPdf.converting") : t("toolPages.createPdf.chooseDoc")}
           </Button>
           <input
             ref={docInputRef}
