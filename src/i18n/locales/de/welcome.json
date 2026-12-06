@@ -2,6 +2,7 @@
   "tagline": "PDFs lesen, kommentieren, unterschreiben und bearbeiten.",
   "mobileHint": "Öffnen Sie eine PDF aus „Dateien“ oder teilen Sie eine mit PickPDF.",
   "dropHint": "Tipp: Ziehen Sie eine PDF an eine beliebige Stelle dieser Seite, um sie zu öffnen.",
+  "privacy": "Ihr PDF wird auf diesem Gerät geöffnet. Nichts wird hochgeladen.",
   "start": "Start",
   "openPdf": "PDF öffnen…",
   "openFolder": "Ordner mit PDFs öffnen…",

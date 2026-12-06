@@ -2,6 +2,7 @@
   "tagline": "Leggi, annota, firma e modifica PDF.",
   "mobileHint": "Apri un PDF da File o condividilo con PickPDF.",
   "dropHint": "Suggerimento: trascina un PDF in un punto qualsiasi di questa pagina per aprirlo.",
+  "privacy": "Il PDF si apre su questo dispositivo. Non viene caricato nulla.",
   "start": "Inizia",
   "openPdf": "Apri un PDF…",
   "openFolder": "Apri una cartella di PDF…",

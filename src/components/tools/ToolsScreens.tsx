@@ -200,6 +200,10 @@ function NeedsDocument() {
           <Button className="gap-2" onClick={() => void choosePdf()}>
             <FilePlus2 className="h-4 w-4" /> {t("toolScreens.common.choosePdf")}
           </Button>
+          <p className="flex items-center gap-1.5 text-xs">
+            <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+            {t("toolScreens.common.staysOnDevice")}
+          </p>
           <input
             ref={inputRef}
             type="file"

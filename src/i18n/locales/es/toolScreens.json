@@ -17,7 +17,8 @@
     "pages": "Páginas",
     "invalidPages_one": "Indica páginas válidas, p. ej. «1-3, 5» (el documento tiene {{count}} página)",
     "invalidPages_other": "Indica páginas válidas, p. ej. «1-3, 5» (el documento tiene {{count}} páginas)",
-    "invalidPages_many": "Indica páginas válidas, p. ej. «1-3, 5» (el documento tiene {{count}} páginas)"
+    "invalidPages_many": "Indica páginas válidas, p. ej. «1-3, 5» (el documento tiene {{count}} páginas)",
+    "staysOnDevice": "Tu PDF se abre en este dispositivo. No se sube nada."
   },
   "drop": {
     "pdfOnly": "Esta herramienta solo acepta archivos PDF",

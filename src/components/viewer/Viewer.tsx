@@ -26,6 +26,7 @@ import {
   Minimize2,
   RotateCw,
   Scissors,
+  ShieldCheck,
 } from "lucide-react";
 import { toast } from "sonner";
 import { useAppSelector, shallowEqual } from "../../store";
@@ -729,6 +730,10 @@ export function WelcomeScreen() {
           {isTauriMobile
             ? t("welcome.mobileHint")
             : t("welcome.dropHint")}
+        </p>
+        <p className="flex items-center gap-1.5 pt-1.5 text-xs text-muted-foreground">
+          <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+          {t("welcome.privacy")}
         </p>
 
         <div className="grid gap-10 pt-10 md:grid-cols-2">
