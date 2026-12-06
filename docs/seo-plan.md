@@ -2,7 +2,22 @@
 
 Date: 2026-12-06
 Scope: SEO for pickpdf.app tool pages, compared with Sejda, iLovePDF and Smallpdf tool pages.
-Status: analysis and plan only. No pages have been built yet.
+Status: in progress. See "Progress" below for what has shipped.
+
+## Progress (2026-12-06)
+
+| Step | Change | Pull request |
+|---|---|---|
+| P0 deep links (app) | `?tool=` opens a tool; empty tool screens get "Choose a PDF"; app shell `noindex` and `robots.txt` | naumanahmed19/pdfeditor#119 (merged) |
+| P0 CTAs (site) | Guides open their own tool; download buttons go to `/download`; footer tools column | naumanahmed19/pickpdf-web#10 (merged) |
+| P3 technical | Sitemap `lastmod` from content dates; per-tool `WebApplication` schema; `llms.txt` platforms | naumanahmed19/pickpdf-web#11 (merged) |
+| P5 page speed | Self-hosted variable fonts with preload; WebP screenshots | naumanahmed19/pickpdf-web#12 |
+| P5 page speed | Guide text kept out of the entry bundle (446 → 329 KiB) | naumanahmed19/pickpdf-web#13 |
+
+Still open:
+- P1 new tool pages. Guides for PDF to JPG, PDF to Word, rotate, page numbers and unlock are in progress elsewhere under `/pdf-tools/`; decide whether they move to root URLs.
+- Release the app so `?tool=` links work on open.pickpdf.app.
+- Resubmit the sitemap in Search Console, and measure production with PageSpeed Insights.
 
 ## TL;DR
 
