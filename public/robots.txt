@@ -1,0 +1,5 @@
+# open.pickpdf.app is the editor itself. Its landing pages live on
+# https://pickpdf.app, which publishes the sitemap. Crawling stays allowed
+# so search engines can read the noindex tag in index.html.
+User-agent: *
+Allow: /

@@ -1,6 +1,7 @@
 {
   "common": {
     "needsDocument": "이 도구를 사용하려면 먼저 PDF를 여세요(제목 표시줄 → PDF 열기).",
+    "choosePdf": "PDF 선택",
     "savePdf": "PDF 저장",
     "selectAll": "모두 선택",
     "clearSelection": "선택 해제",

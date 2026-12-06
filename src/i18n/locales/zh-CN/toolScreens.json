@@ -1,6 +1,7 @@
 {
   "common": {
     "needsDocument": "请先打开 PDF（标题栏 → 打开 PDF），再使用此工具。",
+    "choosePdf": "选择 PDF",
     "savePdf": "保存 PDF",
     "selectAll": "全选",
     "clearSelection": "清除选择",

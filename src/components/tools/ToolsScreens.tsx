@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -66,6 +66,7 @@ import {
   parsePageRanges,
 } from "../../lib/utils";
 import { cn } from "../../lib/utils";
+import { isTauriMobile } from "../../lib/tauri";
 import {
   isJpegFile,
   isPdfFile,
@@ -83,6 +84,11 @@ import { ToolFileSidebar, ToolSidebarPortal } from "./ToolFileSidebar";
 import { PdfPagePreviewCard } from "./PdfPagePreviewCard";
 import { PdfPageSelectionGrid } from "./PdfPageSelectionGrid";
 import { useMultiSelection } from "./useMultiSelection";
+
+type ToolFileConsumer = (files: File[], handles: DroppedHandlePromises) => Promise<void>;
+
+/** Lets an empty tool screen's file picker open files the way a drop does. */
+const ToolFilesContext = createContext<ToolFileConsumer | null>(null);
 
 function ToolShell({
   title,
@@ -149,7 +155,7 @@ function ToolShell({
           actions={headerActions}
           showIntro={showIntro}
         />
-        {children}
+        <ToolFilesContext.Provider value={consumeFiles}>{children}</ToolFilesContext.Provider>
       </ToolPageContainer>
     </div>
   );
@@ -157,9 +163,57 @@ function ToolShell({
 
 function NeedsDocument() {
   const { t } = useTranslation();
+  const consumeFiles = useContext(ToolFilesContext);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  // Opening from here keeps the user on this tool, unlike the title-bar Open
+  // button, which goes to the viewer. Deep links (?tool=) land on this state.
+  const choosePdf = async () => {
+    if (!consumeFiles) return;
+    const picker = (window as any).showOpenFilePicker;
+    if (isTauriMobile || !picker) {
+      inputRef.current?.click();
+      return;
+    }
+    let handles: Array<{ getFile: () => Promise<File> }>;
+    try {
+      handles = await picker.call(window, {
+        types: [
+          {
+            description: t("notifications.open.pickerPdfDocuments"),
+            accept: { "application/pdf": [".pdf"] },
+          },
+        ],
+      });
+    } catch {
+      return; // the user cancelled the picker
+    }
+    const files = await Promise.all(handles.map((handle) => handle.getFile()));
+    await consumeFiles(files, handles.map((handle) => Promise.resolve(handle)));
+  };
+
   return (
-    <div className="rounded-xl border border-dashed bg-card px-6 py-10 text-center text-sm text-muted-foreground">
-      {t("toolScreens.common.needsDocument")}
+    <div className="flex flex-col items-center gap-4 rounded-xl border border-dashed bg-card px-6 py-10 text-center text-sm text-muted-foreground">
+      <p>{t("toolScreens.common.needsDocument")}</p>
+      {consumeFiles && (
+        <>
+          <Button className="gap-2" onClick={() => void choosePdf()}>
+            <FilePlus2 className="h-4 w-4" /> {t("toolScreens.common.choosePdf")}
+          </Button>
+          <input
+            ref={inputRef}
+            type="file"
+            accept="application/pdf,.pdf"
+            className="hidden"
+            data-testid="tool-choose-pdf-input"
+            onChange={(event) => {
+              const files = Array.from(event.target.files ?? []);
+              event.target.value = "";
+              if (files.length) void consumeFiles(files, files.map(() => Promise.resolve(null)));
+            }}
+          />
+        </>
+      )}
     </div>
   );
 }

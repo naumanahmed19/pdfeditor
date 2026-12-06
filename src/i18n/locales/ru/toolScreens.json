@@ -1,6 +1,7 @@
 {
   "common": {
     "needsDocument": "Сначала откройте PDF (строка заголовка → Открыть PDF), чтобы использовать этот инструмент.",
+    "choosePdf": "Выбрать PDF",
     "savePdf": "Сохранить PDF",
     "selectAll": "Выбрать все",
     "clearSelection": "Снять выделение",

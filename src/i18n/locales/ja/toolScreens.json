@@ -1,6 +1,7 @@
 {
   "common": {
     "needsDocument": "このツールを使うには、まずPDFを開いてください（タイトルバー → PDFを開く）。",
+    "choosePdf": "PDF を選択",
     "savePdf": "PDFを保存",
     "selectAll": "すべて選択",
     "clearSelection": "選択を解除",
