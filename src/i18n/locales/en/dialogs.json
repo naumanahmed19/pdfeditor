@@ -1,0 +1,51 @@
+{
+  "cancel": "Cancel",
+  "continue": "Continue",
+  "searchPlaceholder": "Search…",
+  "password": "Password",
+  "unlock": "Unlock",
+  "about": {
+    "label": "About PickPDF",
+    "close": "Close about dialog",
+    "versionMobile": "Version {{version}} - Mobile",
+    "versionDesktop": "Version {{version}} - Desktop",
+    "versionWeb": "Version {{version}} - Web",
+    "checkForUpdates": "Check for updates",
+    "privacyPolicy": "Privacy policy",
+    "tagline": "A local-first PDF reader, editor, form designer and organizer with a built-in local-AI assistant.",
+    "copyright": "Copyright {{year}} PickPDF."
+  },
+  "update": {
+    "upToDate": "PickPDF is up to date",
+    "checkFailed": "Could not check for updates",
+    "checkFailedDescription": "Check your connection and try again.",
+    "downloading": "Downloading update…",
+    "downloadingPercent": "Downloading update… {{percent}}%",
+    "installing": "Installing update…",
+    "failed": "The update could not be installed. Please try again.",
+    "dialogLabel": "PickPDF {{version}} update available",
+    "available": "Update available",
+    "currentVersion": "You are currently using version {{version}}.",
+    "installLater": "Install this update later",
+    "later": "Later",
+    "tryAgain": "Try again",
+    "updateAndRestart": "Update and restart"
+  },
+  "drop": {
+    "onlyPdf": "Only PDF files can be opened here",
+    "skipped_one": "Skipped {{count}} non-PDF file",
+    "skipped_other": "Skipped {{count}} non-PDF files"
+  },
+  "sidebarViews": "Sidebar views",
+  "viewer": {
+    "selectionHighlighted": "Selection highlighted",
+    "selectionMarked": {
+      "underline": "Selection marked (underline)",
+      "strikeout": "Selection marked (strikethrough)",
+      "squiggly": "Selection marked (squiggly)"
+    },
+    "annotationCopied": "Annotation copied — Ctrl+V to paste"
+  },
+  "notifications": "Notifications",
+  "closeNotification": "Close notification"
+}

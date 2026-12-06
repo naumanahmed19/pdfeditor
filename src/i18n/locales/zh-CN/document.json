@@ -1,0 +1,19 @@
+{
+  "unsavedEdits": "未保存的编辑",
+  "paneMenu": "窗格菜单",
+  "editPane": "编辑此窗格",
+  "print": "打印",
+  "splitDocument": "拆分此文档",
+  "closePane": "关闭窗格",
+  "exitSplit": "退出拆分视图",
+  "doubleClickToRename": "双击以重命名",
+  "documentName": "文档名称",
+  "save": "保存",
+  "discardTitle": "放弃所有未保存的编辑？",
+  "discardDescription": "文档将恢复到上次保存时的状态。",
+  "discard": "放弃",
+  "editsDiscarded": "已放弃编辑",
+  "pageCount_other": "{{count}} 页",
+  "splitEditor": "拆分编辑器",
+  "openPdf": "打开 PDF"
+}

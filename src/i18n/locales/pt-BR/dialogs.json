@@ -1,0 +1,52 @@
+{
+  "cancel": "Cancelar",
+  "continue": "Continuar",
+  "searchPlaceholder": "Pesquisar…",
+  "password": "Senha",
+  "unlock": "Desbloquear",
+  "about": {
+    "label": "Sobre o PickPDF",
+    "close": "Fechar a caixa Sobre",
+    "versionMobile": "Versão {{version}} - Celular",
+    "versionDesktop": "Versão {{version}} - Desktop",
+    "versionWeb": "Versão {{version}} - Web",
+    "checkForUpdates": "Verificar atualizações",
+    "privacyPolicy": "Política de privacidade",
+    "tagline": "Leitor, editor, criador de formulários e organizador de PDF que funciona localmente, com assistente de IA local integrado.",
+    "copyright": "Copyright {{year}} PickPDF."
+  },
+  "update": {
+    "upToDate": "O PickPDF está atualizado",
+    "checkFailed": "Não foi possível verificar atualizações",
+    "checkFailedDescription": "Verifique sua conexão e tente novamente.",
+    "downloading": "Baixando atualização…",
+    "downloadingPercent": "Baixando atualização… {{percent}}%",
+    "installing": "Instalando atualização…",
+    "failed": "Não foi possível instalar a atualização. Tente novamente.",
+    "dialogLabel": "Atualização do PickPDF {{version}} disponível",
+    "available": "Atualização disponível",
+    "currentVersion": "Você está usando a versão {{version}}.",
+    "installLater": "Instalar esta atualização mais tarde",
+    "later": "Mais tarde",
+    "tryAgain": "Tentar novamente",
+    "updateAndRestart": "Atualizar e reiniciar"
+  },
+  "drop": {
+    "onlyPdf": "Somente arquivos PDF podem ser abertos aqui",
+    "skipped_one": "{{count}} arquivo não PDF ignorado",
+    "skipped_many": "{{count}} arquivos não PDF ignorados",
+    "skipped_other": "{{count}} arquivos não PDF ignorados"
+  },
+  "sidebarViews": "Exibições da barra lateral",
+  "viewer": {
+    "selectionHighlighted": "Seleção realçada",
+    "selectionMarked": {
+      "underline": "Seleção marcada (sublinhado)",
+      "strikeout": "Seleção marcada (tachado)",
+      "squiggly": "Seleção marcada (sublinhado ondulado)"
+    },
+    "annotationCopied": "Anotação copiada — Ctrl+V para colar"
+  },
+  "notifications": "Notificações",
+  "closeNotification": "Fechar notificação"
+}

@@ -1,0 +1,22 @@
+{
+  "previousPage": "Previous page",
+  "nextPage": "Next page",
+  "zoomOut": "Zoom out",
+  "zoomIn": "Zoom in",
+  "zoomOptions": "Zoom options",
+  "fitWidth": "Fit width",
+  "fitPage": "Fit page",
+  "actualSize": "Actual size (100%)",
+  "twoPageSpread": "Two-page spread",
+  "fullscreen": "Fullscreen",
+  "exitFullscreen": "Exit fullscreen",
+  "aiActions": "AI actions for this page",
+  "summarizePage": "Summarize this page",
+  "summarizePagePrompt": "Summarize page {{page}} in a few short paragraphs.",
+  "explainPage": "Explain this page",
+  "explainPagePrompt": "Explain what page {{page}} is about in simple terms.",
+  "keyPointsPage": "Key points of this page",
+  "keyPointsPagePrompt": "Extract the key points of page {{page}} as a bullet list.",
+  "hideAssistant": "Hide assistant",
+  "openAssistant": "Open assistant"
+}

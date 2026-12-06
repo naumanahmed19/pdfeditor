@@ -22,6 +22,7 @@ import {
   MenuTrigger,
 } from "../ui/menu";
 import { Tip } from "../ui/tooltip";
+import { useTranslation } from "../../i18n";
 
 /** Translucent page/zoom pill floating at the bottom of the viewer. */
 export function FloatingNav({
@@ -32,6 +33,7 @@ export function FloatingNav({
   wrapperRef: React.RefObject<HTMLDivElement>;
 }) {
   const app = useApp();
+  const { t } = useTranslation();
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [aiMenuOpen, setAiMenuOpen] = useState(false);
   const [zoomMenuOpen, setZoomMenuOpen] = useState(false);
@@ -61,7 +63,7 @@ export function FloatingNav({
           (aiMenuOpen || zoomMenuOpen) && "opacity-100",
         )}
       >
-        <Tip label="Previous page"><button className={navBtn} aria-label="Previous page" disabled={app.currentPage <= 0} onClick={() => app.scrollToPage(app.currentPage - 1)}><ChevronLeft className="h-4 w-4" /></button></Tip>
+        <Tip label={t("viewer.previousPage")}><button className={navBtn} aria-label={t("viewer.previousPage")} disabled={app.currentPage <= 0} onClick={() => app.scrollToPage(app.currentPage - 1)}><ChevronLeft className="h-4 w-4" /></button></Tip>
         <div className="flex items-center gap-1 px-0.5 text-xs tabular-nums text-muted-foreground">
           <input
             type="number"
@@ -76,15 +78,15 @@ export function FloatingNav({
           />
           <span>/ {app.numPages}</span>
         </div>
-        <Tip label="Next page"><button className={navBtn} aria-label="Next page" disabled={app.currentPage >= app.numPages - 1} onClick={() => app.scrollToPage(app.currentPage + 1)}><ChevronRight className="h-4 w-4" /></button></Tip>
+        <Tip label={t("viewer.nextPage")}><button className={navBtn} aria-label={t("viewer.nextPage")} disabled={app.currentPage >= app.numPages - 1} onClick={() => app.scrollToPage(app.currentPage + 1)}><ChevronRight className="h-4 w-4" /></button></Tip>
 
         <div className="mx-1 h-4 w-px bg-border" />
 
-        <Tip label="Zoom out"><button className={navBtn} aria-label="Zoom out" onClick={() => { app.setFitMode(null); app.setScale(Math.max(0.3, effectiveScale - 0.15)); }}><ZoomOut className="h-4 w-4" /></button></Tip>
+        <Tip label={t("viewer.zoomOut")}><button className={navBtn} aria-label={t("viewer.zoomOut")} onClick={() => { app.setFitMode(null); app.setScale(Math.max(0.3, effectiveScale - 0.15)); }}><ZoomOut className="h-4 w-4" /></button></Tip>
         <Menu open={zoomMenuOpen} onOpenChange={setZoomMenuOpen}>
-          <Tip label="Zoom options">
+          <Tip label={t("viewer.zoomOptions")}>
             <MenuTrigger
-              aria-label="Zoom options"
+              aria-label={t("viewer.zoomOptions")}
               className={cn(
                 "flex h-6 min-w-11 items-center justify-center rounded-full px-1.5 text-xs font-medium tabular-nums text-muted-foreground transition-colors hover:bg-accent hover:text-foreground",
                 zoomMenuOpen && "bg-accent text-foreground",
@@ -95,9 +97,9 @@ export function FloatingNav({
           </Tip>
           <MenuContent side="top" align="center" className="min-w-44">
             {[
-              { label: "Fit width", icon: MoveHorizontal, active: app.fitMode === "width", run: () => app.setFitMode("width") },
-              { label: "Fit page", icon: Scan, active: app.fitMode === "page", run: () => app.setFitMode("page") },
-              { label: "Actual size (100%)", icon: null, active: app.fitMode === null && Math.round(effectiveScale * 100) === 100, run: () => { app.setFitMode(null); app.setScale(1); } },
+              { label: t("viewer.fitWidth"), icon: MoveHorizontal, active: app.fitMode === "width", run: () => app.setFitMode("width") },
+              { label: t("viewer.fitPage"), icon: Scan, active: app.fitMode === "page", run: () => app.setFitMode("page") },
+              { label: t("viewer.actualSize"), icon: null, active: app.fitMode === null && Math.round(effectiveScale * 100) === 100, run: () => { app.setFitMode(null); app.setScale(1); } },
             ].map((item) => (
               <MenuItem key={item.label} className="text-xs font-medium" onClick={item.run}>
                 {item.icon ? <item.icon className="h-3.5 w-3.5 text-muted-foreground" /> : <span className="w-3.5 text-center text-[10px] text-muted-foreground">%</span>}
@@ -108,30 +110,30 @@ export function FloatingNav({
             <MenuSeparator />
             <MenuItem className="text-xs font-medium" onClick={() => app.setSpread(!app.spread)}>
               <Columns2 className="h-3.5 w-3.5 text-muted-foreground" />
-              <span className="flex-1">Two-page spread</span>
+              <span className="flex-1">{t("viewer.twoPageSpread")}</span>
               {app.spread && <Check className="h-3.5 w-3.5 text-primary" />}
             </MenuItem>
             <MenuItem className="text-xs font-medium" onClick={toggleFullscreen}>
               {isFullscreen ? <Minimize className="h-3.5 w-3.5 text-muted-foreground" /> : <Maximize className="h-3.5 w-3.5 text-muted-foreground" />}
-              <span className="flex-1">{isFullscreen ? "Exit fullscreen" : "Fullscreen"}</span>
+              <span className="flex-1">{isFullscreen ? t("viewer.exitFullscreen") : t("viewer.fullscreen")}</span>
             </MenuItem>
           </MenuContent>
         </Menu>
-        <Tip label="Zoom in"><button className={navBtn} aria-label="Zoom in" onClick={() => { app.setFitMode(null); app.setScale(Math.min(3, effectiveScale + 0.15)); }}><ZoomIn className="h-4 w-4" /></button></Tip>
+        <Tip label={t("viewer.zoomIn")}><button className={navBtn} aria-label={t("viewer.zoomIn")} onClick={() => { app.setFitMode(null); app.setScale(Math.min(3, effectiveScale + 0.15)); }}><ZoomIn className="h-4 w-4" /></button></Tip>
 
         <div className="mx-1 h-4 w-px bg-border" />
 
         <Menu open={aiMenuOpen} onOpenChange={setAiMenuOpen}>
-          <Tip label="AI actions for this page">
-            <MenuTrigger aria-label="AI actions for this page" className={cn(navBtn, (aiMenuOpen || app.aiOpen) && "bg-accent text-foreground")}>
+          <Tip label={t("viewer.aiActions")}>
+            <MenuTrigger aria-label={t("viewer.aiActions")} className={cn(navBtn, (aiMenuOpen || app.aiOpen) && "bg-accent text-foreground")}>
               <Bot className="h-4 w-4" />
             </MenuTrigger>
           </Tip>
           <MenuContent side="top" align="end" className="min-w-48">
             {[
-              ["Summarize this page", `Summarize page ${app.currentPage + 1} in a few short paragraphs.`],
-              ["Explain this page", `Explain what page ${app.currentPage + 1} is about in simple terms.`],
-              ["Key points of this page", `Extract the key points of page ${app.currentPage + 1} as a bullet list.`],
+              [t("viewer.summarizePage"), t("viewer.summarizePagePrompt", { page: app.currentPage + 1 })],
+              [t("viewer.explainPage"), t("viewer.explainPagePrompt", { page: app.currentPage + 1 })],
+              [t("viewer.keyPointsPage"), t("viewer.keyPointsPagePrompt", { page: app.currentPage + 1 })],
             ].map(([label, prompt]) => (
               <MenuItem key={label} className="text-xs font-medium" onClick={() => app.askAi(prompt)}>{label}</MenuItem>
             ))}
@@ -144,7 +146,7 @@ export function FloatingNav({
                 if (next && app.isMobile) app.setSidebarOpen(false);
               }}
             >
-              {app.aiOpen ? "Hide assistant" : "Open assistant"}
+              {app.aiOpen ? t("viewer.hideAssistant") : t("viewer.openAssistant")}
             </MenuItem>
           </MenuContent>
         </Menu>

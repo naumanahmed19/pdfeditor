@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { useApp } from "../../store";
+import { Trans, useTranslation } from "../../i18n";
 import {
   AlertDialog,
   AlertDialogContent,
@@ -101,6 +102,7 @@ function ToolShell({
   showIntro?: boolean;
 }) {
   const app = useApp();
+  const { t } = useTranslation();
   const toolScreen = app.screen;
   const consumeFiles = async (files: File[], handles: DroppedHandlePromises) => {
     if (onFilesDropped) {
@@ -113,14 +115,14 @@ function ToolShell({
     );
     const skipped = files.length - pdfs.length;
     if (!pdfs.length) {
-      toast.error("This tool accepts PDF files");
+      toast.error(t("toolScreens.drop.pdfOnly"));
       return;
     }
     if (skipped) {
-      toast.error(`Skipped ${skipped} non-PDF file${skipped === 1 ? "" : "s"}`);
+      toast.error(t("toolScreens.drop.skippedNonPdf", { count: skipped }));
     }
     if (pdfs.length > 1) {
-      toast.info("This tool works with one PDF at a time; using the first file");
+      toast.info(t("toolScreens.drop.firstFileOnly"));
     }
 
     const [{ file, index }] = pdfs;
@@ -154,9 +156,10 @@ function ToolShell({
 }
 
 function NeedsDocument() {
+  const { t } = useTranslation();
   return (
     <div className="rounded-xl border border-dashed bg-card px-6 py-10 text-center text-sm text-muted-foreground">
-      Open a PDF first (title bar → Open PDF) to use this tool.
+      {t("toolScreens.common.needsDocument")}
     </div>
   );
 }
@@ -165,6 +168,7 @@ function NeedsDocument() {
 
 export function OrganizeScreen() {
   const app = useApp();
+  const { t } = useTranslation();
   const [dragFrom, setDragFrom] = useState<number | null>(null);
   const [dragOver, setDragOver] = useState<number | null>(null);
   const [insertAt, setInsertAt] = useState("end");
@@ -172,7 +176,10 @@ export function OrganizeScreen() {
 
   if (!app.pdf || !app.docBytes) {
     return (
-      <ToolShell title="Organize pages" description="Reorder, rotate, delete and extract pages.">
+      <ToolShell
+        title={t("tools.organize.title")}
+        description={t("toolScreens.organize.descriptionEmpty")}
+      >
         <NeedsDocument />
       </ToolShell>
     );
@@ -185,31 +192,31 @@ export function OrganizeScreen() {
   const insertValue = insertAt === "end" || insertIndex >= app.numPages ? "end" : String(insertIndex);
   const insertPositionText =
     insertIndex === 0
-      ? "at beginning"
+      ? t("toolScreens.organize.atBeginning")
       : insertIndex >= app.numPages
-        ? "at end"
-        : `between pages ${insertIndex} and ${insertIndex + 1}`;
+        ? t("toolScreens.organize.atEnd")
+        : t("toolScreens.organize.betweenPages", { a: insertIndex, b: insertIndex + 1 });
   const insertOptions = [
-    { value: "0", label: "At beginning" },
+    { value: "0", label: t("toolScreens.organize.optionAtBeginning") },
     ...Array.from({ length: Math.max(0, app.numPages - 1) }, (_, i) => ({
       value: String(i + 1),
-      label: `Between pages ${i + 1} and ${i + 2}`,
+      label: t("toolScreens.organize.optionBetweenPages", { a: i + 1, b: i + 2 }),
     })),
-    { value: "end", label: "At end" },
+    { value: "end", label: t("toolScreens.organize.optionAtEnd") },
   ];
 
   return (
     <ToolShell
-      title="Organize pages"
-      description="Drag pages to reorder — or use the buttons to rotate, duplicate, delete and insert. Changes apply to the open document."
+      title={t("tools.organize.title")}
+      description={t("toolScreens.organize.description")}
     >
       <div className="mb-4 rounded-xl border bg-card p-3 shadow-shell">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-medium text-muted-foreground">Insert at</span>
+          <span className="text-xs font-medium text-muted-foreground">{t("toolScreens.organize.insertAt")}</span>
           <Select
             value={insertValue}
             onChange={(e) => setInsertAt(e.target.value)}
-            aria-label="Insertion position"
+            aria-label={t("toolScreens.organize.insertionPosition")}
             className="h-8 w-56 px-2 text-xs"
           >
             {insertOptions.map((option) => (
@@ -224,18 +231,18 @@ export function OrganizeScreen() {
             onClick={() =>
               void app.applyBytesOp(
                 (b) => insertBlankPage(b, insertIndex),
-                `Inserted blank page ${insertPositionText}`,
+                t("toolScreens.organize.insertedBlank", { position: insertPositionText }),
               )
             }
           >
-            <FilePlus2 className="h-4 w-4" /> Blank page
+            <FilePlus2 className="h-4 w-4" /> {t("toolScreens.organize.blankPage")}
           </Button>
           <Button
             variant="outline"
             className="h-8 gap-2"
             onClick={() => insertRef.current?.click()}
           >
-            <Import className="h-4 w-4" /> Pages from PDF...
+            <Import className="h-4 w-4" /> {t("toolScreens.organize.pagesFromPdf")}
           </Button>
           <input
             ref={insertRef}
@@ -249,7 +256,10 @@ export function OrganizeScreen() {
               const other = new Uint8Array(await f.arrayBuffer());
               void app.applyBytesOp(
                 (b) => insertPdfPages(b, other, insertIndex),
-                `Inserted pages from ${f.name} ${insertPositionText}`,
+                t("toolScreens.organize.insertedPages", {
+                  name: f.name,
+                  position: insertPositionText,
+                }),
               );
             }}
           />
@@ -274,7 +284,7 @@ export function OrganizeScreen() {
               if (dragFrom !== null && dragFrom !== i) {
                 void app.applyBytesOp(
                   (b) => movePage(b, dragFrom, i),
-                  `Moved page ${dragFrom + 1} to position ${i + 1}`,
+                  t("toolScreens.organize.movedTo", { from: dragFrom + 1, to: i + 1 }),
                 );
               }
               setDragFrom(null);
@@ -288,66 +298,81 @@ export function OrganizeScreen() {
             <Thumbnail pdf={app.pdf!} pageIndex={i} width={160} />
             <div className="flex items-center justify-center gap-0.5">
               <IconBtn
-                title="Move left"
+                title={t("toolScreens.organize.moveLeft")}
                 disabled={i === 0}
                 onClick={() =>
-                  void app.applyBytesOp((b) => movePage(b, i, i - 1), `Moved page ${i + 1}`)
+                  void app.applyBytesOp(
+                    (b) => movePage(b, i, i - 1),
+                    t("toolScreens.organize.moved", { page: i + 1 }),
+                  )
                 }
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
               </IconBtn>
               <IconBtn
-                title="Rotate left"
+                title={t("toolScreens.common.rotateLeft")}
                 onClick={() =>
-                  void app.applyBytesOp((b) => rotatePage(b, i, -90), `Rotated page ${i + 1}`)
+                  void app.applyBytesOp(
+                    (b) => rotatePage(b, i, -90),
+                    t("toolScreens.organize.rotated", { page: i + 1 }),
+                  )
                 }
               >
                 <RotateCcw className="h-3.5 w-3.5" />
               </IconBtn>
               <IconBtn
-                title="Rotate right"
+                title={t("toolScreens.common.rotateRight")}
                 onClick={() =>
-                  void app.applyBytesOp((b) => rotatePage(b, i, 90), `Rotated page ${i + 1}`)
+                  void app.applyBytesOp(
+                    (b) => rotatePage(b, i, 90),
+                    t("toolScreens.organize.rotated", { page: i + 1 }),
+                  )
                 }
               >
                 <RotateCw className="h-3.5 w-3.5" />
               </IconBtn>
               <IconBtn
-                title={`Insert blank page after page ${i + 1}`}
+                title={t("toolScreens.organize.insertBlankAfter", { page: i + 1 })}
                 onClick={() =>
                   void app.applyBytesOp(
                     (b) => insertBlankPage(b, i + 1),
-                    `Inserted blank page after page ${i + 1}`,
+                    t("toolScreens.organize.insertedBlankAfter", { page: i + 1 }),
                   )
                 }
               >
                 <FilePlus2 className="h-3.5 w-3.5" />
               </IconBtn>
               <IconBtn
-                title="Duplicate page"
+                title={t("toolScreens.organize.duplicatePage")}
                 onClick={() =>
                   void app.applyBytesOp(
                     (b) => duplicatePage(b, i),
-                    `Duplicated page ${i + 1}`,
+                    t("toolScreens.organize.duplicated", { page: i + 1 }),
                   )
                 }
               >
                 <Copy className="h-3.5 w-3.5" />
               </IconBtn>
               <IconBtn
-                title="Delete page"
+                title={t("toolScreens.organize.deletePage")}
                 disabled={app.numPages <= 1}
                 onClick={() =>
-                  void app.applyBytesOp((b) => deletePages(b, [i]), `Deleted page ${i + 1}`)
+                  void app.applyBytesOp(
+                    (b) => deletePages(b, [i]),
+                    t("toolScreens.organize.deleted", { page: i + 1 }),
+                  )
                 }
               >
                 <Trash2 className="h-3.5 w-3.5 text-destructive" />
               </IconBtn>
               <IconBtn
-                title="Move right"
+                title={t("toolScreens.organize.moveRight")}
                 disabled={i === app.numPages - 1}
                 onClick={() =>
-                  void app.applyBytesOp((b) => movePage(b, i, i + 1), `Moved page ${i + 1}`)
+                  void app.applyBytesOp(
+                    (b) => movePage(b, i, i + 1),
+                    t("toolScreens.organize.moved", { page: i + 1 }),
+                  )
                 }
               >
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -358,7 +383,7 @@ export function OrganizeScreen() {
       </div>
       <div className="flex items-center gap-2 pt-5">
         <Button onClick={() => void app.downloadCurrent()} className="gap-2">
-          <Download className="h-4 w-4" /> Save PDF
+          <Download className="h-4 w-4" /> {t("toolScreens.common.savePdf")}
         </Button>
       </div>
     </ToolShell>
@@ -410,6 +435,7 @@ const nextMergeFileId = () => `merge-file-${++mergeFileSequence}`;
 
 export function MergeScreen() {
   const app = useApp();
+  const { t } = useTranslation();
   const [files, setFiles] = useState<MergeFile[]>([]);
   const [pendingDeleteIds, setPendingDeleteIds] = useState<Set<string> | null>(null);
   const [busy, setBusy] = useState(false);
@@ -462,7 +488,10 @@ export function MergeScreen() {
       } catch (err) {
         skipped++;
         toast.error(
-          `Couldn't add ${f.name}: ${err instanceof Error ? err.message : "unreadable file"}`,
+          t("toolScreens.merge.couldNotAdd", {
+            name: f.name,
+            reason: err instanceof Error ? err.message : t("toolScreens.merge.unreadableFile"),
+          }),
         );
       }
     }
@@ -475,8 +504,8 @@ export function MergeScreen() {
     if (skipped) {
       toast.error(
         skipped === list.length
-          ? "Merge accepts PDF, PNG, and JPEG files"
-          : `Skipped ${skipped} unsupported file${skipped === 1 ? "" : "s"}`,
+          ? t("toolScreens.merge.acceptedTypes")
+          : t("toolScreens.merge.skippedUnsupported", { count: skipped }),
       );
     }
   };
@@ -608,27 +637,36 @@ export function MergeScreen() {
 
   const doMerge = async (openAfter: boolean) => {
     if (files.length < 1 || (files.length < 2 && files[0].kind === "pdf")) {
-      toast.error("Add at least two PDFs, or one or more images");
+      toast.error(t("toolScreens.merge.needMoreFiles"));
       return;
     }
     setBusy(true);
-    setProgress("Preparing merge…");
+    setProgress(t("toolScreens.merge.preparing"));
     try {
       const merged = await mergeMixed(files, (next) => {
         setProgress(
-          `File ${next.inputIndex + 1}/${next.inputCount} · page ${next.completedPages}/${next.totalPages}`,
+          t("toolScreens.merge.progress", {
+            file: next.inputIndex + 1,
+            files: next.inputCount,
+            page: next.completedPages,
+            pages: next.totalPages,
+          }),
         );
       });
-      setProgress("Saving merged PDF…");
+      setProgress(t("toolScreens.merge.saving"));
       if (openAfter) {
         await app.openBytes(merged, "merged.pdf");
-        toast.success("Merged document opened");
+        toast.success(t("toolScreens.merge.opened"));
       } else {
         downloadBytes(merged, "merged.pdf");
-        toast.success("Merged PDF downloaded");
+        toast.success(t("toolScreens.merge.downloaded"));
       }
     } catch (err) {
-      toast.error(`Merge failed: ${err instanceof Error ? err.message : "error"}`);
+      toast.error(
+        t("toolScreens.merge.failed", {
+          reason: err instanceof Error ? err.message : t("toolScreens.common.unknownError"),
+        }),
+      );
     } finally {
       setBusy(false);
       setProgress("");
@@ -637,11 +675,11 @@ export function MergeScreen() {
 
   return (
     <ToolShell
-      title="Merge PDFs"
+      title={t("tools.merge.title")}
       width="full"
       showIntro={false}
       onFilesDropped={addFiles}
-      description="Combine PDFs — and PNG/JPG images, each becoming a page — into a single document, in the order listed."
+      description={t("toolScreens.merge.description")}
       headerActions={
         files.length ? (
           <>
@@ -651,29 +689,31 @@ export function MergeScreen() {
               className="h-7"
               onClick={toggleSelectAll}
             >
-              {allFilesSelected ? "Clear selection" : "Select all"}
+              {allFilesSelected
+                ? t("toolScreens.common.clearSelection")
+                : t("toolScreens.common.selectAll")}
             </Button>
             {selectedFileIds.size > 0 && (
               <>
                 <span className="px-1 text-[11px] tabular-nums text-muted-foreground">
-                  {selectedFileIds.size} selected
+                  {t("toolScreens.common.selectedCount", { count: selectedFileIds.size })}
                 </span>
-                <Tip label="Rotate selected files">
+                <Tip label={t("toolScreens.merge.rotateSelected")}>
                   <Button
                     variant="ghost"
                     size="icon"
-                    aria-label="Rotate selected files"
+                    aria-label={t("toolScreens.merge.rotateSelected")}
                     className="h-7 w-7"
                     onClick={rotateSelected}
                   >
                     <RotateCw className="h-3.5 w-3.5" />
                   </Button>
                 </Tip>
-                <Tip label="Delete selected files">
+                <Tip label={t("toolScreens.merge.deleteSelected")}>
                   <Button
                     variant="ghost"
                     size="icon"
-                    aria-label="Delete selected files"
+                    aria-label={t("toolScreens.merge.deleteSelected")}
                     className="h-7 w-7 text-muted-foreground hover:text-destructive"
                     onClick={requestRemoveSelected}
                   >
@@ -694,7 +734,7 @@ export function MergeScreen() {
               className="h-7"
               onClick={() => void doMerge(true)}
             >
-              Merge & open here
+              {t("toolScreens.merge.mergeAndOpen")}
             </Button>
             <Button
               size="sm"
@@ -702,7 +742,7 @@ export function MergeScreen() {
               className="h-7 gap-1.5"
               onClick={() => void doMerge(false)}
             >
-              <Download className="h-3.5 w-3.5" /> Merge & download
+              <Download className="h-3.5 w-3.5" /> {t("toolScreens.merge.mergeAndDownload")}
             </Button>
           </>
         ) : undefined
@@ -717,8 +757,8 @@ export function MergeScreen() {
           getFileType={(file) =>
             file.kind === "pdf" ? "pdf" : file.kind === "image/png" ? "png" : "jpeg"
           }
-          emptyText="No merge files yet. Add or drop PDFs and images to begin."
-          addLabel="Add merge files"
+          emptyText={t("toolScreens.merge.sidebarEmpty")}
+          addLabel={t("toolScreens.merge.addFiles")}
           onAdd={() => inputRef.current?.click()}
           onReorder={reorder}
           onDuplicate={duplicate}
@@ -735,10 +775,10 @@ export function MergeScreen() {
         getName={(file) => file.name}
         getMeta={getMergeMeta}
         renderPreview={renderMergePreview}
-        emptyTitle="Drop PDFs or images here"
-        emptyDescription="Add multiple PDF, PNG, or JPEG files. They will be merged in the order shown."
-        emptyActionLabel="Choose files"
-        addMoreLabel="Add more PDFs or images"
+        emptyTitle={t("toolScreens.merge.emptyTitle")}
+        emptyDescription={t("toolScreens.merge.emptyDescription")}
+        emptyActionLabel={t("toolScreens.merge.chooseFiles")}
+        addMoreLabel={t("toolScreens.merge.addMore")}
         onEmptyAction={() => inputRef.current?.click()}
         onReorder={reorder}
         onDuplicate={duplicate}
@@ -770,23 +810,28 @@ export function MergeScreen() {
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>
-              {pendingDeleteFiles.length === 1
-                ? "Remove this file?"
-                : `Remove ${pendingDeleteFiles.length} files?`}
+              {t("toolScreens.merge.removeTitle", { count: pendingDeleteFiles.length })}
             </AlertDialogTitle>
             <AlertDialogDescription>
               {pendingDeleteFiles.length === 1
-                ? `“${pendingDeleteFiles[0]?.name ?? "This file"}” will be removed from the merge queue.`
-                : `The selected ${pendingDeleteFiles.length} files will be removed from the merge queue.`}
-              {" "}Your original files will not be deleted.
+                ? t("toolScreens.merge.removeOneDescription", {
+                    name: pendingDeleteFiles[0]?.name ?? t("toolScreens.merge.thisFile"),
+                  })
+                : t("toolScreens.merge.removeManyDescription", {
+                    count: pendingDeleteFiles.length,
+                  })}
+              {" "}
+              {t("toolScreens.merge.originalsKept")}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <Button variant="outline" onClick={() => setPendingDeleteIds(null)}>
-              Cancel
+              {t("dialogs.cancel")}
             </Button>
             <Button variant="destructive" onClick={confirmRemove}>
-              {pendingDeleteFiles.length === 1 ? "Remove file" : "Remove files"}
+              {pendingDeleteFiles.length === 1
+                ? t("toolScreens.merge.removeFile")
+                : t("toolScreens.merge.removeFiles")}
             </Button>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -799,6 +844,7 @@ export function MergeScreen() {
 
 export function SplitScreen() {
   const app = useApp();
+  const { t } = useTranslation();
   const [source, setSource] = useState<{
     name: string;
     bytes: Uint8Array;
@@ -829,7 +875,7 @@ export function SplitScreen() {
 
   const loadSource = async (file: File) => {
     if (!isPdfFile(file)) {
-      toast.error("Split & extract accepts PDF files");
+      toast.error(t("toolScreens.split.pdfOnly"));
       return;
     }
     setBusy(true);
@@ -838,9 +884,13 @@ export function SplitScreen() {
       const pdf = await loadPdf(bytes);
       setSource({ name: file.name, bytes, pdf });
       clearPageSelection();
-      toast.success(`${file.name} ready to split`);
+      toast.success(t("toolScreens.split.ready", { name: file.name }));
     } catch (err) {
-      toast.error(`Couldn't open that PDF: ${err instanceof Error ? err.message : "error"}`);
+      toast.error(
+        t("toolScreens.split.couldNotOpen", {
+          reason: err instanceof Error ? err.message : t("toolScreens.common.unknownError"),
+        }),
+      );
     } finally {
       setBusy(false);
       setProgress("");
@@ -850,11 +900,11 @@ export function SplitScreen() {
   const addFiles = async (files: File[]) => {
     const pdfs = files.filter(isPdfFile);
     if (!pdfs.length) {
-      toast.error("Split & extract accepts PDF files");
+      toast.error(t("toolScreens.split.pdfOnly"));
       return;
     }
     if (pdfs.length > 1) {
-      toast.info("Split & extract uses one PDF at a time; using the first file");
+      toast.info(t("toolScreens.split.firstFileOnly"));
     }
     await loadSource(pdfs[0]);
   };
@@ -863,21 +913,27 @@ export function SplitScreen() {
     if (!source || !selectedPages.size) return;
     const indexes = [...selectedPages].sort((a, b) => a - b);
     setBusy(true);
-    setProgress(`Extracting 0/${indexes.length}`);
+    setProgress(t("toolScreens.split.extracting", { done: 0, total: indexes.length }));
     try {
       const out = await extractPages(source.bytes, indexes, (next) => {
-        setProgress(`Extracting ${next.completed}/${next.total}`);
+        setProgress(
+          t("toolScreens.split.extracting", { done: next.completed, total: next.total }),
+        );
       });
-      setProgress("Saving extracted PDF…");
+      setProgress(t("toolScreens.split.savingExtract"));
       if (openAfter) {
         await app.openBytes(out, `${name}-extract.pdf`);
-        toast.success("Extracted pages opened");
+        toast.success(t("toolScreens.split.extractedOpened"));
       } else {
         downloadBytes(out, `${name}-pages.pdf`);
-        toast.success(`Extracted ${indexes.length} page(s)`);
+        toast.success(t("toolScreens.split.extracted", { count: indexes.length }));
       }
     } catch (err) {
-      toast.error(`Extract failed: ${err instanceof Error ? err.message : "error"}`);
+      toast.error(
+        t("toolScreens.split.extractFailed", {
+          reason: err instanceof Error ? err.message : t("toolScreens.common.unknownError"),
+        }),
+      );
     } finally {
       setBusy(false);
       setProgress("");
@@ -887,7 +943,7 @@ export function SplitScreen() {
   const splitAll = async () => {
     if (!source) return;
     setBusy(true);
-    setProgress(`Splitting 0/${pageCount}`);
+    setProgress(t("toolScreens.split.splitting", { done: 0, total: pageCount }));
     try {
       await downloadGeneratedZip(
         `${name}-pages.zip`,
@@ -897,17 +953,24 @@ export function SplitScreen() {
             (pageBytes, pageIndex) => addFile(`${name}-p${pageIndex + 1}.pdf`, pageBytes),
             (next) => {
               if (next.completed === next.total || next.completed % 8 === 0) {
-                setProgress(`Splitting ${next.completed}/${next.total}`);
+                setProgress(
+                  t("toolScreens.split.splitting", { done: next.completed, total: next.total }),
+                );
               }
             },
           );
-          setProgress("Creating ZIP…");
+          setProgress(t("toolScreens.split.creatingZip"));
         },
-        (percent) => setProgress(`Creating ZIP ${Math.round(percent)}%`),
+        (percent) =>
+          setProgress(t("toolScreens.split.creatingZipPercent", { percent: Math.round(percent) })),
       );
-      toast.success(`Split into ${pageCount} files (zip)`);
+      toast.success(t("toolScreens.split.splitDone", { count: pageCount }));
     } catch (err) {
-      toast.error(`Split failed: ${err instanceof Error ? err.message : "error"}`);
+      toast.error(
+        t("toolScreens.split.splitFailed", {
+          reason: err instanceof Error ? err.message : t("toolScreens.common.unknownError"),
+        }),
+      );
     } finally {
       setBusy(false);
       setProgress("");
@@ -916,11 +979,11 @@ export function SplitScreen() {
 
   return (
     <ToolShell
-      title="Split & extract"
+      title={t("tools.split.title")}
       width="full"
       showIntro={false}
       onFilesDropped={addFiles}
-      description="Choose a PDF, select pages visually, or split every page into its own PDF."
+      description={t("toolScreens.split.description")}
       headerActions={
         source ? (
           <>
@@ -930,15 +993,15 @@ export function SplitScreen() {
               className="h-7"
               onClick={() => inputRef.current?.click()}
             >
-              Change PDF
+              {t("toolScreens.split.changePdf")}
             </Button>
             <Button variant="ghost" size="sm" className="h-7" onClick={toggleSelectAll}>
-              {allSelected ? "Clear selection" : "Select all"}
+              {allSelected ? t("toolScreens.common.clearSelection") : t("toolScreens.common.selectAll")}
             </Button>
             {selectedPages.size > 0 && (
               <>
                 <span className="px-1 text-[11px] tabular-nums text-muted-foreground">
-                  {selectedPages.size} selected
+                  {t("toolScreens.common.selectedCount", { count: selectedPages.size })}
                 </span>
                 <Button
                   variant="ghost"
@@ -947,7 +1010,7 @@ export function SplitScreen() {
                   className="h-7"
                   onClick={() => void extract(true)}
                 >
-                  Open selected
+                  {t("toolScreens.split.openSelected")}
                 </Button>
                 <Button
                   variant="outline"
@@ -956,7 +1019,7 @@ export function SplitScreen() {
                   className="h-7 gap-1.5"
                   onClick={() => void extract(false)}
                 >
-                  <Download className="h-3.5 w-3.5" /> Extract selected
+                  <Download className="h-3.5 w-3.5" /> {t("toolScreens.split.extractSelected")}
                 </Button>
               </>
             )}
@@ -971,7 +1034,7 @@ export function SplitScreen() {
               className="h-7 gap-1.5"
               onClick={() => void splitAll()}
             >
-              <Download className="h-3.5 w-3.5" /> Split all
+              <Download className="h-3.5 w-3.5" /> {t("toolScreens.split.splitAll")}
             </Button>
           </>
         ) : undefined
@@ -982,7 +1045,7 @@ export function SplitScreen() {
           <div className="mb-3 flex items-center gap-2 text-xs text-muted-foreground">
             <span className="truncate font-medium text-foreground">{source.name}</span>
             <span>·</span>
-            <span>{pageCount} pages</span>
+            <span>{t("toolScreens.split.pageCount", { count: pageCount })}</span>
           </div>
           <PdfPageSelectionGrid
             pdf={source.pdf}
@@ -998,19 +1061,21 @@ export function SplitScreen() {
         <button
           type="button"
           data-testid="split-empty"
-          aria-label="Choose a PDF to split"
+          aria-label={t("toolScreens.split.chooseToSplit")}
           onClick={() => inputRef.current?.click()}
           className="group mx-auto flex min-h-80 w-full max-w-3xl flex-col items-center justify-center rounded-2xl border-2 border-dashed border-border bg-muted/20 px-6 py-12 text-center transition-all hover:border-primary/45 hover:bg-primary/[0.035] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:min-h-96"
         >
           <span className="flex h-12 w-12 items-center justify-center rounded-2xl border bg-background text-muted-foreground shadow-sm transition-colors group-hover:text-primary">
             <Import className="h-5 w-5" />
           </span>
-          <span className="pt-4 text-sm font-semibold text-foreground">Drop a PDF here</span>
+          <span className="pt-4 text-sm font-semibold text-foreground">
+            {t("toolScreens.split.dropHere")}
+          </span>
           <span className="max-w-md pt-1 text-xs leading-relaxed text-muted-foreground">
-            Select pages visually to extract them, or split every page into a separate PDF.
+            {t("toolScreens.split.emptyDescription")}
           </span>
           <span className="mt-4 rounded-lg border bg-background px-3 py-1.5 text-xs font-medium text-foreground shadow-sm transition-colors group-hover:border-primary/30">
-            Choose PDF
+            {t("toolScreens.split.choosePdf")}
           </span>
         </button>
       )}
@@ -1036,6 +1101,7 @@ const JPEG_EXPORT_QUALITY = 0.92;
 
 export function ExportScreen() {
   const app = useApp();
+  const { t } = useTranslation();
   const [previewPage, setPreviewPage] = useState(0);
   const [busy, setBusy] = useState<null | "text" | "html" | "docx" | "png" | "jpg">(null);
 
@@ -1046,7 +1112,7 @@ export function ExportScreen() {
 
   if (!pdf || !app.docBytes || !page) {
     return (
-      <ToolShell title="Export" description="Export the document as text, HTML or page images.">
+      <ToolShell title={t("tools.export.title")} description={t("toolScreens.export.descriptionEmpty")}>
         <NeedsDocument />
       </ToolShell>
     );
@@ -1061,13 +1127,17 @@ export function ExportScreen() {
       const { downloadText } = await import("../../lib/utils");
       const text = await toPlainText(bytes, numPages);
       if (!text.trim()) {
-        toast.error("No extractable text — this may be a scanned PDF. Try Tools → Make searchable (OCR) first.");
+        toast.error(t("toolScreens.export.noText"));
         return;
       }
       downloadText(text, `${name}.txt`, "text/plain");
-      toast.success("Exported text");
+      toast.success(t("toolScreens.export.exportedText"));
     } catch (err) {
-      toast.error(`Export failed: ${err instanceof Error ? err.message : "error"}`);
+      toast.error(
+        t("toolScreens.export.failed", {
+          reason: err instanceof Error ? err.message : t("toolScreens.common.unknownError"),
+        }),
+      );
     } finally {
       setBusy(null);
     }
@@ -1080,9 +1150,13 @@ export function ExportScreen() {
       const { downloadText } = await import("../../lib/utils");
       const html = await toHtml(bytes, numPages, name);
       downloadText(html, `${name}.html`, "text/html");
-      toast.success("Exported HTML");
+      toast.success(t("toolScreens.export.exportedHtml"));
     } catch (err) {
-      toast.error(`Export failed: ${err instanceof Error ? err.message : "error"}`);
+      toast.error(
+        t("toolScreens.export.failed", {
+          reason: err instanceof Error ? err.message : t("toolScreens.common.unknownError"),
+        }),
+      );
     } finally {
       setBusy(null);
     }
@@ -1095,9 +1169,13 @@ export function ExportScreen() {
       const { downloadBlob } = await import("../../lib/utils");
       const blob = await toDocx(bytes, numPages);
       downloadBlob(blob, `${name}.docx`);
-      toast.success("Exported Word document");
+      toast.success(t("toolScreens.export.exportedWord"));
     } catch (err) {
-      toast.error(`Export failed: ${err instanceof Error ? err.message : "error"}`);
+      toast.error(
+        t("toolScreens.export.failed", {
+          reason: err instanceof Error ? err.message : t("toolScreens.common.unknownError"),
+        }),
+      );
     } finally {
       setBusy(null);
     }
@@ -1123,9 +1201,13 @@ export function ExportScreen() {
       // A one-page document downloads as the image itself, not a one-file zip.
       if (images.length === 1) downloadBlob(images[0].data, `${name}.${format}`);
       else await downloadZip(images, `${name}-${format === "png" ? "images" : "jpg"}.zip`);
-      toast.success(`Exported ${numPages} page image(s)`);
+      toast.success(t("toolScreens.export.exportedImages", { count: numPages }));
     } catch (err) {
-      toast.error(`Export failed: ${err instanceof Error ? err.message : "error"}`);
+      toast.error(
+        t("toolScreens.export.failed", {
+          reason: err instanceof Error ? err.message : t("toolScreens.common.unknownError"),
+        }),
+      );
     } finally {
       setBusy(null);
     }
@@ -1148,15 +1230,15 @@ export function ExportScreen() {
         className="w-full gap-2"
         onClick={onClick}
       >
-        {icon} {disabled ? "Working…" : label}
+        {icon} {disabled ? t("toolScreens.common.working") : label}
       </Button>
     </div>
   );
 
   return (
     <ToolShell
-      title="Export"
-      description="Convert the document to plain text, HTML, a Word document, or PNG / JPG page images."
+      title={t("tools.export.title")}
+      description={t("toolScreens.export.description")}
     >
       <div className="flex flex-wrap gap-6" data-testid="export-workspace">
         <PdfPagePreviewCard
@@ -1172,42 +1254,42 @@ export function ExportScreen() {
 
         <div className="flex min-w-56 flex-1 flex-col gap-3" data-testid="export-controls">
           {card(
-            "Plain text (.txt)",
-            "Extracts text in reading order, with document pages separated in the output.",
+            t("toolScreens.export.text.title"),
+            t("toolScreens.export.text.description"),
             <FileText className="h-4 w-4" />,
-            "Export text",
+            t("toolScreens.export.text.action"),
             () => void exportText(),
             busy === "text",
           )}
           {card(
-            "HTML (.html)",
-            "Creates a styled web page with approximate headings, paragraphs, and spacing.",
+            t("toolScreens.export.html.title"),
+            t("toolScreens.export.html.description"),
             <FileCode2 className="h-4 w-4" />,
-            "Export HTML",
+            t("toolScreens.export.html.action"),
             () => void exportHtml(),
             busy === "html",
           )}
           {card(
-            "Word (.docx)",
-            "Creates an editable Word document with detected headings and page breaks.",
+            t("toolScreens.export.docx.title"),
+            t("toolScreens.export.docx.description"),
             <FileType2 className="h-4 w-4" />,
-            "Export Word",
+            t("toolScreens.export.docx.action"),
             () => void exportDocx(),
             busy === "docx",
           )}
           {card(
-            "Page images (.png, zip)",
-            "Renders every page as a high-resolution PNG and downloads them together as a zip.",
+            t("toolScreens.export.png.title"),
+            t("toolScreens.export.png.description"),
             <FileImage className="h-4 w-4" />,
-            "Export PNGs (zip)",
+            t("toolScreens.export.png.action"),
             () => void exportImages("png"),
             busy === "png",
           )}
           {card(
-            "JPG images (.jpg, zip)",
-            "Renders every page as a high-resolution JPG — smaller files, best for sharing and photos.",
+            t("toolScreens.export.jpg.title"),
+            t("toolScreens.export.jpg.description"),
             <FileImage className="h-4 w-4" />,
-            "Export JPGs (zip)",
+            t("toolScreens.export.jpg.action"),
             () => void exportImages("jpg"),
             busy === "jpg",
           )}
@@ -1221,6 +1303,7 @@ export function ExportScreen() {
 
 export function WatermarkScreen() {
   const app = useApp();
+  const { t } = useTranslation();
   const [previewPage, setPreviewPage] = useState(0);
   const [text, setText] = useState("CONFIDENTIAL");
   const [opacity, setOpacity] = useState(0.15);
@@ -1237,7 +1320,10 @@ export function WatermarkScreen() {
 
   if (!pdf || !page) {
     return (
-      <ToolShell title="Watermark & page numbers" description="Stamp every page with a watermark or add page numbers.">
+      <ToolShell
+        title={t("toolScreens.watermark.title")}
+        description={t("toolScreens.watermark.descriptionEmpty")}
+      >
         <NeedsDocument />
       </ToolShell>
     );
@@ -1245,8 +1331,8 @@ export function WatermarkScreen() {
 
   return (
     <ToolShell
-      title="Watermark & page numbers"
-      description="Preview your watermark and page numbers, then apply them to the open document."
+      title={t("toolScreens.watermark.title")}
+      description={t("toolScreens.watermark.description")}
     >
       <div className="flex flex-wrap gap-6" data-testid="watermark-workspace">
         <PdfPagePreviewCard
@@ -1285,20 +1371,20 @@ export function WatermarkScreen() {
 
         <div className="flex min-w-56 flex-1 flex-col gap-3" data-testid="watermark-controls">
           <div className="rounded-xl border bg-card p-4 text-sm shadow-shell">
-            <p className="font-medium">Text watermark</p>
+            <p className="font-medium">{t("toolScreens.watermark.textWatermark")}</p>
             <div className="mt-3 flex flex-col gap-4">
               <label className="flex flex-col gap-1.5 text-xs text-muted-foreground">
-                Text
+                {t("toolScreens.watermark.text")}
                 <Input
                   value={text}
                   onChange={(e) => setText(e.target.value)}
-                  placeholder="Watermark text"
+                  placeholder={t("toolScreens.watermark.textPlaceholder")}
                   className="text-foreground"
                 />
               </label>
               <label className="flex flex-col gap-1.5 text-xs text-muted-foreground">
                 <span className="flex items-center justify-between">
-                  Opacity
+                  {t("toolScreens.watermark.opacity")}
                   <span className="tabular-nums text-foreground">{Math.round(opacity * 100)}%</span>
                 </span>
                 <Slider
@@ -1307,12 +1393,12 @@ export function WatermarkScreen() {
                   min={0.05}
                   max={0.6}
                   step={0.05}
-                  aria-label="Opacity"
+                  aria-label={t("toolScreens.watermark.opacity")}
                 />
               </label>
               <label className="flex flex-col gap-1.5 text-xs text-muted-foreground">
                 <span className="flex items-center justify-between">
-                  Size
+                  {t("toolScreens.common.size")}
                   <span className="tabular-nums text-foreground">{size} pt</span>
                 </span>
                 <Slider
@@ -1321,21 +1407,25 @@ export function WatermarkScreen() {
                   min={24}
                   max={120}
                   step={4}
-                  aria-label="Watermark size"
+                  aria-label={t("toolScreens.watermark.sizeLabel")}
                 />
               </label>
               <div className="flex items-center justify-between gap-3 text-xs text-muted-foreground">
                 <label className="flex items-center gap-2">
-                  Color
-                  <ColorSwatch value={color} onChange={setColor} title="Watermark color" />
+                  {t("toolScreens.common.color")}
+                  <ColorSwatch
+                    value={color}
+                    onChange={setColor}
+                    title={t("toolScreens.watermark.colorLabel")}
+                  />
                 </label>
                 <label className="flex cursor-pointer items-center gap-2 text-foreground">
                   <Checkbox
-                    aria-label="Diagonal watermark"
+                    aria-label={t("toolScreens.watermark.diagonalLabel")}
                     checked={diagonal}
                     onCheckedChange={(v: boolean) => setDiagonal(v)}
                   />
-                  Diagonal
+                  {t("toolScreens.watermark.diagonal")}
                 </label>
               </div>
               <Button
@@ -1343,11 +1433,11 @@ export function WatermarkScreen() {
                 onClick={() =>
                   void app.applyBytesOp(
                     (b) => addWatermark(b, text.trim(), { opacity, fontSize: size, color, diagonal }),
-                    "Watermark added",
+                    t("toolScreens.watermark.added"),
                   )
                 }
               >
-                Apply watermark
+                {t("toolScreens.watermark.apply")}
               </Button>
             </div>
           </div>
@@ -1360,13 +1450,13 @@ export function WatermarkScreen() {
             onApply={() =>
               void app.applyBytesOp(
                 (b) => addPageNumbers(b, { fontSize: numSize, position: numPos }),
-                "Page numbers added",
+                t("toolScreens.pageNumbers.added"),
               )
             }
           />
 
           <Button variant="outline" className="gap-2" onClick={() => void app.downloadCurrent()}>
-            <Download className="h-4 w-4" /> Save PDF
+            <Download className="h-4 w-4" /> {t("toolScreens.common.savePdf")}
           </Button>
         </div>
       </div>
@@ -1425,16 +1515,17 @@ function PageNumbersCard({
   onApply: () => void;
   primary?: boolean;
 }) {
+  const { t } = useTranslation();
   return (
     <div className="rounded-xl border bg-card p-4 text-sm shadow-shell">
-      <p className="font-medium">Page numbers</p>
+      <p className="font-medium">{t("tools.pagenumbers.title")}</p>
       <div className="mt-3 flex flex-col gap-3">
         <label className="flex flex-col gap-1.5 text-xs text-muted-foreground">
-          Size
+          {t("toolScreens.common.size")}
           <Select
             value={fontSize}
             onChange={(e) => onFontSizeChange(Number(e.target.value))}
-            aria-label="Page number size"
+            aria-label={t("toolScreens.pageNumbers.sizeLabel")}
             className="w-full text-xs text-foreground"
           >
             {[8, 9, 10, 11, 12, 14].map((s) => (
@@ -1445,19 +1536,19 @@ function PageNumbersCard({
           </Select>
         </label>
         <label className="flex flex-col gap-1.5 text-xs text-muted-foreground">
-          Position
+          {t("toolScreens.pageNumbers.position")}
           <Select
             value={position}
             onChange={(e) => onPositionChange(e.target.value as PageNumberPosition)}
-            aria-label="Page number position"
+            aria-label={t("toolScreens.pageNumbers.positionLabel")}
             className="w-full text-xs text-foreground"
           >
-            <option value="bottom-center">Bottom center</option>
-            <option value="bottom-right">Bottom right</option>
+            <option value="bottom-center">{t("toolScreens.pageNumbers.bottomCenter")}</option>
+            <option value="bottom-right">{t("toolScreens.pageNumbers.bottomRight")}</option>
           </Select>
         </label>
         <Button variant={primary ? "default" : "outline"} onClick={onApply}>
-          Add page numbers
+          {t("toolScreens.pageNumbers.add")}
         </Button>
       </div>
     </div>
@@ -1466,6 +1557,7 @@ function PageNumbersCard({
 
 export function PageNumbersScreen() {
   const app = useApp();
+  const { t } = useTranslation();
   const [previewPage, setPreviewPage] = useState(0);
   const [fontSize, setFontSize] = useState(10);
   const [position, setPosition] = useState<PageNumberPosition>("bottom-center");
@@ -1477,7 +1569,10 @@ export function PageNumbersScreen() {
 
   if (!pdf || !page) {
     return (
-      <ToolShell title="Page numbers" description="Number every page of the document.">
+      <ToolShell
+        title={t("tools.pagenumbers.title")}
+        description={t("toolScreens.pageNumbers.descriptionEmpty")}
+      >
         <NeedsDocument />
       </ToolShell>
     );
@@ -1485,8 +1580,8 @@ export function PageNumbersScreen() {
 
   return (
     <ToolShell
-      title="Page numbers"
-      description="Preview the numbering, then add it to every page of the open document."
+      title={t("tools.pagenumbers.title")}
+      description={t("toolScreens.pageNumbers.description")}
     >
       <div className="flex flex-wrap gap-6" data-testid="pagenumbers-workspace">
         <PdfPagePreviewCard
@@ -1518,23 +1613,27 @@ export function PageNumbersScreen() {
             onApply={() =>
               void app.applyBytesOp(
                 (b) => addPageNumbers(b, { fontSize, position }),
-                "Page numbers added",
+                t("toolScreens.pageNumbers.added"),
               )
             }
           />
           <p className="px-1 text-xs leading-relaxed text-muted-foreground">
-            Need a custom format, a date, or Bates numbers?{" "}
-            <button
-              type="button"
-              className="font-medium text-foreground underline-offset-2 hover:underline"
-              onClick={() => app.setScreen("headerfooter")}
-            >
-              Use Headers &amp; footers
-            </button>
-            .
+            <Trans
+              i18nKey="toolScreens.pageNumbers.customFormatHint"
+              t={t}
+              components={{
+                link: (
+                  <button
+                    type="button"
+                    className="font-medium text-foreground underline-offset-2 hover:underline"
+                    onClick={() => app.setScreen("headerfooter")}
+                  />
+                ),
+              }}
+            />
           </p>
           <Button variant="outline" className="gap-2" onClick={() => void app.downloadCurrent()}>
-            <Download className="h-4 w-4" /> Save PDF
+            <Download className="h-4 w-4" /> {t("toolScreens.common.savePdf")}
           </Button>
         </div>
       </div>
@@ -1546,13 +1645,17 @@ export function PageNumbersScreen() {
 
 export function RotateScreen() {
   const app = useApp();
+  const { t } = useTranslation();
   const pageCount = app.pdf ? app.numPages : 0;
   const pageKeys = Array.from({ length: pageCount }, (_, i) => i);
   const selection = useMultiSelection(pageKeys);
 
   if (!app.pdf || !app.docBytes) {
     return (
-      <ToolShell title="Rotate pages" description="Turn pages left, right, or upside down.">
+      <ToolShell
+        title={t("tools.rotate.title")}
+        description={t("toolScreens.rotate.descriptionEmpty")}
+      >
         <NeedsDocument />
       </ToolShell>
     );
@@ -1563,37 +1666,42 @@ export function RotateScreen() {
   const selected = [...selection.selectedKeys].filter((i) => i < pageCount);
   const targets = selected.length ? selected : pageKeys;
   const scope = selected.length
-    ? `${selected.length} selected page${selected.length === 1 ? "" : "s"}`
-    : `all ${pageCount} page${pageCount === 1 ? "" : "s"}`;
+    ? t("toolScreens.rotate.scopeSelected", { count: selected.length })
+    : t("toolScreens.rotate.scopeAll", { count: pageCount });
 
   const rotate = (delta: number) =>
-    void app.applyBytesOp((b) => rotatePages(b, targets, delta), `Rotated ${scope}`);
+    void app.applyBytesOp(
+      (b) => rotatePages(b, targets, delta),
+      t("toolScreens.rotate.rotated", { scope }),
+    );
 
   return (
     <ToolShell
-      title="Rotate pages"
-      description="Click pages to pick which ones to turn — with nothing selected, the whole document rotates."
+      title={t("tools.rotate.title")}
+      description={t("toolScreens.rotate.description")}
       width="full"
     >
       <div className="mb-4 flex flex-wrap items-center gap-2 rounded-xl border bg-card p-3 shadow-shell">
         <Button variant="outline" className="h-8 gap-2" onClick={() => rotate(-90)}>
-          <RotateCcw className="h-4 w-4" /> Rotate left
+          <RotateCcw className="h-4 w-4" /> {t("toolScreens.common.rotateLeft")}
         </Button>
         <Button variant="outline" className="h-8 gap-2" onClick={() => rotate(90)}>
-          <RotateCw className="h-4 w-4" /> Rotate right
+          <RotateCw className="h-4 w-4" /> {t("toolScreens.common.rotateRight")}
         </Button>
         <Button variant="outline" className="h-8" onClick={() => rotate(180)}>
-          Flip 180°
+          {t("toolScreens.rotate.flip")}
         </Button>
         <span className="px-1 text-xs text-muted-foreground" data-testid="rotate-scope">
-          Applies to {scope}
+          {t("toolScreens.rotate.appliesTo", { scope })}
         </span>
         <span className="flex-1" />
         <Button variant="ghost" className="h-8" onClick={selection.toggleAll}>
-          {selection.allSelected ? "Clear selection" : "Select all"}
+          {selection.allSelected
+            ? t("toolScreens.common.clearSelection")
+            : t("toolScreens.common.selectAll")}
         </Button>
         <Button className="h-8 gap-2" onClick={() => void app.downloadCurrent()}>
-          <Download className="h-4 w-4" /> Save PDF
+          <Download className="h-4 w-4" /> {t("toolScreens.common.savePdf")}
         </Button>
       </div>
       <PdfPageSelectionGrid
@@ -1618,6 +1726,7 @@ export function RotateScreen() {
 
 export function UnlockScreen() {
   const app = useApp();
+  const { t } = useTranslation();
   const [ownerPassword, setOwnerPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [removed, setRemoved] = useState(false);
@@ -1625,12 +1734,11 @@ export function UnlockScreen() {
   if (!app.pdf) {
     return (
       <ToolShell
-        title="Unlock PDF"
-        description="Remove a password or editing restrictions from a PDF."
+        title={t("tools.unlock.title")}
+        description={t("toolScreens.unlock.descriptionEmpty")}
       >
         <div className="rounded-xl border border-dashed bg-card px-6 py-10 text-center text-sm text-muted-foreground">
-          Open the protected PDF first (title bar → Open PDF, or drop it here). You'll be asked
-          for its password, then you can remove the protection.
+          {t("toolScreens.unlock.needsDocument")}
         </div>
       </ToolShell>
     );
@@ -1640,7 +1748,7 @@ export function UnlockScreen() {
   const unlockRestrictions = async () => {
     if (!ownerPassword) return;
     if (await app.unlockPermissions(ownerPassword)) setOwnerPassword("");
-    else toast.error("That permissions password wasn't accepted");
+    else toast.error(t("toolScreens.unlock.passwordRejected"));
   };
   const removeProtection = async () => {
     setBusy(true);
@@ -1654,8 +1762,8 @@ export function UnlockScreen() {
 
   return (
     <ToolShell
-      title="Unlock PDF"
-      description="Remove the password and restrictions from the open document. Nothing is uploaded — it all happens on this device."
+      title={t("tools.unlock.title")}
+      description={t("toolScreens.unlock.description")}
     >
       <div className="max-w-xl rounded-xl border bg-card p-5 text-sm shadow-shell" data-testid="unlock-panel">
         {app.activeProtected ? (
@@ -1663,27 +1771,30 @@ export function UnlockScreen() {
             <p className="flex items-start gap-2 font-medium">
               <Lock className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
               {app.activeWrapped
-                ? "This document is locked to PickPDF."
+                ? t("toolScreens.unlock.lockedToApp")
                 : perms.restricted
-                  ? "This document is encrypted and restricts what you may do."
-                  : "This document is password-protected."}
+                  ? t("toolScreens.unlock.restricted")
+                  : t("toolScreens.unlock.passwordProtected")}
             </p>
             {perms.restricted && (
               <>
                 <ul className="flex flex-col gap-1 text-xs">
-                  <UnlockPermRow ok={perms.print} label="Printing" />
-                  <UnlockPermRow ok={perms.copy} label="Copying text & images" />
-                  <UnlockPermRow ok={perms.modify || perms.annotate} label="Editing & annotating" />
-                  <UnlockPermRow ok={perms.fillForms} label="Filling form fields" />
+                  <UnlockPermRow ok={perms.print} label={t("toolScreens.unlock.permPrint")} />
+                  <UnlockPermRow ok={perms.copy} label={t("toolScreens.unlock.permCopy")} />
+                  <UnlockPermRow
+                    ok={perms.modify || perms.annotate}
+                    label={t("toolScreens.unlock.permEdit")}
+                  />
+                  <UnlockPermRow ok={perms.fillForms} label={t("toolScreens.unlock.permForms")} />
                 </ul>
                 <label className="flex flex-col gap-1.5 text-xs text-muted-foreground">
-                  Lift the restrictions with the permissions password
+                  {t("toolScreens.unlock.liftRestrictions")}
                   <span className="flex gap-2">
                     <Input
                       type="password"
                       value={ownerPassword}
                       onChange={(e) => setOwnerPassword(e.target.value)}
-                      placeholder="Permissions password"
+                      placeholder={t("toolScreens.unlock.permissionsPassword")}
                       className="text-foreground"
                       onKeyDown={(e) => {
                         if (e.key === "Enter") void unlockRestrictions();
@@ -1694,19 +1805,17 @@ export function UnlockScreen() {
                       disabled={!ownerPassword}
                       onClick={() => void unlockRestrictions()}
                     >
-                      Unlock
+                      {t("dialogs.unlock")}
                     </Button>
                   </span>
                 </label>
               </>
             )}
             <p className="text-xs leading-relaxed text-muted-foreground">
-              Removing protection needs owner rights — you'll be asked for the permissions
-              password if the one you opened the file with isn't enough. The file on disk stays
-              protected until you save.
+              {t("toolScreens.unlock.ownerRightsNote")}
             </p>
             <Button className="gap-2 self-start" disabled={busy} onClick={() => void removeProtection()}>
-              <LockOpen className="h-4 w-4" /> {busy ? "Working…" : "Remove protection"}
+              <LockOpen className="h-4 w-4" /> {busy ? t("toolScreens.common.working") : t("toolScreens.unlock.removeProtection")}
             </Button>
           </div>
         ) : (
@@ -1714,13 +1823,13 @@ export function UnlockScreen() {
             <p className="flex items-start gap-2 font-medium">
               <LockOpen className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
               {removed
-                ? "Protection removed. Save to write the unlocked file."
-                : "This document has no password or restrictions."}
+                ? t("toolScreens.unlock.removed")
+                : t("toolScreens.unlock.notProtected")}
             </p>
             <div className="flex flex-wrap gap-2">
               {removed && (
                 <Button className="gap-2" onClick={() => void app.downloadCurrent()}>
-                  <Download className="h-4 w-4" /> Save PDF
+                  <Download className="h-4 w-4" /> {t("toolScreens.common.savePdf")}
                 </Button>
               )}
               <Button
@@ -1728,7 +1837,7 @@ export function UnlockScreen() {
                 className="gap-2"
                 onClick={() => app.setSecurityModalOpen(true)}
               >
-                <ShieldCheck className="h-4 w-4" /> Protect this PDF…
+                <ShieldCheck className="h-4 w-4" /> {t("toolScreens.unlock.protect")}
               </Button>
             </div>
           </div>
@@ -1739,11 +1848,12 @@ export function UnlockScreen() {
 }
 
 function UnlockPermRow({ ok, label }: { ok: boolean; label: string }) {
+  const { t } = useTranslation();
   return (
     <li className="flex items-center gap-2">
       <span className={ok ? "text-green-600" : "text-destructive"}>{ok ? "✓" : "✕"}</span>
       {label}
-      {!ok && <span className="text-muted-foreground">(not allowed)</span>}
+      {!ok && <span className="text-muted-foreground">{t("toolScreens.unlock.notAllowed")}</span>}
     </li>
   );
 }
@@ -1752,6 +1862,7 @@ function UnlockPermRow({ ok, label }: { ok: boolean; label: string }) {
 
 export function CompressScreen() {
   const app = useApp();
+  const { t } = useTranslation();
   const [quality, setQuality] = useState(0.75);
   const [dpi, setDpi] = useState(150);
   const [busy, setBusy] = useState(false);
@@ -1763,7 +1874,10 @@ export function CompressScreen() {
 
   if (!app.pdf || !app.docBytes) {
     return (
-      <ToolShell title="Compress" description="Reduce file size by downsampling and re-encoding images.">
+      <ToolShell
+        title={t("tools.compress.title")}
+        description={t("toolScreens.compress.descriptionEmpty")}
+      >
         <NeedsDocument />
       </ToolShell>
     );
@@ -1779,7 +1893,7 @@ export function CompressScreen() {
         const res = await compressImages(b, { quality, targetDpi: dpi });
         setResult({ before: res.before, after: res.after, images: res.imagesProcessed });
         return res.bytes;
-      }, "Document compressed");
+      }, t("toolScreens.compress.compressed"));
     } finally {
       setBusy(false);
     }
@@ -1787,60 +1901,71 @@ export function CompressScreen() {
 
   return (
     <ToolShell
-      title="Compress"
-      description={`Shrink “${app.docName ?? "the document"}” by downsampling oversized images and re-encoding them. Text and vector content stay sharp.`}
+      title={t("tools.compress.title")}
+      description={t("toolScreens.compress.description", {
+        name: app.docName ?? t("toolScreens.compress.theDocument"),
+      })}
     >
       <div className="rounded-xl border bg-card p-4 shadow-shell">
         <div className="flex flex-wrap items-center gap-5 text-xs text-muted-foreground">
           <div className="flex items-center gap-2">
-            Image quality
+            {t("toolScreens.compress.imageQuality")}
             <Slider
               value={quality}
               onValueChange={setQuality}
               min={0.4}
               max={0.95}
               step={0.05}
-              aria-label="Image quality"
+              aria-label={t("toolScreens.compress.imageQuality")}
               className="w-28"
             />
             <span className="w-8 tabular-nums">{Math.round(quality * 100)}%</span>
           </div>
           <label className="flex items-center gap-2">
-            Max resolution
+            {t("toolScreens.compress.maxResolution")}
             <Select
               value={dpi}
               onChange={(e) => setDpi(Number(e.target.value))}
-              aria-label="Target image resolution"
+              aria-label={t("toolScreens.compress.targetResolution")}
               className="h-7 w-36 px-2 text-xs"
             >
-              <option value={72}>72 dpi (screen)</option>
+              <option value={72}>{t("toolScreens.compress.dpiScreen")}</option>
               <option value={96}>96 dpi</option>
-              <option value={150}>150 dpi (ebook)</option>
+              <option value={150}>{t("toolScreens.compress.dpiEbook")}</option>
               <option value={200}>200 dpi</option>
-              <option value={300}>300 dpi (print)</option>
+              <option value={300}>{t("toolScreens.compress.dpiPrint")}</option>
             </Select>
           </label>
           <Button size="sm" className="gap-2" disabled={busy} onClick={() => void run()}>
             <Minimize2 className="h-3.5 w-3.5" />
-            {busy ? "Compressing…" : "Compress document"}
+            {busy ? t("toolScreens.compress.compressing") : t("toolScreens.compress.compress")}
           </Button>
         </div>
         <p className="pt-3 text-xs text-muted-foreground">
-          Current size: {formatBytes(app.docBytes.length)}
+          {t("toolScreens.compress.currentSize", { size: formatBytes(app.docBytes.length) })}
         </p>
         {result && (
           <p className="pt-1 text-xs">
             {result.images === 0 ? (
               <span className="text-muted-foreground">
-                No images needed recompression at these settings — the file is unchanged.
+                {t("toolScreens.compress.noImages")}
               </span>
             ) : (
               <span>
-                Recompressed {result.images} image{result.images === 1 ? "" : "s"}:{" "}
-                {formatBytes(result.before)} → <b>{formatBytes(result.after)}</b>{" "}
-                ({result.after < result.before
-                  ? `−${Math.round((1 - result.after / result.before) * 100)}%`
-                  : "no gain"})
+                <Trans
+                  i18nKey="toolScreens.compress.result"
+                  t={t}
+                  count={result.images}
+                  values={{
+                    before: formatBytes(result.before),
+                    after: formatBytes(result.after),
+                    change:
+                      result.after < result.before
+                        ? `−${Math.round((1 - result.after / result.before) * 100)}%`
+                        : t("toolScreens.compress.noGain"),
+                  }}
+                  components={{ b: <b /> }}
+                />
               </span>
             )}
           </p>
@@ -1848,7 +1973,7 @@ export function CompressScreen() {
       </div>
       <div className="pt-5">
         <Button variant="outline" className="gap-2" onClick={() => void app.downloadCurrent()}>
-          <Download className="h-4 w-4" /> Save PDF
+          <Download className="h-4 w-4" /> {t("toolScreens.common.savePdf")}
         </Button>
       </div>
     </ToolShell>
@@ -1859,6 +1984,7 @@ export function CompressScreen() {
 
 export function CropScreen() {
   const app = useApp();
+  const { t } = useTranslation();
   const [previewPage, setPreviewPage] = useState(0);
   // Crop rectangle as fractions of the page (survives page switches / zoom).
   const [frac, setFrac] = useState({ x: 0.1, y: 0.1, w: 0.8, h: 0.8 });
@@ -1886,7 +2012,7 @@ export function CropScreen() {
 
   if (!pdf || !app.docBytes || !page) {
     return (
-      <ToolShell title="Crop pages" description="Trim page margins or cut a page down to a region.">
+      <ToolShell title={t("tools.crop.title")} description={t("toolScreens.crop.descriptionEmpty")}>
         <NeedsDocument />
       </ToolShell>
     );
@@ -1949,7 +2075,7 @@ export function CropScreen() {
           ? parsePageRanges(range, pageCount)
           : Array.from({ length: pageCount }, (_, i) => i);
     if (!pageIndexes.length) {
-      toast.error(`Enter valid pages, e.g. "1-3, 5" (document has ${pageCount} pages)`);
+      toast.error(t("toolScreens.common.invalidPages", { count: pageCount }));
       return;
     }
     // Fractions → display points of the previewed page (annotation space).
@@ -1961,15 +2087,15 @@ export function CropScreen() {
     };
     void app.applyBytesOp(
       (b) => cropPages(b, pageIndexes, rect, permanent),
-      `Cropped ${pageIndexes.length} page${pageIndexes.length === 1 ? "" : "s"}`,
+      t("toolScreens.crop.cropped", { count: pageIndexes.length }),
     );
   };
 
   const handle = "absolute h-3 w-3 rounded-sm border border-white bg-blue-500";
   return (
     <ToolShell
-      title="Crop pages"
-      description="Drag the box over the area to keep, then apply it to this page, a range, or the whole document."
+      title={t("tools.crop.title")}
+      description={t("toolScreens.crop.description")}
     >
       <div className="flex flex-wrap gap-6">
         <div className="relative select-none self-start rounded-lg border bg-card p-2 shadow-shell">
@@ -2002,12 +2128,16 @@ export function CropScreen() {
             </div>
           </div>
           <div className="flex items-center justify-center gap-2 pt-2 text-xs text-muted-foreground">
-            <IconBtn title="Previous page" disabled={previewPage === 0} onClick={() => setPreviewPage((p) => p - 1)}>
+            <IconBtn
+              title={t("toolScreens.crop.previousPage")}
+              disabled={previewPage === 0}
+              onClick={() => setPreviewPage((p) => p - 1)}
+            >
               <ArrowLeft className="h-3.5 w-3.5" />
             </IconBtn>
-            Page {previewPage + 1} / {pageCount}
+            {t("toolScreens.crop.pageOf", { page: previewPage + 1, total: pageCount })}
             <IconBtn
-              title="Next page"
+              title={t("toolScreens.crop.nextPage")}
               disabled={previewPage >= pageCount - 1}
               onClick={() => setPreviewPage((p) => p + 1)}
             >
@@ -2018,23 +2148,23 @@ export function CropScreen() {
 
         <div className="flex min-w-56 flex-1 flex-col gap-3">
           <div className="rounded-xl border bg-card p-4 text-sm shadow-shell">
-            <p className="pb-2 font-medium">Apply to</p>
+            <p className="pb-2 font-medium">{t("toolScreens.crop.applyTo")}</p>
             <RadioGroup
               value={scope}
               onValueChange={(v) => setScope(v as "all" | "page" | "range")}
               className="text-xs"
             >
-              <Radio value="all">All pages</Radio>
-              <Radio value="page">This page only</Radio>
+              <Radio value="all">{t("toolScreens.crop.allPages")}</Radio>
+              <Radio value="page">{t("toolScreens.crop.thisPage")}</Radio>
               <div className="flex items-center gap-2">
-                <Radio value="range">Pages</Radio>
+                <Radio value="range">{t("toolScreens.common.pages")}</Radio>
                 <Input
                   value={range}
                   onChange={(e) => {
                     setRange(e.target.value);
                     setScope("range");
                   }}
-                  placeholder={`e.g. 1-3, 5`}
+                  placeholder={t("toolScreens.crop.rangePlaceholder")}
                   className="h-7 w-32 px-2 text-xs"
                 />
               </div>
@@ -2046,19 +2176,22 @@ export function CropScreen() {
                 onCheckedChange={(v: boolean) => setPermanent(v)}
               />
               <span>
-                Rewrite the page boundaries so all viewers show only the cropped area (content
-                outside remains in the file either way — cropping never deletes it)
+                {t("toolScreens.crop.permanent")}
               </span>
             </label>
             <div className="pt-3">
               <Button className="gap-2" onClick={apply}>
-                <Crop className="h-4 w-4" /> Apply crop
+                <Crop className="h-4 w-4" /> {t("toolScreens.crop.apply")}
               </Button>
             </div>
           </div>
           <p className="text-xs text-muted-foreground">
-            Keeping {Math.round(frac.w * page.width)} × {Math.round(frac.h * page.height)} pt of{" "}
-            {Math.round(page.width)} × {Math.round(page.height)} pt.
+            {t("toolScreens.crop.keeping", {
+              width: Math.round(frac.w * page.width),
+              height: Math.round(frac.h * page.height),
+              pageWidth: Math.round(page.width),
+              pageHeight: Math.round(page.height),
+            })}
           </p>
         </div>
       </div>
@@ -2072,6 +2205,7 @@ const HF_TOKEN_HINT = "Tokens: {page} {pages} {date} {bates}";
 
 export function HeaderFooterScreen() {
   const app = useApp();
+  const { t } = useTranslation();
   const [previewPage, setPreviewPage] = useState(0);
   const [slots, setSlots] = useState({
     headerLeft: "",
@@ -2099,7 +2233,10 @@ export function HeaderFooterScreen() {
 
   if (!pdf || !app.docBytes || !page) {
     return (
-      <ToolShell title="Headers & footers" description="Stamp text, dates, page numbers and Bates numbers.">
+      <ToolShell
+        title={t("tools.headerfooter.title")}
+        description={t("toolScreens.headerFooter.descriptionEmpty")}
+      >
         <NeedsDocument />
       </ToolShell>
     );
@@ -2133,14 +2270,14 @@ export function HeaderFooterScreen() {
   const apply = () => {
     const anyText = Object.values(slots).some((s) => s.trim());
     if (!anyText) {
-      toast.error("Fill in at least one header or footer slot");
+      toast.error(t("toolScreens.headerFooter.fillOneSlot"));
       return;
     }
     let pageIndexes: number[] | null = null;
     if (range.trim()) {
       pageIndexes = parsePageRanges(range, pageCount);
       if (!pageIndexes.length) {
-        toast.error(`Enter valid pages, e.g. "1-3, 5" (document has ${pageCount} pages)`);
+        toast.error(t("toolScreens.common.invalidPages", { count: pageCount }));
         return;
       }
     }
@@ -2157,7 +2294,7 @@ export function HeaderFooterScreen() {
             ? { prefix: batesPrefix, suffix: batesSuffix, start: batesStart, digits: batesDigits }
             : undefined,
         }),
-      "Headers / footers added",
+      t("toolScreens.headerFooter.added"),
     );
   };
 
@@ -2208,8 +2345,8 @@ export function HeaderFooterScreen() {
 
   return (
     <ToolShell
-      title="Headers & footers"
-      description="Stamp up to six text slots on every page — free text plus {page}, {pages}, {date} and Bates {bates} tokens."
+      title={t("tools.headerfooter.title")}
+      description={t("toolScreens.headerFooter.description")}
     >
       <div className="flex flex-wrap gap-6" data-testid="header-footer-workspace">
         <PdfPagePreviewCard
@@ -2230,7 +2367,7 @@ export function HeaderFooterScreen() {
           {previewSlot("footerRight", "bottom", "right")}
           {range.trim() && !previewIsIncluded && (
             <span className="pointer-events-none absolute left-1/2 top-3 -translate-x-1/2 rounded-full bg-muted/90 px-2 py-1 text-[10px] font-medium text-muted-foreground shadow-sm">
-              Not included in page range
+              {t("toolScreens.headerFooter.notInRange")}
             </span>
           )}
         </PdfPagePreviewCard>
@@ -2240,27 +2377,29 @@ export function HeaderFooterScreen() {
           data-testid="header-footer-controls"
         >
           <div className="rounded-xl border bg-card p-4 shadow-shell">
-        <p className="pb-2 text-sm font-medium">Header</p>
+        <p className="pb-2 text-sm font-medium">{t("toolScreens.headerFooter.header")}</p>
         <div className="grid grid-cols-3 gap-3">
-          {slotInput("headerLeft", "Left")}
-          {slotInput("headerCenter", "Center")}
-          {slotInput("headerRight", "Right")}
+          {slotInput("headerLeft", t("toolScreens.headerFooter.left"))}
+          {slotInput("headerCenter", t("toolScreens.headerFooter.center"))}
+          {slotInput("headerRight", t("toolScreens.headerFooter.right"))}
         </div>
-        <p className="pb-2 pt-4 text-sm font-medium">Footer</p>
+        <p className="pb-2 pt-4 text-sm font-medium">{t("toolScreens.headerFooter.footer")}</p>
         <div className="grid grid-cols-3 gap-3">
-          {slotInput("footerLeft", "Left")}
-          {slotInput("footerCenter", "Center")}
-          {slotInput("footerRight", "Right")}
+          {slotInput("footerLeft", t("toolScreens.headerFooter.left"))}
+          {slotInput("footerCenter", t("toolScreens.headerFooter.center"))}
+          {slotInput("footerRight", t("toolScreens.headerFooter.right"))}
         </div>
-        <p className="pt-2 text-[11px] text-muted-foreground">{HF_TOKEN_HINT}</p>
+        <p className="pt-2 text-[11px] text-muted-foreground">
+          {t("toolScreens.headerFooter.tokenHint", { defaultValue: HF_TOKEN_HINT })}
+        </p>
 
         <div className="mt-4 flex flex-wrap items-center gap-4 border-t pt-4 text-xs text-muted-foreground">
           <label className="flex items-center gap-2">
-            Size
+            {t("toolScreens.common.size")}
             <Select
               value={fontSize}
               onChange={(e) => setFontSize(Number(e.target.value))}
-              aria-label="Font size"
+              aria-label={t("toolScreens.headerFooter.fontSize")}
               className="h-7 w-16 px-2 text-xs"
             >
               {[8, 9, 10, 11, 12, 14].map((s) => (
@@ -2271,11 +2410,15 @@ export function HeaderFooterScreen() {
             </Select>
           </label>
           <label className="flex items-center gap-2">
-            Color
-            <ColorSwatch value={color} onChange={setColor} title="Text color" />
+            {t("toolScreens.common.color")}
+            <ColorSwatch
+              value={color}
+              onChange={setColor}
+              title={t("toolScreens.headerFooter.textColor")}
+            />
           </label>
           <label className="flex items-center gap-2">
-            Top/bottom margin
+            {t("toolScreens.headerFooter.topBottomMargin")}
             <Input
               type="number"
               value={margin}
@@ -2285,7 +2428,7 @@ export function HeaderFooterScreen() {
             pt
           </label>
           <label className="flex items-center gap-2">
-            Side margin
+            {t("toolScreens.headerFooter.sideMargin")}
             <Input
               type="number"
               value={sideMargin}
@@ -2295,11 +2438,11 @@ export function HeaderFooterScreen() {
             pt
           </label>
           <label className="flex items-center gap-2">
-            Pages
+            {t("toolScreens.common.pages")}
             <Input
               value={range}
               onChange={(e) => setRange(e.target.value)}
-              placeholder="all"
+              placeholder={t("toolScreens.headerFooter.allPlaceholder")}
               className="h-7 w-28 px-2 text-xs"
             />
           </label>
@@ -2309,20 +2452,19 @@ export function HeaderFooterScreen() {
           <div className="rounded-xl border bg-card p-4 shadow-shell">
         <label className="flex cursor-pointer items-center gap-2 text-sm font-medium">
           <Checkbox
-            aria-label="Enable Bates numbering"
+            aria-label={t("toolScreens.headerFooter.enableBates")}
             checked={batesOn}
             onCheckedChange={(v: boolean) => setBatesOn(v)}
           />
-          Bates numbering
+          {t("toolScreens.headerFooter.bates")}
         </label>
         <p className="pb-3 pt-1 text-xs text-muted-foreground">
-          A sequential stamp (e.g. ACME-000001) advancing on every stamped page. Placed where a
-          slot contains {"{bates}"} — or in a free footer corner automatically.
+          {t("toolScreens.headerFooter.batesHint")}
         </p>
         {batesOn && (
           <div className="flex flex-wrap items-center gap-4 text-xs text-muted-foreground">
             <label className="flex items-center gap-2">
-              Prefix
+              {t("toolScreens.headerFooter.prefix")}
               <Input
                 value={batesPrefix}
                 onChange={(e) => setBatesPrefix(e.target.value)}
@@ -2331,7 +2473,7 @@ export function HeaderFooterScreen() {
               />
             </label>
             <label className="flex items-center gap-2">
-              Start at
+              {t("toolScreens.headerFooter.startAt")}
               <Input
                 type="number"
                 min={0}
@@ -2341,11 +2483,11 @@ export function HeaderFooterScreen() {
               />
             </label>
             <label className="flex items-center gap-2">
-              Digits
+              {t("toolScreens.headerFooter.digits")}
               <Select
                 value={batesDigits}
                 onChange={(e) => setBatesDigits(Number(e.target.value))}
-                aria-label="Bates digits"
+                aria-label={t("toolScreens.headerFooter.batesDigits")}
                 className="h-7 w-16 px-2 text-xs"
               >
                 {[4, 5, 6, 7, 8].map((d) => (
@@ -2356,7 +2498,7 @@ export function HeaderFooterScreen() {
               </Select>
             </label>
             <label className="flex items-center gap-2">
-              Suffix
+              {t("toolScreens.headerFooter.suffix")}
               <Input
                 value={batesSuffix}
                 onChange={(e) => setBatesSuffix(e.target.value)}
@@ -2364,7 +2506,7 @@ export function HeaderFooterScreen() {
               />
             </label>
             <span>
-              Preview:{" "}
+              {t("toolScreens.headerFooter.preview")}{" "}
               <b className="text-foreground">
                 {batesPrefix}
                 {String(batesStart).padStart(batesDigits, "0")}
@@ -2376,9 +2518,9 @@ export function HeaderFooterScreen() {
           </div>
 
           <div className="grid grid-cols-2 gap-2">
-            <Button onClick={apply}>Apply to document</Button>
+            <Button onClick={apply}>{t("toolScreens.headerFooter.apply")}</Button>
             <Button variant="outline" className="gap-2" onClick={() => void app.downloadCurrent()}>
-              <Download className="h-4 w-4" /> Save PDF
+              <Download className="h-4 w-4" /> {t("toolScreens.common.savePdf")}
             </Button>
           </div>
         </div>

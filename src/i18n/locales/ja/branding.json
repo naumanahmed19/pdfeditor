@@ -1,0 +1,246 @@
+{
+  "screen": {
+    "description": "すべての文書を、事務所から送られたものらしい見た目にしましょう。ブランドキットを一度設定すれば、レターヘッド、表紙、スタンプ、署名欄、新規文書として適用できます。",
+    "savePdf": "PDFを保存",
+    "proLockTitle": "ブランディングは Pro の機能です",
+    "proLockBody": "ブランドキットの設定と各ツールのプレビューは無料でご利用いただけます。文書への適用は、Mac App Store および Microsoft Store で入手できる PickPDF デスクトップアプリに含まれています。",
+    "getDesktopApp": "デスクトップアプリを入手",
+    "previewAsPro": "Pro としてプレビュー (開発用)",
+    "devPreviewUnlocked": "開発用プレビューのスイッチで Pro のロックが解除されています。",
+    "lockAgain": "再びロック",
+    "tabsLabel": "ブランディングツール",
+    "couldNotApply": "適用できませんでした: {{error}}",
+    "documentCreated": "文書を作成しました",
+    "couldNotCreate": "文書を作成できませんでした: {{error}}",
+    "unknownError": "不明なエラー"
+  },
+  "tabs": {
+    "kit": "ブランドキット",
+    "letterhead": "レターヘッド",
+    "cover": "表紙",
+    "stamp": "スタンプ",
+    "signature": "署名欄",
+    "templates": "テンプレート",
+    "properties": "プロパティ"
+  },
+  "common": {
+    "lockedApply": "{{label}} (Pro)",
+    "preview": "プレビュー",
+    "updating": "更新中",
+    "previewUnavailable": "プレビューを表示できません: {{error}}",
+    "previousPage": "前のページ",
+    "nextPage": "次のページ",
+    "pageOf": "{{page, number}} / {{count, number}} ページ",
+    "openPdfForPreview": "プレビューを表示するにはPDFを開いてください。",
+    "noDocument": "プレビューして{{what}}には、PDFを開いてください（タイトルバー → PDFを開く）。",
+    "remove": "削除",
+    "layout": "レイアウト",
+    "pages": "ページ",
+    "name": "氏名",
+    "title": "タイトル",
+    "subject": "件名",
+    "closing": "結びの言葉",
+    "date": "日付",
+    "firmName": "事務所名",
+    "todaysDate": "今日の日付",
+    "logo": "ロゴ",
+    "allPages": "すべてのページ",
+    "firstPageOnly": "最初のページのみ"
+  },
+  "letterheadLayouts": {
+    "classic": { "label": "クラシック", "hint": "左にロゴと名前、右にキャッチフレーズ" },
+    "centered": { "label": "中央揃え", "hint": "罫線の上にロゴと名前を中央揃え" },
+    "band": { "label": "カラーバンド", "hint": "上部にアクセントカラーの帯" },
+    "own": { "label": "独自", "hint": "ブランドキットでアップロードしたレターヘッドファイル" }
+  },
+  "coverLayouts": {
+    "classic": { "label": "クラシック", "hint": "左端にアクセントバー" },
+    "band": { "label": "カラーバンド", "hint": "アクセントカラーのブロックにタイトル" },
+    "minimal": { "label": "ミニマル", "hint": "すべて中央揃えで、余白をたっぷり" }
+  },
+  "kit": {
+    "couldNotRead": "ファイルを読み込めませんでした",
+    "couldNotSave": "このデバイスにブランドキットを保存できませんでした",
+    "logoTooLarge": "{{size}} 未満のロゴを使用してください",
+    "logoType": "PNG または JPEG のロゴを使用してください",
+    "letterheadTooLarge": "{{size}} 未満のレターヘッドファイルを使用してください",
+    "letterheadType": "PDF、PNG、JPEG のいずれかのレターヘッドを使用してください",
+    "letterheadUnreadable": "このPDFを読み込めませんでした。パスワードが設定されている場合は、先に解除してください。",
+    "imported": "ブランドキットを読み込みました",
+    "couldNotImport": "ブランドキットを読み込めませんでした",
+    "fonts": {
+      "sans": { "label": "サンセリフ", "hint": "Helvetica: すっきりとモダン" },
+      "serif": { "label": "セリフ", "hint": "Times: 伝統的でフォーマル" }
+    },
+    "firm": {
+      "title": "事務所",
+      "hint": "一度設定すれば、すべてのブランディングツールで使われます。データはこのデバイスに保存されます。",
+      "tagline": "キャッチフレーズ",
+      "contactLine": "連絡先の行 (ページのフッター)",
+      "accentColor": "アクセントカラー",
+      "typeface": "書体",
+      "logoAlt": "ロゴ",
+      "logoFile": "ロゴファイル",
+      "replaceLogo": "ロゴを置き換え",
+      "addLogo": "ロゴを追加",
+      "logoFormats": "PNG または JPEG"
+    },
+    "details": {
+      "title": "登録情報",
+      "hint": "会社番号、登録番号、監督機関など。レターヘッドの下部に小さな行として印刷されます。",
+      "label": "情報 {{n, number}} のラベル",
+      "value": "情報 {{n, number}} の値",
+      "remove": "情報 {{n, number}} を削除",
+      "add": "情報を追加"
+    },
+    "ownLetterhead": {
+      "title": "独自のレターヘッド",
+      "hint": "デザイナーが作成したレターヘッドをお持ちですか？ アップロードして、レターヘッドとテンプレートのレイアウトで「独自」を選んでください。デザインどおりにページの背面に配置されます。",
+      "file": "レターヘッドファイル",
+      "replace": "レターヘッドを置き換え",
+      "upload": "レターヘッドをアップロード",
+      "added": "レターヘッドを追加しました",
+      "formats": "PDF (最初のページ)、PNG、JPEG",
+      "headerHeight": "ヘッダーの高さ (pt)",
+      "footerHeight": "フッターの高さ (pt)",
+      "heightsHelp": "デザインがページの上下をどれだけ使うかを指定します。テンプレートと「スペースを確保」では、これらの領域にテキストが入らないようにします。72 pt は1インチです。"
+    },
+    "signatory": {
+      "title": "既定の署名者",
+      "hint": "署名欄とレターで使用します。"
+    },
+    "app": {
+      "title": "このアプリ",
+      "hint": "PickPDF 自体に事務所のアイデンティティを反映します。",
+      "whiteLabel": "タイトルバーにロゴと事務所名を表示",
+      "whiteLabelHint": "このデバイスで、ウィンドウ上部の PickPDF のマークを置き換えます。"
+    },
+    "share": {
+      "title": "同僚と共有",
+      "hint": "キットをファイルに書き出して別のコンピューターで読み込めば、全員の文書の見た目をそろえられます。",
+      "export": "ブランドキットを書き出し",
+      "file": "ブランドキットファイル",
+      "import": "ブランドキットを読み込み"
+    }
+  },
+  "templates": {
+    "kinds": {
+      "letter": { "label": "レター", "hint": "レターヘッド付きの、署名者が署名するレター" },
+      "invoice": { "label": "請求書", "hint": "税額と合計を含む明細付き請求書" },
+      "form": { "label": "入力可能なフォーム", "hint": "顧客が入力できるフォーム" }
+    },
+    "papers": {
+      "letter": "US レター"
+    },
+    "title": "文書テンプレート",
+    "hint": "レターヘッド付きの新規文書。すぐに編集、署名、送信できます。",
+    "template": "テンプレート",
+    "letterhead": "レターヘッド",
+    "paper": "用紙",
+    "letter": {
+      "title": "レター",
+      "recipient": "宛先 (氏名と住所、1行に1項目)",
+      "body": "本文 (段落の間には空行を入れてください)"
+    },
+    "invoice": {
+      "title": "請求書",
+      "number": "請求書番号",
+      "dueDate": "支払期日",
+      "billTo": "請求先 (氏名と住所、1行に1項目)",
+      "description": "品目",
+      "qty": "数量",
+      "rate": "単価",
+      "lineDescription": "{{n, number}} 行目の品目",
+      "lineQuantity": "{{n, number}} 行目の数量",
+      "lineRate": "{{n, number}} 行目の単価",
+      "removeLine": "{{n, number}} 行目を削除",
+      "addLine": "行を追加",
+      "currency": "通貨",
+      "taxName": "税の名称",
+      "taxRate": "税率 (%)",
+      "notes": "備考 (支払条件、振込先)",
+      "totalDue": "請求合計:"
+    },
+    "form": {
+      "title": "入力可能なフォーム",
+      "introduction": "前書き",
+      "fields": "フィールド (1行に1つ)",
+      "help": "行頭に <code># </code> を付けるとセクション見出し、<code>[ ] </code> を付けるとチェックボックスになります。ラベルの末尾に <code>+</code> を付けると、高さのある複数行のボックスになります。"
+    },
+    "create": "文書を作成"
+  },
+  "properties": {
+    "title": "文書のプロパティ",
+    "hint": "受信者が「ファイル → プロパティ」で目にする作成者と会社名です。多くの事務所がこれを忘れ、個人名や以前の作成者名が残ったままファイルを送っています。",
+    "author": "作成者",
+    "company": "会社",
+    "keywords": "キーワード (カンマ区切り)",
+    "auto": "作成者と会社を自動で設定",
+    "autoHint": "ブランディングツールを適用したときや、テンプレートから作成したとき。",
+    "apply": "文書に適用",
+    "updated": "文書のプロパティを更新しました"
+  },
+  "letterhead": {
+    "title": "レターヘッド",
+    "hint": "ページ上部にロゴ、事務所名、キャッチフレーズを、下部に連絡先の行を配置します。内容はブランドキットで編集します。",
+    "makeRoom": "スペースを確保",
+    "makeRoomHint": "ページをわずかに縮小して、端の近くにあるタイトルやテキストにレターヘッドが重ならないようにします。余白の狭い文書で使用してください。",
+    "apply": "レターヘッドを適用",
+    "added": "レターヘッドを追加しました",
+    "noDocument": "レターヘッドを適用する"
+  },
+  "cover": {
+    "title": "表紙",
+    "hint": "資料一式、報告書、顧客向け資料のためのブランド入りの最初のページです。1ページ目の前に、同じページサイズで挿入されます。",
+    "subtitle": "サブタイトル",
+    "preparedFor": "宛先",
+    "reference": "参照番号",
+    "apply": "表紙を挿入",
+    "added": "表紙を追加しました",
+    "noDocument": "表紙を追加する"
+  },
+  "stamp": {
+    "title": "スタンプと透かし",
+    "hint": "事務所名入りの、アクセントカラーのマーク。",
+    "kind": "マークの種類",
+    "stamp": "スタンプ",
+    "stampHint": "隅に配置する枠付きの事務所スタンプ",
+    "watermark": "透かし",
+    "watermarkHint": "ページ全体に薄く入る文言またはロゴ",
+    "wording": "文言",
+    "stampWording": "スタンプの文言",
+    "custom": "カスタム…",
+    "customWording": "カスタムの文言",
+    "position": "位置",
+    "corners": {
+      "top-right": "右上",
+      "top-left": "左上",
+      "bottom-right": "右下",
+      "bottom-left": "左下"
+    },
+    "show": "表示",
+    "watermarkContent": "透かしの内容",
+    "strength": "濃さ",
+    "opacities": {
+      "faint": "薄い",
+      "medium": "普通",
+      "strong": "濃い"
+    },
+    "applyStamp": "スタンプを適用",
+    "applyWatermark": "透かしを適用",
+    "stampAdded": "スタンプを追加しました",
+    "watermarkAdded": "透かしを追加しました",
+    "noDocument": "スタンプを押す"
+  },
+  "signature": {
+    "title": "署名欄",
+    "hint": "署名スペース付きの統一された結び。プレビューに表示されているページに配置されます。",
+    "side": "配置",
+    "left": "左",
+    "right": "右",
+    "fromBottom": "下端からの距離 (pt)",
+    "apply": "{{page, number}}ページに追加",
+    "added": "署名欄を追加しました",
+    "noDocument": "署名欄を追加する"
+  }
+}

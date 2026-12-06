@@ -1,0 +1,22 @@
+{
+  "previousPage": "Página anterior",
+  "nextPage": "Próxima página",
+  "zoomOut": "Reduzir zoom",
+  "zoomIn": "Aumentar zoom",
+  "zoomOptions": "Opções de zoom",
+  "fitWidth": "Ajustar à largura",
+  "fitPage": "Ajustar à página",
+  "actualSize": "Tamanho real (100%)",
+  "twoPageSpread": "Duas páginas",
+  "fullscreen": "Tela cheia",
+  "exitFullscreen": "Sair da tela cheia",
+  "aiActions": "Ações de IA para esta página",
+  "summarizePage": "Resumir esta página",
+  "summarizePagePrompt": "Resuma a página {{page}} em alguns parágrafos curtos.",
+  "explainPage": "Explicar esta página",
+  "explainPagePrompt": "Explique em termos simples do que trata a página {{page}}.",
+  "keyPointsPage": "Pontos-chave desta página",
+  "keyPointsPagePrompt": "Extraia os pontos-chave da página {{page}} como uma lista com marcadores.",
+  "hideAssistant": "Ocultar assistente",
+  "openAssistant": "Abrir assistente"
+}

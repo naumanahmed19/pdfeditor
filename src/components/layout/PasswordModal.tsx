@@ -3,6 +3,7 @@ import { Lock, X } from "lucide-react";
 import { useApp } from "../../store";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
+import { useTranslation } from "../../i18n";
 
 /**
  * In-app password dialog — replaces window.prompt for every password ask
@@ -11,6 +12,7 @@ import { Input } from "../ui/input";
  * `passwordPrompt` request and settled via `answerPassword`.
  */
 export function PasswordModal() {
+  const { t } = useTranslation();
   const app = useApp();
   const req = app.passwordPrompt;
   const [value, setValue] = useState("");
@@ -76,8 +78,8 @@ export function PasswordModal() {
           autoFocus
           value={value}
           onChange={(e) => setValue(e.target.value)}
-          placeholder="Password"
-          aria-label="Password"
+          placeholder={t("dialogs.password")}
+          aria-label={t("dialogs.password")}
           aria-invalid={!!req.error}
           onKeyDown={(e) => e.key === "Enter" && value && submit()}
         />
@@ -87,10 +89,10 @@ export function PasswordModal() {
 
         <div className="flex justify-end gap-2 pt-4">
           <Button variant="outline" size="sm" onClick={() => app.answerPassword(null)}>
-            Cancel
+            {t("dialogs.cancel")}
           </Button>
           <Button size="sm" disabled={!value} onClick={submit}>
-            Unlock
+            {t("dialogs.unlock")}
           </Button>
         </div>
       </div>

@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { renderPageToCanvas, type PdfDoc, type PdfPage } from "../../lib/pdf";
 import { Button } from "../ui/button";
 import { Tip } from "../ui/tooltip";
+import { useTranslation } from "../../i18n";
 
 interface PdfPagePreviewCardProps {
   pdf: PdfDoc;
@@ -29,6 +30,7 @@ export function PdfPagePreviewCard({
   pageSize,
   children,
 }: PdfPagePreviewCardProps) {
+  const { t } = useTranslation();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const size = page ?? pageSize;
 
@@ -56,15 +58,15 @@ export function PdfPagePreviewCard({
       </div>
       <div className="flex items-center justify-center gap-2 pt-2 text-xs text-muted-foreground">
         <PreviewNavButton
-          title="Previous page"
+          title={t("viewer.previousPage")}
           disabled={pageIndex === 0}
           onClick={() => onPageChange(pageIndex - 1)}
         >
           <ArrowLeft className="h-3.5 w-3.5" />
         </PreviewNavButton>
-        Page {pageIndex + 1} / {pageCount}
+        {t("toolPages.pagePreview.pageOf", { page: pageIndex + 1, total: pageCount })}
         <PreviewNavButton
-          title="Next page"
+          title={t("viewer.nextPage")}
           disabled={pageIndex >= pageCount - 1}
           onClick={() => onPageChange(pageIndex + 1)}
         >

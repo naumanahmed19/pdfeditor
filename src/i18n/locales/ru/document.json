@@ -1,0 +1,22 @@
+{
+  "unsavedEdits": "Несохранённые изменения",
+  "paneMenu": "Меню панели",
+  "editPane": "Редактировать в этой панели",
+  "print": "Печать",
+  "splitDocument": "Разделить окно документа",
+  "closePane": "Закрыть панель",
+  "exitSplit": "Выйти из разделённого режима",
+  "doubleClickToRename": "Дважды щёлкните, чтобы переименовать",
+  "documentName": "Имя документа",
+  "save": "Сохранить",
+  "discardTitle": "Отменить все несохранённые изменения?",
+  "discardDescription": "Документ вернётся к последнему сохранённому состоянию.",
+  "discard": "Отменить изменения",
+  "editsDiscarded": "Изменения отменены",
+  "pageCount_one": "{{count}} страница",
+  "pageCount_few": "{{count}} страницы",
+  "pageCount_many": "{{count}} страниц",
+  "pageCount_other": "{{count}} страницы",
+  "splitEditor": "Разделить редактор",
+  "openPdf": "Открыть PDF"
+}

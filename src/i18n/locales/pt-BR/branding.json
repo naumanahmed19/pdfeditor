@@ -1,0 +1,282 @@
+{
+  "screen": {
+    "description": "Faça cada documento parecer saído do seu escritório. Configure seu kit de marca uma vez e aplique-o como papel timbrado, capa, carimbo, bloco de assinatura ou em um novo documento.",
+    "savePdf": "Salvar PDF",
+    "proLockTitle": "A identidade visual é um recurso Pro",
+    "proLockBody": "Configure seu kit de marca e visualize todas as ferramentas aqui gratuitamente. A aplicação em documentos está incluída no aplicativo PickPDF para desktop da Mac App Store e da Microsoft Store.",
+    "getDesktopApp": "Obter o aplicativo para desktop",
+    "previewAsPro": "Visualizar como Pro (somente dev)",
+    "devPreviewUnlocked": "O Pro está desbloqueado pela chave de visualização de desenvolvimento.",
+    "lockAgain": "Bloquear novamente",
+    "tabsLabel": "Ferramentas de identidade visual",
+    "couldNotApply": "Não foi possível aplicar: {{error}}",
+    "documentCreated": "Documento criado",
+    "couldNotCreate": "Não foi possível criar o documento: {{error}}",
+    "unknownError": "erro desconhecido"
+  },
+  "tabs": {
+    "kit": "Kit de marca",
+    "letterhead": "Papel timbrado",
+    "cover": "Capa",
+    "stamp": "Carimbos",
+    "signature": "Bloco de assinatura",
+    "templates": "Modelos",
+    "properties": "Propriedades"
+  },
+  "common": {
+    "lockedApply": "{{label}} (Pro)",
+    "preview": "Visualização",
+    "updating": "Atualizando",
+    "previewUnavailable": "Visualização indisponível: {{error}}",
+    "previousPage": "Página anterior",
+    "nextPage": "Próxima página",
+    "pageOf": "Página {{page, number}} / {{count, number}}",
+    "openPdfForPreview": "Abra um PDF para ver a visualização.",
+    "noDocument": "Abra um PDF (barra de título → Abrir PDF) para visualizar e {{what}}.",
+    "remove": "Remover",
+    "layout": "Layout",
+    "pages": "Páginas",
+    "name": "Nome",
+    "title": "Título",
+    "subject": "Assunto",
+    "closing": "Despedida",
+    "date": "Data",
+    "firmName": "Nome do escritório",
+    "todaysDate": "Data de hoje",
+    "logo": "Logotipo",
+    "allPages": "Todas as páginas",
+    "firstPageOnly": "Somente a primeira página"
+  },
+  "letterheadLayouts": {
+    "classic": {
+      "label": "Clássico",
+      "hint": "Logotipo e nome à esquerda, slogan à direita"
+    },
+    "centered": {
+      "label": "Centralizado",
+      "hint": "Logotipo e nome centralizados acima de uma linha"
+    },
+    "band": {
+      "label": "Faixa colorida",
+      "hint": "Uma faixa na sua cor de destaque no topo"
+    },
+    "own": {
+      "label": "Personalizado",
+      "hint": "O arquivo de papel timbrado que você enviou no Kit de marca"
+    }
+  },
+  "coverLayouts": {
+    "classic": {
+      "label": "Clássico",
+      "hint": "Barra de destaque ao longo da borda esquerda"
+    },
+    "band": {
+      "label": "Faixa colorida",
+      "hint": "Título sobre um bloco na sua cor de destaque"
+    },
+    "minimal": {
+      "label": "Minimalista",
+      "hint": "Tudo centralizado, com bastante espaço em branco"
+    }
+  },
+  "kit": {
+    "couldNotRead": "Não foi possível ler o arquivo",
+    "couldNotSave": "Não foi possível salvar o kit de marca neste dispositivo",
+    "logoTooLarge": "Use um logotipo com menos de {{size}}",
+    "logoType": "Use um logotipo PNG ou JPEG",
+    "letterheadTooLarge": "Use um arquivo de papel timbrado com menos de {{size}}",
+    "letterheadType": "Use um papel timbrado em PDF, PNG ou JPEG",
+    "letterheadUnreadable": "Não foi possível ler este PDF. Se ele tiver senha, remova-a primeiro.",
+    "imported": "Kit de marca importado",
+    "couldNotImport": "Não foi possível importar o kit de marca",
+    "fonts": {
+      "sans": {
+        "label": "Sem serifa",
+        "hint": "Helvetica: limpa e moderna"
+      },
+      "serif": {
+        "label": "Serifada",
+        "hint": "Times: tradicional e formal"
+      }
+    },
+    "firm": {
+      "title": "Seu escritório",
+      "hint": "Configure uma vez. Todas as ferramentas de identidade visual usam esses dados, que ficam neste dispositivo.",
+      "tagline": "Slogan",
+      "contactLine": "Linha de contato (rodapés)",
+      "accentColor": "Cor de destaque",
+      "typeface": "Tipo de letra",
+      "logoAlt": "Logotipo",
+      "logoFile": "Arquivo do logotipo",
+      "replaceLogo": "Substituir logotipo",
+      "addLogo": "Adicionar logotipo",
+      "logoFormats": "PNG ou JPEG"
+    },
+    "details": {
+      "title": "Dados de registro",
+      "hint": "CNPJ, inscrição estadual, órgão regulador. Impressos em uma linha pequena no pé do papel timbrado.",
+      "label": "Rótulo do dado {{n, number}}",
+      "value": "Valor do dado {{n, number}}",
+      "remove": "Remover dado {{n, number}}",
+      "add": "Adicionar dado"
+    },
+    "ownLetterhead": {
+      "title": "Seu próprio papel timbrado",
+      "hint": "Já tem um papel timbrado feito pelo seu designer? Envie-o e escolha “Personalizado” como layout em Papel timbrado e Modelos. Ele é colocado atrás da página, exatamente como foi criado.",
+      "file": "Arquivo de papel timbrado",
+      "replace": "Substituir papel timbrado",
+      "upload": "Enviar papel timbrado",
+      "added": "Papel timbrado adicionado",
+      "formats": "PDF (primeira página), PNG ou JPEG",
+      "headerHeight": "Altura do cabeçalho (pt)",
+      "footerHeight": "Altura do rodapé (pt)",
+      "heightsHelp": "Quanto da página o seu design ocupa no topo e na base. Os modelos e a opção “Abrir espaço” mantêm o texto fora dessas áreas. 72 pt equivalem a uma polegada."
+    },
+    "signatory": {
+      "title": "Signatário padrão",
+      "hint": "Usado nos blocos de assinatura e nas cartas."
+    },
+    "app": {
+      "title": "Este aplicativo",
+      "hint": "Faça o próprio PickPDF exibir a identidade do seu escritório.",
+      "whiteLabel": "Mostrar meu logotipo e o nome do escritório na barra de título",
+      "whiteLabelHint": "Substitui a marca PickPDF no topo da janela neste dispositivo."
+    },
+    "share": {
+      "title": "Compartilhar com colegas",
+      "hint": "Exporte o kit para um arquivo e importe-o em outro computador para que os documentos de todos fiquem iguais.",
+      "export": "Exportar kit de marca",
+      "file": "Arquivo do kit de marca",
+      "import": "Importar kit de marca"
+    }
+  },
+  "templates": {
+    "kinds": {
+      "letter": {
+        "label": "Carta",
+        "hint": "Uma carta no seu papel timbrado, assinada pelo seu signatário"
+      },
+      "invoice": {
+        "label": "Fatura",
+        "hint": "Fatura detalhada com impostos e totais"
+      },
+      "form": {
+        "label": "Formulário preenchível",
+        "hint": "Um formulário para clientes digitarem"
+      }
+    },
+    "papers": {
+      "letter": "Carta (EUA)"
+    },
+    "title": "Modelos de documento",
+    "hint": "Novos documentos no seu papel timbrado, prontos para editar, assinar ou enviar.",
+    "template": "Modelo",
+    "letterhead": "Papel timbrado",
+    "paper": "Papel",
+    "letter": {
+      "title": "Carta",
+      "recipient": "Destinatário (nome e endereço, um item por linha)",
+      "body": "Corpo (deixe uma linha em branco entre os parágrafos)"
+    },
+    "invoice": {
+      "title": "Fatura",
+      "number": "Número da fatura",
+      "dueDate": "Vencimento",
+      "billTo": "Faturar para (nome e endereço, um item por linha)",
+      "description": "Descrição",
+      "qty": "Qtd.",
+      "rate": "Valor unit.",
+      "lineDescription": "Descrição da linha {{n, number}}",
+      "lineQuantity": "Quantidade da linha {{n, number}}",
+      "lineRate": "Valor unitário da linha {{n, number}}",
+      "removeLine": "Remover linha {{n, number}}",
+      "addLine": "Adicionar linha",
+      "currency": "Moeda",
+      "taxName": "Nome do imposto",
+      "taxRate": "Alíquota (%)",
+      "notes": "Observações (condições de pagamento, dados bancários)",
+      "totalDue": "Total a pagar:"
+    },
+    "form": {
+      "title": "Formulário preenchível",
+      "introduction": "Introdução",
+      "fields": "Campos, um por linha",
+      "help": "Comece uma linha com <code># </code> para um título de seção ou <code>[ ] </code> para uma caixa de seleção. Termine um rótulo com <code>+</code> para uma caixa alta, de várias linhas."
+    },
+    "create": "Criar documento"
+  },
+  "properties": {
+    "title": "Propriedades do documento",
+    "hint": "O autor e a empresa que o destinatário vê em Arquivo → Propriedades. Muitos escritórios esquecem disso e enviam arquivos com o nome de uma pessoa ou de um autor anterior.",
+    "author": "Autor",
+    "company": "Empresa",
+    "keywords": "Palavras-chave (separadas por vírgula)",
+    "auto": "Definir autor e empresa automaticamente",
+    "autoHint": "Sempre que uma ferramenta de identidade visual for aplicada ou um modelo for criado.",
+    "apply": "Aplicar ao documento",
+    "updated": "Propriedades do documento atualizadas"
+  },
+  "letterhead": {
+    "title": "Papel timbrado",
+    "hint": "Seu logotipo, nome do escritório e slogan no topo da página, e sua linha de contato na base. Edite-os no Kit de marca.",
+    "makeRoom": "Abrir espaço",
+    "makeRoomHint": "Reduz ligeiramente a página para que o papel timbrado nunca cubra um título ou texto perto da borda. Use em documentos com margens estreitas.",
+    "apply": "Aplicar papel timbrado",
+    "added": "Papel timbrado adicionado",
+    "noDocument": "aplicar seu papel timbrado"
+  },
+  "cover": {
+    "title": "Capa",
+    "hint": "Uma primeira página com a sua marca para pacotes, relatórios e dossiês de clientes. É inserida antes da página 1, no mesmo tamanho de página.",
+    "subtitle": "Subtítulo",
+    "preparedFor": "Preparado para",
+    "reference": "Referência",
+    "apply": "Inserir capa",
+    "added": "Capa adicionada",
+    "noDocument": "adicionar uma capa"
+  },
+  "stamp": {
+    "title": "Carimbos e marcas d'água",
+    "hint": "Marcas na sua cor de destaque, com o nome do seu escritório.",
+    "kind": "Tipo de marca",
+    "stamp": "Carimbo",
+    "stampHint": "Um carimbo de escritório com borda em um canto",
+    "watermark": "Marca d'água",
+    "watermarkHint": "Texto ou logotipo esmaecido sobre a página",
+    "wording": "Texto",
+    "stampWording": "Texto do carimbo",
+    "custom": "Personalizado…",
+    "customWording": "Texto personalizado",
+    "position": "Posição",
+    "corners": {
+      "top-right": "Superior direito",
+      "top-left": "Superior esquerdo",
+      "bottom-right": "Inferior direito",
+      "bottom-left": "Inferior esquerdo"
+    },
+    "show": "Mostrar",
+    "watermarkContent": "Conteúdo da marca d'água",
+    "strength": "Intensidade",
+    "opacities": {
+      "faint": "Suave",
+      "medium": "Média",
+      "strong": "Forte"
+    },
+    "applyStamp": "Aplicar carimbo",
+    "applyWatermark": "Aplicar marca d'água",
+    "stampAdded": "Carimbo adicionado",
+    "watermarkAdded": "Marca d'água adicionada",
+    "noDocument": "carimbá-lo"
+  },
+  "signature": {
+    "title": "Bloco de assinatura",
+    "hint": "Um fecho padronizado com espaço para assinar. Ele é colocado na página mostrada na visualização.",
+    "side": "Lado",
+    "left": "Esquerda",
+    "right": "Direita",
+    "fromBottom": "Distância da base (pt)",
+    "apply": "Adicionar à página {{page, number}}",
+    "added": "Bloco de assinatura adicionado",
+    "noDocument": "adicionar um bloco de assinatura"
+  }
+}

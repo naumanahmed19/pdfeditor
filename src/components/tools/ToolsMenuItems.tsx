@@ -9,8 +9,10 @@ import { ProBadge } from "../ui/pro-badge";
 import {
   CURRENT_PDF_TOOLS,
   GENERAL_TOOLS,
+  localizeTool,
   type ToolScreen,
 } from "./toolRegistry";
+import { useTranslation } from "../../i18n";
 
 interface ToolsMenuItemsProps {
   hasPdf: boolean;
@@ -28,34 +30,35 @@ export function ToolsMenuItems({
   onRunOcr,
   onSelectScreen,
 }: ToolsMenuItemsProps) {
+  const { t } = useTranslation();
   return (
     <>
-      <MenuGroup aria-label="Current PDF tools">
-        <MenuLabel>Current PDF</MenuLabel>
-        {CURRENT_PDF_TOOLS.map(({ screen, menuLabel, icon: Icon, tier }) => (
-          <MenuItem key={screen} onClick={() => onSelectScreen(screen)}>
-            <Icon className="h-4 w-4 text-muted-foreground" />
-            {menuLabel}
-            {tier === "pro" && <ProBadge className="ml-auto" />}
+      <MenuGroup aria-label={t("toolsMenu.currentPdfTools")}>
+        <MenuLabel>{t("toolsMenu.currentPdf")}</MenuLabel>
+        {CURRENT_PDF_TOOLS.map((tool) => (
+          <MenuItem key={tool.screen} onClick={() => onSelectScreen(tool.screen)}>
+            <tool.icon className="h-4 w-4 text-muted-foreground" />
+            {localizeTool(tool, t).menuLabel}
+            {tool.tier === "pro" && <ProBadge className="ml-auto" />}
           </MenuItem>
         ))}
         <MenuItem disabled={!hasPdf || ocrBusy} onClick={onRunOcr}>
           <ScanText className="h-4 w-4 text-muted-foreground" />
-          Make searchable (OCR)
+          {t("toolsMenu.makeSearchable")}
         </MenuItem>
         <MenuItem disabled={!hasPdf} onClick={onFlatten}>
           <Layers2 className="h-4 w-4 text-muted-foreground" />
-          Flatten document
+          {t("toolsMenu.flatten")}
         </MenuItem>
       </MenuGroup>
       <MenuSeparator />
-      <MenuGroup aria-label="General tools">
-        <MenuLabel>General tools</MenuLabel>
-        {GENERAL_TOOLS.map(({ screen, menuLabel, icon: Icon, tier }) => (
-          <MenuItem key={screen} onClick={() => onSelectScreen(screen)}>
-            <Icon className="h-4 w-4 text-muted-foreground" />
-            {menuLabel}
-            {tier === "pro" && <ProBadge className="ml-auto" />}
+      <MenuGroup aria-label={t("toolsMenu.generalTools")}>
+        <MenuLabel>{t("toolsMenu.generalTools")}</MenuLabel>
+        {GENERAL_TOOLS.map((tool) => (
+          <MenuItem key={tool.screen} onClick={() => onSelectScreen(tool.screen)}>
+            <tool.icon className="h-4 w-4 text-muted-foreground" />
+            {localizeTool(tool, t).menuLabel}
+            {tool.tier === "pro" && <ProBadge className="ml-auto" />}
           </MenuItem>
         ))}
       </MenuGroup>

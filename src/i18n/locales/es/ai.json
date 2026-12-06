@@ -1,0 +1,84 @@
+{
+  "title": "Asistente de IA",
+  "selectionActions": {
+    "explain": {
+      "label": "Explicar",
+      "prompt": "Explica este texto de forma sencilla"
+    },
+    "rewrite": {
+      "label": "Reescribir",
+      "prompt": "Reescribe este texto de forma más clara y profesional"
+    },
+    "fixGrammar": {
+      "label": "Corregir gramática",
+      "prompt": "Corrige la gramática y la ortografía de este texto; mantén el significado idéntico"
+    },
+    "translate": {
+      "label": "Traducir al español",
+      "prompt": "Traduce este texto al español"
+    }
+  },
+  "quickActions": {
+    "summarize": {
+      "label": "Resumir",
+      "prompt": "Resume este documento en unos pocos párrafos breves."
+    },
+    "summarizePage": {
+      "label": "Resumir página",
+      "prompt": "Resume la página {{page}} en unos pocos párrafos breves."
+    },
+    "keyPoints": {
+      "label": "Puntos clave",
+      "prompt": "Extrae los puntos clave de este documento como una lista con viñetas."
+    },
+    "explainPage": {
+      "label": "Explicar página",
+      "prompt": "Explica de qué trata la página {{page}} en términos sencillos."
+    }
+  },
+  "modelsAvailable_one": "{{count}} modelo disponible",
+  "modelsAvailable_other": "{{count}} modelos disponibles",
+  "modelsAvailable_many": "{{count}} modelos disponibles",
+  "notReachable": "No disponible",
+  "preparingOcr": "Preparando el OCR de la página {{page}}…",
+  "recognizingText": "Reconociendo el texto de la página {{page}}…",
+  "openPdfForCommands": "Abre un PDF antes de usar comandos del visor.",
+  "openPdfForNavigation": "Abre primero un PDF y luego dime qué página mostrar.",
+  "noSuchPage_one": "Este documento tiene {{count}} página — no existe la página {{page}}.",
+  "noSuchPage_other": "Este documento tiene {{count}} páginas — no existe la página {{page}}.",
+  "noSuchPage_many": "Este documento tiene {{count}} páginas — no existe la página {{page}}.",
+  "movedToPage": "Has ido a la página {{page}}.",
+  "zoomSet": "Zoom ajustado al {{percent}} %.",
+  "fittedWidth": "Ajustado al ancho de la página.",
+  "fittedPage": "Ajustado a la página completa.",
+  "matchesFound_one": "Se encontró y resaltó {{count}} coincidencia de «{{query}}».",
+  "matchesFound_other": "Se encontraron y resaltaron {{count}} coincidencias de «{{query}}».",
+  "matchesFound_many": "Se encontraron y resaltaron {{count}} coincidencias de «{{query}}».",
+  "noMatches": "No se encontraron coincidencias de «{{query}}».",
+  "ocrFailed": "El OCR no pudo reconocer ningún texto en la página {{page}}. Comprueba que el escaneo sea nítido y que el idioma del OCR en Configuración sea correcto.",
+  "requestFailed": "La solicitud falló",
+  "yourApi": "tu API",
+  "contextTooLarge": "El documento es demasiado grande para la ventana de contexto de este modelo. Prueba a preguntar por una sola página (p. ej., «Resume la página 3»), reduce «Contexto del documento» en Configuración o cambia a un modelo con más contexto.",
+  "checkProvider": "Comprueba que {{provider}} esté en ejecución y que el modelo «{{model}}» esté disponible (Configuración).",
+  "responseInterrupted": "Respuesta interrumpida: {{error}}",
+  "openPdfFirst": "Abre primero un PDF",
+  "inserted": "Insertado en la página {{page}} — arrastra para colocarlo",
+  "typing": "El asistente está escribiendo",
+  "askAboutSelection": "Preguntar a la IA sobre esta selección",
+  "clearConversation": "Borrar conversación",
+  "hideAssistant": "Ocultar asistente",
+  "emptyWithDocument": "Pregunta lo que quieras sobre el documento abierto o usa una acción rápida.",
+  "emptyWithoutDocument": "Abre un PDF para conversar sobre su contenido o haz una pregunta general.",
+  "responseActions": "Acciones de la respuesta de IA",
+  "insertIntoPage": "Insertar en la página",
+  "reportResponse": "Informar de la respuesta",
+  "selected": "Seleccionado: «{{text}}»",
+  "includeContext": "Incluir el contexto del PDF",
+  "sentToApi": " (se envía a tu API configurada)",
+  "restoringSession": "Restaurando tu sesión anterior…",
+  "placeholder": "Pregunta sobre el documento o pide texto para insertar…",
+  "model": "Modelo",
+  "switchProvider": "Cambiar de proveedor…",
+  "stop": "Detener",
+  "send": "Enviar"
+}

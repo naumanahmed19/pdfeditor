@@ -1,0 +1,20 @@
+{
+  "unsavedEdits": "Nicht gespeicherte Änderungen",
+  "paneMenu": "Bereichsmenü",
+  "editPane": "Diesen Bereich bearbeiten",
+  "print": "Drucken",
+  "splitDocument": "Dieses Dokument teilen",
+  "closePane": "Bereich schließen",
+  "exitSplit": "Geteilte Ansicht beenden",
+  "doubleClickToRename": "Zum Umbenennen doppelklicken",
+  "documentName": "Dokumentname",
+  "save": "Speichern",
+  "discardTitle": "Alle nicht gespeicherten Änderungen verwerfen?",
+  "discardDescription": "Das Dokument wird auf den zuletzt gespeicherten Stand zurückgesetzt.",
+  "discard": "Verwerfen",
+  "editsDiscarded": "Änderungen verworfen",
+  "pageCount_one": "{{count}} Seite",
+  "pageCount_other": "{{count}} Seiten",
+  "splitEditor": "Editor teilen",
+  "openPdf": "PDF öffnen"
+}

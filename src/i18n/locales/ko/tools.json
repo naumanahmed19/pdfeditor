@@ -1,0 +1,83 @@
+{
+  "organize": {
+    "title": "페이지 구성",
+    "menuLabel": "페이지 구성",
+    "description": "페이지 순서 변경, 회전, 삭제, 복제 또는 삽입."
+  },
+  "rotate": {
+    "title": "페이지 회전",
+    "menuLabel": "페이지 회전…",
+    "description": "선택한 페이지 또는 PDF 전체를 왼쪽, 오른쪽 또는 거꾸로 회전합니다."
+  },
+  "watermark": {
+    "title": "워터마크 및 번호",
+    "menuLabel": "워터마크 및 번호",
+    "description": "워터마크 텍스트 또는 페이지 번호를 추가합니다."
+  },
+  "pagenumbers": {
+    "title": "페이지 번호",
+    "menuLabel": "페이지 번호…",
+    "description": "문서 하단에 모든 페이지 번호를 매깁니다."
+  },
+  "headerfooter": {
+    "title": "머리글 및 바닥글",
+    "menuLabel": "머리글 및 바닥글…",
+    "description": "머리글, 바닥글, 날짜 및 베이츠 번호를 추가합니다."
+  },
+  "branding": {
+    "title": "브랜딩",
+    "menuLabel": "브랜딩…",
+    "description": "회사 브랜드를 적용한 레터헤드, 표지, 스탬프, 서명란 및 템플릿."
+  },
+  "crop": {
+    "title": "페이지 자르기",
+    "menuLabel": "페이지 자르기…",
+    "description": "여백을 잘라 내거나 페이지 영역을 자릅니다."
+  },
+  "compress": {
+    "title": "압축",
+    "menuLabel": "압축…",
+    "description": "이미지를 다시 압축하여 PDF 크기를 줄입니다."
+  },
+  "export": {
+    "title": "내보내기",
+    "menuLabel": "내보내기(Word / JPG / PNG / 텍스트)…",
+    "description": "Word, JPG 또는 PNG 이미지, HTML 또는 일반 텍스트로 변환합니다."
+  },
+  "compare": {
+    "title": "문서 비교",
+    "commandLabel": "비교",
+    "menuLabel": "문서 비교…",
+    "description": "열린 PDF를 다른 문서와 비교합니다."
+  },
+  "pdfa": {
+    "title": "PDF/A 검사",
+    "menuLabel": "PDF/A 검사…",
+    "description": "열린 PDF를 PDF/A-2b 규칙에 따라 사전 검사합니다."
+  },
+  "unlock": {
+    "title": "PDF 잠금 해제",
+    "menuLabel": "PDF 잠금 해제…",
+    "description": "열린 PDF에서 암호 또는 편집 제한을 제거합니다."
+  },
+  "merge": {
+    "title": "PDF 병합",
+    "menuLabel": "PDF 병합",
+    "description": "PDF와 이미지를 하나의 문서로 결합합니다."
+  },
+  "split": {
+    "title": "분할 및 추출",
+    "menuLabel": "분할 및 추출",
+    "description": "PDF를 선택하고 페이지를 보면서 고르거나, 한 페이지씩 분할합니다."
+  },
+  "createimages": {
+    "title": "이미지를 PDF로",
+    "menuLabel": "이미지를 PDF로…",
+    "description": "PNG 또는 JPEG 이미지로 이미지당 한 페이지씩 PDF를 만듭니다."
+  },
+  "createdoc": {
+    "title": "Word 또는 텍스트를 PDF로",
+    "menuLabel": "Word 또는 텍스트를 PDF로…",
+    "description": ".docx 또는 일반 텍스트 파일을 PDF로 변환합니다."
+  }
+}

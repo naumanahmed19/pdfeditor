@@ -1,0 +1,22 @@
+{
+  "previousPage": "이전 페이지",
+  "nextPage": "다음 페이지",
+  "zoomOut": "축소",
+  "zoomIn": "확대",
+  "zoomOptions": "확대/축소 옵션",
+  "fitWidth": "너비에 맞추기",
+  "fitPage": "페이지에 맞추기",
+  "actualSize": "실제 크기(100%)",
+  "twoPageSpread": "두 페이지 보기",
+  "fullscreen": "전체 화면",
+  "exitFullscreen": "전체 화면 종료",
+  "aiActions": "이 페이지에 대한 AI 작업",
+  "summarizePage": "이 페이지 요약",
+  "summarizePagePrompt": "{{page}}페이지를 짧은 몇 개의 단락으로 요약해 줘.",
+  "explainPage": "이 페이지 설명",
+  "explainPagePrompt": "{{page}}페이지가 무엇에 관한 내용인지 쉽게 설명해 줘.",
+  "keyPointsPage": "이 페이지의 핵심 내용",
+  "keyPointsPagePrompt": "{{page}}페이지의 핵심 내용을 글머리 기호 목록으로 정리해 줘.",
+  "hideAssistant": "어시스턴트 숨기기",
+  "openAssistant": "어시스턴트 열기"
+}

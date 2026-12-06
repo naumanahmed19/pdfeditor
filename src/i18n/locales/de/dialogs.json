@@ -1,0 +1,51 @@
+{
+  "cancel": "Abbrechen",
+  "continue": "Weiter",
+  "searchPlaceholder": "Suchen…",
+  "password": "Kennwort",
+  "unlock": "Entsperren",
+  "about": {
+    "label": "Über PickPDF",
+    "close": "Info-Dialog schließen",
+    "versionMobile": "Version {{version}} – Mobil",
+    "versionDesktop": "Version {{version}} – Desktop",
+    "versionWeb": "Version {{version}} – Web",
+    "checkForUpdates": "Nach Updates suchen",
+    "privacyPolicy": "Datenschutzerklärung",
+    "tagline": "Ein lokaler PDF-Reader, -Editor, Formular-Designer und -Organizer mit integriertem lokalem KI-Assistenten.",
+    "copyright": "Copyright {{year}} PickPDF."
+  },
+  "update": {
+    "upToDate": "PickPDF ist auf dem neuesten Stand",
+    "checkFailed": "Suche nach Updates fehlgeschlagen",
+    "checkFailedDescription": "Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+    "downloading": "Update wird heruntergeladen…",
+    "downloadingPercent": "Update wird heruntergeladen… {{percent}} %",
+    "installing": "Update wird installiert…",
+    "failed": "Das Update konnte nicht installiert werden. Bitte versuchen Sie es erneut.",
+    "dialogLabel": "PickPDF {{version}} – Update verfügbar",
+    "available": "Update verfügbar",
+    "currentVersion": "Sie verwenden derzeit Version {{version}}.",
+    "installLater": "Dieses Update später installieren",
+    "later": "Später",
+    "tryAgain": "Erneut versuchen",
+    "updateAndRestart": "Aktualisieren und neu starten"
+  },
+  "drop": {
+    "onlyPdf": "Hier können nur PDF-Dateien geöffnet werden",
+    "skipped_one": "{{count}} Nicht-PDF-Datei übersprungen",
+    "skipped_other": "{{count}} Nicht-PDF-Dateien übersprungen"
+  },
+  "sidebarViews": "Seitenleistenansichten",
+  "viewer": {
+    "selectionHighlighted": "Auswahl hervorgehoben",
+    "selectionMarked": {
+      "underline": "Auswahl markiert (unterstrichen)",
+      "strikeout": "Auswahl markiert (durchgestrichen)",
+      "squiggly": "Auswahl markiert (Wellenlinie)"
+    },
+    "annotationCopied": "Anmerkung kopiert – zum Einfügen Strg+V drücken"
+  },
+  "notifications": "Benachrichtigungen",
+  "closeNotification": "Benachrichtigung schließen"
+}

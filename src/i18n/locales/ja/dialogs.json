@@ -1,0 +1,50 @@
+{
+  "cancel": "キャンセル",
+  "continue": "続行",
+  "searchPlaceholder": "検索…",
+  "password": "パスワード",
+  "unlock": "ロック解除",
+  "about": {
+    "label": "PickPDF について",
+    "close": "バージョン情報を閉じる",
+    "versionMobile": "バージョン {{version}} - モバイル",
+    "versionDesktop": "バージョン {{version}} - デスクトップ",
+    "versionWeb": "バージョン {{version}} - Web",
+    "checkForUpdates": "アップデートを確認",
+    "privacyPolicy": "プライバシーポリシー",
+    "tagline": "ローカルAIアシスタントを内蔵した、ローカルファーストのPDFリーダー、エディター、フォームデザイナー、オーガナイザー。",
+    "copyright": "Copyright {{year}} PickPDF."
+  },
+  "update": {
+    "upToDate": "PickPDF は最新です",
+    "checkFailed": "アップデートを確認できませんでした",
+    "checkFailedDescription": "接続を確認して、もう一度お試しください。",
+    "downloading": "アップデートをダウンロード中…",
+    "downloadingPercent": "アップデートをダウンロード中… {{percent}}%",
+    "installing": "アップデートをインストール中…",
+    "failed": "アップデートをインストールできませんでした。もう一度お試しください。",
+    "dialogLabel": "PickPDF {{version}} のアップデートがあります",
+    "available": "アップデートがあります",
+    "currentVersion": "現在のバージョンは {{version}} です。",
+    "installLater": "このアップデートを後でインストール",
+    "later": "後で",
+    "tryAgain": "再試行",
+    "updateAndRestart": "アップデートして再起動"
+  },
+  "drop": {
+    "onlyPdf": "ここで開けるのはPDFファイルのみです",
+    "skipped_other": "PDF以外のファイル {{count}} 件をスキップしました"
+  },
+  "sidebarViews": "サイドバーのビュー",
+  "viewer": {
+    "selectionHighlighted": "選択範囲をハイライトしました",
+    "selectionMarked": {
+      "underline": "選択範囲に下線を引きました",
+      "strikeout": "選択範囲に取り消し線を引きました",
+      "squiggly": "選択範囲に波線を引きました"
+    },
+    "annotationCopied": "注釈をコピーしました — Ctrl+V で貼り付け"
+  },
+  "notifications": "通知",
+  "closeNotification": "通知を閉じる"
+}

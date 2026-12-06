@@ -3,6 +3,7 @@ import { type PdfDoc } from "../../lib/pdf";
 import { cn } from "../../lib/utils";
 import { Thumbnail } from "../layout/Sidebar";
 import { Checkbox } from "../ui/checkbox";
+import { useTranslation } from "../../i18n";
 
 interface PdfPageSelectionGridProps {
   pdf: PdfDoc;
@@ -22,6 +23,7 @@ export function PdfPageSelectionGrid({
   onSelect,
   onToggle,
 }: PdfPageSelectionGridProps) {
+  const { t } = useTranslation();
   const selectPage = (
     pageIndex: number,
     event: Pick<MouseEvent | KeyboardEvent, "ctrlKey" | "metaKey" | "shiftKey">,
@@ -45,7 +47,7 @@ export function PdfPageSelectionGrid({
             data-selected={selected || undefined}
             role="button"
             tabIndex={0}
-            aria-label={`Page ${pageIndex + 1}`}
+            aria-label={t("toolPages.pageGrid.page", { page: pageIndex + 1 })}
             aria-pressed={selected}
             style={{ contentVisibility: "auto", containIntrinsicSize: "270px 220px" }}
             onClick={(event) => selectPage(pageIndex, event)}
@@ -66,7 +68,7 @@ export function PdfPageSelectionGrid({
             >
               <Checkbox
                 checked={selected}
-                aria-label={`Select page ${pageIndex + 1}`}
+                aria-label={t("toolPages.pageGrid.selectPage", { page: pageIndex + 1 })}
                 className="cursor-pointer bg-background/90 shadow-sm"
                 onCheckedChange={(checked: boolean) => onToggle(pageIndex, checked)}
               />

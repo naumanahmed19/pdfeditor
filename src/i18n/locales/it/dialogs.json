@@ -1,0 +1,52 @@
+{
+  "cancel": "Annulla",
+  "continue": "Continua",
+  "searchPlaceholder": "Cerca…",
+  "password": "Password",
+  "unlock": "Sblocca",
+  "about": {
+    "label": "Informazioni su PickPDF",
+    "close": "Chiudi la finestra Informazioni",
+    "versionMobile": "Versione {{version}} - Mobile",
+    "versionDesktop": "Versione {{version}} - Desktop",
+    "versionWeb": "Versione {{version}} - Web",
+    "checkForUpdates": "Verifica aggiornamenti",
+    "privacyPolicy": "Informativa sulla privacy",
+    "tagline": "Lettore, editor, designer di moduli e organizzatore di PDF che lavora in locale, con un assistente IA locale integrato.",
+    "copyright": "Copyright {{year}} PickPDF."
+  },
+  "update": {
+    "upToDate": "PickPDF è aggiornato",
+    "checkFailed": "Impossibile verificare gli aggiornamenti",
+    "checkFailedDescription": "Controlla la connessione e riprova.",
+    "downloading": "Download dell'aggiornamento…",
+    "downloadingPercent": "Download dell'aggiornamento… {{percent}}%",
+    "installing": "Installazione dell'aggiornamento…",
+    "failed": "Impossibile installare l'aggiornamento. Riprova.",
+    "dialogLabel": "Aggiornamento di PickPDF {{version}} disponibile",
+    "available": "Aggiornamento disponibile",
+    "currentVersion": "Stai usando la versione {{version}}.",
+    "installLater": "Installa questo aggiornamento più tardi",
+    "later": "Più tardi",
+    "tryAgain": "Riprova",
+    "updateAndRestart": "Aggiorna e riavvia"
+  },
+  "drop": {
+    "onlyPdf": "Qui è possibile aprire solo file PDF",
+    "skipped_one": "{{count}} file non PDF ignorato",
+    "skipped_many": "{{count}} file non PDF ignorati",
+    "skipped_other": "{{count}} file non PDF ignorati"
+  },
+  "sidebarViews": "Viste della barra laterale",
+  "viewer": {
+    "selectionHighlighted": "Selezione evidenziata",
+    "selectionMarked": {
+      "underline": "Selezione contrassegnata (sottolineato)",
+      "strikeout": "Selezione contrassegnata (barrato)",
+      "squiggly": "Selezione contrassegnata (ondulato)"
+    },
+    "annotationCopied": "Annotazione copiata: Ctrl+V per incollare"
+  },
+  "notifications": "Notifiche",
+  "closeNotification": "Chiudi notifica"
+}

@@ -3,6 +3,7 @@ import { Download, Lock } from "lucide-react";
 import { PDFDocument } from "pdf-lib";
 import { toast } from "sonner";
 import { useApp } from "../../store";
+import i18n, { useTranslation } from "../../i18n";
 import { A4, BrandingError } from "../../lib/branding/draw";
 import { canPreviewPro, setDevProPreview, useProSource } from "../../lib/pro";
 import { openExternal } from "../../lib/tauri";
@@ -17,19 +18,19 @@ import { ToolPageContainer, ToolPageHeader } from "./ToolPageHeader";
 const DOWNLOAD_URL = "https://pickpdf.app/download";
 
 const TABS = [
-  { id: "kit", label: "Brand kit", Panel: BrandKitPanel },
-  { id: "letterhead", label: "Letterhead", Panel: LetterheadPanel },
-  { id: "cover", label: "Cover page", Panel: CoverPanel },
-  { id: "stamp", label: "Stamps", Panel: StampPanel },
-  { id: "signature", label: "Signature block", Panel: SignaturePanel },
-  { id: "templates", label: "Templates", Panel: TemplatesPanel },
-  { id: "properties", label: "Properties", Panel: PropertiesPanel },
+  { id: "kit", Panel: BrandKitPanel },
+  { id: "letterhead", Panel: LetterheadPanel },
+  { id: "cover", Panel: CoverPanel },
+  { id: "stamp", Panel: StampPanel },
+  { id: "signature", Panel: SignaturePanel },
+  { id: "templates", Panel: TemplatesPanel },
+  { id: "properties", Panel: PropertiesPanel },
 ] as const;
 
 type TabId = (typeof TABS)[number]["id"];
 
 function describe(error: unknown): string {
-  return error instanceof Error ? error.message : "unknown error";
+  return error instanceof Error ? error.message : i18n.t("branding.screen.unknownError");
 }
 
 /**
@@ -37,6 +38,7 @@ function describe(error: unknown): string {
  * set up the kit and see real previews; writing to a document is the Pro step.
  */
 export function BrandingScreen() {
+  const { t } = useTranslation();
   const app = useApp();
   const proSource = useProSource();
   const pro = proSource !== null;
@@ -53,7 +55,7 @@ export function BrandingScreen() {
         probe.addPage(A4);
         await op(await probe.save());
       } catch (error) {
-        toast.error(error instanceof BrandingError ? error.message : `Could not apply: ${describe(error)}`);
+        toast.error(error instanceof BrandingError ? error.message : t("branding.screen.couldNotApply", { error: describe(error) }));
         return;
       }
       await app.applyBytesOp(op, done);
@@ -66,10 +68,10 @@ export function BrandingScreen() {
       try {
         const bytes = await build();
         await app.openBytes(bytes, name.replace(/[\\/:*?"<>|]+/g, " ").trim() || "Document.pdf");
-        toast.success("Document created");
+        toast.success(t("branding.screen.documentCreated"));
       } catch (error) {
         toast.error(
-          error instanceof BrandingError ? error.message : `Could not create the document: ${describe(error)}`,
+          error instanceof BrandingError ? error.message : t("branding.screen.couldNotCreate", { error: describe(error) }),
         );
       }
     })();
@@ -80,8 +82,8 @@ export function BrandingScreen() {
       <ToolPageContainer width="full">
         <div className="mx-auto max-w-5xl">
           <ToolPageHeader
-            title="Branding"
-            description="Make every document look like it came from your firm. Set up your brand kit once, then apply it as a letterhead, cover page, stamp, signature block or a new document."
+            title={t("tools.branding.title")}
+            description={t("branding.screen.description")}
             actions={
               <Button
                 variant="outline"
@@ -90,7 +92,7 @@ export function BrandingScreen() {
                 disabled={!app.pdf}
                 onClick={() => void app.downloadCurrent()}
               >
-                <Download className="h-4 w-4" /> Save PDF
+                <Download className="h-4 w-4" /> {t("branding.screen.savePdf")}
               </Button>
             }
           />
@@ -103,39 +105,37 @@ export function BrandingScreen() {
               <Lock className="h-4 w-4 shrink-0 text-amber-700 dark:text-amber-400" />
               <div className="min-w-48 flex-1 text-sm">
                 <p className="flex items-center gap-2 font-medium">
-                  Branding is a Pro feature <ProBadge />
+                  {t("branding.screen.proLockTitle")} <ProBadge />
                 </p>
                 <p className="pt-0.5 text-xs text-muted-foreground">
-                  Set up your brand kit and preview every tool here for free. Applying them to a
-                  document is included with the PickPDF desktop app from the Mac App Store and
-                  Microsoft Store.
+                  {t("branding.screen.proLockBody")}
                 </p>
               </div>
               <Button size="sm" onClick={() => void openExternal(DOWNLOAD_URL)}>
-                Get the desktop app
+                {t("branding.screen.getDesktopApp")}
               </Button>
               {canPreviewPro && (
                 <Button size="sm" variant="outline" onClick={() => setDevProPreview(true)}>
-                  Preview as Pro (dev only)
+                  {t("branding.screen.previewAsPro")}
                 </Button>
               )}
             </div>
           )}
           {proSource === "dev-preview" && (
             <div className="mb-4 flex flex-wrap items-center gap-3 rounded-xl border border-dashed p-3 text-xs text-muted-foreground">
-              <span className="flex-1">Pro is unlocked by the development preview switch.</span>
+              <span className="flex-1">{t("branding.screen.devPreviewUnlocked")}</span>
               <Button size="sm" variant="outline" onClick={() => setDevProPreview(false)}>
-                Lock again
+                {t("branding.screen.lockAgain")}
               </Button>
             </div>
           )}
 
           <Tabs value={tab} onValueChange={(value) => setTab(value as TabId)}>
             <div className="scrollbar-soft overflow-x-auto pb-1">
-              <TabsList aria-label="Branding tools">
-                {TABS.map(({ id, label }) => (
+              <TabsList aria-label={t("branding.screen.tabsLabel")}>
+                {TABS.map(({ id }) => (
                   <TabsTrigger key={id} value={id}>
-                    {label}
+                    {t(`branding.tabs.${id}`)}
                   </TabsTrigger>
                 ))}
               </TabsList>

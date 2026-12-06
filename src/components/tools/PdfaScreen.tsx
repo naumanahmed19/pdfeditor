@@ -13,6 +13,7 @@ import { cn } from "../../lib/utils";
 import type { PdfaFinding, PdfaReport } from "../../lib/pdfa";
 import { isTauriDesktop } from "../../lib/tauri";
 import { isPdfFile, useToolFileDrop } from "./useToolFileDrop";
+import i18n, { Trans, useTranslation } from "../../i18n";
 
 /**
  * PDF/A-2b preflight for the open document. Presents a checklist of rule
@@ -20,9 +21,13 @@ import { isPdfFile, useToolFileDrop } from "./useToolFileDrop";
  */
 export function PdfaScreen() {
   const app = useApp();
+  const { t } = useTranslation();
   const [report, setReport] = useState<PdfaReport | null>(null);
   const [busy, setBusy] = useState(false);
-  const [validatorNotice, setValidatorNotice] = useState<string | null>(null);
+  // Stored untranslated so a language switch re-renders it without re-running the check.
+  const [validatorNotice, setValidatorNotice] = useState<
+    { unavailable: boolean; detail: string | null } | null
+  >(null);
 
   // Re-run automatically when the document (or an edit to it) changes.
   const bytes = app.docBytes;
@@ -52,19 +57,21 @@ export function PdfaScreen() {
             if (!cancelled) setReport(validated);
           } catch (err) {
             if (!cancelled) {
-              const detail = err instanceof Error ? err.message : "Unknown validation error";
-              setValidatorNotice(
-                err instanceof vera.VeraPdfUnavailableError
-                  ? `${detail} Showing PickPDF's built-in preflight instead.`
-                  : `veraPDF validation failed: ${detail} Showing the built-in preflight instead.`,
-              );
+              setValidatorNotice({
+                unavailable: err instanceof vera.VeraPdfUnavailableError,
+                detail: err instanceof Error ? err.message : null,
+              });
             }
           }
         }
       } catch (err) {
         if (!cancelled) {
           setReport(null);
-          toast.error(`Check failed: ${err instanceof Error ? err.message : "error"}`);
+          toast.error(
+            i18n.t("toolPages.pdfa.checkFailed", {
+              error: err instanceof Error ? err.message : i18n.t("toolPages.pdfa.error"),
+            }),
+          );
         }
       } finally {
         if (!cancelled) setBusy(false);
@@ -79,7 +86,7 @@ export function PdfaScreen() {
     return (
       <Shell>
         <div className="rounded-xl border border-dashed bg-card px-6 py-10 text-center text-sm text-muted-foreground">
-          Open a PDF first (title bar → Open PDF) to run the PDF/A check.
+          {t("toolPages.pdfa.openFirst")}
         </div>
       </Shell>
     );
@@ -108,12 +115,13 @@ export function PdfaScreen() {
           <div className="min-w-0">
             <p className="text-sm font-semibold">{report.verdict}</p>
             <p className="text-xs text-muted-foreground">
-              {report.errors} error{report.errors === 1 ? "" : "s"} · {report.warnings} warning
-              {report.warnings === 1 ? "" : "s"} · {report.infos} info
+              {t("toolPages.pdfa.errorCount", { count: report.errors })} ·{" "}
+              {t("toolPages.pdfa.warningCount", { count: report.warnings })} ·{" "}
+              {t("toolPages.pdfa.infoCount", { count: report.infos })}
             </p>
             {report.source === "verapdf" && (
               <p className="pt-1 text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
-                Validated locally with veraPDF
+                {t("toolPages.pdfa.validatedWith")}
                 {report.validatorVersion ? ` ${report.validatorVersion}` : ""}
               </p>
             )}
@@ -125,26 +133,36 @@ export function PdfaScreen() {
       )}
 
       {busy && !report && (
-        <p className="pt-6 text-center text-xs text-muted-foreground">Checking…</p>
+        <p className="pt-6 text-center text-xs text-muted-foreground">{t("toolPages.pdfa.checking")}</p>
       )}
 
       {report && (
         <>
-          <Section title="Errors" items={bySeverity("error")} />
-          <Section title="Warnings" items={bySeverity("warning")} />
-          <Section title="Review" items={bySeverity("info")} />
-          <Section title="Passed checks" items={passed} muted />
+          <Section title={t("toolPages.pdfa.errors")} items={bySeverity("error")} />
+          <Section title={t("toolPages.pdfa.warnings")} items={bySeverity("warning")} />
+          <Section title={t("toolPages.pdfa.review")} items={bySeverity("info")} />
+          <Section title={t("toolPages.pdfa.passed")} items={passed} muted />
         </>
       )}
 
       {validatorNotice && (
         <div className="mt-5 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-xs leading-relaxed text-amber-900 dark:text-amber-200">
-          <p className="pb-1 font-medium">veraPDF is not active</p>
-          {validatorNotice}
+          <p className="pb-1 font-medium">{t("toolPages.pdfa.veraInactive")}</p>
+          {t(
+            validatorNotice.unavailable
+              ? "toolPages.pdfa.veraUnavailable"
+              : "toolPages.pdfa.veraFailed",
+            {
+              detail: validatorNotice.detail ?? t("toolPages.pdfa.unknownValidationError"),
+            },
+          )}
           <p className="pt-2">
-            After installing veraPDF, add its launcher to PATH or set the
-            <code className="mx-1 rounded bg-background/70 px-1 py-0.5">VERAPDF_EXECUTABLE</code>
-            environment variable, then restart PickPDF.
+            <Trans
+              i18nKey="toolPages.pdfa.veraInstallHint"
+              components={{
+                code: <code className="mx-1 rounded bg-background/70 px-1 py-0.5" />,
+              }}
+            />
           </p>
         </div>
       )}
@@ -152,20 +170,18 @@ export function PdfaScreen() {
       <div className="mt-6 rounded-xl border border-dashed bg-muted/30 p-4 text-xs leading-relaxed text-muted-foreground">
         {report?.source === "verapdf" ? (
           <>
-            <p className="pb-1 font-medium text-foreground">Standards validation by veraPDF</p>
-            The document was checked locally against {report.profileName ?? "PDF/A-2b"}. No file
-            was uploaded. A compliant result is a validator finding, not a legal certification.
+            <p className="pb-1 font-medium text-foreground">{t("toolPages.pdfa.veraTitle")}</p>
+            {t("toolPages.pdfa.veraBody", { profile: report.profileName ?? "PDF/A-2b" })}
           </>
         ) : (
           <>
             <p className="pb-1 font-medium text-foreground">
-              This is a preflight check, not certification.
+              {t("toolPages.pdfa.preflightTitle")}
             </p>
-            It inspects the document's structure against a PDF/A-2b-oriented baseline (encryption,
-            font embedding, transparency, JavaScript, attachments, XFA, XMP metadata, OutputIntent,
-            annotation rules). It does not validate content streams, color spaces against the
-            OutputIntent, or XMP schema conformance
-            {isTauriDesktop ? "." : " — use the desktop app with veraPDF for full validation."}
+            {t("toolPages.pdfa.preflightBody")}
+            {isTauriDesktop
+              ? t("toolPages.pdfa.preflightBodyEnd")
+              : t("toolPages.pdfa.preflightBodyEndWeb")}
           </>
         )}
       </div>
@@ -237,16 +253,17 @@ function FindingRow({ finding, muted }: { finding: PdfaFinding; muted?: boolean 
 
 function Shell({ docName, children }: { docName?: string; children: React.ReactNode }) {
   const app = useApp();
+  const { t } = useTranslation();
   const consumeFiles = async (files: File[], handles: Array<Promise<unknown>>) => {
     const pdfs = files.flatMap((file, index) =>
       isPdfFile(file) ? [{ file, index }] : [],
     );
     if (!pdfs.length) {
-      toast.error("PDF/A check accepts PDF files");
+      toast.error(t("toolPages.pdfa.acceptsPdf"));
       return;
     }
     if (pdfs.length > 1) {
-      toast.info("PDF/A check works with one PDF at a time; using the first file");
+      toast.info(t("toolPages.pdfa.oneAtATime"));
     }
     const [{ file, index }] = pdfs;
     const resolvedHandles = await Promise.all(handles);
@@ -267,16 +284,16 @@ function Shell({ docName, children }: { docName?: string; children: React.ReactN
       <div className="mx-auto max-w-3xl">
         <div className="flex items-center gap-2">
           <FileCheck2 className="h-5 w-5 text-primary" />
-          <h1 className="text-lg font-semibold">PDF/A check</h1>
+          <h1 className="text-lg font-semibold">{t("tools.pdfa.title")}</h1>
         </div>
         <p className="pb-5 pt-1 text-sm text-muted-foreground">
           {docName ? (
-            <>
-              Check <span className="font-medium text-foreground">{docName}</span> against PDF/A-2b
-              for archival readiness. Runs locally — nothing is uploaded.
-            </>
+            <Trans
+              i18nKey="toolPages.pdfa.introWithName"
+              components={{ name: <span className="font-medium text-foreground">{docName}</span> }}
+            />
           ) : (
-            "Check the open document against PDF/A-2b for archival readiness."
+            t("toolPages.pdfa.intro")
           )}
         </p>
         {children}

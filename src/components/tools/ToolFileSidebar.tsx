@@ -16,6 +16,7 @@ import { cn } from "../../lib/utils";
 import { Checkbox } from "../ui/checkbox";
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "../ui/menu";
 import { Tip } from "../ui/tooltip";
+import { useTranslation } from "../../i18n";
 
 export const TOOL_SIDEBAR_CONTENT_ID = "tool-sidebar-content";
 
@@ -84,6 +85,7 @@ export function ToolFileSidebar<T>({
   onSelect,
   onToggleSelect,
 }: ToolFileSidebarProps<T>) {
+  const { t } = useTranslation();
   const [dragFrom, setDragFrom] = useState<number | null>(null);
   const [dragOver, setDragOver] = useState<number | null>(null);
   const selectItem = (
@@ -100,7 +102,7 @@ export function ToolFileSidebar<T>({
     <div data-testid="tool-file-sidebar" className="flex min-h-0 flex-1 flex-col">
       <div className="flex items-center justify-between px-2 pb-0.5 pt-2 pr-2.5">
         <span className="flex min-w-0 items-center gap-1 px-1 py-1 text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
-          Files
+          {t("toolPages.fileSidebar.files")}
           <span className="font-normal tabular-nums opacity-70">{items.length}</span>
         </span>
         <Tip label={addLabel}>
@@ -202,7 +204,7 @@ export function ToolFileSidebar<T>({
                     >
                       <Checkbox
                         checked={selected}
-                        aria-label={`Select ${name}`}
+                        aria-label={t("toolPages.fileSidebar.select", { name })}
                         className="h-3.5 w-3.5 cursor-pointer bg-background"
                         onCheckedChange={(checked: boolean) => onToggleSelect(item, checked)}
                       />
@@ -219,9 +221,9 @@ export function ToolFileSidebar<T>({
                     <p className="truncate text-[10px] text-muted-foreground">{getMeta(item)}</p>
                   </div>
                   <Menu>
-                    <Tip label={`File actions for ${name}`}>
+                    <Tip label={t("toolPages.fileSidebar.fileActions", { name })}>
                       <MenuTrigger
-                        aria-label={`File actions for ${name}`}
+                        aria-label={t("toolPages.fileSidebar.fileActions", { name })}
                         className="flex h-5 w-5 shrink-0 items-center justify-center rounded text-muted-foreground opacity-0 transition-colors hover:bg-accent hover:text-foreground group-hover:opacity-100 data-[popup-open]:bg-accent data-[popup-open]:opacity-100"
                         onClick={(event) => event.stopPropagation()}
                       >
@@ -231,23 +233,23 @@ export function ToolFileSidebar<T>({
                     <MenuContent align="end" className="min-w-44">
                       <MenuItem disabled={index === 0} onClick={() => onReorder(index, index - 1)}>
                         <ArrowUp className="h-4 w-4 text-muted-foreground" />
-                        Move earlier
+                        {t("toolPages.fileSidebar.moveEarlier")}
                       </MenuItem>
                       <MenuItem
                         disabled={index === items.length - 1}
                         onClick={() => onReorder(index, index + 1)}
                       >
                         <ArrowDown className="h-4 w-4 text-muted-foreground" />
-                        Move later
+                        {t("toolPages.fileSidebar.moveLater")}
                       </MenuItem>
                       <MenuItem onClick={() => onDuplicate(index)}>
                         <Copy className="h-4 w-4 text-muted-foreground" />
-                        Duplicate
+                        {t("toolPages.fileSidebar.duplicate")}
                       </MenuItem>
                       {onRotate && (
                         <MenuItem onClick={() => onRotate(index)}>
                           <RotateCw className="h-4 w-4 text-muted-foreground" />
-                          Rotate clockwise
+                          {t("toolPages.fileSidebar.rotateClockwise")}
                         </MenuItem>
                       )}
                       <MenuItem
@@ -255,7 +257,7 @@ export function ToolFileSidebar<T>({
                         className="text-destructive data-[highlighted]:text-destructive"
                       >
                         <Trash2 className="h-4 w-4" />
-                        Remove
+                        {t("toolPages.fileSidebar.remove")}
                       </MenuItem>
                     </MenuContent>
                   </Menu>

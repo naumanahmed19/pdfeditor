@@ -1,0 +1,186 @@
+{
+  "compare": {
+    "openFirst": "Öffnen Sie zuerst eine PDF, um sie mit einer anderen zu vergleichen.",
+    "openFirstHint": "Öffnen Sie zuerst eine PDF (Titelleiste → PDF öffnen) und wählen Sie dann eine zweite Datei zum Vergleichen.",
+    "intro": "<name/> mit einer zweiten PDF vergleichen – Textänderungen auf Wortebene und ein gerenderter Pixelvergleich, Seite für Seite.",
+    "onlyInComparison": "Diese Seite gibt es nur in der Vergleichs-PDF.",
+    "choose": "PDF für den Vergleich wählen",
+    "staysLocal": "Sie bleibt auf Ihrem Gerät – nichts wird hochgeladen.",
+    "comparing": "Vergleich von {{name}} ({{pagesA, number}} Seiten) mit {{pagesB, number}} Seiten",
+    "change": "Ändern",
+    "textDiff": "Textvergleich",
+    "pixelDiff": "Pixelvergleich",
+    "pageOf": "Seite {{page, number}} von {{total, number}}",
+    "onlyInB": "Nur in B",
+    "onlyInA": "Nur in A",
+    "textDiffers": "Text auf dieser Seite unterscheidet sich",
+    "noTextChanges": "Keine Textänderungen auf dieser Seite",
+    "removed": "entfernt",
+    "added": "hinzugefügt",
+    "noText": "Kein extrahierbarer Text auf dieser Seite.",
+    "pixelLegend": "Rot = geänderte Pixel; blassgrau = unverändert.",
+    "percentChanged": "{{percent}} % geändert",
+    "working": "Wird verarbeitet…",
+    "acceptsPdf": "Vergleichen akzeptiert PDF-Dateien",
+    "oneAtATime": "Vergleichen verwendet jeweils eine abgelegte PDF; die erste Datei wird verwendet",
+    "loadedDropSecond": "{{name}} geladen; legen Sie eine zweite PDF zum Vergleichen ab",
+    "diffFailed": "Vergleich fehlgeschlagen: {{error}}",
+    "comparingAgainst": "Vergleich mit {{name}}",
+    "openFailed": "Diese PDF konnte nicht geöffnet werden: {{error}}",
+    "error": "Fehler"
+  },
+  "pdfa": {
+    "openFirst": "Öffnen Sie zuerst eine PDF (Titelleiste → PDF öffnen), um die PDF/A-Prüfung auszuführen.",
+    "errorCount_one": "{{count}} Fehler",
+    "errorCount_other": "{{count}} Fehler",
+    "warningCount_one": "{{count}} Warnung",
+    "warningCount_other": "{{count}} Warnungen",
+    "infoCount_one": "{{count}} Hinweis",
+    "infoCount_other": "{{count}} Hinweise",
+    "validatedWith": "Lokal mit veraPDF validiert",
+    "checking": "Wird geprüft…",
+    "errors": "Fehler",
+    "warnings": "Warnungen",
+    "review": "Prüfen",
+    "passed": "Bestandene Prüfungen",
+    "veraInactive": "veraPDF ist nicht aktiv",
+    "veraInstallHint": "Fügen Sie nach der Installation von veraPDF dessen Startprogramm zum PATH hinzu oder setzen Sie die Umgebungsvariable <code>VERAPDF_EXECUTABLE</code> und starten Sie PickPDF dann neu.",
+    "veraUnavailable": "{{detail}} Stattdessen wird der integrierte Preflight von PickPDF angezeigt.",
+    "veraFailed": "veraPDF-Validierung fehlgeschlagen: {{detail}} Stattdessen wird der integrierte Preflight angezeigt.",
+    "unknownValidationError": "Unbekannter Validierungsfehler",
+    "checkFailed": "Prüfung fehlgeschlagen: {{error}}",
+    "error": "Fehler",
+    "veraTitle": "Standardvalidierung durch veraPDF",
+    "veraBody": "Das Dokument wurde lokal gegen {{profile}} geprüft. Es wurde keine Datei hochgeladen. Ein konformes Ergebnis ist ein Befund des Validators, keine rechtliche Zertifizierung.",
+    "preflightTitle": "Dies ist eine Preflight-Prüfung, keine Zertifizierung.",
+    "preflightBody": "Sie prüft die Dokumentstruktur anhand einer an PDF/A-2b orientierten Grundlage (Verschlüsselung, Schrifteinbettung, Transparenz, JavaScript, Anhänge, XFA, XMP-Metadaten, OutputIntent, Anmerkungsregeln). Inhaltsströme, Farbräume gegenüber dem OutputIntent und die Konformität des XMP-Schemas werden nicht validiert",
+    "preflightBodyEnd": ".",
+    "preflightBodyEndWeb": " – für eine vollständige Validierung verwenden Sie die Desktop-App mit veraPDF.",
+    "acceptsPdf": "Die PDF/A-Prüfung akzeptiert PDF-Dateien",
+    "oneAtATime": "Die PDF/A-Prüfung verarbeitet jeweils eine PDF; die erste Datei wird verwendet",
+    "introWithName": "<name/> auf PDF/A-2b-Archivierungstauglichkeit prüfen. Läuft lokal – nichts wird hochgeladen.",
+    "intro": "Das geöffnete Dokument auf PDF/A-2b-Archivierungstauglichkeit prüfen."
+  },
+  "createPdf": {
+    "createdPages_one": "PDF mit {{count}} Seite erstellt",
+    "createdPages_other": "PDF mit {{count}} Seiten erstellt",
+    "downloaded": "PDF heruntergeladen",
+    "createFailed": "Die PDF konnte nicht erstellt werden: {{error}}",
+    "error": "Fehler",
+    "converted": "{{name}} umgewandelt",
+    "convertFailed": "{{name}} konnte nicht umgewandelt werden: {{error}}",
+    "unreadableFile": "Datei nicht lesbar",
+    "imagesAccept": "„Bilder in PDF“ akzeptiert PNG- und JPEG-Dateien",
+    "docAccepts": "„Word oder Text in PDF“ akzeptiert .docx-, .txt- und .md-Dateien",
+    "noImages": "Noch keine Bilder. Fügen Sie PNG- und JPEG-Dateien hinzu oder legen Sie sie hier ab.",
+    "addImages": "Bilder hinzufügen",
+    "imagesDescription": "Eine neue PDF aus PNG- oder JPEG-Bildern erstellen. Alles wird lokal umgewandelt – Dateien verlassen dieses Gerät nie.",
+    "docDescription": "Ein Word-Dokument oder reinen Text in eine PDF umwandeln. Alles wird lokal umgewandelt – Dateien verlassen dieses Gerät nie.",
+    "pageSize": "Seitengröße",
+    "fitToImage": "An Bild anpassen",
+    "a4Portrait": "A4 Hochformat",
+    "letterPortrait": "Letter Hochformat",
+    "download": "Herunterladen",
+    "creating": "Wird erstellt…",
+    "createAndOpen": "Erstellen & öffnen",
+    "dropImages": "Bilder hier ablegen",
+    "dropImagesDescription": "Mehrere PNG- oder JPEG-Dateien hinzufügen. Jedes Bild wird zu einer PDF-Seite.",
+    "chooseImages": "Bilder auswählen",
+    "addMoreImages": "Weitere Bilder hinzufügen",
+    "docCardTitle": "Word- oder Textdokument in PDF",
+    "docCardBody": "Einfache Umwandlung für .docx- und .txt-Dateien: Überschriften, Absätze, Fett/Kursiv und Listen bleiben erhalten. Komplexe Layouts – Tabellen, Bilder, Spalten, Schriften – werden nicht übernommen. Legen Sie eine Datei an einer beliebigen Stelle dieses Bildschirms ab oder verwenden Sie die Schaltfläche unten.",
+    "converting": "Wird umgewandelt…",
+    "chooseDoc": ".docx- oder .txt-Datei auswählen"
+  },
+  "templates": {
+    "blankCreated_one": "Leere PDF erstellt – {{count}} Seite.",
+    "blankCreated_other": "Leere PDF erstellt – {{count}} Seiten.",
+    "blankFailed": "Leere PDF konnte nicht erstellt werden: {{error}}",
+    "error": "Fehler",
+    "formOpened": "{{name}} geöffnet – Felder ausfüllen und dann speichern.",
+    "opened": "{{name}} geöffnet.",
+    "createFailed": "{{name}} konnte nicht erstellt werden: {{error}}",
+    "formsLabel": "Ausfüllbare Formulare",
+    "formsHint": "Echte Formularfelder, bereit zum Ausfüllen im Editor.",
+    "documentsLabel": "Dokumente",
+    "documentsHint": "Leere Vorlagen zum Beschreiben.",
+    "title": "Neues Dokument",
+    "intro": "Beginnen Sie leer mit einer Seitengröße Ihrer Wahl oder mit einem fertigen Layout. Formulare öffnen sich mit ausfüllbaren Feldern; beim Speichern werden Ihre Eingaben in die PDF geschrieben.",
+    "blankTitle": "Leere PDF",
+    "blankDescription": "Ein leeres Dokument für einen Neuanfang.",
+    "pageSize": "Seitengröße",
+    "orientation": "Ausrichtung",
+    "portrait": "Hochformat",
+    "landscape": "Querformat",
+    "pages": "Seiten",
+    "createBlank": "Leer erstellen",
+    "sizes": {
+      "letter": "Letter",
+      "legal": "Legal",
+      "tabloid": "Tabloid"
+    },
+    "items": {
+      "invoice": {
+        "name": "Rechnung",
+        "description": "Rechnung mit Einzelposten und Summen."
+      },
+      "job-application": {
+        "name": "Bewerbung",
+        "description": "Angaben zur Person, Verfügbarkeit und Erfahrung."
+      },
+      "feedback": {
+        "name": "Feedback-Umfrage",
+        "description": "Bewertungen von 1–5 und Kommentare."
+      },
+      "nda": {
+        "name": "Geheimhaltungsvereinbarung",
+        "description": "Gegenseitige NDA mit Unterschriftszeilen."
+      },
+      "timesheet": {
+        "name": "Wöchentlicher Stundenzettel",
+        "description": "Tägliche Kommen-/Gehen-Zeiten und Gesamtstunden."
+      },
+      "letter": {
+        "name": "Geschäftsbrief",
+        "description": "Briefkopf und Textzeilen zum Beschreiben."
+      },
+      "meeting-notes": {
+        "name": "Besprechungsnotizen",
+        "description": "Tagesordnung, Diskussion und Aufgaben."
+      },
+      "resume": {
+        "name": "Lebenslauf",
+        "description": "Übersichtliches einseitiges Lebenslauf-Layout."
+      }
+    }
+  },
+  "fileSidebar": {
+    "files": "Dateien",
+    "select": "{{name}} auswählen",
+    "fileActions": "Dateiaktionen für {{name}}",
+    "moveEarlier": "Nach vorne",
+    "moveLater": "Nach hinten",
+    "duplicate": "Duplizieren",
+    "rotateClockwise": "Im Uhrzeigersinn drehen",
+    "remove": "Entfernen"
+  },
+  "fileCollection": {
+    "moveEarlier": "{{name}} nach vorne verschieben",
+    "moveLater": "{{name}} nach hinten verschieben",
+    "duplicate": "{{name}} duplizieren",
+    "rotate": "{{name}} im Uhrzeigersinn drehen",
+    "remove": "{{name}} entfernen",
+    "count_one": "{{count}} Datei · zum Neuordnen ziehen",
+    "count_other": "{{count}} Dateien · zum Neuordnen ziehen",
+    "select": "{{name}} auswählen",
+    "noPreview": "Keine Vorschau",
+    "dropOrBrowse": "Ablegen oder durchsuchen"
+  },
+  "pagePreview": {
+    "pageOf": "Seite {{page, number}} / {{total, number}}"
+  },
+  "pageGrid": {
+    "page": "Seite {{page, number}}",
+    "selectPage": "Seite {{page, number}} auswählen"
+  }
+}

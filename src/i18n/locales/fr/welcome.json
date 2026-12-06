@@ -1,0 +1,82 @@
+{
+  "tagline": "Lisez, annotez, signez et modifiez vos PDF.",
+  "mobileHint": "Ouvrez un PDF depuis Fichiers ou partagez-en un vers PickPDF.",
+  "dropHint": "Astuce : faites glisser un PDF n'importe où sur cette page pour l'ouvrir.",
+  "start": "Démarrer",
+  "openPdf": "Ouvrir un PDF…",
+  "openFolder": "Ouvrir un dossier de PDF…",
+  "createBlank": "Créer un PDF vierge",
+  "recent": "Récents",
+  "noRecent": "Aucun fichier récent — ouvrez un PDF pour commencer.",
+  "tools": "Outils",
+  "showFewerTools": "Afficher moins d'outils",
+  "showMoreTools_one": "Afficher {{count}} autre outil",
+  "showMoreTools_many": "Afficher {{count}} autres outils",
+  "showMoreTools_other": "Afficher {{count}} autres outils",
+  "justNow": "à l'instant",
+  "minutesAgo": "il y a {{count}} min",
+  "hoursAgo": "il y a {{count}} h",
+  "daysAgo": "il y a {{count}} j",
+  "quickTools": {
+    "organize": {
+      "label": "Organiser",
+      "desc": "Réorganiser, faire pivoter, supprimer ou ajouter des pages"
+    },
+    "merge": {
+      "label": "Fusionner",
+      "desc": "Combiner plusieurs PDF en un seul"
+    },
+    "createimages": {
+      "label": "Images en PDF",
+      "desc": "Transformer des images PNG ou JPEG en PDF"
+    },
+    "createdoc": {
+      "label": "Word / texte en PDF",
+      "desc": "Convertir un fichier .docx ou .txt en PDF"
+    },
+    "split": {
+      "label": "Fractionner et extraire",
+      "desc": "Extraire des pages ou fractionner en plusieurs fichiers"
+    },
+    "compress": {
+      "label": "Compresser",
+      "desc": "Réduire les images avec une qualité réglable"
+    },
+    "watermark": {
+      "label": "Filigrane",
+      "desc": "Ajouter des filigranes texte ou image"
+    },
+    "headerfooter": {
+      "label": "En-têtes et pieds de page",
+      "desc": "Ajouter des numéros de page, des en-têtes et des pieds de page"
+    },
+    "crop": {
+      "label": "Recadrer",
+      "desc": "Recadrer les pages et ajuster leur format"
+    },
+    "export": {
+      "label": "Exporter",
+      "desc": "Convertir en Word, JPG, PNG, HTML ou texte"
+    },
+    "rotate": {
+      "label": "Faire pivoter",
+      "desc": "Faire pivoter certaines pages ou toutes"
+    },
+    "pagenumbers": {
+      "label": "Numéros de page",
+      "desc": "Numéroter chaque page"
+    },
+    "unlock": {
+      "label": "Déverrouiller un PDF",
+      "desc": "Supprimer un mot de passe ou des restrictions"
+    },
+    "compare": {
+      "label": "Comparer",
+      "desc": "Comparer deux PDF côte à côte"
+    },
+    "pdfa": {
+      "label": "Vérification PDF/A",
+      "desc": "Contrôler la conformité pour l'archivage"
+    }
+  }
+}

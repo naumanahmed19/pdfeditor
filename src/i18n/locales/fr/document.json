@@ -1,0 +1,21 @@
+{
+  "unsavedEdits": "Modifications non enregistrées",
+  "paneMenu": "Menu du volet",
+  "editPane": "Modifier ce volet",
+  "print": "Imprimer",
+  "splitDocument": "Fractionner l'affichage",
+  "closePane": "Fermer le volet",
+  "exitSplit": "Quitter la vue fractionnée",
+  "doubleClickToRename": "Double-cliquez pour renommer",
+  "documentName": "Nom du document",
+  "save": "Enregistrer",
+  "discardTitle": "Abandonner toutes les modifications non enregistrées ?",
+  "discardDescription": "Le document reviendra à son dernier état enregistré.",
+  "discard": "Abandonner",
+  "editsDiscarded": "Modifications abandonnées",
+  "pageCount_one": "{{count}} page",
+  "pageCount_many": "{{count}} pages",
+  "pageCount_other": "{{count}} pages",
+  "splitEditor": "Fractionner l'éditeur",
+  "openPdf": "Ouvrir un PDF"
+}

@@ -1,0 +1,83 @@
+{
+  "organize": {
+    "title": "Seiten organisieren",
+    "menuLabel": "Seiten organisieren",
+    "description": "Seiten neu anordnen, drehen, löschen, duplizieren oder einfügen."
+  },
+  "rotate": {
+    "title": "Seiten drehen",
+    "menuLabel": "Seiten drehen…",
+    "description": "Ausgewählte Seiten oder die ganze PDF nach links, rechts oder um 180° drehen."
+  },
+  "watermark": {
+    "title": "Wasserzeichen & Seitenzahlen",
+    "menuLabel": "Wasserzeichen & Seitenzahlen",
+    "description": "Wasserzeichentext oder Seitenzahlen hinzufügen."
+  },
+  "pagenumbers": {
+    "title": "Seitenzahlen",
+    "menuLabel": "Seitenzahlen…",
+    "description": "Jede Seite unten im Dokument nummerieren."
+  },
+  "headerfooter": {
+    "title": "Kopf- & Fußzeilen",
+    "menuLabel": "Kopf- & Fußzeilen…",
+    "description": "Kopfzeilen, Fußzeilen, Datumsangaben und Bates-Nummern hinzufügen."
+  },
+  "branding": {
+    "title": "Branding",
+    "menuLabel": "Branding…",
+    "description": "Briefkopf, Deckblätter, Stempel, Unterschriftenblöcke und Vorlagen im Design Ihres Unternehmens."
+  },
+  "crop": {
+    "title": "Seiten zuschneiden",
+    "menuLabel": "Seiten zuschneiden…",
+    "description": "Ränder entfernen oder einen Seitenbereich zuschneiden."
+  },
+  "compress": {
+    "title": "Komprimieren",
+    "menuLabel": "Komprimieren…",
+    "description": "PDF-Größe durch erneutes Komprimieren der Bilder verringern."
+  },
+  "export": {
+    "title": "Exportieren",
+    "menuLabel": "Exportieren (Word/JPG/PNG/Text)…",
+    "description": "In Word, JPG- oder PNG-Bilder, HTML oder reinen Text umwandeln."
+  },
+  "compare": {
+    "title": "Dokumente vergleichen",
+    "commandLabel": "Vergleichen",
+    "menuLabel": "Dokumente vergleichen…",
+    "description": "Die geöffnete PDF mit einem anderen Dokument vergleichen."
+  },
+  "pdfa": {
+    "title": "PDF/A-Prüfung",
+    "menuLabel": "PDF/A-Prüfung…",
+    "description": "Die geöffnete PDF per Preflight anhand der PDF/A-2b-Regeln prüfen."
+  },
+  "unlock": {
+    "title": "PDF entsperren",
+    "menuLabel": "PDF entsperren…",
+    "description": "Kennwort oder Bearbeitungseinschränkungen aus der geöffneten PDF entfernen."
+  },
+  "merge": {
+    "title": "PDFs zusammenführen",
+    "menuLabel": "PDFs zusammenführen",
+    "description": "PDFs und Bilder zu einem Dokument kombinieren."
+  },
+  "split": {
+    "title": "Teilen & extrahieren",
+    "menuLabel": "Teilen & extrahieren",
+    "description": "PDF wählen, Seiten visuell auswählen oder in Einzelseiten aufteilen."
+  },
+  "createimages": {
+    "title": "Bilder in PDF",
+    "menuLabel": "Bilder in PDF…",
+    "description": "Eine PDF aus PNG- oder JPEG-Bildern erstellen, ein Bild pro Seite."
+  },
+  "createdoc": {
+    "title": "Word oder Text in PDF",
+    "menuLabel": "Word oder Text in PDF…",
+    "description": "Eine .docx- oder Textdatei in eine PDF umwandeln."
+  }
+}

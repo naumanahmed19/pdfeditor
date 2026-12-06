@@ -1,0 +1,19 @@
+{
+  "currentPdf": "Aktuelle PDF",
+  "currentPdfTools": "Werkzeuge für aktuelle PDF",
+  "generalTools": "Allgemeine Werkzeuge",
+  "makeSearchable": "Durchsuchbar machen (OCR)",
+  "makeSearchableShort": "Durchsuchbar machen",
+  "makeSearchableDescription": "Gescannten Seiten eine durchsuchbare Textebene hinzufügen.",
+  "flatten": "Dokument reduzieren",
+  "pro": "Pro",
+  "flattenDescription": "Anmerkungen und Formularfelder in den Seiteninhalt übernehmen.",
+  "documentSecurity": "Dokumentsicherheit",
+  "protectDocument": "Dokument schützen",
+  "securityDescription": "PDF-Kennwortschutz hinzufügen, prüfen, ändern oder entfernen.",
+  "signWithCertificate": "Mit Zertifikat signieren",
+  "signWithCertificateDescription": "Diese PDF mit einem .p12- oder .pfx-Zertifikat digital signieren.",
+  "searchTools": "Werkzeuge suchen",
+  "noToolsFound": "Keine Werkzeuge gefunden",
+  "noToolsMatch": "Keine Werkzeuge für „{{query}}“."
+}

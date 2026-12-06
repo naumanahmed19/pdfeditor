@@ -1,0 +1,83 @@
+{
+  "organize": {
+    "title": "Organizza pagine",
+    "menuLabel": "Organizza pagine",
+    "description": "Riordina, ruota, elimina, duplica o inserisci pagine."
+  },
+  "rotate": {
+    "title": "Ruota pagine",
+    "menuLabel": "Ruota pagine…",
+    "description": "Ruota le pagine selezionate, o l'intero PDF, a sinistra, a destra o capovolgile."
+  },
+  "watermark": {
+    "title": "Filigrana e numeri",
+    "menuLabel": "Filigrana e numeri",
+    "description": "Aggiungi una filigrana di testo o i numeri di pagina."
+  },
+  "pagenumbers": {
+    "title": "Numeri di pagina",
+    "menuLabel": "Numeri di pagina…",
+    "description": "Numera ogni pagina nella parte inferiore del documento."
+  },
+  "headerfooter": {
+    "title": "Intestazioni e piè di pagina",
+    "menuLabel": "Intestazioni e piè di pagina…",
+    "description": "Aggiungi intestazioni, piè di pagina, date e numeri Bates."
+  },
+  "branding": {
+    "title": "Branding",
+    "menuLabel": "Branding…",
+    "description": "Carta intestata, copertine, timbri, blocchi firma e modelli con il brand del tuo studio."
+  },
+  "crop": {
+    "title": "Ritaglia pagine",
+    "menuLabel": "Ritaglia pagine…",
+    "description": "Riduci i margini o ritaglia un'area della pagina."
+  },
+  "compress": {
+    "title": "Comprimi",
+    "menuLabel": "Comprimi…",
+    "description": "Riduci le dimensioni del PDF ricomprimendo le immagini."
+  },
+  "export": {
+    "title": "Esporta",
+    "menuLabel": "Esporta (Word / JPG / PNG / testo)…",
+    "description": "Converti in Word, immagini JPG o PNG, HTML o testo semplice."
+  },
+  "compare": {
+    "title": "Confronta documenti",
+    "commandLabel": "Confronta",
+    "menuLabel": "Confronta documenti…",
+    "description": "Confronta il PDF aperto con un altro documento."
+  },
+  "pdfa": {
+    "title": "Verifica PDF/A",
+    "menuLabel": "Verifica PDF/A…",
+    "description": "Verifica preliminare del PDF aperto rispetto alle regole PDF/A-2b."
+  },
+  "unlock": {
+    "title": "Sblocca PDF",
+    "menuLabel": "Sblocca PDF…",
+    "description": "Rimuovi una password o le restrizioni di modifica dal PDF aperto."
+  },
+  "merge": {
+    "title": "Unisci PDF",
+    "menuLabel": "Unisci PDF",
+    "description": "Combina PDF e immagini in un unico documento."
+  },
+  "split": {
+    "title": "Dividi ed estrai",
+    "menuLabel": "Dividi ed estrai",
+    "description": "Scegli un PDF, seleziona visivamente le pagine o dividilo in pagine singole."
+  },
+  "createimages": {
+    "title": "Da immagini a PDF",
+    "menuLabel": "Da immagini a PDF…",
+    "description": "Crea un PDF da immagini PNG o JPEG, una per pagina."
+  },
+  "createdoc": {
+    "title": "Da Word o testo a PDF",
+    "menuLabel": "Da Word o testo a PDF…",
+    "description": "Converti un file .docx o di testo semplice in un PDF."
+  }
+}

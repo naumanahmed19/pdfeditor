@@ -1,0 +1,22 @@
+{
+  "previousPage": "上一页",
+  "nextPage": "下一页",
+  "zoomOut": "缩小",
+  "zoomIn": "放大",
+  "zoomOptions": "缩放选项",
+  "fitWidth": "适合宽度",
+  "fitPage": "适合页面",
+  "actualSize": "实际大小 (100%)",
+  "twoPageSpread": "双页视图",
+  "fullscreen": "全屏",
+  "exitFullscreen": "退出全屏",
+  "aiActions": "本页的 AI 操作",
+  "summarizePage": "总结本页",
+  "summarizePagePrompt": "用几段简短的文字总结第 {{page}} 页。",
+  "explainPage": "解释本页",
+  "explainPagePrompt": "用通俗易懂的语言解释第 {{page}} 页的内容。",
+  "keyPointsPage": "本页要点",
+  "keyPointsPagePrompt": "以项目符号列表的形式提取第 {{page}} 页的要点。",
+  "hideAssistant": "隐藏助手",
+  "openAssistant": "打开助手"
+}

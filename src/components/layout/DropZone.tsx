@@ -1,6 +1,7 @@
 import { memo, useEffect } from "react";
 import { toast } from "sonner";
 import { useAppSelector } from "../../store";
+import i18n from "../../i18n";
 
 const isPdf = (file: File) =>
   file.type === "application/pdf" || /\.pdf$/i.test(file.name);
@@ -50,8 +51,8 @@ function DropZoneImpl() {
       if (skipped > 0) {
         toast.error(
           skipped === files.length
-            ? "Only PDF files can be opened here"
-            : `Skipped ${skipped} non-PDF file${skipped > 1 ? "s" : ""}`,
+            ? i18n.t("dialogs.drop.onlyPdf")
+            : i18n.t("dialogs.drop.skipped", { count: skipped }),
         );
       }
       void (async () => {

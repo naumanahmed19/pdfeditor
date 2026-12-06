@@ -54,12 +54,14 @@ import { PrintModal } from "../viewer/PrintModal";
 import { BrandLogo } from "./BrandLogo";
 import { Tip } from "../ui/tooltip";
 import { ToolsMenuItems } from "../tools/ToolsMenuItems";
+import { useTranslation } from "../../i18n";
 
 // Memoized: it has no props, so it ignores parent (Shell) re-renders and only
 // re-renders when its own selected store fields change.
 export const TitleBar = memo(TitleBarImpl);
 
 function TitleBarImpl() {
+  const { t } = useTranslation();
   // Select only what the title bar reads (no editing-tool state), so it stays
   // calm while you draw/select/drag on the page.
   const app = useAppSelector(
@@ -176,16 +178,15 @@ function TitleBarImpl() {
   const flattenDocument = async () => {
     if (!app.pdf) return;
     const ok = await app.requestConfirm({
-      title: "Flatten the document?",
-      message:
-        "All annotations and form fields are baked permanently into the page content and stop being editable or fillable. This cannot be undone after saving.",
-      confirmLabel: "Flatten",
+      title: t("titlebar.flattenTitle"),
+      message: t("titlebar.flattenMessage"),
+      confirmLabel: t("titlebar.flattenConfirm"),
     });
     if (!ok) return;
     await app.applyBytesOp(async (b) => {
       const { flattenPdf } = await import("../../lib/pdfium");
       return flattenPdf(b);
-    }, "Document flattened");
+    }, t("titlebar.documentFlattened"));
   };
 
   nativeMenuActionRef.current = (id) => {
@@ -326,11 +327,11 @@ function TitleBarImpl() {
     <>
       <MenuItem onClick={() => void app.requestOpen()}>
         <FolderOpen className="h-4 w-4 text-muted-foreground" />
-        Open PDF…
+        {t("titlebar.openPdf")}
       </MenuItem>
       <MenuItem onClick={() => app.setScreen("templates")}>
         <FilePlus2 className="h-4 w-4 text-muted-foreground" />
-        New from template…
+        {t("titlebar.newFromTemplate")}
       </MenuItem>
       {app.recentFiles.length > 0 && (
         <>
@@ -346,19 +347,19 @@ function TitleBarImpl() {
       )}
       <MenuItem disabled={!app.pdf} onClick={() => void app.saveCurrent()}>
         <Save className="h-4 w-4 text-muted-foreground" />
-        Save
+        {t("titlebar.save")}
       </MenuItem>
       <MenuItem disabled={!app.pdf} onClick={() => void app.downloadCurrent()}>
         <Download className="h-4 w-4 text-muted-foreground" />
-        Download a copy
+        {t("titlebar.downloadCopy")}
       </MenuItem>
       <MenuItem disabled={!app.pdf} onClick={() => void app.printCurrent()}>
         <Printer className="h-4 w-4 text-muted-foreground" />
-        Print…
+        {t("titlebar.print")}
       </MenuItem>
       <MenuItem disabled={!app.pdf} onClick={() => setPropsOpen(true)}>
         <Info className="h-4 w-4 text-muted-foreground" />
-        Document properties…
+        {t("titlebar.documentProperties")}
       </MenuItem>
       <MenuItem disabled={!app.pdf} onClick={() => app.setSecurityModalOpen(true)}>
         {app.activeProtected ? (
@@ -366,21 +367,21 @@ function TitleBarImpl() {
         ) : (
           <Lock className="h-4 w-4 text-muted-foreground" />
         )}
-        {app.activeProtected ? "Document security…" : "Protect document…"}
+        {app.activeProtected ? t("titlebar.documentSecurity") : t("titlebar.protectDocument")}
       </MenuItem>
       <MenuItem disabled={!app.pdf} onClick={() => app.setSignModalOpen(true)}>
         <FileSignature className="h-4 w-4 text-muted-foreground" />
-        Sign with certificate…
+        {t("titlebar.signWithCertificate")}
       </MenuItem>
       <MenuSeparator />
       <MenuItem disabled={!app.pdf} onClick={() => app.closeDocument()}>
         <X className="h-4 w-4 text-muted-foreground" />
-        Close document
+        {t("titlebar.closeDocument")}
       </MenuItem>
       <MenuSeparator />
       <MenuItem onClick={() => setAboutOpen(true)}>
         <Info className="h-4 w-4 text-muted-foreground" />
-        About PickPDF
+        {t("titlebar.about")}
       </MenuItem>
     </>
   );
@@ -413,12 +414,12 @@ function TitleBarImpl() {
           app.sidebarOpen && "lg:border-r lg:border-sidebar-border/60",
         )}
       >
-        <Tip label={app.sidebarOpen ? "Hide sidebar" : "Show sidebar"}>
+        <Tip label={app.sidebarOpen ? t("titlebar.hideSidebar") : t("titlebar.showSidebar")}>
           <Button
             variant="ghost"
             size="icon"
             className="h-7 w-7 lg:hidden"
-            aria-label={app.sidebarOpen ? "Hide sidebar" : "Show sidebar"}
+            aria-label={app.sidebarOpen ? t("titlebar.hideSidebar") : t("titlebar.showSidebar")}
             onClick={() => {
               const next = !app.sidebarOpen;
               app.setSidebarOpen(next);
@@ -432,8 +433,8 @@ function TitleBarImpl() {
           <button
             type="button"
             className="hidden h-full w-full items-center justify-center outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring lg:flex"
-            aria-label="Open welcome page"
-            title="Welcome"
+            aria-label={t("titlebar.openWelcome")}
+            title={t("screens.welcome")}
             onClick={() => app.setScreen("welcome")}
           >
             <BrandLogo showWordmark={false} markClassName="h-7 w-7" />
@@ -445,8 +446,8 @@ function TitleBarImpl() {
         <button
           type="button"
           className="mr-1 hidden min-w-0 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring sm:block"
-          aria-label="Open welcome page"
-          title="Welcome"
+          aria-label={t("titlebar.openWelcome")}
+          title={t("screens.welcome")}
           onClick={() => app.setScreen("welcome")}
         >
           <BrandLogo
@@ -461,16 +462,16 @@ function TitleBarImpl() {
       {!isTauriMacOS && (
         <>
           <Menu>
-            <MenuTrigger className={cn(triggerCls, "gap-1.5")} aria-label="File menu">
+            <MenuTrigger className={cn(triggerCls, "gap-1.5")} aria-label={t("titlebar.fileMenuLabel")}>
               <FolderOpen className="h-4 w-4 sm:hidden" />
-              <span className="hidden sm:inline">File</span>
+              <span className="hidden sm:inline">{t("titlebar.fileMenu")}</span>
             </MenuTrigger>
             <MenuContent className="min-w-52">{fileItems}</MenuContent>
           </Menu>
           <Menu>
-            <MenuTrigger className={cn(triggerCls, "gap-1.5")} aria-label="Tools menu">
+            <MenuTrigger className={cn(triggerCls, "gap-1.5")} aria-label={t("titlebar.toolsMenuLabel")}>
               <Wrench className="h-4 w-4 sm:hidden" />
-              <span className="hidden sm:inline">Tools</span>
+              <span className="hidden sm:inline">{t("titlebar.toolsMenu")}</span>
             </MenuTrigger>
             <MenuContent className="min-w-48">{toolsItems}</MenuContent>
           </Menu>
@@ -511,13 +512,13 @@ function TitleBarImpl() {
               app.gotoMatch(app.activeMatch + 1);
             }
           }}
-          placeholder={app.pdf ? "Search in document…" : "Open a PDF to search"}
+          placeholder={app.pdf ? t("titlebar.searchPlaceholder") : t("titlebar.searchDisabledPlaceholder")}
           disabled={!app.pdf}
           className="h-full min-w-24 flex-1 bg-transparent text-xs outline-none placeholder:text-muted-foreground"
         />
         {app.searchError ? (
           <Tip label={app.searchError}>
-            <span className="shrink-0 text-[11px] text-destructive">Error</span>
+            <span className="shrink-0 text-[11px] text-destructive">{t("titlebar.searchError")}</span>
           </Tip>
         ) : (
           <span className="shrink-0 text-[11px] tabular-nums text-muted-foreground">
@@ -529,10 +530,10 @@ function TitleBarImpl() {
           </span>
         )}
         <Menu>
-          <Tip label="Search options">
+          <Tip label={t("titlebar.searchOptions")}>
             <MenuTrigger
               type="button"
-              aria-label="Search options"
+              aria-label={t("titlebar.searchOptions")}
               className={optionButtonClass(
                 app.searchOptions.matchCase ||
                   app.searchOptions.wholeWord ||
@@ -548,27 +549,27 @@ function TitleBarImpl() {
           </Tip>
           <MenuContent align="end" className="min-w-60">
             <MenuGroup>
-              <MenuLabel>Match</MenuLabel>
+              <MenuLabel>{t("titlebar.match")}</MenuLabel>
               <MenuItem
                 onClick={() => app.setSearchOptions({ matchCase: !app.searchOptions.matchCase })}
               >
                 <Checkbox checked={app.searchOptions.matchCase} />
                 <CaseSensitive className="h-4 w-4 text-muted-foreground" />
-                <span>Match case</span>
+                <span>{t("titlebar.matchCase")}</span>
               </MenuItem>
               <MenuItem
                 onClick={() => app.setSearchOptions({ wholeWord: !app.searchOptions.wholeWord })}
               >
                 <Checkbox checked={app.searchOptions.wholeWord} />
                 <WholeWord className="h-4 w-4 text-muted-foreground" />
-                <span>Whole word</span>
+                <span>{t("titlebar.wholeWord")}</span>
               </MenuItem>
               <MenuItem
                 onClick={() => app.setSearchOptions({ regex: !app.searchOptions.regex })}
               >
                 <Checkbox checked={app.searchOptions.regex} />
                 <Regex className="h-4 w-4 text-muted-foreground" />
-                <span>Regular expression</span>
+                <span>{t("titlebar.regex")}</span>
               </MenuItem>
               <MenuItem
                 onClick={() =>
@@ -579,12 +580,12 @@ function TitleBarImpl() {
                 <span className="w-4 text-center text-[10px] font-semibold text-muted-foreground">
                   AB
                 </span>
-                <span>Preserve case on replace</span>
+                <span>{t("titlebar.preserveCase")}</span>
               </MenuItem>
             </MenuGroup>
             <MenuSeparator />
             <MenuGroup>
-              <MenuLabel>Search In</MenuLabel>
+              <MenuLabel>{t("titlebar.searchIn")}</MenuLabel>
               <MenuItem
                 onClick={() =>
                   app.setSearchOptions({ includePdfText: !app.searchOptions.includePdfText })
@@ -592,7 +593,7 @@ function TitleBarImpl() {
               >
                 <Checkbox checked={app.searchOptions.includePdfText} />
                 <FileText className="h-4 w-4 text-muted-foreground" />
-                <span>PDF text</span>
+                <span>{t("titlebar.pdfText")}</span>
               </MenuItem>
               <MenuItem
                 onClick={() =>
@@ -603,7 +604,7 @@ function TitleBarImpl() {
               >
                 <Checkbox checked={app.searchOptions.includeAnnotations} />
                 <SquarePen className="h-4 w-4 text-muted-foreground" />
-                <span>Annotations and comments</span>
+                <span>{t("titlebar.annotationsAndComments")}</span>
               </MenuItem>
               <MenuItem
                 onClick={() =>
@@ -614,16 +615,16 @@ function TitleBarImpl() {
               >
                 <Checkbox checked={app.searchOptions.includeFormValues} />
                 <FileOutput className="h-4 w-4 text-muted-foreground" />
-                <span>Form values</span>
+                <span>{t("titlebar.formValues")}</span>
               </MenuItem>
             </MenuGroup>
           </MenuContent>
         </Menu>
         <Popover open={replaceOpen} onOpenChange={setReplaceOpen}>
-          <Tip label="Toggle replace">
+          <Tip label={t("titlebar.toggleReplace")}>
             <PopoverTrigger
               type="button"
-              aria-label="Toggle replace"
+              aria-label={t("titlebar.toggleReplace")}
               className={optionButtonClass(replaceOpen)}
             >
               <Replace className="h-3 w-3" />
@@ -642,7 +643,7 @@ function TitleBarImpl() {
                   ref={replaceInputRef}
                   value={replacement}
                   onChange={(e) => setReplacement(e.target.value)}
-                  placeholder="Replace"
+                  placeholder={t("titlebar.replacePlaceholder")}
                   disabled={!app.pdf}
                   className="h-full min-w-0 flex-1 bg-transparent text-xs outline-none placeholder:text-muted-foreground"
                 />
@@ -657,7 +658,7 @@ function TitleBarImpl() {
                   onClick={() => void app.replaceMatch(replacement)}
                 >
                   <Replace className="mr-1.5 h-3.5 w-3.5" />
-                  Replace
+                  {t("titlebar.replace")}
                 </Button>
                 <Button
                   type="button"
@@ -668,7 +669,7 @@ function TitleBarImpl() {
                   onClick={() => void app.replaceAll(replacement)}
                 >
                   <ReplaceAll className="mr-1.5 h-3.5 w-3.5" />
-                  All
+                  {t("titlebar.replaceAll")}
                 </Button>
               </div>
             </div>
@@ -676,30 +677,30 @@ function TitleBarImpl() {
         </Popover>
         {app.searchMatches.length > 0 && (
           <div className="flex shrink-0 items-center gap-0.5 text-[11px] text-muted-foreground">
-            <Tip label="Previous match">
+            <Tip label={t("titlebar.previousMatch")}>
               <button
                 type="button"
-                aria-label="Previous match"
+                aria-label={t("titlebar.previousMatch")}
                 className="rounded p-0.5 hover:bg-accent"
                 onClick={() => app.gotoMatch(app.activeMatch - 1)}
               >
                 <ChevronUp className="h-3 w-3" />
               </button>
             </Tip>
-            <Tip label="Next match">
+            <Tip label={t("titlebar.nextMatch")}>
               <button
                 type="button"
-                aria-label="Next match"
+                aria-label={t("titlebar.nextMatch")}
                 className="rounded p-0.5 hover:bg-accent"
                 onClick={() => app.gotoMatch(app.activeMatch + 1)}
               >
                 <ChevronDown className="h-3 w-3" />
               </button>
             </Tip>
-            <Tip label="Clear search">
+            <Tip label={t("titlebar.clearSearch")}>
               <button
                 type="button"
-                aria-label="Clear search"
+                aria-label={t("titlebar.clearSearch")}
                 className="rounded p-0.5 hover:bg-accent"
                 onClick={() => {
                   setQuery("");
@@ -713,12 +714,12 @@ function TitleBarImpl() {
         )}
         </form>
 
-        <Tip label="Command palette">
+        <Tip label={t("titlebar.commandPalette")}>
           <Button
             variant="ghost"
             size="icon"
             className="h-7 w-7 shrink-0"
-            aria-label="Command palette"
+            aria-label={t("titlebar.commandPalette")}
             onClick={() =>
               window.dispatchEvent(new CustomEvent("pdfwb:open-command-palette"))
             }
@@ -728,12 +729,12 @@ function TitleBarImpl() {
         </Tip>
       </div>
 
-      <Tip label="Search">
+      <Tip label={t("titlebar.search")}>
         <Button
           variant="ghost"
           size="icon"
           className="ml-auto h-7 w-7 sm:hidden"
-          aria-label="Search"
+          aria-label={t("titlebar.search")}
           disabled={!app.pdf}
           onClick={() => setMobileSearch(true)}
         >
@@ -741,12 +742,12 @@ function TitleBarImpl() {
         </Button>
       </Tip>
 
-      <Tip label="Command palette">
+      <Tip label={t("titlebar.commandPalette")}>
         <Button
           variant="ghost"
           size="icon"
           className="h-7 w-7 sm:hidden"
-          aria-label="Command palette"
+          aria-label={t("titlebar.commandPalette")}
           onClick={() =>
             window.dispatchEvent(new CustomEvent("pdfwb:open-command-palette"))
           }
@@ -755,7 +756,7 @@ function TitleBarImpl() {
         </Button>
       </Tip>
 
-      <Tip label={app.aiOpen ? "Hide AI assistant" : "Show AI assistant"}>
+      <Tip label={app.aiOpen ? t("titlebar.hideAi") : t("titlebar.showAi")}>
         <Button
           variant="ghost"
           size="icon"
@@ -763,7 +764,7 @@ function TitleBarImpl() {
             "h-7 w-7",
             app.aiOpen && "bg-background text-foreground shadow-sm hover:bg-background",
           )}
-          aria-label={app.aiOpen ? "Hide AI assistant" : "Show AI assistant"}
+          aria-label={app.aiOpen ? t("titlebar.hideAi") : t("titlebar.showAi")}
           onClick={() => {
             const next = !app.aiOpen;
             app.setAiOpen(next);
@@ -791,7 +792,7 @@ function TitleBarImpl() {
               id="doc-mobile-search-input"
               value={query}
               onChange={(e) => updateQuery(e.target.value)}
-              placeholder="Search in document…"
+              placeholder={t("titlebar.searchPlaceholder")}
               className="h-full w-full bg-transparent text-xs outline-none placeholder:text-muted-foreground"
             />
             {app.searchMatches.length > 0 && (
@@ -826,7 +827,7 @@ function TitleBarImpl() {
               setMobileSearch(false);
             }}
           >
-            Done
+            {t("titlebar.done")}
           </Button>
         </div>
       )}

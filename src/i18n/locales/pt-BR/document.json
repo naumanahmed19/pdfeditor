@@ -1,0 +1,21 @@
+{
+  "unsavedEdits": "Edições não salvas",
+  "paneMenu": "Menu do painel",
+  "editPane": "Editar este painel",
+  "print": "Imprimir",
+  "splitDocument": "Dividir este documento",
+  "closePane": "Fechar painel",
+  "exitSplit": "Sair da exibição dividida",
+  "doubleClickToRename": "Clique duas vezes para renomear",
+  "documentName": "Nome do documento",
+  "save": "Salvar",
+  "discardTitle": "Descartar todas as edições não salvas?",
+  "discardDescription": "O documento voltará ao último estado salvo.",
+  "discard": "Descartar",
+  "editsDiscarded": "Edições descartadas",
+  "pageCount_one": "{{count}} página",
+  "pageCount_many": "{{count}} páginas",
+  "pageCount_other": "{{count}} páginas",
+  "splitEditor": "Dividir editor",
+  "openPdf": "Abrir um PDF"
+}

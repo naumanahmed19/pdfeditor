@@ -19,6 +19,7 @@ import {
 import { Checkbox } from "../../ui/checkbox";
 import { Input } from "../../ui/input";
 import { Select } from "../../ui/select";
+import { useTranslation } from "../../../i18n";
 import {
   ApplyButton,
   Card,
@@ -35,10 +36,29 @@ import {
 } from "./parts";
 
 type Scope = "all" | "first";
-const SCOPES: ReadonlyArray<{ id: Scope; label: string }> = [
-  { id: "all", label: "All pages" },
-  { id: "first", label: "First page only" },
+const SCOPES: ReadonlyArray<{ id: Scope; label: string; key: string }> = [
+  { id: "all", label: "All pages", key: "allPages" },
+  { id: "first", label: "First page only", key: "firstPageOnly" },
 ];
+
+type Translate = ReturnType<typeof useTranslation>["t"];
+
+function scopeOptions(t: Translate) {
+  return SCOPES.map((s) => ({ id: s.id, label: t(`branding.common.${s.key}`, { defaultValue: s.label }) }));
+}
+
+/** Layout lists come from the drawing code in English; label them in the UI language. */
+function layoutOptions<T extends string>(
+  t: Translate,
+  group: "letterheadLayouts" | "coverLayouts",
+  layouts: ReadonlyArray<{ id: T; label: string; hint: string }>,
+) {
+  return layouts.map((l) => ({
+    id: l.id,
+    label: t(`branding.${group}.${l.id}.label`, { defaultValue: l.label }),
+    hint: t(`branding.${group}.${l.id}.hint`, { defaultValue: l.hint }),
+  }));
+}
 
 /** Preview paging over the open document, clamped as pages come and go. */
 function useDocPages(initial: "first" | "last" = "first") {
@@ -77,6 +97,7 @@ function Toggle({
 // ---------------------------------------------------------------------------
 
 export function LetterheadPanel({ active, pro, applyToDocument }: PanelProps) {
+  const { t } = useTranslation();
   const kit = useBrandKit();
   const { app, page, setPage, source, hasDocument } = useDocPages();
   const [layout, setLayout] = useState<LetterheadLayout>("classic");
@@ -100,7 +121,7 @@ export function LetterheadPanel({ active, pro, applyToDocument }: PanelProps) {
     applyToDocument(
       (bytes) =>
         applyLetterhead(bytes, { kit, layout, makeRoom, pages: scope === "first" ? [0] : null }),
-      "Letterhead added",
+      t("branding.letterhead.added"),
     );
   };
 
@@ -116,31 +137,33 @@ export function LetterheadPanel({ active, pro, applyToDocument }: PanelProps) {
             footer={<PageNav page={page} count={app.numPages} onChange={setPage} />}
           />
         ) : (
-          <NoDocument what="apply your letterhead" />
+          <NoDocument what={t("branding.letterhead.noDocument")} />
         )
       }
     >
       <Card
-        title="Letterhead"
-        hint="Your logo, firm name and tagline across the top of the page, and your contact line at the bottom. Edit them in Brand kit."
+        title={t("branding.letterhead.title")}
+        hint={t("branding.letterhead.hint")}
       >
-        <Field label="Layout">
-          <Choice label="Layout" value={layout} onChange={setLayout} options={LETTERHEAD_LAYOUTS} />
+        <Field label={t("branding.common.layout")}>
+          <Choice
+            label={t("branding.common.layout")}
+            value={layout}
+            onChange={setLayout}
+            options={layoutOptions(t, "letterheadLayouts", LETTERHEAD_LAYOUTS)}
+          />
         </Field>
-        <Field label="Pages">
-          <Choice label="Pages" value={scope} onChange={setScope} options={SCOPES} />
+        <Field label={t("branding.common.pages")}>
+          <Choice label={t("branding.common.pages")} value={scope} onChange={setScope} options={scopeOptions(t)} />
         </Field>
         <div>
           <Toggle checked={makeRoom} onChange={setMakeRoom}>
-            Make room for it
+            {t("branding.letterhead.makeRoom")}
           </Toggle>
-          <p className="pt-1 text-xs text-muted-foreground">
-            Shrinks the page slightly so the letterhead never covers a title or text near the
-            edge. Use it for documents with narrow margins.
-          </p>
+          <p className="pt-1 text-xs text-muted-foreground">{t("branding.letterhead.makeRoomHint")}</p>
         </div>
       </Card>
-      <ApplyButton pro={pro} label="Apply letterhead" onClick={apply} disabled={!hasDocument} />
+      <ApplyButton pro={pro} label={t("branding.letterhead.apply")} onClick={apply} disabled={!hasDocument} />
     </PanelLayout>
   );
 }
@@ -148,6 +171,7 @@ export function LetterheadPanel({ active, pro, applyToDocument }: PanelProps) {
 // ---------------------------------------------------------------------------
 
 export function CoverPanel({ active, pro, applyToDocument }: PanelProps) {
+  const { t } = useTranslation();
   const kit = useBrandKit();
   const { app, source, hasDocument } = useDocPages();
   const [layout, setLayout] = useState<CoverLayout>("classic");
@@ -173,7 +197,7 @@ export function CoverPanel({ active, pro, applyToDocument }: PanelProps) {
   };
   const apply = () => {
     markApplied();
-    applyToDocument((bytes) => applyCoverPage(bytes, content), "Cover page added");
+    applyToDocument((bytes) => applyCoverPage(bytes, content), t("branding.cover.added"));
   };
 
   return (
@@ -187,18 +211,23 @@ export function CoverPanel({ active, pro, applyToDocument }: PanelProps) {
             deps={[...deps, app.docVersion, applied]}
           />
         ) : (
-          <NoDocument what="add a cover page" />
+          <NoDocument what={t("branding.cover.noDocument")} />
         )
       }
     >
       <Card
-        title="Cover page"
-        hint="A branded first page for bundles, reports and client packs. It is inserted before page 1, at the same page size."
+        title={t("branding.cover.title")}
+        hint={t("branding.cover.hint")}
       >
-        <Field label="Layout">
-          <Choice label="Layout" value={layout} onChange={setLayout} options={COVER_LAYOUTS} />
+        <Field label={t("branding.common.layout")}>
+          <Choice
+            label={t("branding.common.layout")}
+            value={layout}
+            onChange={setLayout}
+            options={layoutOptions(t, "coverLayouts", COVER_LAYOUTS)}
+          />
         </Field>
-        <Field label="Title">
+        <Field label={t("branding.common.title")}>
           <Input
             value={title}
             onChange={(e) => setTitle(e.target.value)}
@@ -206,7 +235,7 @@ export function CoverPanel({ active, pro, applyToDocument }: PanelProps) {
             className={inputClass}
           />
         </Field>
-        <Field label="Subtitle">
+        <Field label={t("branding.cover.subtitle")}>
           <Input
             value={subtitle}
             onChange={(e) => setSubtitle(e.target.value)}
@@ -215,18 +244,18 @@ export function CoverPanel({ active, pro, applyToDocument }: PanelProps) {
           />
         </Field>
         <div className="grid grid-cols-2 gap-3">
-          <Field label="Prepared for">
+          <Field label={t("branding.cover.preparedFor")}>
             <Input value={preparedFor} onChange={(e) => setPreparedFor(e.target.value)} className={inputClass} />
           </Field>
-          <Field label="Reference">
+          <Field label={t("branding.cover.reference")}>
             <Input value={reference} onChange={(e) => setReference(e.target.value)} className={inputClass} />
           </Field>
         </div>
-        <Field label="Date">
+        <Field label={t("branding.common.date")}>
           <Input value={date} onChange={(e) => setDate(e.target.value)} className={inputClass} />
         </Field>
       </Card>
-      <ApplyButton pro={pro} label="Insert cover page" onClick={apply} disabled={!hasDocument} />
+      <ApplyButton pro={pro} label={t("branding.cover.apply")} onClick={apply} disabled={!hasDocument} />
     </PanelLayout>
   );
 }
@@ -240,13 +269,14 @@ const CORNERS: ReadonlyArray<{ id: StampCorner; label: string }> = [
   { id: "bottom-left", label: "Bottom left" },
 ];
 const OPACITIES = [
-  { value: 0.08, label: "Faint" },
-  { value: 0.15, label: "Medium" },
-  { value: 0.25, label: "Strong" },
+  { value: 0.08, label: "Faint", key: "faint" },
+  { value: 0.15, label: "Medium", key: "medium" },
+  { value: 0.25, label: "Strong", key: "strong" },
 ];
 const CUSTOM = "__custom";
 
 export function StampPanel({ active, pro, applyToDocument }: PanelProps) {
+  const { t } = useTranslation();
   const kit = useBrandKit();
   const { app, page, setPage, source, hasDocument } = useDocPages();
   const [mode, setMode] = useState<"stamp" | "watermark">("stamp");
@@ -289,7 +319,7 @@ export function StampPanel({ active, pro, applyToDocument }: PanelProps) {
     markApplied();
     applyToDocument(
       (bytes) => run(bytes, scope === "first" ? [0] : null),
-      mode === "stamp" ? "Stamp added" : "Watermark added",
+      mode === "stamp" ? t("branding.stamp.stampAdded") : t("branding.stamp.watermarkAdded"),
     );
   };
 
@@ -305,28 +335,28 @@ export function StampPanel({ active, pro, applyToDocument }: PanelProps) {
             footer={<PageNav page={page} count={app.numPages} onChange={setPage} />}
           />
         ) : (
-          <NoDocument what="stamp it" />
+          <NoDocument what={t("branding.stamp.noDocument")} />
         )
       }
     >
-      <Card title="Stamps & watermarks" hint="Marks in your accent colour, carrying your firm's name.">
+      <Card title={t("branding.stamp.title")} hint={t("branding.stamp.hint")}>
         <Choice
-          label="Kind of mark"
+          label={t("branding.stamp.kind")}
           value={mode}
           onChange={setMode}
           options={[
-            { id: "stamp", label: "Stamp", hint: "A bordered office stamp in a corner" },
-            { id: "watermark", label: "Watermark", hint: "Faint wording or your logo across the page" },
+            { id: "stamp", label: t("branding.stamp.stamp"), hint: t("branding.stamp.stampHint") },
+            { id: "watermark", label: t("branding.stamp.watermark"), hint: t("branding.stamp.watermarkHint") },
           ]}
         />
         {mode === "stamp" ? (
           <>
             <div className="grid grid-cols-2 gap-3">
-              <Field label="Wording">
+              <Field label={t("branding.stamp.wording")}>
                 <Select
                   value={preset}
                   onChange={(e) => setPreset(e.target.value)}
-                  aria-label="Stamp wording"
+                  aria-label={t("branding.stamp.stampWording")}
                   className={inputClass}
                 >
                   {STAMP_LABELS.map((option) => (
@@ -334,11 +364,11 @@ export function StampPanel({ active, pro, applyToDocument }: PanelProps) {
                       {option.charAt(0) + option.slice(1).toLowerCase()}
                     </option>
                   ))}
-                  <option value={CUSTOM}>Custom…</option>
+                  <option value={CUSTOM}>{t("branding.stamp.custom")}</option>
                 </Select>
               </Field>
               {preset === CUSTOM && (
-                <Field label="Custom wording">
+                <Field label={t("branding.stamp.customWording")}>
                   <Input
                     value={customLabel}
                     onChange={(e) => setCustomLabel(e.target.value)}
@@ -348,33 +378,41 @@ export function StampPanel({ active, pro, applyToDocument }: PanelProps) {
                 </Field>
               )}
             </div>
-            <Field label="Position">
-              <Choice label="Position" value={corner} onChange={setCorner} options={CORNERS} />
+            <Field label={t("branding.stamp.position")}>
+              <Choice
+                label={t("branding.stamp.position")}
+                value={corner}
+                onChange={setCorner}
+                options={CORNERS.map((c) => ({
+                  id: c.id,
+                  label: t(`branding.stamp.corners.${c.id}`, { defaultValue: c.label }),
+                }))}
+              />
             </Field>
             <div className="flex flex-wrap gap-x-5 gap-y-2">
               <Toggle checked={showFirm} onChange={setShowFirm}>
-                Firm name
+                {t("branding.common.firmName")}
               </Toggle>
               <Toggle checked={showDate} onChange={setShowDate}>
-                Today's date
+                {t("branding.common.todaysDate")}
               </Toggle>
             </div>
           </>
         ) : (
           <>
-            <Field label="Show">
+            <Field label={t("branding.stamp.show")}>
               <Choice
-                label="Watermark content"
+                label={t("branding.stamp.watermarkContent")}
                 value={kind}
                 onChange={setKind}
                 options={[
-                  { id: "text", label: "Wording" },
-                  { id: "logo", label: "Logo" },
+                  { id: "text", label: t("branding.stamp.wording") },
+                  { id: "logo", label: t("branding.common.logo") },
                 ]}
               />
             </Field>
             {kind === "text" && (
-              <Field label="Wording">
+              <Field label={t("branding.stamp.wording")}>
                 <Input
                   value={wording}
                   onChange={(e) => setWording(e.target.value)}
@@ -383,23 +421,26 @@ export function StampPanel({ active, pro, applyToDocument }: PanelProps) {
                 />
               </Field>
             )}
-            <Field label="Strength">
+            <Field label={t("branding.stamp.strength")}>
               <Choice
-                label="Strength"
+                label={t("branding.stamp.strength")}
                 value={String(opacity)}
                 onChange={(value) => setOpacity(Number(value))}
-                options={OPACITIES.map((o) => ({ id: String(o.value), label: o.label }))}
+                options={OPACITIES.map((o) => ({
+                  id: String(o.value),
+                  label: t(`branding.stamp.opacities.${o.key}`, { defaultValue: o.label }),
+                }))}
               />
             </Field>
           </>
         )}
-        <Field label="Pages">
-          <Choice label="Pages" value={scope} onChange={setScope} options={SCOPES} />
+        <Field label={t("branding.common.pages")}>
+          <Choice label={t("branding.common.pages")} value={scope} onChange={setScope} options={scopeOptions(t)} />
         </Field>
       </Card>
       <ApplyButton
         pro={pro}
-        label={mode === "stamp" ? "Apply stamp" : "Apply watermark"}
+        label={mode === "stamp" ? t("branding.stamp.applyStamp") : t("branding.stamp.applyWatermark")}
         onClick={apply}
         disabled={!hasDocument}
       />
@@ -410,6 +451,7 @@ export function StampPanel({ active, pro, applyToDocument }: PanelProps) {
 // ---------------------------------------------------------------------------
 
 export function SignaturePanel({ active, pro, applyToDocument }: PanelProps) {
+  const { t } = useTranslation();
   const kit = useBrandKit();
   const { app, page, setPage, source, hasDocument } = useDocPages("last");
   const [closing, setClosing] = useState("Yours sincerely,");
@@ -445,7 +487,7 @@ export function SignaturePanel({ active, pro, applyToDocument }: PanelProps) {
   };
   const apply = () => {
     markApplied();
-    applyToDocument((bytes) => run(bytes, page), "Signature block added");
+    applyToDocument((bytes) => run(bytes, page), t("branding.signature.added"));
   };
 
   return (
@@ -460,19 +502,19 @@ export function SignaturePanel({ active, pro, applyToDocument }: PanelProps) {
             footer={<PageNav page={page} count={app.numPages} onChange={setPage} />}
           />
         ) : (
-          <NoDocument what="add a signature block" />
+          <NoDocument what={t("branding.signature.noDocument")} />
         )
       }
     >
       <Card
-        title="Signature block"
-        hint="A consistent sign-off with room to sign. It goes on the page shown in the preview."
+        title={t("branding.signature.title")}
+        hint={t("branding.signature.hint")}
       >
-        <Field label="Closing">
+        <Field label={t("branding.common.closing")}>
           <Input value={closing} onChange={(e) => setClosing(e.target.value)} className={inputClass} />
         </Field>
         <div className="grid grid-cols-2 gap-3">
-          <Field label="Name">
+          <Field label={t("branding.common.name")}>
             <Input
               value={name}
               onChange={(e) => setSignerName(e.target.value)}
@@ -480,7 +522,7 @@ export function SignaturePanel({ active, pro, applyToDocument }: PanelProps) {
               className={inputClass}
             />
           </Field>
-          <Field label="Title">
+          <Field label={t("branding.common.title")}>
             <Input
               value={jobTitle}
               onChange={(e) => setSignerTitle(e.target.value)}
@@ -491,28 +533,28 @@ export function SignaturePanel({ active, pro, applyToDocument }: PanelProps) {
         </div>
         <div className="flex flex-wrap gap-x-5 gap-y-2">
           <Toggle checked={showFirm} onChange={setShowFirm}>
-            Firm name
+            {t("branding.common.firmName")}
           </Toggle>
           <Toggle checked={showDate} onChange={setShowDate}>
-            Today's date
+            {t("branding.common.todaysDate")}
           </Toggle>
           <Toggle checked={showLogo} onChange={setShowLogo} disabled={!kit.logoDataUrl}>
-            Logo
+            {t("branding.common.logo")}
           </Toggle>
         </div>
         <div className="flex flex-wrap items-end gap-4">
-          <Field label="Side">
+          <Field label={t("branding.signature.side")}>
             <Choice
-              label="Side"
+              label={t("branding.signature.side")}
               value={side}
               onChange={setSide}
               options={[
-                { id: "left", label: "Left" },
-                { id: "right", label: "Right" },
+                { id: "left", label: t("branding.signature.left") },
+                { id: "right", label: t("branding.signature.right") },
               ]}
             />
           </Field>
-          <Field label="Distance from bottom (pt)">
+          <Field label={t("branding.signature.fromBottom")}>
             <Input
               type="number"
               min={24}
@@ -524,7 +566,7 @@ export function SignaturePanel({ active, pro, applyToDocument }: PanelProps) {
           </Field>
         </div>
       </Card>
-      <ApplyButton pro={pro} label={`Add to page ${page + 1}`} onClick={apply} disabled={!hasDocument} />
+      <ApplyButton pro={pro} label={t("branding.signature.apply", { page: page + 1 })} onClick={apply} disabled={!hasDocument} />
     </PanelLayout>
   );
 }

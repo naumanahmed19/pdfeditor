@@ -1,0 +1,53 @@
+{
+  "cancel": "Отмена",
+  "continue": "Продолжить",
+  "searchPlaceholder": "Поиск…",
+  "password": "Пароль",
+  "unlock": "Разблокировать",
+  "about": {
+    "label": "О PickPDF",
+    "close": "Закрыть окно «О программе»",
+    "versionMobile": "Версия {{version}} — мобильная",
+    "versionDesktop": "Версия {{version}} — настольная",
+    "versionWeb": "Версия {{version}} — веб",
+    "checkForUpdates": "Проверить обновления",
+    "privacyPolicy": "Политика конфиденциальности",
+    "tagline": "Локальная программа для чтения, редактирования и упорядочивания PDF и создания форм со встроенным локальным ИИ-помощником.",
+    "copyright": "© {{year}} PickPDF."
+  },
+  "update": {
+    "upToDate": "У вас последняя версия PickPDF",
+    "checkFailed": "Не удалось проверить обновления",
+    "checkFailedDescription": "Проверьте подключение и повторите попытку.",
+    "downloading": "Загрузка обновления…",
+    "downloadingPercent": "Загрузка обновления… {{percent}}%",
+    "installing": "Установка обновления…",
+    "failed": "Не удалось установить обновление. Повторите попытку.",
+    "dialogLabel": "Доступно обновление PickPDF {{version}}",
+    "available": "Доступно обновление",
+    "currentVersion": "Сейчас установлена версия {{version}}.",
+    "installLater": "Установить это обновление позже",
+    "later": "Позже",
+    "tryAgain": "Повторить",
+    "updateAndRestart": "Обновить и перезапустить"
+  },
+  "drop": {
+    "onlyPdf": "Здесь можно открыть только файлы PDF",
+    "skipped_one": "Пропущен {{count}} файл не в формате PDF",
+    "skipped_few": "Пропущено {{count}} файла не в формате PDF",
+    "skipped_many": "Пропущено {{count}} файлов не в формате PDF",
+    "skipped_other": "Пропущено {{count}} файла не в формате PDF"
+  },
+  "sidebarViews": "Разделы боковой панели",
+  "viewer": {
+    "selectionHighlighted": "Выделение подсвечено",
+    "selectionMarked": {
+      "underline": "Выделение отмечено (подчёркивание)",
+      "strikeout": "Выделение отмечено (зачёркивание)",
+      "squiggly": "Выделение отмечено (волнистая линия)"
+    },
+    "annotationCopied": "Аннотация скопирована — нажмите Ctrl+V, чтобы вставить"
+  },
+  "notifications": "Уведомления",
+  "closeNotification": "Закрыть уведомление"
+}

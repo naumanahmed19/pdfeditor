@@ -1,0 +1,22 @@
+{
+  "previousPage": "Vorherige Seite",
+  "nextPage": "Nächste Seite",
+  "zoomOut": "Verkleinern",
+  "zoomIn": "Vergrößern",
+  "zoomOptions": "Zoomoptionen",
+  "fitWidth": "Breite anpassen",
+  "fitPage": "Ganze Seite",
+  "actualSize": "Originalgröße (100 %)",
+  "twoPageSpread": "Zwei Seiten",
+  "fullscreen": "Vollbild",
+  "exitFullscreen": "Vollbild beenden",
+  "aiActions": "KI-Aktionen für diese Seite",
+  "summarizePage": "Diese Seite zusammenfassen",
+  "summarizePagePrompt": "Fasse Seite {{page}} in einigen kurzen Absätzen zusammen.",
+  "explainPage": "Diese Seite erklären",
+  "explainPagePrompt": "Erkläre in einfachen Worten, worum es auf Seite {{page}} geht.",
+  "keyPointsPage": "Kernpunkte dieser Seite",
+  "keyPointsPagePrompt": "Fasse die Kernpunkte von Seite {{page}} als Aufzählung zusammen.",
+  "hideAssistant": "Assistent ausblenden",
+  "openAssistant": "Assistent öffnen"
+}

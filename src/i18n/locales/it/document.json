@@ -1,0 +1,21 @@
+{
+  "unsavedEdits": "Modifiche non salvate",
+  "paneMenu": "Menu del riquadro",
+  "editPane": "Modifica questo riquadro",
+  "print": "Stampa",
+  "splitDocument": "Dividi la vista del documento",
+  "closePane": "Chiudi riquadro",
+  "exitSplit": "Esci dalla vista divisa",
+  "doubleClickToRename": "Fai doppio clic per rinominare",
+  "documentName": "Nome del documento",
+  "save": "Salva",
+  "discardTitle": "Annullare tutte le modifiche non salvate?",
+  "discardDescription": "Il documento tornerà all'ultimo stato salvato.",
+  "discard": "Annulla modifiche",
+  "editsDiscarded": "Modifiche annullate",
+  "pageCount_one": "{{count}} pagina",
+  "pageCount_many": "{{count}} pagine",
+  "pageCount_other": "{{count}} pagine",
+  "splitEditor": "Dividi editor",
+  "openPdf": "Apri un PDF"
+}

@@ -1,0 +1,215 @@
+{
+  "ariaLabel": "Outils d'édition PDF",
+  "basicTools": "Outils de base",
+  "editorTools": "Outils d'édition",
+  "editorToolsDescription": "Parcourir les outils d'édition, d'annotation, de formes, de mesure, de nettoyage et d'insertion",
+  "tools": {
+    "read": {
+      "name": "Lecture",
+      "description": "Sélectionner et copier du texte, et suivre les liens"
+    },
+    "pan": {
+      "name": "Main",
+      "description": "Faire glisser pour faire défiler la page"
+    },
+    "select": {
+      "name": "Déplacer / sélectionner",
+      "description": "Sélectionner et déplacer des annotations, des objets de page ou des champs de formulaire"
+    },
+    "text": {
+      "name": "Ajouter du texte",
+      "description": "Placer une nouvelle zone de texte sur la page"
+    },
+    "edittext": {
+      "name": "Modifier le texte",
+      "description": "Retaper le texte existant du PDF"
+    },
+    "highlight": {
+      "name": "Surligner",
+      "description": "Surligner le texte sélectionné ou une zone"
+    },
+    "underline": {
+      "name": "Souligner le texte",
+      "description": "Souligner le texte existant du PDF"
+    },
+    "strikeout": {
+      "name": "Barrer le texte",
+      "description": "Barrer le texte existant du PDF"
+    },
+    "squiggly": {
+      "name": "Soulignement ondulé",
+      "description": "Ajouter un soulignement ondulé au texte"
+    },
+    "note": {
+      "name": "Commentaire",
+      "description": "Ajouter un commentaire sous forme de note"
+    },
+    "ink": {
+      "name": "Dessin à main levée",
+      "description": "Tracer des traits à main levée"
+    },
+    "mark": {
+      "name": "Coche / croix",
+      "description": "Apposer une coche ou une croix"
+    },
+    "link": {
+      "name": "Lien",
+      "description": "Tracer une zone de lien cliquable"
+    },
+    "rect": {
+      "name": "Rectangle",
+      "description": "Tracer un rectangle"
+    },
+    "ellipse": {
+      "name": "Ellipse",
+      "description": "Tracer une ellipse"
+    },
+    "line": {
+      "name": "Ligne",
+      "description": "Tracer une ligne droite"
+    },
+    "arrow": {
+      "name": "Flèche",
+      "description": "Tracer une flèche"
+    },
+    "polygon": {
+      "name": "Polygone",
+      "description": "Placez les sommets, puis appuyez sur Entrée ou double-cliquez pour fermer"
+    },
+    "polyline": {
+      "name": "Polyligne",
+      "description": "Placez les points, puis appuyez sur Entrée ou double-cliquez pour terminer"
+    },
+    "cloud": {
+      "name": "Nuage",
+      "description": "Tracer un nuage de révision festonné"
+    },
+    "callout": {
+      "name": "Légende",
+      "description": "Tracer une légende avec un pointeur"
+    },
+    "measuredist": {
+      "name": "Distance",
+      "description": "Mesurer une distance en ligne droite"
+    },
+    "measureperim": {
+      "name": "Périmètre",
+      "description": "Mesurer le long d'un tracé à plusieurs points"
+    },
+    "measurearea": {
+      "name": "Surface",
+      "description": "Mesurer une surface fermée"
+    },
+    "whiteout": {
+      "name": "Masque blanc",
+      "description": "Couvrir le contenu de la page avec un cadre plein"
+    },
+    "eraser": {
+      "name": "Gomme",
+      "description": "Supprimer des annotations en cliquant ou en faisant glisser dessus"
+    },
+    "redact": {
+      "name": "Biffer",
+      "description": "Marquer du contenu pour suppression définitive"
+    }
+  },
+  "kinds": {
+    "text": "Texte",
+    "rect": "Rectangle",
+    "ellipse": "Ellipse",
+    "line": "Ligne",
+    "arrow": "Flèche",
+    "polygon": "Polygone",
+    "polyline": "Polyligne",
+    "measure": "Mesure",
+    "ink": "Dessin",
+    "mark": "Coche / croix",
+    "link": "Lien",
+    "highlight": "Surlignage",
+    "markup": "Annotation de texte",
+    "note": "Commentaire",
+    "image": "Image",
+    "whiteout": "Masque blanc",
+    "redact": "Biffure",
+    "formfield": "Champ"
+  },
+  "undo": "Annuler",
+  "redo": "Rétablir",
+  "restrictedDocument": "Document restreint",
+  "lockedDocument": "Document verrouillé par PickPDF",
+  "encryptedDocument": "Document chiffré",
+  "restrictedDescription": "Voir les autorisations ou déverrouiller",
+  "lockedDescription": "Les autres visionneuses affichent une page d'avertissement. Ouvrir les options de sécurité.",
+  "encryptedDescription": "Ouvrir les options de sécurité",
+  "restricted": "Restreint",
+  "locked": "Verrouillé PickPDF",
+  "protected": "Protégé",
+  "redactHint": "Tracez des cadres sur le contenu à supprimer",
+  "applyRedactionsTitle": "Appliquer les biffures",
+  "applyRedactionsDescription": "Supprime définitivement le texte et les images sous chaque cadre de biffure ; les annotations et les métadonnées ne sont pas supprimées.",
+  "applyRedactions_one": "Appliquer {{count}} biffure",
+  "applyRedactions_many": "Appliquer {{count}} biffures",
+  "applyRedactions_other": "Appliquer {{count}} biffures",
+  "placeStampHint": "Cliquez sur la page pour placer — Échap pour annuler",
+  "link": "Lien",
+  "linked": "Lié",
+  "linkDescription": "Transformer cette zone de texte en lien cliquable",
+  "removeLink": "Supprimer le lien",
+  "objectLocked": "Verrouillé · déverrouillez pour modifier cet objet",
+  "fontFamily": "Police",
+  "documentFont": "Police du document : {{font}}",
+  "originalFontNamed": "Originale ({{font}})",
+  "originalFont": "Police d'origine",
+  "replaceFont": "Remplacer : {{font}}",
+  "fontSize": "Taille de police",
+  "bold": "Gras",
+  "italic": "Italique",
+  "textColor": "Couleur du texte",
+  "editScope": "Portée de la modification",
+  "scopeLine": "Ligne",
+  "scopeLineDescription": "Modifier une seule ligne à la fois",
+  "scopeLineAria": "Modifier une ligne",
+  "scopeParagraph": "Paragraphe",
+  "scopeParagraphDescription": "Modifier tout le paragraphe autour de la ligne cliquée",
+  "scopeParagraphAria": "Modifier le paragraphe",
+  "scopeBlock": "Bloc",
+  "scopeBlockDescription": "Modifier tout le bloc de texte continu, sur plusieurs paragraphes",
+  "scopeBlockAria": "Modifier le bloc de texte",
+  "editTextHint": "Cliquez sur un texte pour le modifier. La police, la taille et la couleur s'appliquent à toute la portée.",
+  "patch": "Fond",
+  "stroke": "Contour",
+  "color": "Couleur",
+  "markSymbol": "Symbole",
+  "check": "Coche",
+  "cross": "Croix",
+  "selectHint": "Cliquez pour sélectionner · faites glisser pour déplacer · double-cliquez sur un texte ou un champ pour le modifier · Entrée/F2 modifie le texte ou le champ sélectionné",
+  "highlighterMode": "Mode de surlignage",
+  "highlightText": "Surligner du texte",
+  "highlightArea": "Surligner une zone",
+  "modeText": "Texte",
+  "modeArea": "Zone",
+  "markupHint": "Faites glisser sur le texte pour l'annoter",
+  "markHint": "Cliquez pour placer · faites glisser pour dimensionner",
+  "linkHint": "Tracez un cadre sur la page pour créer un lien, puis définissez sa cible.",
+  "calibrate": "Étalonner",
+  "notCalibrated": "Non étalonné — mesure en points PDF",
+  "calibratingHint": "· Tracez une ligne sur un élément de longueur connue",
+  "distanceHint": "· Cliquez sur deux points ou faites glisser",
+  "pointsHint": "· Cliquez pour placer des points · double-clic ou Entrée pour terminer · Échap pour annuler",
+  "polyHint": "Cliquez pour placer des points · double-clic ou Entrée pour terminer · Échap pour annuler",
+  "fieldName": "Nom du champ",
+  "fieldNamePlaceholder": "nom du champ",
+  "dropdownOptions": "Options de la liste déroulante",
+  "dropdownOptionsPlaceholder": "options, séparées par des virgules",
+  "radioOptionValue": "Valeur du bouton radio",
+  "radioOptionValuePlaceholder": "valeur de l'option",
+  "existingFieldName": "Nom de champ existant",
+  "deleteField": "Supprimer le champ",
+  "lockObject": "Verrouiller l'objet",
+  "unlockObject": "Déverrouiller l'objet",
+  "rotate90": "Rotation 90°",
+  "rotate90Aria": "Faire pivoter de 90 degrés",
+  "rotateDescription": "Ou faites glisser la poignée ronde au-dessus de la sélection",
+  "duplicate": "Dupliquer",
+  "delete": "Supprimer"
+}

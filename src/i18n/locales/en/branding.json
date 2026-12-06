@@ -1,0 +1,246 @@
+{
+  "screen": {
+    "description": "Make every document look like it came from your firm. Set up your brand kit once, then apply it as a letterhead, cover page, stamp, signature block or a new document.",
+    "savePdf": "Save PDF",
+    "proLockTitle": "Branding is a Pro feature",
+    "proLockBody": "Set up your brand kit and preview every tool here for free. Applying them to a document is included with the PickPDF desktop app from the Mac App Store and Microsoft Store.",
+    "getDesktopApp": "Get the desktop app",
+    "previewAsPro": "Preview as Pro (dev only)",
+    "devPreviewUnlocked": "Pro is unlocked by the development preview switch.",
+    "lockAgain": "Lock again",
+    "tabsLabel": "Branding tools",
+    "couldNotApply": "Could not apply: {{error}}",
+    "documentCreated": "Document created",
+    "couldNotCreate": "Could not create the document: {{error}}",
+    "unknownError": "unknown error"
+  },
+  "tabs": {
+    "kit": "Brand kit",
+    "letterhead": "Letterhead",
+    "cover": "Cover page",
+    "stamp": "Stamps",
+    "signature": "Signature block",
+    "templates": "Templates",
+    "properties": "Properties"
+  },
+  "common": {
+    "lockedApply": "{{label}} (Pro)",
+    "preview": "Preview",
+    "updating": "Updating",
+    "previewUnavailable": "Preview unavailable: {{error}}",
+    "previousPage": "Previous page",
+    "nextPage": "Next page",
+    "pageOf": "Page {{page, number}} / {{count, number}}",
+    "openPdfForPreview": "Open a PDF to see the preview.",
+    "noDocument": "Open a PDF (title bar → Open PDF) to preview and {{what}}.",
+    "remove": "Remove",
+    "layout": "Layout",
+    "pages": "Pages",
+    "name": "Name",
+    "title": "Title",
+    "subject": "Subject",
+    "closing": "Closing",
+    "date": "Date",
+    "firmName": "Firm name",
+    "todaysDate": "Today's date",
+    "logo": "Logo",
+    "allPages": "All pages",
+    "firstPageOnly": "First page only"
+  },
+  "letterheadLayouts": {
+    "classic": { "label": "Classic", "hint": "Logo and name on the left, tagline on the right" },
+    "centered": { "label": "Centered", "hint": "Logo and name centred above a rule" },
+    "band": { "label": "Color band", "hint": "A band of your accent colour across the top" },
+    "own": { "label": "Your own", "hint": "The letterhead file you uploaded in Brand kit" }
+  },
+  "coverLayouts": {
+    "classic": { "label": "Classic", "hint": "Accent bar down the left edge" },
+    "band": { "label": "Color band", "hint": "Title on a block of your accent colour" },
+    "minimal": { "label": "Minimal", "hint": "Everything centred, lots of white space" }
+  },
+  "kit": {
+    "couldNotRead": "Could not read the file",
+    "couldNotSave": "Could not save the brand kit on this device",
+    "logoTooLarge": "Use a logo under {{size}}",
+    "logoType": "Use a PNG or JPEG logo",
+    "letterheadTooLarge": "Use a letterhead file under {{size}}",
+    "letterheadType": "Use a PDF, PNG or JPEG letterhead",
+    "letterheadUnreadable": "This PDF could not be read. If it has a password, remove it first.",
+    "imported": "Brand kit imported",
+    "couldNotImport": "Could not import the brand kit",
+    "fonts": {
+      "sans": { "label": "Sans-serif", "hint": "Helvetica: clean and modern" },
+      "serif": { "label": "Serif", "hint": "Times: traditional and formal" }
+    },
+    "firm": {
+      "title": "Your firm",
+      "hint": "Set this once. Every branding tool uses it, and it stays on this device.",
+      "tagline": "Tagline",
+      "contactLine": "Contact line (page footers)",
+      "accentColor": "Accent color",
+      "typeface": "Typeface",
+      "logoAlt": "Logo",
+      "logoFile": "Logo file",
+      "replaceLogo": "Replace logo",
+      "addLogo": "Add logo",
+      "logoFormats": "PNG or JPEG"
+    },
+    "details": {
+      "title": "Registration details",
+      "hint": "Company number, VAT number, regulator. Printed as a small line at the foot of your letterhead.",
+      "label": "Detail {{n, number}} label",
+      "value": "Detail {{n, number}} value",
+      "remove": "Remove detail {{n, number}}",
+      "add": "Add detail"
+    },
+    "ownLetterhead": {
+      "title": "Your own letterhead",
+      "hint": "Already have a letterhead from your designer? Upload it and pick \"Your own\" as the layout in Letterhead and Templates. It is placed behind the page, exactly as designed.",
+      "file": "Letterhead file",
+      "replace": "Replace letterhead",
+      "upload": "Upload letterhead",
+      "added": "Letterhead added",
+      "formats": "PDF (first page), PNG or JPEG",
+      "headerHeight": "Header height (pt)",
+      "footerHeight": "Footer height (pt)",
+      "heightsHelp": "How much of the page your design uses at the top and bottom. Templates and \"Make room for it\" keep text out of these areas. 72 pt is one inch."
+    },
+    "signatory": {
+      "title": "Default signatory",
+      "hint": "Used for signature blocks and letters."
+    },
+    "app": {
+      "title": "This app",
+      "hint": "Make PickPDF itself carry your firm's identity.",
+      "whiteLabel": "Show my logo and firm name in the title bar",
+      "whiteLabelHint": "Replaces the PickPDF mark at the top of the window on this device."
+    },
+    "share": {
+      "title": "Share with colleagues",
+      "hint": "Export the kit to a file and import it on another computer so everyone's documents match.",
+      "export": "Export brand kit",
+      "file": "Brand kit file",
+      "import": "Import brand kit"
+    }
+  },
+  "templates": {
+    "kinds": {
+      "letter": { "label": "Letter", "hint": "A letter on your letterhead, signed off by your signatory" },
+      "invoice": { "label": "Invoice", "hint": "Itemised invoice with tax and totals" },
+      "form": { "label": "Fillable form", "hint": "A client form people can type into" }
+    },
+    "papers": {
+      "letter": "US Letter"
+    },
+    "title": "Document templates",
+    "hint": "New documents on your letterhead, ready to edit, sign or send.",
+    "template": "Template",
+    "letterhead": "Letterhead",
+    "paper": "Paper",
+    "letter": {
+      "title": "Letter",
+      "recipient": "Recipient (name and address, one line each)",
+      "body": "Body (leave a blank line between paragraphs)"
+    },
+    "invoice": {
+      "title": "Invoice",
+      "number": "Invoice number",
+      "dueDate": "Due date",
+      "billTo": "Bill to (name and address, one line each)",
+      "description": "Description",
+      "qty": "Qty",
+      "rate": "Rate",
+      "lineDescription": "Line {{n, number}} description",
+      "lineQuantity": "Line {{n, number}} quantity",
+      "lineRate": "Line {{n, number}} rate",
+      "removeLine": "Remove line {{n, number}}",
+      "addLine": "Add line",
+      "currency": "Currency",
+      "taxName": "Tax name",
+      "taxRate": "Tax rate (%)",
+      "notes": "Notes (payment terms, bank details)",
+      "totalDue": "Total due:"
+    },
+    "form": {
+      "title": "Fillable form",
+      "introduction": "Introduction",
+      "fields": "Fields, one per line",
+      "help": "Start a line with <code># </code> for a section heading or <code>[ ] </code> for a tick box. End a label with <code>+</code> for a tall, multi-line box."
+    },
+    "create": "Create document"
+  },
+  "properties": {
+    "title": "Document properties",
+    "hint": "The author and company a recipient sees under File → Properties. Many firms forget these and send files carrying a personal or previous author's name.",
+    "author": "Author",
+    "company": "Company",
+    "keywords": "Keywords (comma separated)",
+    "auto": "Set author and company automatically",
+    "autoHint": "Whenever a branding tool is applied or a template is created.",
+    "apply": "Apply to document",
+    "updated": "Document properties updated"
+  },
+  "letterhead": {
+    "title": "Letterhead",
+    "hint": "Your logo, firm name and tagline across the top of the page, and your contact line at the bottom. Edit them in Brand kit.",
+    "makeRoom": "Make room for it",
+    "makeRoomHint": "Shrinks the page slightly so the letterhead never covers a title or text near the edge. Use it for documents with narrow margins.",
+    "apply": "Apply letterhead",
+    "added": "Letterhead added",
+    "noDocument": "apply your letterhead"
+  },
+  "cover": {
+    "title": "Cover page",
+    "hint": "A branded first page for bundles, reports and client packs. It is inserted before page 1, at the same page size.",
+    "subtitle": "Subtitle",
+    "preparedFor": "Prepared for",
+    "reference": "Reference",
+    "apply": "Insert cover page",
+    "added": "Cover page added",
+    "noDocument": "add a cover page"
+  },
+  "stamp": {
+    "title": "Stamps & watermarks",
+    "hint": "Marks in your accent colour, carrying your firm's name.",
+    "kind": "Kind of mark",
+    "stamp": "Stamp",
+    "stampHint": "A bordered office stamp in a corner",
+    "watermark": "Watermark",
+    "watermarkHint": "Faint wording or your logo across the page",
+    "wording": "Wording",
+    "stampWording": "Stamp wording",
+    "custom": "Custom…",
+    "customWording": "Custom wording",
+    "position": "Position",
+    "corners": {
+      "top-right": "Top right",
+      "top-left": "Top left",
+      "bottom-right": "Bottom right",
+      "bottom-left": "Bottom left"
+    },
+    "show": "Show",
+    "watermarkContent": "Watermark content",
+    "strength": "Strength",
+    "opacities": {
+      "faint": "Faint",
+      "medium": "Medium",
+      "strong": "Strong"
+    },
+    "applyStamp": "Apply stamp",
+    "applyWatermark": "Apply watermark",
+    "stampAdded": "Stamp added",
+    "watermarkAdded": "Watermark added",
+    "noDocument": "stamp it"
+  },
+  "signature": {
+    "title": "Signature block",
+    "hint": "A consistent sign-off with room to sign. It goes on the page shown in the preview.",
+    "side": "Side",
+    "left": "Left",
+    "right": "Right",
+    "fromBottom": "Distance from bottom (pt)",
+    "apply": "Add to page {{page, number}}",
+    "added": "Signature block added",
+    "noDocument": "add a signature block"
+  }
+}

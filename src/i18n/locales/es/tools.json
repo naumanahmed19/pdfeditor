@@ -1,0 +1,83 @@
+{
+  "organize": {
+    "title": "Organizar páginas",
+    "menuLabel": "Organizar páginas",
+    "description": "Reordena, gira, elimina, duplica o inserta páginas."
+  },
+  "rotate": {
+    "title": "Girar páginas",
+    "menuLabel": "Girar páginas…",
+    "description": "Gira las páginas seleccionadas, o todo el PDF, a la izquierda, a la derecha o al revés."
+  },
+  "watermark": {
+    "title": "Marca de agua y números",
+    "menuLabel": "Marca de agua y números",
+    "description": "Añade texto de marca de agua o números de página."
+  },
+  "pagenumbers": {
+    "title": "Números de página",
+    "menuLabel": "Números de página…",
+    "description": "Numera cada página en la parte inferior del documento."
+  },
+  "headerfooter": {
+    "title": "Encabezados y pies de página",
+    "menuLabel": "Encabezados y pies de página…",
+    "description": "Añade encabezados, pies de página, fechas y numeración Bates."
+  },
+  "branding": {
+    "title": "Identidad de marca",
+    "menuLabel": "Identidad de marca…",
+    "description": "Membretes, portadas, sellos, bloques de firma y plantillas con la imagen de tu empresa."
+  },
+  "crop": {
+    "title": "Recortar páginas",
+    "menuLabel": "Recortar páginas…",
+    "description": "Recorta los márgenes o una zona de la página."
+  },
+  "compress": {
+    "title": "Comprimir",
+    "menuLabel": "Comprimir…",
+    "description": "Reduce el tamaño del PDF recomprimiendo las imágenes."
+  },
+  "export": {
+    "title": "Exportar",
+    "menuLabel": "Exportar (Word / JPG / PNG / texto)…",
+    "description": "Convierte a Word, imágenes JPG o PNG, HTML o texto sin formato."
+  },
+  "compare": {
+    "title": "Comparar documentos",
+    "commandLabel": "Comparar",
+    "menuLabel": "Comparar documentos…",
+    "description": "Compara el PDF abierto con otro documento."
+  },
+  "pdfa": {
+    "title": "Comprobación PDF/A",
+    "menuLabel": "Comprobación PDF/A…",
+    "description": "Verifica el PDF abierto según las reglas de PDF/A-2b."
+  },
+  "unlock": {
+    "title": "Desbloquear PDF",
+    "menuLabel": "Desbloquear PDF…",
+    "description": "Quita la contraseña o las restricciones de edición del PDF abierto."
+  },
+  "merge": {
+    "title": "Combinar PDF",
+    "menuLabel": "Combinar PDF",
+    "description": "Une PDF e imágenes en un solo documento."
+  },
+  "split": {
+    "title": "Dividir y extraer",
+    "menuLabel": "Dividir y extraer",
+    "description": "Elige un PDF, selecciona páginas visualmente o divídelo en páginas sueltas."
+  },
+  "createimages": {
+    "title": "Imágenes a PDF",
+    "menuLabel": "Imágenes a PDF…",
+    "description": "Crea un PDF a partir de imágenes PNG o JPEG, una por página."
+  },
+  "createdoc": {
+    "title": "Word o texto a PDF",
+    "menuLabel": "Word o texto a PDF…",
+    "description": "Convierte un archivo .docx o de texto sin formato en PDF."
+  }
+}

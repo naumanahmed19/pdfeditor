@@ -62,20 +62,22 @@ import { TemplatesScreen } from "./components/tools/TemplatesScreen";
 import { TOOL_HEADER_ACTIONS_ID } from "./components/tools/ToolPageHeader";
 import {
   FILE_SCOPED_TOOL_SCREENS,
+  localizeTool,
   TOOL_DEFINITIONS,
 } from "./components/tools/toolRegistry";
+import type { TFunction } from "i18next";
+import { useTranslation } from "./i18n";
 import { ChromeExtensionBridge } from "./components/ChromeExtensionBridge";
 import { AndroidFileOpenBridge } from "./components/AndroidFileOpenBridge";
 
-const SCREEN_TITLES: Record<string, string> = {
-  viewer: "Viewer & Editor",
-  welcome: "Welcome",
-  templates: "New from template",
-  settings: "Settings",
-  ...Object.fromEntries(
-    TOOL_DEFINITIONS.map((tool) => [tool.screen, tool.title]),
-  ),
-};
+const TOOL_BY_SCREEN_ID = new Map(TOOL_DEFINITIONS.map((tool) => [tool.screen as string, tool]));
+
+/** The header title for a screen, in the current UI language. */
+function screenTitle(screen: string, t: TFunction): string {
+  const tool = TOOL_BY_SCREEN_ID.get(screen);
+  if (tool) return localizeTool(tool, t).title;
+  return t(`screens.${screen}`, { defaultValue: screen });
+}
 
 /**
  * Tool screens that act on the currently open document — their header shows a
@@ -111,6 +113,7 @@ function PaneShell({ pane }: { pane: { id: string; docId: string } }) {
 /** One document segment inside the split main header (replaces per-pane headers). */
 function PaneTab({ pane }: { pane: { id: string; docId: string } }) {
   const app = useApp();
+  const { t } = useTranslation();
   const doc = app.docById(pane.docId);
   const isFocused = pane.id === app.activePaneId;
   const hasEdits = app.tabs.find((t) => t.id === pane.docId)?.hasEdits ?? false;
@@ -141,7 +144,7 @@ function PaneTab({ pane }: { pane: { id: string; docId: string } }) {
       {hasEdits && (
         <span
           className="h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500"
-          title="Unsaved edits"
+          title={t("document.unsavedEdits")}
         />
       )}
       <div
@@ -156,13 +159,13 @@ function PaneTab({ pane }: { pane: { id: string; docId: string } }) {
             onClick={() => void app.saveCurrent()}
           >
             <Save className="h-3 w-3" />
-            Save
+            {t("document.save")}
           </Button>
         )}
         <Menu>
           <MenuTrigger
             className="flex h-6 w-6 items-center justify-center rounded text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-foreground data-[popup-open]:bg-accent"
-            aria-label="Pane menu"
+            aria-label={t("document.paneMenu")}
           >
             <EllipsisVertical className="h-3.5 w-3.5" />
           </MenuTrigger>
@@ -175,25 +178,25 @@ function PaneTab({ pane }: { pane: { id: string; docId: string } }) {
                 }}
               >
                 <SquarePen className="h-4 w-4 text-muted-foreground" />
-                Edit this pane
+                {t("document.editPane")}
               </MenuItem>
             )}
             <MenuItem onClick={() => void app.printDoc(pane.docId)}>
               <Printer className="h-4 w-4 text-muted-foreground" />
-              Print
+              {t("document.print")}
             </MenuItem>
             <MenuItem onClick={() => app.openInPane(pane.docId)}>
               <Columns2 className="h-4 w-4 text-muted-foreground" />
-              Split this document
+              {t("document.splitDocument")}
             </MenuItem>
             <MenuSeparator />
             <MenuItem onClick={() => app.closePane(pane.id)}>
               <X className="h-4 w-4 text-muted-foreground" />
-              Close pane
+              {t("document.closePane")}
             </MenuItem>
             <MenuItem onClick={() => app.exitSplit()}>
               <FileText className="h-4 w-4 text-muted-foreground" />
-              Exit split view
+              {t("document.exitSplit")}
             </MenuItem>
           </MenuContent>
         </Menu>
@@ -205,6 +208,7 @@ function PaneTab({ pane }: { pane: { id: string; docId: string } }) {
 /** Document title — click to rename (Enter commits, Escape cancels). */
 function DocName() {
   const app = useApp();
+  const { t } = useTranslation();
   const [editing, setEditing] = useState(false);
   const [value, setValue] = useState("");
 
@@ -214,7 +218,7 @@ function DocName() {
     return (
       <button
         className="-mx-1 min-w-0 truncate rounded px-1 text-left text-sm font-medium transition-colors hover:bg-accent"
-        title="Double-click to rename"
+        title={t("document.doubleClickToRename")}
         onDoubleClick={() => {
           setValue(app.docName!.replace(/\.pdf$/i, ""));
           setEditing(true);
@@ -240,7 +244,7 @@ function DocName() {
         if (e.key === "Enter") commit();
         if (e.key === "Escape") setEditing(false);
       }}
-      aria-label="Document name"
+      aria-label={t("document.documentName")}
       className="h-6 w-56 max-w-[40vw] rounded-md border border-input bg-background px-1.5 text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring"
     />
   );
@@ -248,6 +252,7 @@ function DocName() {
 
 function DocActions() {
   const app = useApp();
+  const { t } = useTranslation();
   if (!app.pdf) return null;
 
   const saveBtn = (
@@ -258,7 +263,7 @@ function DocActions() {
       onClick={() => void app.saveCurrent()}
     >
       <Save className="h-3.5 w-3.5" />
-      Save
+      {t("document.save")}
     </Button>
   );
 
@@ -268,7 +273,7 @@ function DocActions() {
         variant="ghost"
         size="icon"
         className="hidden h-7 w-7 sm:inline-flex"
-        title="Print"
+        title={t("document.print")}
         onClick={() => void app.printCurrent()}
       >
         <Printer className="h-4 w-4" />
@@ -279,16 +284,16 @@ function DocActions() {
           size="sm"
           className="h-7 text-destructive hover:bg-destructive/10 hover:text-destructive"
           onClick={() => {
-            toast("Discard all unsaved edits?", {
-              description: "The document will return to its last saved state.",
+            toast(t("document.discardTitle"), {
+              description: t("document.discardDescription"),
               action: {
-                label: "Discard",
+                label: t("document.discard"),
                 onClick: () => {
                   void app
                     .clearAnnotations()
                     .then(() => {
                       app.setEditMode(false);
-                      toast.success("Edits discarded");
+                      toast.success(t("document.editsDiscarded"));
                     })
                     .catch(() => {});
                 },
@@ -296,7 +301,7 @@ function DocActions() {
             });
           }}
         >
-          Discard
+          {t("document.discard")}
         </Button>
       )}
       {saveBtn}
@@ -306,6 +311,7 @@ function DocActions() {
 
 function ContentHeader() {
   const app = useApp();
+  const { t } = useTranslation();
   const fileRef = useRef<HTMLInputElement>(null);
 
   // Split view: the header IS a row of pane segments (aligned with panes).
@@ -343,18 +349,18 @@ function ContentHeader() {
         {app.hasAnnotations && (
           <span
             className="h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500"
-            title="Unsaved edits"
+            title={t("document.unsavedEdits")}
           />
         )}
         <span className="hidden shrink-0 rounded-full bg-muted px-2 py-0.5 text-[11px] text-muted-foreground sm:inline">
-          {app.numPages} pages
+          {t("document.pageCount", { count: app.numPages })}
         </span>
         <div className="ml-auto flex items-center gap-1.5">
           <Button
             variant="ghost"
             size="icon"
             className="h-7 w-7"
-            title="Split editor"
+            title={t("document.splitEditor")}
             onClick={() => app.splitView()}
           >
             <Columns2 className="h-4 w-4" />
@@ -372,7 +378,7 @@ function ContentHeader() {
         <button
           onClick={() => app.setScreen("viewer")}
           className="-ml-1 flex h-6 w-6 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-          title="Back to document"
+          title={t("screens.backToDocument")}
         >
           <ArrowLeft className="h-4 w-4" />
         </button>
@@ -381,7 +387,7 @@ function ContentHeader() {
         <>
           <button
             className="-ml-2 flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-            title="Open a PDF"
+            title={t("document.openPdf")}
             onClick={() => void app.requestOpen()}
           >
             <Plus className="h-4 w-4" />
@@ -406,17 +412,17 @@ function ContentHeader() {
           <FileText className="h-4 w-4 shrink-0 text-muted-foreground" />
           <button
             className="min-w-0 max-w-[40vw] truncate rounded px-1 font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-            title="Back to document"
+            title={t("screens.backToDocument")}
             onClick={() => app.setScreen("viewer")}
           >
             {app.docName}
           </button>
           <ChevronRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground/60" />
-          <span className="shrink-0 font-medium">{SCREEN_TITLES[app.screen]}</span>
+          <span className="shrink-0 font-medium">{screenTitle(app.screen, t)}</span>
         </div>
       ) : (
         <span className="shrink-0 whitespace-nowrap text-sm font-medium">
-          {SCREEN_TITLES[app.screen]}
+          {screenTitle(app.screen, t)}
         </span>
       )}
       {app.screen !== "viewer" && app.screen !== "welcome" && (

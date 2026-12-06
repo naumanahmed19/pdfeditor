@@ -1,0 +1,83 @@
+{
+  "organize": {
+    "title": "整理页面",
+    "menuLabel": "整理页面",
+    "description": "重新排序、旋转、删除、复制或插入页面。"
+  },
+  "rotate": {
+    "title": "旋转页面",
+    "menuLabel": "旋转页面…",
+    "description": "将所选页面或整个 PDF 向左、向右旋转或倒置。"
+  },
+  "watermark": {
+    "title": "水印和编号",
+    "menuLabel": "水印和编号",
+    "description": "添加水印文字或页码。"
+  },
+  "pagenumbers": {
+    "title": "页码",
+    "menuLabel": "页码…",
+    "description": "在文档底部为每一页添加页码。"
+  },
+  "headerfooter": {
+    "title": "页眉和页脚",
+    "menuLabel": "页眉和页脚…",
+    "description": "添加页眉、页脚、日期和贝茨编号。"
+  },
+  "branding": {
+    "title": "品牌",
+    "menuLabel": "品牌…",
+    "description": "按贵公司品牌制作信头、封面、图章、签名栏和模板。"
+  },
+  "crop": {
+    "title": "裁剪页面",
+    "menuLabel": "裁剪页面…",
+    "description": "修剪页边距或裁剪页面区域。"
+  },
+  "compress": {
+    "title": "压缩",
+    "menuLabel": "压缩…",
+    "description": "通过重新压缩图像来减小 PDF 大小。"
+  },
+  "export": {
+    "title": "导出",
+    "menuLabel": "导出 (Word / JPG / PNG / 文本)…",
+    "description": "转换为 Word、JPG 或 PNG 图像、HTML 或纯文本。"
+  },
+  "compare": {
+    "title": "比较文档",
+    "commandLabel": "比较",
+    "menuLabel": "比较文档…",
+    "description": "将打开的 PDF 与另一个文档进行比较。"
+  },
+  "pdfa": {
+    "title": "PDF/A 检查",
+    "menuLabel": "PDF/A 检查…",
+    "description": "按 PDF/A-2b 规则预检打开的 PDF。"
+  },
+  "unlock": {
+    "title": "解锁 PDF",
+    "menuLabel": "解锁 PDF…",
+    "description": "移除打开的 PDF 中的密码或编辑限制。"
+  },
+  "merge": {
+    "title": "合并 PDF",
+    "menuLabel": "合并 PDF",
+    "description": "将多个 PDF 和图像合并为一个文档。"
+  },
+  "split": {
+    "title": "拆分和提取",
+    "menuLabel": "拆分和提取",
+    "description": "选择 PDF，以可视方式选择页面，或拆分为单页。"
+  },
+  "createimages": {
+    "title": "图像转 PDF",
+    "menuLabel": "图像转 PDF…",
+    "description": "用 PNG 或 JPEG 图像生成 PDF，每张图像一页。"
+  },
+  "createdoc": {
+    "title": "Word 或文本转 PDF",
+    "menuLabel": "Word 或文本转 PDF…",
+    "description": "将 .docx 或纯文本文件转换为 PDF。"
+  }
+}

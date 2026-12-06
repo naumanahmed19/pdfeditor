@@ -1,0 +1,21 @@
+{
+  "unsavedEdits": "Cambios sin guardar",
+  "paneMenu": "Menú del panel",
+  "editPane": "Editar este panel",
+  "print": "Imprimir",
+  "splitDocument": "Dividir este documento",
+  "closePane": "Cerrar panel",
+  "exitSplit": "Salir de la vista dividida",
+  "doubleClickToRename": "Doble clic para cambiar el nombre",
+  "documentName": "Nombre del documento",
+  "save": "Guardar",
+  "discardTitle": "¿Descartar todos los cambios sin guardar?",
+  "discardDescription": "El documento volverá a su último estado guardado.",
+  "discard": "Descartar",
+  "editsDiscarded": "Cambios descartados",
+  "pageCount_one": "{{count}} página",
+  "pageCount_other": "{{count}} páginas",
+  "pageCount_many": "{{count}} páginas",
+  "splitEditor": "Dividir editor",
+  "openPdf": "Abrir un PDF"
+}

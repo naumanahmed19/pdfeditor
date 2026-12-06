@@ -1,0 +1,180 @@
+{
+  "compare": {
+    "openFirst": "別のPDFと比較するには、まずPDFを開いてください。",
+    "openFirstHint": "まずPDFを開いてから（タイトルバー → PDFを開く）、比較する2つ目のファイルを選んでください。",
+    "intro": "<name/> を2つ目のPDFと比較します — 単語単位のテキストの変更と、描画したピクセルの差分をページごとに表示します。",
+    "onlyInComparison": "このページは比較対象のPDFにのみ存在します。",
+    "choose": "比較対象のPDFを選択",
+    "staysLocal": "ファイルはデバイス上にとどまり、アップロードされません。",
+    "comparing": "{{name}} ({{pagesA, number}} ページ) を {{pagesB, number}} ページと比較中",
+    "change": "変更",
+    "textDiff": "テキストの差分",
+    "pixelDiff": "ピクセルの差分",
+    "pageOf": "{{page, number}} / {{total, number}} ページ",
+    "onlyInB": "B のみ",
+    "onlyInA": "A のみ",
+    "textDiffers": "このページのテキストに違いがあります",
+    "noTextChanges": "このページのテキストに変更はありません",
+    "removed": "削除",
+    "added": "追加",
+    "noText": "このページには抽出可能なテキストがありません。",
+    "pixelLegend": "赤 = 変更されたピクセル、薄いグレー = 変更なし。",
+    "percentChanged": "{{percent}}% 変更",
+    "working": "処理中…",
+    "acceptsPdf": "比較で使用できるのはPDFファイルです",
+    "oneAtATime": "比較ではドロップしたPDFを一度に1つ使用します。最初のファイルを使用します",
+    "loadedDropSecond": "{{name}} を読み込みました。比較する2つ目のPDFをドロップしてください",
+    "diffFailed": "差分の作成に失敗しました: {{error}}",
+    "comparingAgainst": "{{name}} と比較中",
+    "openFailed": "そのPDFを開けませんでした: {{error}}",
+    "error": "エラー"
+  },
+  "pdfa": {
+    "openFirst": "PDF/A チェックを実行するには、まずPDFを開いてください（タイトルバー → PDFを開く）。",
+    "errorCount_other": "エラー {{count}} 件",
+    "warningCount_other": "警告 {{count}} 件",
+    "infoCount_other": "情報 {{count}} 件",
+    "validatedWith": "veraPDF でローカルに検証済み",
+    "checking": "確認中…",
+    "errors": "エラー",
+    "warnings": "警告",
+    "review": "要確認",
+    "passed": "合格した項目",
+    "veraInactive": "veraPDF が有効になっていません",
+    "veraInstallHint": "veraPDF をインストールしたら、そのランチャーを PATH に追加するか、環境変数 <code>VERAPDF_EXECUTABLE</code> を設定してから、PickPDF を再起動してください。",
+    "veraUnavailable": "{{detail}} 代わりに PickPDF の内蔵プリフライトを表示しています。",
+    "veraFailed": "veraPDF による検証に失敗しました: {{detail}} 代わりに内蔵プリフライトを表示しています。",
+    "unknownValidationError": "不明な検証エラー",
+    "checkFailed": "チェックに失敗しました: {{error}}",
+    "error": "エラー",
+    "veraTitle": "veraPDF による規格検証",
+    "veraBody": "文書は {{profile}} に照らしてローカルで確認されました。ファイルはアップロードされていません。準拠という結果は検証ツールによる判定であり、法的な認証ではありません。",
+    "preflightTitle": "これはプリフライトチェックであり、認証ではありません。",
+    "preflightBody": "PDF/A-2b を基準とした項目（暗号化、フォントの埋め込み、透明効果、JavaScript、添付ファイル、XFA、XMP メタデータ、OutputIntent、注釈の規則）に照らして文書の構造を検査します。コンテンツストリーム、OutputIntent に対するカラースペース、XMP スキーマへの準拠は検証しません",
+    "preflightBodyEnd": "。",
+    "preflightBodyEndWeb": "。完全な検証には veraPDF を使ったデスクトップアプリをご利用ください。",
+    "acceptsPdf": "PDF/A チェックで使用できるのはPDFファイルです",
+    "oneAtATime": "PDF/A チェックは一度に1つのPDFを処理します。最初のファイルを使用します",
+    "introWithName": "<name/> が長期保存に適しているかを PDF/A-2b に照らしてチェックします。ローカルで実行され、何もアップロードされません。",
+    "intro": "開いている文書が長期保存に適しているかを PDF/A-2b に照らしてチェックします。"
+  },
+  "createPdf": {
+    "createdPages_other": "{{count}} ページのPDFを作成しました",
+    "downloaded": "PDFをダウンロードしました",
+    "createFailed": "PDFを作成できませんでした: {{error}}",
+    "error": "エラー",
+    "converted": "{{name}} を変換しました",
+    "convertFailed": "{{name}} を変換できませんでした: {{error}}",
+    "unreadableFile": "読み取れないファイル",
+    "imagesAccept": "画像からPDFで使用できるのは PNG と JPEG ファイルです",
+    "docAccepts": "Word またはテキストからPDFで使用できるのは .docx、.txt、.md ファイルです",
+    "noImages": "画像はまだありません。PNG や JPEG ファイルを追加またはドロップして始めましょう。",
+    "addImages": "画像を追加",
+    "imagesDescription": "PNG または JPEG 画像から新しいPDFを作成します。変換はすべてローカルで行われ、ファイルがこのデバイスの外に出ることはありません。",
+    "docDescription": "Word 文書やプレーンテキストをPDFに変換します。変換はすべてローカルで行われ、ファイルがこのデバイスの外に出ることはありません。",
+    "pageSize": "ページサイズ",
+    "fitToImage": "画像に合わせる",
+    "a4Portrait": "A4 縦",
+    "letterPortrait": "レター 縦",
+    "download": "ダウンロード",
+    "creating": "作成中…",
+    "createAndOpen": "作成して開く",
+    "dropImages": "ここに画像をドロップ",
+    "dropImagesDescription": "複数の PNG または JPEG ファイルを追加できます。画像1枚がPDFの1ページになります。",
+    "chooseImages": "画像を選択",
+    "addMoreImages": "画像をさらに追加",
+    "docCardTitle": "Word またはテキスト文書からPDF",
+    "docCardBody": ".docx と .txt ファイルの基本的な変換です。見出し、段落、太字・斜体、箇条書きは保持されます。表、画像、段組み、フォントなどの複雑なレイアウトは保持されません。この画面のどこかにファイルをドロップするか、下のボタンを使ってください。",
+    "converting": "変換中…",
+    "chooseDoc": ".docx または .txt ファイルを選択"
+  },
+  "templates": {
+    "blankCreated_other": "空白のPDFを作成しました — {{count}} ページ。",
+    "blankFailed": "空白のPDFを作成できませんでした: {{error}}",
+    "error": "エラー",
+    "formOpened": "{{name}} を開きました — フィールドに入力してから保存してください。",
+    "opened": "{{name}} を開きました。",
+    "createFailed": "{{name}} を作成できませんでした: {{error}}",
+    "formsLabel": "入力可能なフォーム",
+    "formsHint": "本物のフォームフィールドで、エディターですぐに入力できます。",
+    "documentsLabel": "文書",
+    "documentsHint": "書き込むための空白のひな形です。",
+    "title": "新規文書",
+    "intro": "ページサイズを選んで空白から始めるか、用意されたレイアウトから始めます。フォームは入力可能なフィールド付きで開き、保存すると入力内容がPDFに書き込まれます。",
+    "blankTitle": "空白のPDF",
+    "blankDescription": "一から作成するための空の文書です。",
+    "pageSize": "ページサイズ",
+    "orientation": "向き",
+    "portrait": "縦",
+    "landscape": "横",
+    "pages": "ページ数",
+    "createBlank": "空白で作成",
+    "sizes": {
+      "letter": "レター",
+      "legal": "リーガル",
+      "tabloid": "タブロイド"
+    },
+    "items": {
+      "invoice": {
+        "name": "請求書",
+        "description": "明細行と合計を含む請求書です。"
+      },
+      "job-application": {
+        "name": "応募書類",
+        "description": "応募者の情報、勤務可能時期、職歴。"
+      },
+      "feedback": {
+        "name": "フィードバック アンケート",
+        "description": "1～5 の評価とコメント。"
+      },
+      "nda": {
+        "name": "秘密保持契約書",
+        "description": "署名欄付きの相互NDAです。"
+      },
+      "timesheet": {
+        "name": "週間タイムシート",
+        "description": "日ごとの出退勤時刻と合計時間。"
+      },
+      "letter": {
+        "name": "ビジネスレター",
+        "description": "レターヘッドと本文を書き込む行。"
+      },
+      "meeting-notes": {
+        "name": "議事録",
+        "description": "議題、討議内容、アクションアイテム。"
+      },
+      "resume": {
+        "name": "履歴書",
+        "description": "すっきりした1ページの履歴書レイアウト。"
+      }
+    }
+  },
+  "fileSidebar": {
+    "files": "ファイル",
+    "select": "{{name}} を選択",
+    "fileActions": "{{name}} のファイル操作",
+    "moveEarlier": "前へ移動",
+    "moveLater": "後ろへ移動",
+    "duplicate": "複製",
+    "rotateClockwise": "右に回転",
+    "remove": "削除"
+  },
+  "fileCollection": {
+    "moveEarlier": "{{name}} を前へ移動",
+    "moveLater": "{{name}} を後ろへ移動",
+    "duplicate": "{{name}} を複製",
+    "rotate": "{{name}} を右に回転",
+    "remove": "{{name}} を削除",
+    "count_other": "{{count}} 個のファイル · ドラッグで並べ替え",
+    "select": "{{name}} を選択",
+    "noPreview": "プレビューなし",
+    "dropOrBrowse": "ドロップまたは参照"
+  },
+  "pagePreview": {
+    "pageOf": "{{page, number}} / {{total, number}} ページ"
+  },
+  "pageGrid": {
+    "page": "{{page, number}}ページ",
+    "selectPage": "{{page, number}}ページを選択"
+  }
+}

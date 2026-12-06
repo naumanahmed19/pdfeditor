@@ -1,0 +1,282 @@
+{
+  "screen": {
+    "description": "Haz que cada documento parezca salido de tu empresa. Configura tu kit de marca una vez y aplícalo como membrete, portada, sello, bloque de firma o documento nuevo.",
+    "savePdf": "Guardar PDF",
+    "proLockTitle": "Identidad de marca es una función Pro",
+    "proLockBody": "Configura tu kit de marca y previsualiza aquí todas las herramientas gratis. Aplicarlas a un documento está incluido en la app de escritorio de PickPDF de la Mac App Store y Microsoft Store.",
+    "getDesktopApp": "Obtener la app de escritorio",
+    "previewAsPro": "Previsualizar como Pro (solo desarrollo)",
+    "devPreviewUnlocked": "Pro está desbloqueado por el interruptor de vista previa de desarrollo.",
+    "lockAgain": "Volver a bloquear",
+    "tabsLabel": "Herramientas de identidad de marca",
+    "couldNotApply": "No se pudo aplicar: {{error}}",
+    "documentCreated": "Documento creado",
+    "couldNotCreate": "No se pudo crear el documento: {{error}}",
+    "unknownError": "error desconocido"
+  },
+  "tabs": {
+    "kit": "Kit de marca",
+    "letterhead": "Membrete",
+    "cover": "Portada",
+    "stamp": "Sellos",
+    "signature": "Bloque de firma",
+    "templates": "Plantillas",
+    "properties": "Propiedades"
+  },
+  "common": {
+    "lockedApply": "{{label}} (Pro)",
+    "preview": "Vista previa",
+    "updating": "Actualizando",
+    "previewUnavailable": "Vista previa no disponible: {{error}}",
+    "previousPage": "Página anterior",
+    "nextPage": "Página siguiente",
+    "pageOf": "Página {{page, number}} / {{count, number}}",
+    "openPdfForPreview": "Abre un PDF para ver la vista previa.",
+    "noDocument": "Abre un PDF (barra de título → Abrir PDF) para previsualizar y {{what}}.",
+    "remove": "Quitar",
+    "layout": "Diseño",
+    "pages": "Páginas",
+    "name": "Nombre",
+    "title": "Título",
+    "subject": "Asunto",
+    "closing": "Despedida",
+    "date": "Fecha",
+    "firmName": "Nombre de la empresa",
+    "todaysDate": "Fecha de hoy",
+    "logo": "Logotipo",
+    "allPages": "Todas las páginas",
+    "firstPageOnly": "Solo la primera página"
+  },
+  "letterheadLayouts": {
+    "classic": {
+      "label": "Clásico",
+      "hint": "Logotipo y nombre a la izquierda, lema a la derecha"
+    },
+    "centered": {
+      "label": "Centrado",
+      "hint": "Logotipo y nombre centrados sobre una línea"
+    },
+    "band": {
+      "label": "Franja de color",
+      "hint": "Una franja de tu color de acento en la parte superior"
+    },
+    "own": {
+      "label": "El tuyo",
+      "hint": "El archivo de membrete que subiste en Kit de marca"
+    }
+  },
+  "coverLayouts": {
+    "classic": {
+      "label": "Clásico",
+      "hint": "Barra de acento en el borde izquierdo"
+    },
+    "band": {
+      "label": "Franja de color",
+      "hint": "Título sobre un bloque de tu color de acento"
+    },
+    "minimal": {
+      "label": "Minimalista",
+      "hint": "Todo centrado, con mucho espacio en blanco"
+    }
+  },
+  "kit": {
+    "couldNotRead": "No se pudo leer el archivo",
+    "couldNotSave": "No se pudo guardar el kit de marca en este dispositivo",
+    "logoTooLarge": "Usa un logotipo de menos de {{size}}",
+    "logoType": "Usa un logotipo PNG o JPEG",
+    "letterheadTooLarge": "Usa un archivo de membrete de menos de {{size}}",
+    "letterheadType": "Usa un membrete PDF, PNG o JPEG",
+    "letterheadUnreadable": "No se pudo leer este PDF. Si tiene contraseña, quítala primero.",
+    "imported": "Kit de marca importado",
+    "couldNotImport": "No se pudo importar el kit de marca",
+    "fonts": {
+      "sans": {
+        "label": "Sans serif",
+        "hint": "Helvetica: limpia y moderna"
+      },
+      "serif": {
+        "label": "Serif",
+        "hint": "Times: tradicional y formal"
+      }
+    },
+    "firm": {
+      "title": "Tu empresa",
+      "hint": "Configúralo una vez. Todas las herramientas de identidad de marca lo usan y se queda en este dispositivo.",
+      "tagline": "Lema",
+      "contactLine": "Línea de contacto (pies de página)",
+      "accentColor": "Color de acento",
+      "typeface": "Tipografía",
+      "logoAlt": "Logotipo",
+      "logoFile": "Archivo de logotipo",
+      "replaceLogo": "Reemplazar logotipo",
+      "addLogo": "Añadir logotipo",
+      "logoFormats": "PNG o JPEG"
+    },
+    "details": {
+      "title": "Datos registrales",
+      "hint": "Número de empresa, NIF/IVA, organismo regulador. Se imprimen en una línea pequeña al pie de tu membrete.",
+      "label": "Etiqueta del dato {{n, number}}",
+      "value": "Valor del dato {{n, number}}",
+      "remove": "Quitar dato {{n, number}}",
+      "add": "Añadir dato"
+    },
+    "ownLetterhead": {
+      "title": "Tu propio membrete",
+      "hint": "¿Ya tienes un membrete de tu diseñador? Súbelo y elige «El tuyo» como diseño en Membrete y Plantillas. Se coloca detrás de la página, tal como se diseñó.",
+      "file": "Archivo de membrete",
+      "replace": "Reemplazar membrete",
+      "upload": "Subir membrete",
+      "added": "Membrete añadido",
+      "formats": "PDF (primera página), PNG o JPEG",
+      "headerHeight": "Alto del encabezado (pt)",
+      "footerHeight": "Alto del pie (pt)",
+      "heightsHelp": "Cuánto de la página ocupa tu diseño arriba y abajo. Las plantillas y «Hacerle sitio» mantienen el texto fuera de esas zonas. 72 pt equivalen a una pulgada."
+    },
+    "signatory": {
+      "title": "Firmante predeterminado",
+      "hint": "Se usa en bloques de firma y cartas."
+    },
+    "app": {
+      "title": "Esta app",
+      "hint": "Haz que PickPDF muestre la identidad de tu empresa.",
+      "whiteLabel": "Mostrar mi logotipo y el nombre de la empresa en la barra de título",
+      "whiteLabelHint": "Sustituye la marca de PickPDF en la parte superior de la ventana en este dispositivo."
+    },
+    "share": {
+      "title": "Compartir con compañeros",
+      "hint": "Exporta el kit a un archivo e impórtalo en otro ordenador para que los documentos de todos coincidan.",
+      "export": "Exportar kit de marca",
+      "file": "Archivo del kit de marca",
+      "import": "Importar kit de marca"
+    }
+  },
+  "templates": {
+    "kinds": {
+      "letter": {
+        "label": "Carta",
+        "hint": "Una carta en tu membrete, firmada por tu firmante"
+      },
+      "invoice": {
+        "label": "Factura",
+        "hint": "Factura detallada con impuestos y totales"
+      },
+      "form": {
+        "label": "Formulario rellenable",
+        "hint": "Un formulario para clientes en el que se puede escribir"
+      }
+    },
+    "papers": {
+      "letter": "Carta (EE. UU.)"
+    },
+    "title": "Plantillas de documentos",
+    "hint": "Documentos nuevos en tu membrete, listos para editar, firmar o enviar.",
+    "template": "Plantilla",
+    "letterhead": "Membrete",
+    "paper": "Papel",
+    "letter": {
+      "title": "Carta",
+      "recipient": "Destinatario (nombre y dirección, uno por línea)",
+      "body": "Cuerpo (deja una línea en blanco entre párrafos)"
+    },
+    "invoice": {
+      "title": "Factura",
+      "number": "Número de factura",
+      "dueDate": "Fecha de vencimiento",
+      "billTo": "Facturar a (nombre y dirección, uno por línea)",
+      "description": "Descripción",
+      "qty": "Cant.",
+      "rate": "Precio",
+      "lineDescription": "Descripción de la línea {{n, number}}",
+      "lineQuantity": "Cantidad de la línea {{n, number}}",
+      "lineRate": "Precio de la línea {{n, number}}",
+      "removeLine": "Quitar línea {{n, number}}",
+      "addLine": "Añadir línea",
+      "currency": "Moneda",
+      "taxName": "Nombre del impuesto",
+      "taxRate": "Tipo impositivo (%)",
+      "notes": "Notas (condiciones de pago, datos bancarios)",
+      "totalDue": "Total a pagar:"
+    },
+    "form": {
+      "title": "Formulario rellenable",
+      "introduction": "Introducción",
+      "fields": "Campos, uno por línea",
+      "help": "Empieza una línea con <code># </code> para un título de sección o con <code>[ ] </code> para una casilla. Termina una etiqueta con <code>+</code> para un cuadro alto de varias líneas."
+    },
+    "create": "Crear documento"
+  },
+  "properties": {
+    "title": "Propiedades del documento",
+    "hint": "El autor y la empresa que ve el destinatario en Archivo → Propiedades. Muchas empresas lo olvidan y envían archivos con un nombre personal o de un autor anterior.",
+    "author": "Autor",
+    "company": "Empresa",
+    "keywords": "Palabras clave (separadas por comas)",
+    "auto": "Establecer autor y empresa automáticamente",
+    "autoHint": "Cada vez que se aplica una herramienta de identidad de marca o se crea una plantilla.",
+    "apply": "Aplicar al documento",
+    "updated": "Propiedades del documento actualizadas"
+  },
+  "letterhead": {
+    "title": "Membrete",
+    "hint": "Tu logotipo, nombre de empresa y lema en la parte superior de la página, y tu línea de contacto abajo. Edítalos en Kit de marca.",
+    "makeRoom": "Hacerle sitio",
+    "makeRoomHint": "Reduce ligeramente la página para que el membrete nunca tape un título o texto cerca del borde. Úsalo en documentos con márgenes estrechos.",
+    "apply": "Aplicar membrete",
+    "added": "Membrete añadido",
+    "noDocument": "aplicar tu membrete"
+  },
+  "cover": {
+    "title": "Portada",
+    "hint": "Una primera página con tu marca para dosieres, informes y carpetas de clientes. Se inserta antes de la página 1, con el mismo tamaño de página.",
+    "subtitle": "Subtítulo",
+    "preparedFor": "Preparado para",
+    "reference": "Referencia",
+    "apply": "Insertar portada",
+    "added": "Portada añadida",
+    "noDocument": "añadir una portada"
+  },
+  "stamp": {
+    "title": "Sellos y marcas de agua",
+    "hint": "Marcas en tu color de acento, con el nombre de tu empresa.",
+    "kind": "Tipo de marca",
+    "stamp": "Sello",
+    "stampHint": "Un sello de oficina con borde en una esquina",
+    "watermark": "Marca de agua",
+    "watermarkHint": "Texto tenue o tu logotipo a lo largo de la página",
+    "wording": "Texto",
+    "stampWording": "Texto del sello",
+    "custom": "Personalizado…",
+    "customWording": "Texto personalizado",
+    "position": "Posición",
+    "corners": {
+      "top-right": "Arriba a la derecha",
+      "top-left": "Arriba a la izquierda",
+      "bottom-right": "Abajo a la derecha",
+      "bottom-left": "Abajo a la izquierda"
+    },
+    "show": "Mostrar",
+    "watermarkContent": "Contenido de la marca de agua",
+    "strength": "Intensidad",
+    "opacities": {
+      "faint": "Tenue",
+      "medium": "Media",
+      "strong": "Fuerte"
+    },
+    "applyStamp": "Aplicar sello",
+    "applyWatermark": "Aplicar marca de agua",
+    "stampAdded": "Sello añadido",
+    "watermarkAdded": "Marca de agua añadida",
+    "noDocument": "sellarlo"
+  },
+  "signature": {
+    "title": "Bloque de firma",
+    "hint": "Una despedida coherente con espacio para firmar. Se coloca en la página que muestra la vista previa.",
+    "side": "Lado",
+    "left": "Izquierda",
+    "right": "Derecha",
+    "fromBottom": "Distancia desde abajo (pt)",
+    "apply": "Añadir a la página {{page, number}}",
+    "added": "Bloque de firma añadido",
+    "noDocument": "añadir un bloque de firma"
+  }
+}
