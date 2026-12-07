@@ -4,15 +4,21 @@ Date: 2026-12-06
 Scope: SEO for pickpdf.app tool pages, compared with Sejda, iLovePDF and Smallpdf tool pages.
 Status: in progress. See "Progress" below for what has shipped.
 
-## Progress (2026-12-06)
+## Progress (2026-12-07)
 
 | Step | Change | Pull request |
 |---|---|---|
 | P0 deep links (app) | `?tool=` opens a tool; empty tool screens get "Choose a PDF"; app shell `noindex` and `robots.txt` | naumanahmed19/pdfeditor#119 (merged) |
 | P0 CTAs (site) | Guides open their own tool; download buttons go to `/download`; footer tools column | naumanahmed19/pickpdf-web#10 (merged) |
 | P3 technical | Sitemap `lastmod` from content dates; per-tool `WebApplication` schema; `llms.txt` platforms | naumanahmed19/pickpdf-web#11 (merged) |
-| P5 page speed | Self-hosted variable fonts with preload; WebP screenshots | naumanahmed19/pickpdf-web#12 |
-| P5 page speed | Guide text kept out of the entry bundle (446 → 329 KiB) | naumanahmed19/pickpdf-web#13 |
+| P5 page speed | Self-hosted variable fonts with preload; WebP screenshots | naumanahmed19/pickpdf-web#12 (merged) |
+| P5 page speed | Guide text kept out of the entry bundle (446 → 329 KiB) | naumanahmed19/pickpdf-web#13 (merged) |
+| P1 template | Tool pages open with a tool panel ("Open the tool", steps, trust points); guide moves below | naumanahmed19/pickpdf-web#14 (merged) |
+| P1 copy | Consistent "online, free and without uploading" H1s on the 8 root pages and 11 `/pdf-tools/` pages | naumanahmed19/pickpdf-web#15, #17 (merged) |
+| Trust (app) | "Your PDF opens on this device. Nothing is uploaded." under Choose a PDF and on the welcome screen | naumanahmed19/pdfeditor#121 (merged) |
+| Content | Researched privacy articles: upload safety (competitor policies cited) and how to check for uploads, with recorded network log | naumanahmed19/pickpdf-web#16 (merged) |
+| Fixes | Home page tool cards linked; articles get their own canonical; inaccurate card copy and a dead link fixed; 40-page crawl clean | naumanahmed19/pickpdf-web#18 |
+| Cleanup (app) | Stale `public/download/` page and its dev-server route removed | this change |
 
 Still open:
 - P1 new tool pages. Guides for PDF to JPG, PDF to Word, rotate, page numbers and unlock are in progress elsewhere under `/pdf-tools/`; decide whether they move to root URLs.
