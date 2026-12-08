@@ -287,10 +287,13 @@ when the accumulated changes are ready to ship.
 
 The workflow in `.github/workflows/release-desktop.yml` runs the type-check and
 tests, then builds the Windows Store `.msixupload`, universal macOS `.dmg`,
-Linux `.AppImage` and `.deb`, and verified Chrome extension ZIP in parallel. It
-generates SHA-256 checksums and attaches everything to one GitHub Release. It
-can still be started manually from the Actions tab for recovery; the selected
-ref must be the matching release tag.
+Linux `.AppImage`, `.deb` and Snap, signed Android `.aab`, and verified Chrome
+extension ZIP in the same run. It generates SHA-256 checksums and attaches
+everything to one GitHub Release. The Android pull request workflow builds a debug
+APK. The release workflow can also be started manually from the Actions tab for
+recovery; a full release must use the matching version tag. Select
+`build_android=true` to build only a signed AAB, and choose a `play_track` to
+publish it to Google Play.
 
 The macOS build uses an ad-hoc signature until Apple Developer signing and
 notarization secrets are configured. Users must approve an ad-hoc signed build
