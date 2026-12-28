@@ -15,3 +15,5 @@ src-tauri/tauri.appstore.ci.conf.json
 
 # Use bun.lock only; npm lock (esp. Windows-generated) breaks Linux rollup native deps
 package-lock.json
+
+/.claude/worktrees/
