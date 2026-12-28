@@ -4,7 +4,8 @@ import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/re
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { TextAnnotation } from "../../types";
 import { activeBlockEditor } from "../../lib/activeBlockEditor";
-import { BlockTextEditor } from "./BlockTextEditor";
+import { createRef } from "react";
+import { BlockTextEditor, type BlockEditorHandle } from "./BlockTextEditor";
 
 const ann: TextAnnotation = {
   id: "text-1",
@@ -32,6 +33,32 @@ afterEach(() => {
 });
 
 describe("BlockTextEditor", () => {
+  it("distinguishes Done from a blur into the formatting controls", async () => {
+    const ref = createRef<BlockEditorHandle>();
+    const onCommit = vi.fn();
+    render(
+      <div data-text-annotation={ann.id}>
+        <BlockTextEditor
+          ref={ref}
+          ann={ann}
+          scale={1}
+          onChange={vi.fn()}
+          onSize={vi.fn()}
+          onCommit={onCommit}
+          onCancel={vi.fn()}
+          onBoxPatch={vi.fn()}
+        />
+        <button data-ann-controls onClick={() => ref.current?.commit(null)}>Done</button>
+      </div>,
+    );
+    const done = screen.getByRole("button", { name: "Done" });
+    await waitFor(() => expect(document.activeElement?.getAttribute("contenteditable")).toBe("true"));
+    done.focus();
+    expect(onCommit).toHaveBeenLastCalledWith(expect.any(Array), done);
+    fireEvent.click(done);
+    expect(onCommit).toHaveBeenLastCalledWith(expect.any(Array), null, true);
+  });
+
   it("commits on an outside pointer press without relying on blur", async () => {
     const onCommit = vi.fn();
     const { container } = render(

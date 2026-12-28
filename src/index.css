@@ -94,6 +94,13 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+#root[data-editor-keyboard] {
+  position: fixed;
+  inset-inline: 0;
+  top: var(--keyboard-top);
+  height: var(--keyboard-height);
+}
+
 .scrollbar-soft {
   scrollbar-color: hsl(var(--border)) transparent;
   scrollbar-width: thin;

@@ -31,7 +31,7 @@ export const BlockTextEditor = forwardRef<
     scale: number;
     onChange: (blocks: TextBlock[]) => void;
     onSize: (heightPts: number) => void;
-    onCommit: (blocks: TextBlock[], focusTo: HTMLElement | null) => void;
+    onCommit: (blocks: TextBlock[], focusTo: HTMLElement | null, explicit?: boolean) => void;
     onCancel: () => void;
     /** Asked before Escape throws away unsaved typing; resolves true to
      * discard. Omitted → Escape cancels immediately. */
@@ -111,7 +111,7 @@ export const BlockTextEditor = forwardRef<
     el.innerHTML = blocksToSemanticHtml(getBlocks(ann), ann, scale);
     initialContent.current = JSON.stringify(read());
     const raf = requestAnimationFrame(() => {
-      el.focus();
+      el.focus({ preventScroll: true });
       const sel = window.getSelection();
       const range = document.createRange();
       range.selectNodeContents(el);
@@ -327,7 +327,7 @@ export const BlockTextEditor = forwardRef<
 
   useImperativeHandle(ref, () => ({
     focus: () => elRef.current?.focus(),
-    commit: (focusTo = null) => onCommitRef.current(read(), focusTo),
+    commit: (focusTo = null) => onCommitRef.current(read(), focusTo, true),
     cancel: () => onCancelRef.current(),
   }));
 
@@ -394,7 +394,7 @@ export const BlockTextEditor = forwardRef<
         } else if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
           e.preventDefault();
           e.stopPropagation();
-          onCommitRef.current(read(), null);
+          onCommitRef.current(read(), null, true);
         } else if (e.key === "Tab") {
           e.preventDefault();
           if (blockState().kind === "li") (e.shiftKey ? outdent : indent)();

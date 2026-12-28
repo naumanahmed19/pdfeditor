@@ -1,6 +1,8 @@
 // @vitest-environment jsdom
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
+  attachTextSelection,
+  textLayerSelection,
   buildLines,
   domPosition,
   fixDegenerateBoxes,
@@ -42,6 +44,78 @@ function layerRun(
     block,
   };
 }
+
+describe("touch markup", () => {
+  let release: () => void;
+  afterEach(() => {
+    release();
+    document.body.replaceChildren();
+  });
+
+  function fixture(mark = true) {
+    const root = document.createElement("div");
+    const layer = document.createElement("div");
+    layer.className = "textLayer";
+    const run = layerRun("alpha beta", 0, 0, 100, 10);
+    run.span.textContent = run.text;
+    layer.append(run.span);
+    root.append(layer);
+    document.body.append(root);
+    textLayerSelection.set(layer, buildLines([run]));
+    layer.getBoundingClientRect = () => new DOMRect(0, 0, 200, 400);
+    root.setPointerCapture = vi.fn();
+    const finish = vi.fn(() => window.getSelection()?.toString());
+    release = attachTextSelection(root, mark ? finish : undefined);
+    const touch = (type: string, x: number, id = 1) => run.span.dispatchEvent(
+      new PointerEvent("pointer" + type, {
+        pointerId: id, pointerType: "touch", clientX: x, clientY: 5,
+        bubbles: true, cancelable: true,
+      }),
+    );
+    return { touch, finish, root };
+  }
+
+  it("uses the last finger position even without a final move, without edge scrolling", () => {
+    const { touch, finish, root } = fixture();
+    touch("down", 50);
+    touch("move", 24);
+    touch("up", 0);
+    expect(finish.mock.results[0].value).toBe("alpha");
+    expect(root.scrollTop).toBe(0);
+  });
+
+  it("cancels the mark and pans with two fingers until both are lifted", () => {
+    const { touch, finish, root } = fixture();
+    touch("down", 80);
+    touch("move", 60);
+    touch("down", 90, 2);
+    touch("move", 40);
+    touch("move", 70, 2);
+    touch("up", 70, 2);
+    touch("move", 20);
+    touch("up", 20);
+    expect(root.scrollLeft).toBe(20);
+    expect(window.getSelection()?.isCollapsed).toBe(true);
+    expect(finish).not.toHaveBeenCalled();
+  });
+
+  it("leaves native Read selection alone", () => {
+    const { touch, root } = fixture(false);
+    expect(touch("down", 0)).toBe(true);
+    expect(root.setPointerCapture).not.toHaveBeenCalled();
+  });
+
+  it("ignores taps and canceled drags", () => {
+    const { touch, finish } = fixture();
+    touch("down", 0);
+    touch("up", 2);
+    touch("down", 0);
+    touch("move", 50);
+    touch("cancel", 50);
+    expect(finish).not.toHaveBeenCalled();
+    expect(window.getSelection()?.isCollapsed).toBe(true);
+  });
+});
 
 // --- segmentation ------------------------------------------------------------
 

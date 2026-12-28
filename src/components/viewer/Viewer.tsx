@@ -36,6 +36,8 @@ import { attachTextSelection } from "../../lib/textselect";
 import { MARKUP_LABEL } from "../../lib/markup";
 import type { Annotation, MarkupStyle, Screen } from "../../types";
 import { FloatingNav } from "./FloatingNav";
+import { SelectionActions } from "./SelectionActions";
+import { useEditorKeyboard } from "./useEditorKeyboard";
 import { PageView } from "./PageView";
 import type { PageDims } from "./types";
 import { Select } from "../ui/select";
@@ -67,6 +69,7 @@ function ViewerImpl() {
       copySelectedAnnotation: s.copySelectedAnnotation,
       currentPage: s.currentPage,
       docVersion: s.docVersion,
+      docPermissions: s.docPermissions,
       duplicateSelectedAnnotation: s.duplicateSelectedAnnotation,
       editMode: s.editMode,
       fitMode: s.fitMode,
@@ -99,6 +102,7 @@ function ViewerImpl() {
     shallowEqual,
   );
   const containerRef = useRef<HTMLDivElement>(null);
+  const keyboardOpen = useEditorKeyboard(containerRef);
   const [dims, setDims] = useState<PageDims[]>([]);
   const [containerSize, setContainerSize] = useState({ w: 0, h: 0 });
   // Hand/pan tool: drag anywhere on the scroll surface to move the page.
@@ -122,21 +126,23 @@ function ViewerImpl() {
     const el = containerRef.current;
     if (!el) return;
     const measure = () =>
-      setContainerSize({ w: el.clientWidth, h: el.clientHeight });
+      setContainerSize((previous) => ({
+        w: el.clientWidth,
+        // Keep Fit page at the same scale while the keyboard is open.
+        h: document.getElementById("root")?.hasAttribute("data-editor-keyboard")
+          ? previous.h : el.clientHeight,
+      }));
     const obs = new ResizeObserver(measure);
     obs.observe(el);
     measure();
     return () => obs.disconnect();
   }, []);
 
-  // Word-like text selection: caret placement from PDFium char geometry
-  // instead of browser hit-testing (see textselect.ts). The container only
-  // exists once a document is open.
-  useEffect(() => {
-    const el = containerRef.current;
-    if (!el || !pdf) return;
-    return attachTextSelection(el);
-  }, [pdf]);
+  const markStyle =
+    app.tool === "underline" || app.tool === "strikeout" || app.tool === "squiggly" ||
+    (app.tool === "highlight" && app.highlightMode === "text") ? app.tool : null;
+  const canMark = !!pdf && (!app.docPermissions.restricted ||
+    app.docPermissions.annotate || app.docPermissions.modify);
 
   // Fit-to-width / fit-to-page scale
   const maxPage = useMemo(
@@ -234,7 +240,7 @@ function ViewerImpl() {
         | "highlight"
         | MarkupStyle;
       const sel = window.getSelection();
-      if (!sel || sel.isCollapsed) return;
+      if (!canMark || !sel || sel.isCollapsed || !containerRef.current?.contains(sel.anchorNode)) return;
       const pages = Array.from(
         containerRef.current?.querySelectorAll<HTMLElement>("[data-page-index]") ?? [],
       );
@@ -302,20 +308,17 @@ function ViewerImpl() {
     };
     window.addEventListener("pdfwb:highlight-selection", handler);
     return () => window.removeEventListener("pdfwb:highlight-selection", handler);
-  }, [app, effectiveScale]);
+  }, [app, effectiveScale, canMark]);
 
   // With a text-marking tool armed, finishing a drag over text turns the
   // selection into marks — underline/strikeout/squiggly, or a highlight when
   // the highlighter is in "text" mode — no separate click needed. Reuses the
   // handler above by re-dispatching its event.
   useEffect(() => {
-    const style: "highlight" | MarkupStyle | null =
-      app.tool === "underline" || app.tool === "strikeout" || app.tool === "squiggly"
-        ? (app.tool as MarkupStyle)
-        : app.tool === "highlight" && app.highlightMode === "text"
-          ? "highlight"
-          : null;
-    if (!style) return;
+    const el = containerRef.current;
+    if (!el || !pdf) return;
+    const style = markStyle;
+    if (!style) return attachTextSelection(el);
     const onUp = () => {
       const sel = window.getSelection();
       // After a drag-select the selection is complete at mouseup (a plain
@@ -327,9 +330,13 @@ function ViewerImpl() {
         new CustomEvent("pdfwb:highlight-selection", { detail: { style } }),
       );
     };
+    const detach = attachTextSelection(el, onUp);
     document.addEventListener("mouseup", onUp);
-    return () => document.removeEventListener("mouseup", onUp);
-  }, [app.tool, app.highlightMode]);
+    return () => {
+      document.removeEventListener("mouseup", onUp);
+      detach();
+    };
+  }, [pdf, markStyle]);
 
   // While a highlight/markup tool is armed the annotation layer is inert (so
   // text stays selectable), so clicking empty space doesn't clear a selected
@@ -560,6 +567,8 @@ function ViewerImpl() {
       <div
         ref={containerRef}
         onScroll={onScroll}
+        style={{ touchAction: markStyle ? "none" : undefined }}
+        onContextMenu={markStyle ? (e) => e.preventDefault() : undefined}
         onPointerDown={onPanDown}
         onPointerMove={onPanMove}
         onPointerUp={onPanUp}
@@ -589,7 +598,8 @@ function ViewerImpl() {
           ))}
         </div>
       </div>
-      <FloatingNav effectiveScale={effectiveScale} wrapperRef={containerRef} />
+      {canMark && app.tool === "read" && <SelectionActions viewer={containerRef} />}
+      {!keyboardOpen && <FloatingNav effectiveScale={effectiveScale} wrapperRef={containerRef} />}
     </div>
   );
 }

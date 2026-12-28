@@ -1,3 +1,5 @@
+import { attachTouchGestures } from "./touchGestures";
+
 // Word-like text selection for the PDF text layer.
 //
 // Native browser selection over the absolutely-positioned .textLayer spans is
@@ -389,11 +391,11 @@ function caretToDom(lines: SelLine[], caret: Caret): { node: Node; offset: numbe
 
 /**
  * Take over drag-selection for every .textLayer under `root` (a scroll
- * container). Mouse/pen only — touch keeps the native long-press flow. Layers
+ * container). Touch keeps native long-press unless marking text. Layers
  * without registered geometry, in edit-mode, or with pointer-events:none are
  * left to their native behavior.
  */
-export function attachTextSelection(root: HTMLElement): () => void {
+export function attachTextSelection(root: HTMLElement, markTouch?: () => void): () => void {
   let session: {
     layer: HTMLElement;
     anchor: Caret;
@@ -561,8 +563,42 @@ export function attachTextSelection(root: HTMLElement): () => void {
     raf = requestAnimationFrame(tick);
   };
 
+  // Resolve the release point synchronously. A finger may lift before the
+  // next animation frame. Never edge-scroll a touch selection.
+  const extendTouch = ({ x, y }: { x: number; y: number }) => {
+    if (!session) return;
+    if (!session.moved && Math.hypot(x - session.startX, y - session.startY) < 5) return;
+    session.moved = true;
+    const hit = layerAt(x, y);
+    if (!hit) return;
+    const caret = resolveCaret(textLayerSelection.get(hit.layer)!, hit.x, hit.y);
+    if (caret) apply(hit.layer, caret);
+  };
+  const detachTouch = attachTouchGestures(root, markTouch && {
+    start(layer, { x, y }) {
+      onUp();
+      window.getSelection()?.removeAllRanges();
+      const lines = textLayerSelection.get(layer);
+      if (!lines?.length) return;
+      const rc = layer.getBoundingClientRect();
+      const anchor = resolveCaret(lines, x - rc.left, y - rc.top);
+      if (!anchor) return;
+      session = { layer, anchor, startX: x, startY: y, moved: false, granularity: "char" };
+    },
+    move: extendTouch,
+    end(point) {
+      extendTouch(point);
+      if (session?.moved) markTouch();
+      onUp();
+    },
+    cancel() {
+      window.getSelection()?.removeAllRanges();
+      onUp();
+    },
+  });
   root.addEventListener("mousedown", onDown);
   return () => {
+    detachTouch();
     root.removeEventListener("mousedown", onDown);
     onUp();
   };

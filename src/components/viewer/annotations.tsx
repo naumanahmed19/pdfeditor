@@ -452,7 +452,15 @@ export function AnnotationLayer({
     }
   };
 
-  const onPointerUp = () => {
+  const cancelDrawing = () => {
+    notePending.current = null;
+    if (!drawing.current) return;
+    drawing.current = false;
+    setDraft(null);
+    setInkPoints([]);
+  };
+
+  const onPointerUp = (e: React.PointerEvent) => {
     if (notePending.current && app.tool === "note") {
       const p = notePending.current;
       notePending.current = null;
@@ -489,9 +497,12 @@ export function AnnotationLayer({
     if (!drawing.current) return;
     drawing.current = false;
 
+    // The final pointermove can trail the release by several frames on Android.
+    const end = toLocal(e);
     if (app.tool === "ink" && inkPoints.length > 1) {
-      const xs = inkPoints.map((p) => p.x);
-      const ys = inkPoints.map((p) => p.y);
+      const points = [...inkPoints, end];
+      const xs = points.map((p) => p.x);
+      const ys = points.map((p) => p.y);
       const minX = Math.min(...xs);
       const minY = Math.min(...ys);
       app.addAnnotation(pageIndex, {
@@ -501,15 +512,15 @@ export function AnnotationLayer({
         y: minY,
         w: Math.max(...xs) - minX,
         h: Math.max(...ys) - minY,
-        points: inkPoints.map((p) => ({ x: p.x - minX, y: p.y - minY })),
+        points: points.map((p) => ({ x: p.x - minX, y: p.y - minY })),
         color: app.toolColor,
         strokeWidth: app.strokeWidth,
       });
     } else if (draft) {
-      const x = Math.min(draft.x0, draft.x1);
-      const y = Math.min(draft.y0, draft.y1);
-      const w = Math.abs(draft.x1 - draft.x0);
-      const h = Math.abs(draft.y1 - draft.y0);
+      const x = Math.min(draft.x0, end.x);
+      const y = Math.min(draft.y0, end.y);
+      const w = Math.abs(end.x - draft.x0);
+      const h = Math.abs(end.y - draft.y0);
 
       // Form-field tools: click places a default-sized field, drag sizes it.
       if (app.tool.startsWith("form")) {
@@ -576,8 +587,8 @@ export function AnnotationLayer({
           // Tail at the drag start, head at the drag end…
           ax: frac(draft.x0, x, bw),
           ay: frac(draft.y0, y, bh),
-          bx: frac(draft.x1, x, bw),
-          by: frac(draft.y1, y, bh),
+          bx: frac(end.x, x, bw),
+          by: frac(end.y, y, bh),
         };
         if (app.tool === "callout") {
           // …except for callouts, where the drag STARTS on the target: the
@@ -589,8 +600,8 @@ export function AnnotationLayer({
             id: uid(),
             kind: "text",
             groupId,
-            x: draft.x1,
-            y: draft.y1 - app.fontSize,
+            x: end.x,
+            y: end.y - app.fontSize,
             w: 180,
             h: app.fontSize * 2,
             text: "",
@@ -630,7 +641,7 @@ export function AnnotationLayer({
           strokeWidth: app.strokeWidth,
           // Keep the drag's diagonal direction — the box alone can't tell
           // "\" from "/" (both normalize to the same rect).
-          down: (draft.x1 - draft.x0) * (draft.y1 - draft.y0) > 0,
+          down: (end.x - draft.x0) * (end.y - draft.y0) > 0,
         });
         setDraft(null);
         setInkPoints([]);
@@ -697,6 +708,7 @@ export function AnnotationLayer({
   return (
     <div
       ref={layerRef}
+      data-touch-draw={drawingTool && !vertexTool ? "" : undefined}
       className="absolute inset-0"
       style={{
         pointerEvents: interactive && (drawingTool || app.tool === "text" || app.tool === "note" || app.pendingStamp) ? "auto" : "none",
@@ -717,6 +729,8 @@ export function AnnotationLayer({
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}
+      onPointerCancel={cancelDrawing}
+      onLostPointerCapture={cancelDrawing}
       onDoubleClick={() => {
         if (vertexTool && polyPts.length) finishPoly(polyPts);
       }}
@@ -1946,12 +1960,11 @@ function AnnotationItem({
             textDraftRef.current = next;
             setTextDraft(next);
           }}
-          onCommit={(blocks, focusTo) => {
+          onCommit={(blocks, focusTo, explicit) => {
             // Focus moving to a style control (popover or toolbar) means the
             // user is styling, not finishing — commit text, keep editing.
-            const toControls =
-              focusTo?.closest?.("[data-ann-controls]") ??
-              document.activeElement?.closest("[data-ann-controls]");
+            const toControls = !explicit &&
+              (focusTo ?? document.activeElement)?.closest("[data-ann-controls]");
             if (!blocksHaveText(blocks)) {
               if (!toControls) {
                 textEditSnapshotRef.current = null;
