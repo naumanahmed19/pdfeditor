@@ -2,7 +2,7 @@
 
 A professional, local-first PDF **reader, editor, form designer and organizer**
 with a built-in **local-AI assistant** — runs in the browser and ships as a
-Windows desktop app with a clean, shadcn-style UI.
+desktop app for Windows, macOS and Linux with a clean, shadcn-style UI.
 
 ![stack](https://img.shields.io/badge/stack-React%2018%20%2B%20Vite%20%2B%20Tailwind-blue)
 ![engine](https://img.shields.io/badge/pdf-pdf.js%20%2B%20PDFium%20%2B%20pdf--lib-orange)
