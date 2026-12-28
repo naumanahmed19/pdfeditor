@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.9.1](https://github.com/naumanahmed19/pdfeditor/compare/v0.9.0...v0.9.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* **android:** keep the PDF steady during touch markup and text editing ([685b22a](https://github.com/naumanahmed19/pdfeditor/commit/685b22abc4bd476b043f39e89567b5831b85c09d))
+* **web:** match the favicon to the browser color scheme ([ef2af0b](https://github.com/naumanahmed19/pdfeditor/commit/ef2af0bc4913b8f5f659345216b7f2bfa89c5471))
+
 ## [0.9.0](https://github.com/naumanahmed19/pdfeditor/compare/v0.8.0...v0.9.0) (2026-12-07)
 
 
