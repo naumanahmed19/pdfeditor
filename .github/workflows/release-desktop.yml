@@ -21,6 +21,20 @@ on:
         required: true
         type: boolean
         default: false
+      build_android:
+        description: Build the signed Android bundle without a full release
+        required: true
+        type: boolean
+        default: false
+      play_track:
+        description: Google Play release track (none builds the signed bundle only)
+        required: true
+        type: choice
+        default: none
+        options:
+          - none
+          - internal
+          - production
 
 permissions:
   contents: read
@@ -632,6 +646,145 @@ jobs:
           CHROME_WEBSTORE_PACKAGE: release-artifacts/PickPDF-${{ needs.prepare.outputs.app_version }}-chrome.zip
         run: bun scripts/publish-chrome-extension.mjs "$CHROME_WEBSTORE_PACKAGE"
 
+  android:
+    name: Build and optionally publish Android bundle
+    needs: [prepare, test]
+    if: github.event_name == 'push' || inputs.publish_release || inputs.build_android || inputs.play_track != 'none'
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: read
+      id-token: write
+    concurrency:
+      group: google-play-pickpdf
+      cancel-in-progress: false
+    env:
+      PLAY_TRACK: ${{ github.event_name == 'push' && vars.GOOGLE_PLAY_AUTO_TRACK || inputs.play_track || 'none' }}
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Verify Play release ref
+        run: |
+          case "$PLAY_TRACK" in
+            none) ;;
+            internal)
+              if [[ "$GITHUB_REF" != refs/heads/main && "$GITHUB_REF" != refs/tags/v* ]]; then
+                echo '::error::Select main or a version tag for internal testing.'
+                exit 1
+              fi
+              ;;
+            production)
+              if [[ "$GITHUB_REF" != refs/tags/v* ]]; then
+                echo '::error::Select a version tag for a production Play release.'
+                exit 1
+              fi
+              ;;
+            *)
+              echo "::error::Unsupported Google Play track: $PLAY_TRACK"
+              exit 1
+              ;;
+          esac
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+
+      - name: Install Android build tools
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0" "ndk;27.1.12297006"
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.14
+
+      - name: Install Rust Android targets
+        run: rustup target add aarch64-linux-android armv7-linux-androideabi
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Configure upload key
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [[ -z "$ANDROID_KEYSTORE_BASE64" || -z "$ANDROID_KEY_ALIAS" || -z "$ANDROID_KEY_PASSWORD" ]]; then
+            echo "::error::Add the ANDROID_KEYSTORE_BASE64, ANDROID_KEY_ALIAS and ANDROID_KEY_PASSWORD secrets first."
+            exit 1
+          fi
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/upload.jks"
+          {
+            echo "keyAlias=$ANDROID_KEY_ALIAS"
+            echo "password=$ANDROID_KEY_PASSWORD"
+            echo "storeFile=$RUNNER_TEMP/upload.jks"
+          } > src-tauri/gen/android/keystore.properties
+
+      - name: Build Android App Bundle
+        run: |
+          export NDK_HOME="$ANDROID_HOME/ndk/27.1.12297006"
+          bun tauri android build --aab --target aarch64 armv7
+
+      - name: Verify signed bundle and 16 KB native alignment
+        shell: bash
+        run: |
+          bundle=src-tauri/gen/android/app/build/outputs/bundle/universalRelease/app-universal-release.aab
+          jarsigner -J-Duser.language=en -verify "$bundle" | grep -Fx 'jar verified.'
+
+          readelf="$ANDROID_HOME/ndk/27.1.12297006/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-readelf"
+          native_dir="$(mktemp -d)"
+          unzip -q "$bundle" 'base/lib/arm64-v8a/*.so' -d "$native_dir"
+          for lib in "$native_dir"/base/lib/arm64-v8a/*.so; do
+            alignments="$("$readelf" -lW "$lib" | awk '$1 == "LOAD" { print $NF }')"
+            test -n "$alignments"
+            while read -r alignment; do
+              if (( alignment < 0x4000 )); then
+                echo "::error::$(basename "$lib") is not aligned to 16 KB pages."
+                exit 1
+              fi
+            done <<< "$alignments"
+          done
+
+      - name: Collect Android artifact
+        run: |
+          bundle=src-tauri/gen/android/app/build/outputs/bundle/universalRelease/app-universal-release.aab
+          mkdir -p release-artifacts
+          cp "$bundle" release-artifacts/
+          (cd release-artifacts && sha256sum app-universal-release.aab > SHA256SUMS-android.txt)
+
+      - name: Upload Android artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-android
+          path: release-artifacts/*
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Authenticate to Google Play
+        if: env.PLAY_TRACK != 'none'
+        id: google
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
+        with:
+          workload_identity_provider: ${{ vars.GOOGLE_PLAY_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GOOGLE_PLAY_SERVICE_ACCOUNT }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/androidpublisher
+          create_credentials_file: false
+
+      - name: Publish to Google Play
+        if: env.PLAY_TRACK != 'none'
+        env:
+          PLAY_ACCESS_TOKEN: ${{ steps.google.outputs.access_token }}
+        run: python3 scripts/publish-google-play.py "$PLAY_TRACK" release-artifacts/app-universal-release.aab
+
   snap:
     name: Build and publish Snap package
     needs: [prepare, test, linux]
@@ -697,7 +850,7 @@ jobs:
 
   publish:
     name: Publish GitHub Release
-    needs: [prepare, windows, linux, macos, chrome, snap]
+    needs: [prepare, windows, linux, macos, chrome, android, snap]
     if: github.event_name == 'push' || inputs.publish_release
     runs-on: ubuntu-22.04
     permissions:
@@ -740,6 +893,7 @@ jobs:
           mkdir -p r2-artifacts
           find release-artifacts -maxdepth 1 -type f \
             \( -name '*.AppImage' -o -name '*.AppImage.sig' -o -name '*.deb' -o -name '*.snap' \
+               -o -name '*.aab' \
                -o -name '*.dmg' -o -name '*.app.tar.gz' -o -name '*.app.tar.gz.sig' \
                -o -name '*-chrome.zip' \
                -o -name 'SHA256SUMS-*.txt' \) \
